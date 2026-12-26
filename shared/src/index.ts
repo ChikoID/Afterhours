@@ -19,6 +19,7 @@ export {
   createShearMatrix,
   composeTransformation,
   applyTransformation,
+  isLanternTransformationParams,
 } from "./matrix/transformation.js";
 
 export {
@@ -43,13 +44,7 @@ export {
 
 export type { LanternTransformationResult } from "./types/lantern.js";
 
-export {
-  LANTERN_POINTS,
-  LANTERN_AREA,
-  isLanternTransformationParams,
-  emotionToTransformation,
-  calculateLanternTransformation,
-} from "./matrix/lantern.js";
+export * from "./matrix/lantern.js";
 
 export type {
   Vector,

@@ -7,6 +7,29 @@ import type {
 
 import { getMatrixShape, multiplyMatrices } from "./operations.js";
 
+function isWithinRange(value: unknown, min: number, max: number): value is number {
+  return typeof value === "number" && Number.isFinite(value) && value >= min && value <= max;
+}
+
+export function isLanternTransformationParams(
+  value: unknown,
+): value is TransformationParams {
+  if (typeof value !== "object" || value === null) {
+    return false;
+  }
+
+  return (
+    "scaleX" in value &&
+    isWithinRange(value.scaleX, 0.5, 2) &&
+    "scaleY" in value &&
+    isWithinRange(value.scaleY, 0.5, 2) &&
+    "rotationDegrees" in value &&
+    isWithinRange(value.rotationDegrees, -45, 45) &&
+    "shearX" in value &&
+    isWithinRange(value.shearX, -0.6, 0.6)
+  );
+}
+
 /**
  * Validasi parameter transformasi.
  */

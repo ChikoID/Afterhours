@@ -1,73 +1,63 @@
+import { calculateEmotionColor, isEmotionVector } from "./emotion.js";
+import {
+  applyTransformation,
+  composeTransformation,
+} from "./transformation.js";
+import {
+  calculateAreaScale,
+  calculateTransformedArea,
+  determinant2x2,
+} from "./determinant.js";
 import type { EmotionVector } from "../types/emotion.js";
 import type { TransformationParams } from "../types/matrix.js";
 import type { LanternTransformationResult } from "../types/lantern.js";
-import { isEmotionVector } from "./emotion.js";
 
-import {
-  composeTransformation,
-  applyTransformation,
-} from "./transformation.js";
+export const LANTERN_BODY_WIDTH = 48;
+export const LANTERN_BODY_HEIGHT = 64;
+export const LANTERN_BASE_AREA = LANTERN_BODY_WIDTH * LANTERN_BODY_HEIGHT;
 
-import {
-  determinant2x2,
-  calculateAreaScale,
-  calculateTransformedArea,
-} from "./determinant.js";
+const TRANSFORMATION_OBJECT_POINTS = [
+  [-35, 35, 35, -35],
+  [-25, -25, 25, 25],
+];
+const TRANSFORMATION_OBJECT_AREA = 3500;
 
-/**
- * Koordinat awal objek persegi panjang lentera.
- *
- * Lebar = 50
- * Tinggi = 70
- */
-export const LANTERN_POINTS = [
-  [-25, 25, 25, -25],
-  [-35, -35, 35, 35],
-] as const;
-
-export const LANTERN_AREA = 50 * 70;
-
-/**
- * Memvalidasi batas parameter visual lentera.
- */
-export function isLanternTransformationParams(
-  value: unknown,
-): value is TransformationParams {
-  if (!value || typeof value !== "object") {
-    return false;
-  }
-
-  const params = value as Record<string, unknown>;
-
-  function isInRange(number: unknown, min: number, max: number): boolean {
-    return (
-      typeof number === "number" &&
-      Number.isFinite(number) &&
-      number >= min &&
-      number <= max
-    );
-  }
-
-  return (
-    isInRange(params.scaleX, 0.5, 2) &&
-    isInRange(params.scaleY, 0.5, 2) &&
-    isInRange(params.rotationDegrees, -45, 45) &&
-    isInRange(params.shearX, -0.6, 0.6)
+export function calculateLanternTransformation(
+  params: TransformationParams,
+): LanternTransformationResult {
+  const matrices = composeTransformation(params);
+  const originalPoints = TRANSFORMATION_OBJECT_POINTS;
+  const transformedPoints = applyTransformation(
+    matrices.combined,
+    originalPoints,
   );
+  const determinant = determinant2x2(matrices.combined);
+  const areaScale = calculateAreaScale(matrices.combined);
+  const transformedArea = calculateTransformedArea(
+    matrices.combined,
+    TRANSFORMATION_OBJECT_AREA,
+  );
+
+  return {
+    params,
+    matrices,
+    originalPoints,
+    transformedPoints,
+    determinant,
+    areaScale,
+    originalArea: TRANSFORMATION_OBJECT_AREA,
+    transformedArea,
+  };
 }
 
-/**
- * Mengubah intensitas emosi menjadi
- * parameter transformasi visual.
- */
 export function emotionToTransformation(
-  emotion: EmotionVector,
+  emotions: EmotionVector,
 ): TransformationParams {
-  if (!isEmotionVector(emotion)) {
-    throw new Error("Vektor emosi tidak valid");
+  if (!isEmotionVector(emotions)) {
+    throw new Error("Invalid emotion vector.");
   }
 
-  const [sadness, anxiety, hope, calmness] = emotion;
+  const [sadness, anxiety, hope, calmness] = emotions;
 
   return {
     scaleX: 1 + 0.5 * hope,
@@ -77,34 +67,41 @@ export function emotionToTransformation(
   };
 }
 
-/**
- * Menghasilkan seluruh perhitungan
- * transformasi objek lentera.
- */
-export function calculateLanternTransformation(
-  params: TransformationParams,
-): LanternTransformationResult {
-  if (!isLanternTransformationParams(params)) {
-    throw new Error("Parameter transformasi lentera tidak valid");
+export function calculateLantern(emotions: EmotionVector) {
+  if (!isEmotionVector(emotions)) {
+    throw new Error("Invalid emotion vector.");
   }
 
+  const [sadness, anxiety, hope, calmness] = emotions;
+  const color = calculateEmotionColor(emotions);
+
+  const params: TransformationParams = {
+    scaleX: 1 + 0.25 * hope + 0.15 * calmness,
+    scaleY: 1 + 0.3 * sadness + 0.15 * anxiety,
+    rotationDegrees: 12 * (hope - sadness),
+    shearX: 0.22 * (anxiety - calmness),
+  };
+
   const matrices = composeTransformation(params);
-
-  const transformedPoints = applyTransformation(
-    matrices.combined,
-    LANTERN_POINTS,
-  );
-
   const determinant = determinant2x2(matrices.combined);
+  const areaScale = Math.abs(determinant);
+  const transformedArea = LANTERN_BASE_AREA * areaScale;
+
+  const intensity = (sadness + anxiety + hope + calmness) / 4;
+  const glowOpacity = 0.2 + intensity * 0.55;
 
   return {
-    params: { ...params },
+    emotion: [...emotions] as EmotionVector,
+    color,
+    params,
     matrices,
-    originalPoints: LANTERN_POINTS,
-    transformedPoints,
     determinant,
-    areaScale: calculateAreaScale(matrices.combined),
-    originalArea: LANTERN_AREA,
-    transformedArea: calculateTransformedArea(matrices.combined, LANTERN_AREA),
+    areaScale,
+    baseArea: LANTERN_BASE_AREA,
+    transformedArea,
+    intensity,
+    glowOpacity,
   };
 }
+
+export type LanternResult = ReturnType<typeof calculateLantern>;

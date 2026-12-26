@@ -1,103 +1,68 @@
 import { describe, expect, it } from "vitest";
 
-import {
-  emotionToTransformation,
-  isLanternTransformationParams,
-  calculateLanternTransformation,
-} from "../src/matrix/lantern.js";
+import { calculateLantern, LANTERN_BASE_AREA } from "../src/matrix/lantern.js";
 
-describe("Lantern Transformation", () => {
-  it("menghasilkan transformasi identitas pada emosi nol", () => {
-    expect(emotionToTransformation([0, 0, 0, 0])).toEqual({
-      scaleX: 1,
-      scaleY: 1,
-      rotationDegrees: 0,
-      shearX: 0,
-    });
+describe("Matrix-Driven Lantern Generator", () => {
+  it("menghasilkan lentera netral untuk zero vector", () => {
+    const lantern = calculateLantern([0, 0, 0, 0]);
+
+    expect(lantern.color.hex.toUpperCase()).toBe("#F4D5A0");
+
+    expect(lantern.matrices.combined).toEqual([
+      [1, 0],
+      [0, 1],
+    ]);
+
+    expect(lantern.determinant).toBeCloseTo(1);
+
+    expect(lantern.transformedArea).toBeCloseTo(LANTERN_BASE_AREA);
   });
 
-  it("mengubah emosi menjadi parameter transformasi", () => {
-    const result = emotionToTransformation([0.8, 0.6, 0.4, 0.2]);
+  it("menghasilkan warna hope yang sesuai matriks RGB", () => {
+    const lantern = calculateLantern([0, 0, 1, 0]);
 
-    expect(result.scaleX).toBeCloseTo(1.2);
-    expect(result.scaleY).toBeCloseTo(1.4);
-    expect(result.rotationDegrees).toBeCloseTo(8);
-    expect(result.shearX).toBeCloseTo(0.14);
+    expect(lantern.color.rgb).toEqual([255, 183, 90]);
+
+    expect(lantern.params.scaleX).toBeCloseTo(1.25);
+
+    expect(lantern.determinant).toBeCloseTo(1.25);
   });
 
-  it("menolak vektor emosi yang tidak valid", () => {
-    expect(() => emotionToTransformation([-1, 0, 0, 0])).toThrow();
+  it("menghasilkan rotasi sesuai kombinasi emosi", () => {
+    const lantern = calculateLantern([1, 0, 0, 0]);
+
+    expect(lantern.params.rotationDegrees).toBe(-12);
   });
 
-  it("menerima parameter transformasi valid", () => {
-    expect(
-      isLanternTransformationParams({
-        scaleX: 1,
-        scaleY: 1.5,
-        rotationDegrees: 30,
-        shearX: 0.2,
-      }),
-    ).toBe(true);
+  it("menghasilkan shear sesuai kombinasi emosi", () => {
+    const lantern = calculateLantern([0, 1, 0, 0]);
+
+    expect(lantern.params.shearX).toBeCloseTo(0.22);
   });
 
-  it("menolak parameter di luar batas", () => {
-    expect(
-      isLanternTransformationParams({
-        scaleX: 3,
-        scaleY: 1,
-        rotationDegrees: 0,
-        shearX: 0,
-      }),
-    ).toBe(false);
+  it("menghitung determinan dari matriks gabungan", () => {
+    const lantern = calculateLantern([0.3, 0.7, 0.5, 0.2]);
 
-    expect(isLanternTransformationParams(null)).toBe(false);
+    expect(lantern.determinant).toBeCloseTo(1.380225);
   });
 
-  it("mempertahankan objek pada transformasi identitas", () => {
-    const result = calculateLanternTransformation({
-      scaleX: 1,
-      scaleY: 1,
-      rotationDegrees: 0,
-      shearX: 0,
-    });
+  it("menghitung perubahan luas badan lentera", () => {
+    const lantern = calculateLantern([0.3, 0.7, 0.5, 0.2]);
 
-    expect(result.transformedPoints).toEqual(result.originalPoints);
-    expect(result.determinant).toBe(1);
-    expect(result.transformedArea).toBe(3500);
+    expect(lantern.transformedArea).toBeCloseTo(
+      LANTERN_BASE_AREA * Math.abs(lantern.determinant),
+    );
   });
 
-  it("menghasilkan perubahan koordinat dan luas yang benar", () => {
-    const result = calculateLanternTransformation({
-      scaleX: 2,
-      scaleY: 1.5,
-      rotationDegrees: 0,
-      shearX: 0.5,
-    });
+  it("menghasilkan karakteristik lentera yang konsisten", () => {
+    const first = calculateLantern([0.5, 0.3, 0.7, 0.2]);
 
-    expect(result.determinant).toBe(3);
-    expect(result.transformedArea).toBe(10500);
-    expect(result.transformedPoints[0][0]).toBeCloseTo(-76.25);
-    expect(result.transformedPoints[1][0]).toBeCloseTo(-52.5);
+    const second = calculateLantern([0.5, 0.3, 0.7, 0.2]);
+
+    expect(first).toEqual(second);
   });
 
-  it("memvalidasi luas menggunakan koordinat polygon", () => {
-    const result = calculateLanternTransformation({
-      scaleX: 1.5,
-      scaleY: 1.3,
-      rotationDegrees: 30,
-      shearX: 0.4,
-    });
-
-    const [x, y] = result.transformedPoints;
-    let total = 0;
-
-    for (let i = 0; i < x.length; i++) {
-      const next = (i + 1) % x.length;
-
-      total += x[i] * y[next] - y[i] * x[next];
-    }
-
-    const polygonArea = Math.abs(total) / 2;
-    expect(polygonArea).toBeCloseTo(result.transformedArea);
+  it("menolak nilai emosi di luar rentang", () => {
+    expect(() => calculateLantern([1.2, 0, 0, 0])).toThrow();
   });
 });
