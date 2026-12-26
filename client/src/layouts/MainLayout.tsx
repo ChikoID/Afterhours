@@ -4,6 +4,7 @@ import { FaMoon } from "react-icons/fa6";
 import NightSky from "../components/common/NightSky";
 import { locations } from "../config/locations";
 import SocketTestPanel from "../components/common/SocketTestPanel";
+import HealthTestPanel from "../components/common/HealthTestPanel";
 
 export default function MainLayout() {
   return (
@@ -54,7 +55,12 @@ export default function MainLayout() {
       </header>
 
       <main className="mx-auto w-full max-w-7xl flex-1 px-6 py-12">
-        {import.meta.env.DEV && <SocketTestPanel className="mb-8" />}
+        {import.meta.env.DEV && (
+          <div className="mb-8 grid gap-4 lg:grid-cols-2">
+            <HealthTestPanel />
+            <SocketTestPanel />
+          </div>
+        )}
 
         <Outlet />
       </main>

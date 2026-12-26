@@ -4,7 +4,12 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "concurrently -k -n CLIENT,SERVER -c cyan,magenta \"npm run dev:client\" \"npm run dev:server\"",
+    "dev:client": "npm --prefix client run dev",
+    "dev:server": "npm --prefix server run dev",
+    "build": "npm --prefix client run build && npm --prefix server run build",
+    "check": "npm --prefix client run lint && npm --prefix server run typecheck",
+    "db:test": "npm --prefix server run db:test"
   },
   "keywords": [],
   "author": "",
