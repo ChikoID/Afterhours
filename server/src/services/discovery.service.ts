@@ -1,6 +1,6 @@
 import { rankEmotionCandidates } from "@afterhours/matrix";
 import type { EmotionVector, DiscoveryResult } from "@afterhours/matrix";
-import { getPublicStoryCandidates } from "../repositories/story.repository.js";
+import { getPublicStoryCandidates } from "../repositories/discovery.repository.js";
 
 export async function discoverStories(
   reference: EmotionVector,

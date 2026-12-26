@@ -239,6 +239,25 @@ describe("Discovery API", () => {
     expect(response.body.data.reason).toBe("NO_CANDIDATES");
   });
 
+  it("tidak mencatat detail SQL yang mengandung isi cerita", async () => {
+    const storyContent = "private story text that must not be logged";
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+    queryMock.mockRejectedValue(
+      new Error(`Database error near '${storyContent}'`),
+    );
+
+    const response = await request(app)
+      .post("/api/discovery/stories")
+      .send({
+        emotion: [1, 0, 0, 0],
+      })
+      .expect(500);
+
+    expect(errorSpy).toHaveBeenCalled();
+    expect(JSON.stringify(errorSpy.mock.calls)).not.toContain(storyContent);
+    expect(response.text).not.toContain(storyContent);
+  });
+
   it("menangani kandidat dengan vektor nol", async () => {
     queryMock.mockResolvedValue([
       [
