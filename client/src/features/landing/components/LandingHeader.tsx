@@ -27,7 +27,7 @@ export default function LandingHeader() {
           : "py-6",
       )}
     >
-      <div className="flex w-full max-w-7xl mx-auto items-center justify-between gap-4">
+      <div className="flex w-full max-w-7xl mx-auto items-center justify-between gap-4 px-6 lg:px-12">
         <BrandLogo />
 
         <nav
@@ -41,7 +41,7 @@ export default function LandingHeader() {
             The World
           </a>
 
-          <NavbarAuth className="shrink-0" />
+          <NavbarAuth className="" />
 
           <ButtonLink
             to="/world"

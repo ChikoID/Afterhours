@@ -1,5 +1,7 @@
 import { Link } from "react-router";
 import { motion, useReducedMotion } from "motion/react";
+import { useState } from "react";
+import type { EmotionVector } from "@afterhours/matrix";
 
 import {
   FiArrowLeft,
@@ -18,6 +20,8 @@ import { LanternStoryDialog } from "@/components/lantern-lake/LanternStoryDialog
 
 import RealtimeStatus from "@/components/lantern-lake/RealtimeStatus";
 import MyReleasedLanterns from "@/components/lantern-lake/MyReleasedLanterns";
+import EmotionalDiscoveryPanel from "@/components/lantern-lake/EmotionalDiscoveryPanel";
+import type { LakeStory } from "@/types/lantern-lake";
 
 const paginationButtonClassName = cn(
   "inline-flex items-center gap-2",
@@ -31,8 +35,32 @@ const paginationButtonClassName = cn(
 
 export default function LanternLakePage() {
   const lake = useLanternLake();
+  const [discoverySource, setDiscoverySource] = useState<{
+    version: number;
+    emotions?: EmotionVector;
+    excludeId: number | null;
+  }>({
+    version: 0,
+    emotions: undefined,
+    excludeId: null,
+  });
 
   const reduceMotion = useReducedMotion();
+
+  function discoverSimilar(story: LakeStory) {
+    lake.closeStory();
+
+    setDiscoverySource((previous) => ({
+      version: previous.version + 1,
+      emotions: [...story.emotions] as EmotionVector,
+      excludeId: story.id,
+    }));
+
+    document.getElementById("emotional-discovery")?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  }
 
   return (
     <motion.main
@@ -211,15 +239,25 @@ export default function LanternLakePage() {
 
       {lake.selectedStory && (
         <LanternStoryDialog
-          key={lake.selectedStory.id}
           story={lake.selectedStory}
           onClose={lake.closeStory}
           onReported={() => {
             lake.closeStory();
             lake.refresh();
           }}
+          onDiscoverSimilar={discoverSimilar}
         />
       )}
+
+      <EmotionalDiscoveryPanel
+        key={discoverySource.version}
+        refreshKey={lake.revision}
+        initialEmotions={discoverySource.emotions}
+        excludeId={discoverySource.excludeId}
+        onChanged={lake.refresh}
+        onDiscoverSimilar={discoverSimilar}
+        className="mt-8"
+      />
 
       <MyReleasedLanterns
         refreshKey={lake.revision}

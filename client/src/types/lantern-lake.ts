@@ -24,3 +24,17 @@ export interface OwnedLantern extends LakeStory {
 }
 
 export type ReportReason = "privacy" | "harassment" | "unsafe" | "other";
+
+export interface EmotionalDiscoveryInput {
+  emotions: EmotionVector;
+  excludeId?: number | null;
+}
+
+export interface DiscoveryMatch extends LakeStory {
+  similarity: number;
+}
+
+export interface EmotionalDiscoveryResult {
+  reference: EmotionVector;
+  matches: DiscoveryMatch[];
+}

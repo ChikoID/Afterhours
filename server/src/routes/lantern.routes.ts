@@ -18,6 +18,14 @@ import {
   parseReportReason,
 } from "../services/lantern.service.js";
 
+import { findDiscoveryCandidates } from "../repositories/lantern.repository.js";
+
+import {
+  parseDiscoveryInput,
+  isZeroVector,
+  rankDiscoveryCandidates,
+} from "../services/emotional-discovery.service.js";
+
 const router = Router();
 
 router.use((_req, res, next) => {
@@ -27,6 +35,48 @@ router.use((_req, res, next) => {
 
 router.use(requireTrustedOrigin);
 router.use(requireAuth);
+
+router.post("/discover", async (req, res, next) => {
+  try {
+    const input = parseDiscoveryInput(req.body);
+
+    if (!input) {
+      return sendError(
+        res,
+        400,
+        "INVALID_EMOTIONS",
+        "Invalid emotional discovery input.",
+      );
+    }
+
+    if (isZeroVector(input.emotions)) {
+      return sendError(
+        res,
+        400,
+        "ZERO_EMOTION_VECTOR",
+        "Select at least one emotion.",
+      );
+    }
+
+    const candidates = await findDiscoveryCandidates(
+      req.authUser!.id,
+      input.excludeId,
+    );
+
+    const matches = rankDiscoveryCandidates(input.emotions, candidates);
+
+    return sendSuccess(
+      res,
+      {
+        reference: input.emotions,
+        matches,
+      },
+      "Similar lanterns retrieved successfully.",
+    );
+  } catch (error) {
+    next(error);
+  }
+});
 
 router.get("/", async (req, res, next) => {
   try {

@@ -194,3 +194,39 @@ export async function reportLantern(
     connection.release();
   }
 }
+
+const DISCOVERY_CANDIDATE_LIMIT = 200;
+
+export type DiscoveryCandidate = ReturnType<typeof mapLantern>;
+
+export async function findDiscoveryCandidates(
+  userId: number,
+  excludeId: number | null = null,
+): Promise<DiscoveryCandidate[]> {
+  const [rows] = await pool.execute<LanternRow[]>(
+    `
+      SELECT
+        s.id,
+        s.title,
+        s.content,
+        s.moderation_status,
+        e.sadness,
+        e.anxiety,
+        e.hope,
+        e.calmness
+      FROM stories s
+      INNER JOIN story_emotions e
+        ON e.story_id = s.id
+      WHERE s.visibility = 'public'
+        AND s.moderation_status = 'visible'
+        AND s.published_at IS NOT NULL
+        AND s.user_id <> ?
+        AND (? IS NULL OR s.id <> ?)
+      ORDER BY s.published_at DESC, s.id DESC
+      LIMIT ${DISCOVERY_CANDIDATE_LIMIT}
+    `,
+    [userId, excludeId, excludeId],
+  );
+
+  return rows.map(mapLantern);
+}

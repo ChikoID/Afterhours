@@ -1,11 +1,14 @@
 import { useEffect, useId, useRef } from "react";
 
-import { FiFeather, FiX } from "react-icons/fi";
+import { FiFeather, FiX, FiSearch } from "react-icons/fi";
 
 import { cn } from "@/utils/cn";
 
 import { EmotionalLantern } from "@/components/lantern/EmotionalLantern";
 import ReportLanternForm from "@/components/lantern-lake/ReportLanternForm";
+
+import type { EmotionVector } from "@afterhours/matrix";
+import MatrixLens from "@/components/matrix-lens/MatrixLens";
 
 import type { LakeStory } from "@/types/lantern-lake";
 
@@ -16,12 +19,17 @@ interface LanternStoryDialogProps {
   onReported: () => void;
 
   className?: string;
+  referenceEmotions?: EmotionVector;
+
+  onDiscoverSimilar?: (story: LakeStory) => void;
 }
 
 export function LanternStoryDialog({
   story,
   onClose,
   onReported,
+  referenceEmotions,
+  onDiscoverSimilar,
   className,
 }: LanternStoryDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -121,6 +129,33 @@ export function LanternStoryDialog({
           Return to the lake
         </button>
       </footer>
+
+      <MatrixLens
+        key={`${story.id}:${story.emotions.join(",")}`}
+        emotions={story.emotions}
+        referenceEmotions={referenceEmotions}
+        className="mt-5"
+      />
+
+      {onDiscoverSimilar && (
+        <button
+          type="button"
+          onClick={() => {
+            onClose();
+            onDiscoverSimilar(story);
+          }}
+          className={cn(
+            "mt-4 inline-flex w-full items-center",
+            "justify-center gap-2 rounded-xl px-4 py-3",
+            "border border-violet-300/20",
+            "bg-violet-400/10 text-sm text-violet-200",
+            "hover:bg-violet-400/20",
+          )}
+        >
+          <FiSearch aria-hidden="true" />
+          Find Similar Lanterns
+        </button>
+      )}
 
       <ReportLanternForm
         storyId={story.id}

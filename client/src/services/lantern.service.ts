@@ -4,6 +4,8 @@ import type {
   LanternPage,
   OwnedLantern,
   ReportReason,
+  EmotionalDiscoveryInput,
+  EmotionalDiscoveryResult,
 } from "@/types/lantern-lake";
 
 const BASE_URL = "/api/lanterns";
@@ -27,5 +29,9 @@ export const lanternService = {
 
   report(id: number, reason: ReportReason) {
     return apiPost<{ id: number }>(`${BASE_URL}/${id}/report`, { reason });
+  },
+
+  discover(input: EmotionalDiscoveryInput) {
+    return apiPost<EmotionalDiscoveryResult>(`${BASE_URL}/discover`, input);
   },
 };
