@@ -1,4 +1,4 @@
-import { Link, NavLink, Outlet } from "react-router";
+import { Link, NavLink, Outlet, useLocation } from "react-router";
 import { FaMoon } from "react-icons/fa6";
 
 import NightSky from "@/components/common/NightSky";
@@ -10,6 +10,7 @@ import { useSocket } from "@/hooks/useSocket";
 
 export default function MainLayout() {
   const { status } = useSocket();
+  const { pathname } = useLocation();
 
   return (
     <div className="relative isolate flex min-h-screen flex-col bg-midnight">
@@ -59,7 +60,7 @@ export default function MainLayout() {
       </header>
 
       <main className="mx-auto w-full max-w-7xl flex-1 px-6 py-12">
-        {import.meta.env.DEV && (
+        {import.meta.env.DEV && pathname === "/matrix-lab" && (
           <div className="mb-8 grid gap-4 lg:grid-cols-2">
             <HealthTestPanel />
             <SocketTestPanel />
