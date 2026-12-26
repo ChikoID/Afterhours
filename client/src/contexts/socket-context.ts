@@ -1,5 +1,5 @@
 import { createContext } from "react";
-import type { PingResponse, SocketStatus } from "../types/socket";
+import type { PingResponse, SocketStatus } from "@/types/socket";
 
 export type SocketContextValue = {
   status: SocketStatus;

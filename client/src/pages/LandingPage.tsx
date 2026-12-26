@@ -1,7 +1,7 @@
 import { motion } from "motion/react";
 import { FaMoon, FaArrowRight } from "react-icons/fa6";
 
-import ButtonLink from "../components/ui/ButtonLink";
+import ButtonLink from "@/components/ui/ButtonLink";
 
 export default function LandingPage() {
   return (

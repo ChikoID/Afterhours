@@ -1,12 +1,12 @@
 import { io } from "socket.io-client";
 import type { Socket } from "socket.io-client";
 
-import { env } from "../config/env";
+import { env } from "@/config/env";
 
 import type {
   ClientToServerEvents,
   ServerToClientEvents,
-} from "../types/socket";
+} from "@/types/socket";
 
 export const socket: Socket<ServerToClientEvents, ClientToServerEvents> = io(
   env.API_URL,

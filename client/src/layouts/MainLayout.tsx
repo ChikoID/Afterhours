@@ -1,13 +1,12 @@
 import { Link, NavLink, Outlet } from "react-router";
 import { FaMoon } from "react-icons/fa6";
 
-import NightSky from "../components/common/NightSky";
-import { locations } from "../config/locations";
-import SocketTestPanel from "../components/common/SocketTestPanel";
-import HealthTestPanel from "../components/common/HealthTestPanel";
-
-import ConnectionStatus from "../components/ui/ConnectionStatus";
-import { useSocket } from "../hooks/useSocket";
+import NightSky from "@/components/common/NightSky";
+import { locations } from "@/config/locations";
+import SocketTestPanel from "@/components/common/SocketTestPanel";
+import HealthTestPanel from "@/components/common/HealthTestPanel";
+import ConnectionStatus from "@/components/ui/ConnectionStatus";
+import { useSocket } from "@/hooks/useSocket";
 
 export default function MainLayout() {
   const { status } = useSocket();

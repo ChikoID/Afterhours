@@ -1,5 +1,5 @@
-import { locations } from "../config/locations";
-import LocationCard from "../components/ui/LocationCard";
+import { locations } from "@/config/locations";
+import LocationCard from "@/components/ui/LocationCard";
 
 export default function WorldPage() {
   return (

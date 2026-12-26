@@ -1,9 +1,9 @@
 import { useState } from "react";
 
 import type { EmotionVector } from "@afterhours/matrix";
-import EmotionPreview from "../features/matrix/EmotionPreview";
-import TransformationPreview from "../features/matrix/TransformationPreview";
-import { DEFAULT_EMOTION } from "../features/matrix/defaults";
+import EmotionPreview from "@/features/matrix/EmotionPreview";
+import TransformationPreview from "@/features/matrix/TransformationPreview";
+import { DEFAULT_EMOTION } from "@/features/matrix/defaults";
 
 export default function MatrixLabPage() {
   const [emotion, setEmotion] = useState<EmotionVector>(DEFAULT_EMOTION);

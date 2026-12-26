@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { calculateEmotionColor } from "@afterhours/matrix";
 import type { EmotionVector } from "@afterhours/matrix";
-import { cn } from "../../utils/cn";
+import { cn } from "@/utils/cn";
 import { DEFAULT_EMOTION } from "./defaults";
 
-import EmotionSlider from "../../components/ui/EmotionSlider";
-import { matrixService } from "../../services/matrix.service";
+import EmotionSlider from "@/components/ui/EmotionSlider";
+import { matrixService } from "@/services/matrix.service";
 
 type EmotionPreviewProps = {
   emotion: EmotionVector;

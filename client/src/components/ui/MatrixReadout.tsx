@@ -1,5 +1,5 @@
 import type { Matrix } from "@afterhours/matrix";
-import { cn } from "../../utils/cn";
+import { cn } from "@/utils/cn";
 
 type MatrixReadoutProps = {
   title: string;

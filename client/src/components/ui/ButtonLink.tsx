@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router";
 
-import { cn } from "../../utils/cn";
+import { cn } from "@/utils/cn";
 
 type ButtonLinkProps = {
   to: string;

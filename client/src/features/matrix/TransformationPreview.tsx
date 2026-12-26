@@ -8,10 +8,10 @@ import {
 
 import type { EmotionVector, TransformationParams } from "@afterhours/matrix";
 
-import { cn } from "../../utils/cn";
-import { matrixService } from "../../services/matrix.service";
+import { cn } from "@/utils/cn";
+import { matrixService } from "@/services/matrix.service";
 import ObjectVisualizer from "./ObjectVisualizer";
-import MatrixReadout from "../../components/ui/MatrixReadout";
+import MatrixReadout from "@/components/ui/MatrixReadout";
 
 type TransformationPreviewProps = {
   emotion: EmotionVector;

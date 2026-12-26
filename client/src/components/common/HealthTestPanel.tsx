@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { FaServer, FaArrowsRotate } from "react-icons/fa6";
 
-import { cn } from "../../utils/cn";
-import { healthService } from "../../services/health.service";
-import type { HealthStatus } from "../../types/api";
+import { cn } from "@/utils/cn";
+import { healthService } from "@/services/health.service";
+import type { HealthStatus } from "@/types/api";
 type TestStatus = "idle" | "loading" | "success" | "error";
 
 type HealthTestPanelProps = {

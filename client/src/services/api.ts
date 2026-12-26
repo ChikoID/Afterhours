@@ -1,6 +1,6 @@
-import { env } from "../config/env";
+import { env } from "@/config/env";
 
-import type { ApiResponse } from "../types/api";
+import type { ApiResponse } from "@/types/api";
 
 export class ApiRequestError extends Error {
   readonly status: number;

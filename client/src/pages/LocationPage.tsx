@@ -1,7 +1,7 @@
 import { FaArrowLeft } from "react-icons/fa6";
 
-import type { WorldLocation } from "../config/locations";
-import ButtonLink from "../components/ui/ButtonLink";
+import type { WorldLocation } from "@/config/locations";
+import ButtonLink from "@/components/ui/ButtonLink";
 
 type LocationPageProps = {
   location: WorldLocation;

@@ -1,6 +1,5 @@
-import { cn } from "../../utils/cn";
-
-import type { SocketStatus } from "../../types/socket";
+import { cn } from "@/utils/cn";
+import type { SocketStatus } from "@/types/socket";
 
 type ConnectionStatusProps = {
   status: SocketStatus;

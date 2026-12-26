@@ -1,4 +1,4 @@
-import ButtonLink from "../components/ui/ButtonLink";
+import ButtonLink from "@/components/ui/ButtonLink";
 
 export default function NotFoundPage() {
   return (
