@@ -4,7 +4,7 @@ import type { FormEvent } from "react";
 
 import { motion, useReducedMotion } from "motion/react";
 import { FiArrowLeft, FiCheck, FiLoader, FiSave } from "react-icons/fi";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { cn } from "@/utils/cn";
 import type { AuthUser } from "@/types/auth";
 import type { AvatarId } from "@/constants/avatars";
@@ -14,28 +14,24 @@ import { profileService } from "@/services/profile.service";
 import { PixelAvatar } from "@/components/profile/PixelAvatar";
 import { AvatarSelector } from "@/components/profile/AvatarSelector";
 
+import { useAuth } from "@/hooks/useAuth";
+import { ApiRequestError } from "@/services/api";
+
 function normalizeAvatar(value: string | null): AvatarId | null {
   return AVATAR_IDS.find((id) => id === value) ?? null;
 }
 
 export default function ProfilePage() {
   const reduceMotion = useReducedMotion();
-
   const [user, setUser] = useState<AuthUser | null>(null);
-
   const [username, setUsername] = useState("");
-
   const [avatar, setAvatar] = useState<AvatarId | null>(null);
-
   const [loading, setLoading] = useState(true);
-
   const [saving, setSaving] = useState(false);
-
   const [error, setError] = useState("");
-
   const [success, setSuccess] = useState("");
-
   const [loadVersion, setLoadVersion] = useState(0);
+  const { updateUser, refreshSession } = useAuth();
 
   useEffect(() => {
     let active = true;
@@ -48,14 +44,21 @@ export default function ProfilePage() {
         const result = await profileService.getProfile();
 
         if (!active) return;
-
         const currentUser = result.user;
 
         setUser(currentUser);
         setUsername(currentUser.username);
         setAvatar(normalizeAvatar(currentUser.avatar));
-      } catch {
+      } catch (caughtError: unknown) {
         if (!active) return;
+
+        if (
+          caughtError instanceof ApiRequestError &&
+          caughtError.status === 401
+        ) {
+          void refreshSession();
+          return;
+        }
 
         setError(
           "Unable to load your profile. Make sure you are signed in and the server is available.",
@@ -70,7 +73,7 @@ export default function ProfilePage() {
     return () => {
       active = false;
     };
-  }, [loadVersion]);
+  }, [loadVersion, refreshSession]);
 
   const normalizedUsername = username.trim().toLowerCase();
 
@@ -100,6 +103,7 @@ export default function ProfilePage() {
       setUser(result.user);
       setUsername(result.user.username);
       setAvatar(normalizeAvatar(result.user.avatar));
+      updateUser(result.user);
 
       setSuccess("Your profile has been saved.");
     } catch (error) {

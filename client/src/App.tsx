@@ -33,12 +33,23 @@ export default function App() {
 
       {/* Protected Routes */}
       <Route element={<ProtectedRoute />}>
-        <Route path="/world" element={<WorldPage />} />
+        <Route element={<MainLayout />}>
+          <Route path="/world" element={<WorldPage />} />
 
-        <Route path="/profile" element={<ProfilePage />} />
+          <Route path="/profile" element={<ProfilePage />} />
 
-        {/* Pindahkan route empat lokasi
-        virtual world ke kelompok ini. */}
+          {locations.map((location) => (
+            <Route
+              key={location.id}
+              path={location.path}
+              element={<LocationPage location={location} />}
+            />
+          ))}
+
+          {import.meta.env.DEV && (
+            <Route path="/matrix-lab" element={<MatrixLabPage />} />
+          )}
+        </Route>
       </Route>
 
       {/* Pertahankan Not Found Route */}

@@ -4,10 +4,10 @@ import type { UpdateProfileInput } from "@/types/profile";
 
 export const profileService = {
   getProfile() {
-    return apiGet<AuthResponse>("/profile/me");
+    return apiGet<AuthResponse>("/api/profile/me");
   },
 
   updateProfile(input: UpdateProfileInput) {
-    return apiPut<AuthResponse>("/profile/me", input);
+    return apiPut<AuthResponse>("/api/profile/me", input);
   },
 };

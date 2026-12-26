@@ -1,9 +1,6 @@
-import { Link } from "react-router";
-import { FiUser } from "react-icons/fi";
-
 import BrandLogo from "@/components/common/BrandLogo";
+import { NavbarAuth } from "@/components/layout/NavbarAuth";
 import ButtonLink from "@/components/ui/ButtonLink";
-import { cn } from "@/utils/cn";
 
 export default function LandingHeader() {
   return (
@@ -22,21 +19,7 @@ export default function LandingHeader() {
             The World
           </a>
 
-          <Link
-            to="/profile"
-            className={cn(
-              "inline-flex items-center gap-2",
-              "rounded-xl border border-white/10",
-              "bg-white/5 px-4 py-2",
-              "text-sm text-slate-300",
-              "transition-colors",
-              "hover:border-violet-400/40",
-              "hover:text-violet-200",
-            )}
-          >
-            <FiUser size={16} />
-            <span>Profile</span>
-          </Link>
+          <NavbarAuth className="shrink-0" />
 
           <ButtonLink
             to="/world"

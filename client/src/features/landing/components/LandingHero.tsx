@@ -2,9 +2,14 @@ import { motion } from "motion/react";
 import { FaArrowRight, FaChevronDown } from "react-icons/fa6";
 import ButtonLink from "@/components/ui/ButtonLink";
 
+import { useAuth } from "@/hooks/useAuth";
+
 const backgroundImage = `${import.meta.env.BASE_URL}assets/landing/afterhours-night.png`;
 
 export default function LandingHero() {
+  const { status } = useAuth();
+  const enterWorldPath = status === "authenticated" ? "/world" : "/login";
+
   return (
     <section className="relative isolate flex min-h-svh items-center overflow-hidden px-6 pb-24 pt-32 lg:px-12">
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-midnight">
@@ -45,7 +50,7 @@ export default function LandingHero() {
           </p>
 
           <div className="mt-9 flex flex-wrap gap-4">
-            <ButtonLink to="/world" className="px-7 py-4">
+            <ButtonLink to={enterWorldPath} className="px-7 py-4">
               Enter Afterhours
               <FaArrowRight size={14} aria-hidden="true" />
             </ButtonLink>

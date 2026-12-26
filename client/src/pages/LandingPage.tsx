@@ -1,33 +1,14 @@
 import LandingHeader from "@/features/landing/components/LandingHeader";
 import LandingHero from "@/features/landing/components/LandingHero";
 import LandingPlaces from "@/features/landing/components/LandingPlaces";
-import { useAuth } from "@/hooks/useAuth";
-import { cn } from "@/utils/cn";
-import { FiArrowRight } from "react-icons/fi";
-import { Link } from "react-router";
 
 export default function LandingPage() {
-  const { status } = useAuth();
-
-  const enterWorldPath = status === "authenticated" ? "/world" : "/login";
   return (
     <div className="relative min-h-screen bg-midnight">
       <LandingHeader />
 
       <main>
         <LandingHero />
-        <Link
-          to={enterWorldPath}
-          className={cn(
-            "inline-flex items-center justify-center",
-            "gap-2 rounded-xl bg-violet-300",
-            "px-6 py-3 font-semibold",
-            "text-slate-950 hover:bg-violet-200",
-          )}
-        >
-          Enter AFTERHOURS
-          <FiArrowRight />
-        </Link>
         <LandingPlaces />
       </main>
 

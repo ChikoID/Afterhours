@@ -3,18 +3,18 @@ import type { AuthCredentials, AuthResponse } from "@/types/auth";
 
 export const authService = {
   register(credentials: AuthCredentials) {
-    return apiPost<AuthResponse>("/auth/register", credentials);
+    return apiPost<AuthResponse>("/api/auth/register", credentials);
   },
 
   login(credentials: AuthCredentials) {
-    return apiPost<AuthResponse>("/auth/login", credentials);
+    return apiPost<AuthResponse>("/api/auth/login", credentials);
   },
 
   getCurrentUser() {
-    return apiGet<AuthResponse>("/auth/me");
+    return apiGet<AuthResponse>("/api/auth/me");
   },
 
   logout() {
-    return apiPost<null>("/auth/logout", {});
+    return apiPost<null>("/api/auth/logout", {});
   },
 };
