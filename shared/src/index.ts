@@ -50,3 +50,20 @@ export {
   emotionToTransformation,
   calculateLanternTransformation,
 } from "./matrix/lantern.js";
+
+export type {
+  Vector,
+  SimilarityResult,
+  EmotionCandidate,
+  RankedEmotionCandidate,
+  DiscoveryStory,
+  DiscoveryResult,
+} from "./types/similarity.js";
+
+export {
+  dotProduct,
+  vectorMagnitude,
+  calculateVectorSimilarity,
+  cosineSimilarity,
+  rankEmotionCandidates,
+} from "./matrix/similarity.js";
