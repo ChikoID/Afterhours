@@ -6,6 +6,9 @@ import { FiBookOpen, FiLoader, FiLock, FiPlus, FiSave } from "react-icons/fi";
 import { cn } from "@/utils/cn";
 import type { StoryInput } from "@/types/story";
 
+import { EmotionControls } from "@/components/quiet-room/EmotionControls";
+import { LanternPreview } from "@/components/lantern/LanternPreview";
+
 interface StoryEditorProps {
   value: StoryInput;
 
@@ -172,7 +175,20 @@ export function StoryEditor({
           />
         </div>
 
-        {/* Emotion controls will be added in Step 03. */}
+        <div className={cn("grid items-start gap-4", "xl:grid-cols-2")}>
+          <EmotionControls
+            value={value.emotions}
+            disabled={disabled}
+            onChange={(emotions) =>
+              onChange({
+                ...value,
+                emotions,
+              })
+            }
+          />
+
+          <LanternPreview emotions={value.emotions} />
+        </div>
 
         <div
           className={cn(

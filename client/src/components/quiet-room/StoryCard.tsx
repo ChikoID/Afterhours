@@ -3,6 +3,7 @@ import { FiEdit3, FiLock, FiTrash2 } from "react-icons/fi";
 import { cn } from "@/utils/cn";
 
 import type { Story } from "@/types/story";
+import { EmotionalLantern } from "@/components/lantern/EmotionalLantern";
 
 interface StoryCardProps {
   story: Story;
@@ -64,11 +65,23 @@ export function StoryCard({
         </time>
       </div>
 
-      <h3 className="truncate font-medium text-violet-100">{story.title}</h3>
+      <div className="flex items-center gap-3">
+        <EmotionalLantern
+          emotions={story.emotions}
+          size="sm"
+          animated={false}
+        />
 
-      <p className="line-clamp-2 wrap-break-word text-sm leading-relaxed text-slate-400">
-        {story.content}
-      </p>
+        <div className="min-w-0 flex-1">
+          <h3 className="truncate font-medium text-violet-100">
+            {story.title}
+          </h3>
+
+          <p className="mt-1 line-clamp-2 wrap-break-word    text-sm leading-relaxed text-slate-400">
+            {story.content}
+          </p>
+        </div>
+      </div>
 
       <footer className="flex items-center justify-end gap-2">
         <button
