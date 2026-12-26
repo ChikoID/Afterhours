@@ -1,14 +1,30 @@
 import { createServer } from "node:http";
+
 import app from "./app.js";
 import { env } from "./config/env.js";
+import { connectDatabase, pool } from "./config/database.js";
 
 const server = createServer(app);
 
-server.listen(env.PORT, () => {
-  console.log("----------------------------------------");
-  console.log("  AFTERHOURS - Backend Server");
-  console.log("----------------------------------------");
-  console.log(`  Environment : ${env.NODE_ENV}`);
-  console.log(`  Server      : http://localhost:${env.PORT}`);
-  console.log("----------------------------------------");
-});
+async function startServer(): Promise<void> {
+  try {
+    await connectDatabase();
+
+    server.listen(env.PORT, () => {
+      console.log("----------------------------------------");
+      console.log("  AFTERHOURS - Backend Server");
+      console.log("----------------------------------------");
+      console.log(`  Environment : ${env.NODE_ENV}`);
+      console.log(`  Server      : http://localhost:${env.PORT}`);
+      console.log(`  Database    : ${env.DB_NAME}`);
+      console.log("----------------------------------------");
+    });
+  } catch (error) {
+    console.error("Gagal menjalankan server:", error);
+
+    await pool.end();
+    process.exitCode = 1;
+  }
+}
+
+void startServer();
