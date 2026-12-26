@@ -1,4 +1,5 @@
 import { env } from "../config/env";
+
 import type { ApiResponse } from "../types/api";
 
 export class ApiRequestError extends Error {
@@ -14,17 +15,19 @@ export class ApiRequestError extends Error {
   }
 }
 
-export async function apiGet<T>(path: string): Promise<T> {
+async function apiRequest<T>(path: string, options: RequestInit): Promise<T> {
   const baseURL = env.API_URL.replace(/\/+$/, "");
+
+  const headers = new Headers(options.headers);
+
+  headers.set("Accept", "application/json");
 
   let response: Response;
 
   try {
     response = await fetch(`${baseURL}${path}`, {
-      method: "GET",
-      headers: {
-        Accept: "application/json",
-      },
+      ...options,
+      headers,
       signal: AbortSignal.timeout(5000),
     });
   } catch {
@@ -68,4 +71,20 @@ export async function apiGet<T>(path: string): Promise<T> {
   }
 
   return payload.data;
+}
+
+export function apiGet<T>(path: string): Promise<T> {
+  return apiRequest<T>(path, {
+    method: "GET",
+  });
+}
+
+export function apiPost<T>(path: string, body: unknown): Promise<T> {
+  return apiRequest<T>(path, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(body),
+  });
 }
