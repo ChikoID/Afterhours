@@ -1,10 +1,9 @@
 import { useEffect, useState } from "react";
 
 import { storyService } from "@/services/story.service";
-
 import { ApiRequestError } from "@/services/api";
-
 import type { Story, StoryInput } from "@/types/story";
+import { lanternService } from "@/services/lantern.service";
 
 interface StoryDraft extends StoryInput {
   id: number | null;
@@ -13,11 +12,8 @@ interface StoryDraft extends StoryInput {
 function createDraft(story?: Story): StoryDraft {
   return {
     id: story?.id ?? null,
-
     title: story?.title ?? "",
-
     content: story?.content ?? "",
-
     emotions: story ? [...story.emotions] : [0, 0, 0, 0],
   };
 }
@@ -49,6 +45,7 @@ export function useQuietRoom() {
   const [error, setError] = useState("");
   const [journalError, setJournalError] = useState("");
   const [success, setSuccess] = useState("");
+  const [publishing, setPublishing] = useState(false);
 
   const isDirty = JSON.stringify(draft) !== JSON.stringify(savedDraft);
 
@@ -58,7 +55,8 @@ export function useQuietRoom() {
     draft.content.trim().length >= 1 &&
     draft.content.trim().length <= 5000;
 
-  const isBusy = loading || loadingMore || saving || deleting;
+  const isBusy = loading || loadingMore || saving || deleting || publishing;
+  const canRelease = draft.id !== null && !isDirty && !isBusy;
 
   const canSave = isValid && isDirty && !isBusy;
 
@@ -284,6 +282,51 @@ export function useQuietRoom() {
     }
   }
 
+  async function releaseStory() {
+    if (!canRelease || draft.id === null) return;
+
+    const confirmed = window.confirm(
+      "Release your lantern anonymously?\n\n" +
+        "Your story and emotions will be visible " +
+        "to signed-in AFTERHOURS users.\n\n" +
+        "Your username and avatar will not be shown. " +
+        "Please remove personal or identifying details " +
+        "from your story before publishing.",
+    );
+
+    if (!confirmed) return;
+
+    setPublishing(true);
+    setError("");
+    setSuccess("");
+
+    try {
+      await lanternService.release(draft.id);
+
+      const emptyDraft = {
+        id: null,
+        title: "",
+        content: "",
+        emotions: [0, 0, 0, 0] as typeof draft.emotions,
+      };
+
+      setDraft(emptyDraft);
+      setSavedDraft(emptyDraft);
+
+      setSuccess("Your lantern is now floating on Lantern Lake.");
+
+      await reloadJournal();
+    } catch (error) {
+      setError(
+        error instanceof Error
+          ? error.message
+          : "Failed to release your lantern.",
+      );
+    } finally {
+      setPublishing(false);
+    }
+  }
+
   return {
     draft,
     stories,
@@ -310,5 +353,9 @@ export function useQuietRoom() {
     loadMoreStories,
     reloadJournal,
     confirmDiscard,
+
+    publishing,
+    canRelease,
+    releaseStory,
   };
 }

@@ -9,6 +9,7 @@ import { useQuietRoom } from "@/hooks/useQuietRoom";
 import { QuietRoomScene } from "@/components/quiet-room/QuietRoomScene";
 import { StoryEditor } from "@/components/quiet-room/StoryEditor";
 import { StoryJournal } from "@/components/quiet-room/StoryJournal";
+import ReleaseLanternButton from "@/components/quiet-room/ReleaseLanternButton";
 
 export default function QuietRoomPage() {
   const room = useQuietRoom();
@@ -122,6 +123,34 @@ export default function QuietRoomPage() {
             onSave={() => void room.saveStory()}
             onNew={handleNewStory}
           />
+          <div
+            className={cn(
+              "mt-4 flex flex-col gap-3",
+              "rounded-2xl border border-white/10",
+              "bg-slate-900/60 p-4",
+            )}
+          >
+            <div>
+              <h3 className="font-medium text-amber-100">Ready to let go?</h3>
+
+              <p className="mt-1 text-sm text-slate-400">
+                Release your saved story anonymously into Lantern Lake.
+              </p>
+            </div>
+
+            <ReleaseLanternButton
+              disabled={!room.canRelease}
+              publishing={room.publishing}
+              onRelease={room.releaseStory}
+              className="w-full"
+            />
+
+            {!room.canRelease && !room.publishing && (
+              <p className="text-xs text-slate-400">
+                Save your story before releasing your lantern.
+              </p>
+            )}
+          </div>
         </div>
 
         <div

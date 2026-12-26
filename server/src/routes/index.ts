@@ -6,6 +6,7 @@ import healthRoutes from "./health.routes.js";
 import matrixRoutes from "./matrix.routes.js";
 import discoveryRoutes from "./discovery.routes.js";
 import storyRoutes from "./story.routes.js";
+import lanternRoutes from "./lantern.routes.js";
 
 const router = Router();
 
@@ -15,5 +16,6 @@ router.use("/health", healthRoutes);
 router.use("/matrix", matrixRoutes);
 router.use("/discovery", discoveryRoutes);
 router.use("/stories", storyRoutes);
+router.use("/lanterns", lanternRoutes);
 
 export default router;

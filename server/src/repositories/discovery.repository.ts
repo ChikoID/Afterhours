@@ -37,6 +37,8 @@ export async function getPublicStoryCandidates(): Promise<
       LEFT JOIN story_emotions AS e
         ON e.story_id = s.id
       WHERE s.visibility = 'public'
+        AND s.moderation_status = 'visible'
+        AND s.published_at IS NOT NULL
     `);
 
     return rows.map((row) => ({

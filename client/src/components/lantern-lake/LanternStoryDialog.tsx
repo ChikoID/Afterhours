@@ -5,6 +5,7 @@ import { FiFeather, FiX } from "react-icons/fi";
 import { cn } from "@/utils/cn";
 
 import { EmotionalLantern } from "@/components/lantern/EmotionalLantern";
+import ReportLanternForm from "@/components/lantern-lake/ReportLanternForm";
 
 import type { LakeStory } from "@/types/lantern-lake";
 
@@ -12,6 +13,7 @@ interface LanternStoryDialogProps {
   story: LakeStory;
 
   onClose: () => void;
+  onReported: () => void;
 
   className?: string;
 }
@@ -19,6 +21,7 @@ interface LanternStoryDialogProps {
 export function LanternStoryDialog({
   story,
   onClose,
+  onReported,
   className,
 }: LanternStoryDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -103,13 +106,7 @@ export function LanternStoryDialog({
         </p>
       </article>
 
-      <footer className="mt-6 border-t border-white/10 pt-5">
-        {story.id < 0 && (
-          <p className="mb-3 text-xs text-slate-500">
-            This is a fictional demo story.
-          </p>
-        )}
-
+      <footer className="mt-6">
         <button
           type="button"
           onClick={onClose}
@@ -124,6 +121,12 @@ export function LanternStoryDialog({
           Return to the lake
         </button>
       </footer>
+
+      <ReportLanternForm
+        storyId={story.id}
+        onReported={onReported}
+        className="mt-5 border-t border-white/10 pt-4"
+      />
     </dialog>
   );
 }

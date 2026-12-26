@@ -58,7 +58,11 @@ npm --prefix server ci
 ### 2. Database
 
 - Jalankan MySQL melalui Laragon.
-- Import file database/schema.sql.
+- Untuk database baru, import `database/schema.sql`.
+- Untuk database lama yang dibuat sebelum Lantern Lake, jalankan
+  `database/migrations/004_lantern_publishing.sql` satu kali. Migrasi ini
+  menambahkan kolom dan tabel yang dibutuhkan API Lantern. Gunakan akun
+  database yang memiliki hak `ALTER` dan `CREATE`.
 - Buat akun database aplikasi dengan akses ke
   database afterhours.
 

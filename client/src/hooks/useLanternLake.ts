@@ -1,57 +1,168 @@
-import { useState } from "react";
-import { DEMO_LAKE_STORIES } from "@/data/demoLakeStories";
-import { LANTERNS_PER_PAGE } from "@/config/lanternLakeSlots";
-import type { LakeStory } from "@/types/lantern-lake";
+import { useCallback, useEffect, useState } from "react";
+
+import { lanternService } from "@/services/lantern.service";
+import { createLanternSocket } from "@/lib/lanternSocket";
+
+import type { LakeStory, LanternPage } from "@/types/lantern-lake";
+
+const EMPTY_PAGE: LanternPage = {
+  stories: [],
+  page: 1,
+  pageCount: 1,
+  total: 0,
+};
 
 export function useLanternLake() {
-  const [page, setPage] = useState(0);
-  const [selectedStory, setSelectedStory] = useState<LakeStory | null>(null);
+  const [data, setData] = useState<LanternPage>(EMPTY_PAGE);
 
-  const stories = DEMO_LAKE_STORIES;
-  const pageCount = Math.max(1, Math.ceil(stories.length / LANTERNS_PER_PAGE));
-  const currentPage = Math.min(page, pageCount - 1);
-  const visibleStories = stories.slice(
-    currentPage * LANTERNS_PER_PAGE,
+  const [page, setPage] = useState(1);
+  const [revision, setRevision] = useState(0);
 
-    (currentPage + 1) * LANTERNS_PER_PAGE,
-  );
+  const [loadResult, setLoadResult] = useState<{
+    page: number;
+    revision: number;
+    error: string | null;
+  } | null>(null);
+  const [realtime, setRealtime] = useState(false);
 
-  const hasPrevious = currentPage > 0;
-  const hasNext = currentPage < pageCount - 1;
+  const [selectedId, setSelectedId] = useState<number | null>(null);
 
-  function previousPage() {
-    setPage((current) => Math.max(0, current - 1));
-  }
+  const isCurrentLoad =
+    loadResult?.page === page && loadResult.revision === revision;
+  const loading = !isCurrentLoad;
+  const error =
+    isCurrentLoad && loadResult.error !== null ? loadResult.error : "";
 
-  function nextPage() {
-    setPage((current) => Math.min(pageCount - 1, current + 1));
-  }
+  const refresh = useCallback(() => {
+    setRevision((previous) => previous + 1);
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+
+    async function loadLanterns() {
+      try {
+        const result = await lanternService.getAll(page);
+
+        if (!active) return;
+
+        setData(result);
+        setLoadResult({ page, revision, error: null });
+      } catch (error) {
+        if (!active) return;
+
+        setData(EMPTY_PAGE);
+        setSelectedId(null);
+
+        setLoadResult({
+          page,
+          revision,
+          error:
+            error instanceof Error
+              ? error.message
+              : "Unable to load Lantern Lake.",
+        });
+      }
+    }
+
+    void loadLanterns();
+
+    return () => {
+      active = false;
+    };
+  }, [page, revision]);
+
+  useEffect(() => {
+    const socket = createLanternSocket();
+
+    function handleConnect() {
+      setRealtime(true);
+      refresh();
+    }
+
+    function handleDisconnect() {
+      setRealtime(false);
+    }
+
+    function handleReleased() {
+      refresh();
+    }
+
+    function handleChanged() {
+      setSelectedId(null);
+      refresh();
+    }
+
+    socket.on("connect", handleConnect);
+    socket.on("disconnect", handleDisconnect);
+    socket.on("connect_error", handleDisconnect);
+    socket.on("lantern:released", handleReleased);
+    socket.on("lantern:changed", handleChanged);
+    socket.connect();
+
+    const interval = window.setInterval(refresh, 20_000);
+
+    return () => {
+      window.clearInterval(interval);
+
+      socket.off("connect", handleConnect);
+      socket.off("disconnect", handleDisconnect);
+      socket.off("connect_error", handleDisconnect);
+      socket.off("lantern:released", handleReleased);
+      socket.off("lantern:changed", handleChanged);
+
+      socket.disconnect();
+    };
+  }, [refresh]);
+
+  const selectedStory =
+    data.stories.find((story) => story.id === selectedId) ?? null;
 
   function openStory(story: LakeStory) {
-    setSelectedStory(story);
+    setSelectedId(story.id);
   }
 
   function closeStory() {
-    setSelectedStory(null);
+    setSelectedId(null);
+  }
+
+  function previousPage() {
+    if (loading || data.page <= 1) return;
+
+    closeStory();
+    setPage(data.page - 1);
+  }
+
+  function nextPage() {
+    if (loading || data.page >= data.pageCount) {
+      return;
+    }
+
+    closeStory();
+    setPage(data.page + 1);
   }
 
   return {
-    visibleStories,
+    visibleStories: data.stories,
+    currentPage: data.page - 1,
+    pageCount: data.pageCount,
+    totalStories: data.total,
 
-    selectedStory,
+    hasPrevious: !loading && data.page > 1,
 
-    totalStories: stories.length,
-
-    currentPage,
-    pageCount,
-
-    hasPrevious,
-    hasNext,
+    hasNext: !loading && data.page < data.pageCount,
 
     previousPage,
     nextPage,
 
+    selectedStory,
     openStory,
     closeStory,
+
+    loading,
+    realtime,
+    error,
+    refresh,
+    revision,
   };
 }

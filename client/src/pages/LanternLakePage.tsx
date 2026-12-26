@@ -16,6 +16,9 @@ import { useLanternLake } from "@/hooks/useLanternLake";
 import { LanternLakeScene } from "@/components/lantern-lake/LanternLakeScene";
 import { LanternStoryDialog } from "@/components/lantern-lake/LanternStoryDialog";
 
+import RealtimeStatus from "@/components/lantern-lake/RealtimeStatus";
+import MyReleasedLanterns from "@/components/lantern-lake/MyReleasedLanterns";
+
 const paginationButtonClassName = cn(
   "inline-flex items-center gap-2",
   "rounded-xl border border-white/10",
@@ -57,35 +60,73 @@ export default function LanternLakePage() {
             Lantern Lake
           </h1>
 
-          <Link
-            to="/world/quiet-room"
-            className={cn(
-              "inline-flex items-center gap-2",
-              "rounded-xl border border-amber-300/20",
-              "bg-amber-300/5 px-4 py-2",
-              "text-sm text-amber-200",
-              "hover:bg-amber-300/10",
-            )}
-          >
-            <FiFeather />
-            Write a story
-          </Link>
+          <div className="flex flex-wrap items-center gap-3">
+            <RealtimeStatus connected={lake.realtime} />
+
+            <Link
+              to="/world/quiet-room"
+              className={cn(
+                "inline-flex items-center gap-2",
+                "rounded-xl border border-amber-300/20",
+                "bg-amber-300/5 px-4 py-2",
+                "text-sm text-amber-200",
+                "hover:bg-amber-300/10",
+              )}
+            >
+              <FiFeather />
+              Write a story
+            </Link>
+          </div>
         </div>
 
         <p className="max-w-xl leading-relaxed text-slate-400">
           Every lantern carries a story. Choose one to discover a moment someone
           has shared.
         </p>
-
-        <p className="text-xs text-amber-200/80">
-          Preview mode — showing fictional demo stories.
-        </p>
       </header>
+
+      {lake.loading && lake.totalStories === 0 && (
+        <p role="status" className="text-sm text-slate-400">
+          Loading lanterns...
+        </p>
+      )}
+
+      {lake.error && (
+        <div
+          role="alert"
+          className={cn(
+            "flex items-center justify-between gap-3",
+            "rounded-xl border border-rose-300/20",
+            "bg-rose-400/10 p-4 text-sm text-rose-200",
+          )}
+        >
+          <span>{lake.error}</span>
+
+          <button
+            type="button"
+            onClick={lake.refresh}
+            className="shrink-0 underline"
+          >
+            Retry
+          </button>
+        </div>
+      )}
 
       <LanternLakeScene
         stories={lake.visibleStories}
         onSelectStory={lake.openStory}
       />
+
+      {!lake.loading && !lake.error && lake.totalStories === 0 && (
+        <div className="py-6 text-center">
+          <h3 className="text-lg font-medium text-amber-100">A quiet night.</h3>
+
+          <p className="mt-2 text-sm text-slate-400">
+            No lanterns are floating yet. Release your story from The Quiet
+            Room.
+          </p>
+        </div>
+      )}
 
       <section aria-label="Choose a lantern" className="space-y-3">
         <h2 className="text-sm font-medium text-slate-400">Choose a lantern</h2>
@@ -173,8 +214,18 @@ export default function LanternLakePage() {
           key={lake.selectedStory.id}
           story={lake.selectedStory}
           onClose={lake.closeStory}
+          onReported={() => {
+            lake.closeStory();
+            lake.refresh();
+          }}
         />
       )}
+
+      <MyReleasedLanterns
+        refreshKey={lake.revision}
+        onChanged={lake.refresh}
+        className="mt-8"
+      />
     </motion.main>
   );
 }

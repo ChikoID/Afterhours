@@ -10,4 +10,6 @@ export interface ClientToServerEvents {
 
 export interface ServerToClientEvents {
   "server:ready": (message: string) => void;
+  "lantern:released": () => void;
+  "lantern:changed": () => void;
 }

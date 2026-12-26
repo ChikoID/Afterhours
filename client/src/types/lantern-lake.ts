@@ -11,3 +11,16 @@ export interface LakeSlot {
   x: number;
   y: number;
 }
+
+export interface LanternPage<T = LakeStory> {
+  stories: T[];
+  page: number;
+  pageCount: number;
+  total: number;
+}
+
+export interface OwnedLantern extends LakeStory {
+  moderationStatus: "visible" | "hidden";
+}
+
+export type ReportReason = "privacy" | "harassment" | "unsafe" | "other";

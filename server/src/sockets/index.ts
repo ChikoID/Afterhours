@@ -15,6 +15,7 @@ export function initializeSocket(httpServer: HTTPServer) {
       cors: {
         origin: env.CLIENT_ORIGIN,
         methods: ["GET", "POST"],
+        credentials: true,
       },
     },
   );
