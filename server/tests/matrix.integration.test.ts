@@ -1,0 +1,285 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import request from "supertest";
+const { queryMock } = vi.hoisted(() => ({
+  queryMock: vi.fn(),
+}));
+
+// Database mock.
+vi.mock("../src/config/database.js", () => ({
+  pool: {
+    query: queryMock,
+  },
+}));
+
+// Environment khusus testing.
+vi.mock("../src/config/env.js", () => ({
+  env: {
+    NODE_ENV: "test",
+    PORT: 3000,
+    CLIENT_ORIGIN: "http://localhost:5173",
+  },
+}));
+
+import app from "../src/app.js";
+
+beforeEach(() => {
+  queryMock.mockReset();
+});
+
+afterEach(() => {
+  vi.restoreAllMocks();
+});
+
+describe("Health API", () => {
+  it("mengembalikan status server yang sehat", async () => {
+    queryMock.mockResolvedValue([[{ result: 1 }], []]);
+    const response = await request(app).get("/api/health").expect(200);
+
+    expect(response.body.success).toBe(true);
+    expect(response.body.data.database).toBe("connected");
+  });
+
+  it("mengembalikan 503 ketika database gagal", async () => {
+    const error = new Error("Database unavailable");
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+    queryMock.mockRejectedValue(error);
+
+    const response = await request(app).get("/api/health").expect(503);
+
+    expect(response.body.code).toBe("DATABASE_UNAVAILABLE");
+    expect(errorSpy).toHaveBeenCalledWith("Health check failed:", error);
+  });
+});
+
+describe("Emotion API", () => {
+  it("menghasilkan warna yang benar", async () => {
+    const response = await request(app)
+      .post("/api/matrix/emotion")
+      .send({
+        emotion: [0.8, 0.6, 0.4, 0.2],
+      })
+      .expect(200);
+
+    expect(response.body.data.hex).toBe("#917EC0");
+    expect(response.body.data.rgb).toEqual([145, 126, 192]);
+  });
+
+  it("menolak vektor emosi tidak valid", async () => {
+    const response = await request(app)
+      .post("/api/matrix/emotion")
+      .send({
+        emotion: [2, 0, 0, 0],
+      })
+      .expect(400);
+
+    expect(response.body.code).toBe("INVALID_EMOTION_VECTOR");
+  });
+
+  it("menghasilkan warna netral", async () => {
+    const response = await request(app)
+      .post("/api/matrix/emotion")
+      .send({
+        emotion: [0, 0, 0, 0],
+      })
+      .expect(200);
+
+    expect(response.body.data.isNeutral).toBe(true);
+    expect(response.body.data.hex).toBe("#F4D5A0");
+  });
+});
+
+describe("Transformation API", () => {
+  it("menghasilkan determinan dan luas yang benar", async () => {
+    const response = await request(app)
+      .post("/api/matrix/transformation")
+      .send({
+        params: {
+          scaleX: 2,
+          scaleY: 1.5,
+          rotationDegrees: 0,
+          shearX: 0.5,
+        },
+      })
+      .expect(200);
+
+    expect(response.body.data.determinant).toBeCloseTo(3);
+    expect(response.body.data.transformedArea).toBeCloseTo(10500);
+  });
+
+  it("menolak parameter di luar batas", async () => {
+    const response = await request(app)
+      .post("/api/matrix/transformation")
+      .send({
+        params: {
+          scaleX: 10,
+          scaleY: 1,
+          rotationDegrees: 0,
+          shearX: 0,
+        },
+      })
+      .expect(400);
+
+    expect(response.body.code).toBe("INVALID_TRANSFORMATION");
+  });
+});
+
+describe("Similarity API", () => {
+  it("menghasilkan similarity pada vektor proporsional", async () => {
+    const response = await request(app)
+      .post("/api/matrix/similarity")
+      .send({
+        reference: [0.8, 0.6, 0.4, 0.2],
+        candidate: [0.4, 0.3, 0.2, 0.1],
+      })
+      .expect(200);
+
+    expect(response.body.data.similarity).toBeCloseTo(1);
+  });
+
+  it("menghasilkan null pada vektor nol", async () => {
+    const response = await request(app)
+      .post("/api/matrix/similarity")
+      .send({
+        reference: [0, 0, 0, 0],
+        candidate: [1, 0, 0, 0],
+      })
+      .expect(200);
+
+    expect(response.body.data.similarity).toBeNull();
+  });
+
+  it("menolak vektor yang tidak valid", async () => {
+    await request(app)
+      .post("/api/matrix/similarity")
+      .send({
+        reference: [1, 0],
+        candidate: [1, 0, 0, 0],
+      })
+      .expect(400);
+  });
+});
+
+describe("Discovery API", () => {
+  it("mengurutkan kandidat dan menjaga response publik", async () => {
+    queryMock.mockResolvedValue([
+      [
+        {
+          id: 1,
+          title: "Cerita A",
+          preview: "Cerita fiktif A",
+          sadness: 0,
+          anxiety: 1,
+          hope: 0,
+          calmness: 0,
+        },
+        {
+          id: 2,
+          user_id: 99,
+          title: "Cerita B",
+          preview: "Cerita fiktif B",
+          sadness: 1,
+          anxiety: 0,
+          hope: 0,
+          calmness: 0,
+        },
+        {
+          id: 3,
+          title: "Cerita C",
+          preview: "Cerita fiktif C",
+          sadness: 0,
+          anxiety: 0,
+          hope: 0,
+          calmness: 0,
+        },
+      ],
+      [],
+    ]);
+
+    const response = await request(app)
+      .post("/api/discovery/stories")
+      .send({
+        emotion: [1, 0, 0, 0],
+      })
+      .expect(200);
+
+    const items = response.body.data.items;
+
+    expect(items.map((item: { id: number }) => item.id)).toEqual([2, 1]);
+    expect(items[0].similarity).toBeCloseTo(1);
+    expect(items[0]).not.toHaveProperty("user_id");
+    expect(items[0]).not.toHaveProperty("emotion");
+    expect(queryMock).toHaveBeenCalledWith(
+      expect.stringMatching(/WHERE\s+s\.visibility\s*=\s*'public'/i),
+    );
+  });
+
+  it("tidak mengakses database pada referensi nol", async () => {
+    const response = await request(app)
+      .post("/api/discovery/stories")
+      .send({
+        emotion: [0, 0, 0, 0],
+      })
+      .expect(200);
+
+    expect(response.body.data.reason).toBe("ZERO_VECTOR");
+    expect(queryMock).not.toHaveBeenCalled();
+  });
+
+  it("menangani database tanpa kandidat", async () => {
+    queryMock.mockResolvedValue([[], []]);
+
+    const response = await request(app)
+      .post("/api/discovery/stories")
+      .send({
+        emotion: [1, 0, 0, 0],
+      })
+      .expect(200);
+
+    expect(response.body.data.items).toEqual([]);
+    expect(response.body.data.reason).toBe("NO_CANDIDATES");
+  });
+
+  it("menangani kandidat dengan vektor nol", async () => {
+    queryMock.mockResolvedValue([
+      [
+        {
+          id: 1,
+          title: "Neutral",
+          preview: "Contoh cerita",
+          sadness: 0,
+          anxiety: 0,
+          hope: 0,
+          calmness: 0,
+        },
+      ],
+      [],
+    ]);
+
+    const response = await request(app)
+      .post("/api/discovery/stories")
+      .send({
+        emotion: [1, 0, 0, 0],
+      })
+      .expect(200);
+
+    expect(response.body.data.reason).toBe("NO_COMPARABLE_STORIES");
+  });
+});
+
+describe("Error Handling", () => {
+  it("mengembalikan 404 pada route yang tidak tersedia", async () => {
+    const response = await request(app).get("/api/tidak-tersedia").expect(404);
+
+    expect(response.body.code).toBe("ROUTE_NOT_FOUND");
+  });
+
+  it("menolak JSON yang tidak valid", async () => {
+    const response = await request(app)
+      .post("/api/matrix/emotion")
+      .set("Content-Type", "application/json")
+      .send("{invalid")
+      .expect(400);
+
+    expect(response.body.code).toBe("INVALID_JSON");
+  });
+});
