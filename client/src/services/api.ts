@@ -99,3 +99,9 @@ export function apiPut<T>(path: string, body: unknown) {
     body: JSON.stringify(body),
   });
 }
+
+export function apiDelete<T>(path: string) {
+  return apiRequest<T>(path, {
+    method: "DELETE",
+  });
+}
