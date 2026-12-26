@@ -8,6 +8,7 @@ import LocationPage from "@/pages/LocationPage";
 import NotFoundPage from "@/pages/NotFoundPage";
 import MatrixLabPage from "@/pages/MatrixLabPage";
 import ProfilePage from "@/pages/ProfilePage";
+import QuietRoomPage from "@/pages/QuietRoomPage";
 
 import { locations } from "@/config/locations";
 
@@ -37,12 +38,19 @@ export default function App() {
           <Route path="/world" element={<WorldPage />} />
 
           <Route path="/profile" element={<ProfilePage />} />
+          <Route path="/world/quiet-room" element={<QuietRoomPage />} />
 
           {locations.map((location) => (
             <Route
-              key={location.id}
+              key={location.path}
               path={location.path}
-              element={<LocationPage location={location} />}
+              element={
+                location.path === "/world/quiet-room" ? (
+                  <QuietRoomPage />
+                ) : (
+                  <LocationPage location={location} />
+                )
+              }
             />
           ))}
 
