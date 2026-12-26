@@ -5,6 +5,13 @@ import type { EmotionVector, DiscoveryResult } from "@afterhours/matrix";
 import { cn } from "@/utils/cn";
 import EmotionSlider from "@/components/ui/EmotionSlider";
 import { discoveryService } from "@/services/discovery.service";
+import { matrixService } from "@/services/matrix.service";
+
+type SimilarityVerification = {
+  reference: EmotionVector;
+  candidate: EmotionVector;
+  matches: boolean;
+};
 
 type SimilarityPreviewProps = {
   emotion: EmotionVector;
@@ -51,12 +58,22 @@ export default function SimilarityPreview({
   const [discovery, setDiscovery] = useState<DiscoverySnapshot | null>(null);
   const result = calculateVectorSimilarity(emotion, candidate);
 
+  const [verifying, setVerifying] = useState(false);
+  const [verification, setVerification] =
+    useState<SimilarityVerification | null>(null);
+  const [verifyError, setVerifyError] = useState<string | null>(null);
+
   const similarityPercent =
     result.similarity === null ? null : result.similarity * 100;
 
   const discoveryIsCurrent =
     discovery?.emotion.every((value, index) => value === emotion[index]) ??
     false;
+
+  const verificationIsCurrent =
+    verification !== null &&
+    verification.reference.every((value, index) => value === emotion[index]) &&
+    verification.candidate.every((value, index) => value === candidate[index]);
 
   function updateCandidate(index: 0 | 1 | 2 | 3, value: number) {
     setCandidate((previous) => {
@@ -86,6 +103,54 @@ export default function SimilarityPreview({
       setError(err instanceof Error ? err.message : "Gagal menemukan cerita");
     } finally {
       setLoading(false);
+    }
+  }
+
+  async function verifySimilarity() {
+    setVerifying(true);
+    setVerification(null);
+    setVerifyError(null);
+
+    const referenceSnapshot = emotion;
+    const candidateSnapshot = candidate;
+
+    const expected = calculateVectorSimilarity(
+      referenceSnapshot,
+      candidateSnapshot,
+    );
+
+    try {
+      const response = await matrixService.compareEmotions(
+        referenceSnapshot,
+        candidateSnapshot,
+      );
+
+      const tolerance = 0.0000001;
+
+      const similarityMatches =
+        expected.similarity === null
+          ? response.similarity === null
+          : response.similarity !== null &&
+            Math.abs(expected.similarity - response.similarity) < tolerance;
+
+      const dotMatches =
+        Math.abs(expected.dotProduct - response.dotProduct) < tolerance;
+
+      const magnitudeMatches =
+        Math.abs(expected.magnitudeA - response.magnitudeA) < tolerance &&
+        Math.abs(expected.magnitudeB - response.magnitudeB) < tolerance;
+
+      setVerification({
+        reference: referenceSnapshot,
+
+        candidate: candidateSnapshot,
+
+        matches: similarityMatches && dotMatches && magnitudeMatches,
+      });
+    } catch (err) {
+      setVerifyError(err instanceof Error ? err.message : "Verifikasi gagal");
+    } finally {
+      setVerifying(false);
     }
   }
 
@@ -189,6 +254,48 @@ export default function SimilarityPreview({
               </p>
             </div>
           </div>
+
+          <button
+            type="button"
+            onClick={verifySimilarity}
+            disabled={verifying}
+            className={cn(
+              "w-full rounded-xl border",
+              "border-lavender/30 px-4 py-3",
+              "text-sm font-semibold text-lavender",
+              "hover:bg-lavender/10",
+              "disabled:cursor-not-allowed",
+              "disabled:opacity-40",
+            )}
+          >
+            {verifying ? "Verifying..." : "Verify Similarity"}
+          </button>
+
+          {verification && (
+            <p
+              role="status"
+              className={cn(
+                "rounded-xl p-3 text-sm",
+                !verificationIsCurrent
+                  ? "bg-lavender/10 text-lavender"
+                  : verification.matches
+                    ? "bg-sage/10 text-sage"
+                    : "bg-dusty-rose/10 text-dusty-rose",
+              )}
+            >
+              {!verificationIsCurrent
+                ? "Verifikasi berasal dari vektor sebelumnya."
+                : verification.matches
+                  ? "Similarity frontend dan backend cocok."
+                  : "Hasil frontend dan backend berbeda."}
+            </p>
+          )}
+
+          {verifyError && (
+            <p role="alert" className="text-sm text-dusty-rose">
+              {verifyError}
+            </p>
+          )}
 
           <button
             type="button"

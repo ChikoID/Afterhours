@@ -4,6 +4,7 @@ import type { EmotionVector } from "@afterhours/matrix";
 import EmotionPreview from "@/features/matrix/EmotionPreview";
 import TransformationPreview from "@/features/matrix/TransformationPreview";
 import SimilarityPreview from "@/features/matrix/SimilarityPreview";
+import MatrixLabNav from "@/features/matrix/MatrixLabNav";
 import { DEFAULT_EMOTION } from "@/features/matrix/defaults";
 
 export default function MatrixLabPage() {
@@ -21,9 +22,19 @@ export default function MatrixLabPage() {
         </p>
       </div>
 
-      <EmotionPreview emotion={emotion} onEmotionChange={setEmotion} />
-      <TransformationPreview emotion={emotion} />
-      <SimilarityPreview emotion={emotion} />
+      <MatrixLabNav />
+
+      <div id="emotion-lab" className="scroll-mt-6">
+        <EmotionPreview emotion={emotion} onEmotionChange={setEmotion} />
+      </div>
+
+      <div id="transformation-lab" className="scroll-mt-6">
+        <TransformationPreview emotion={emotion} />
+      </div>
+
+      <div id="similarity-lab" className="scroll-mt-6">
+        <SimilarityPreview emotion={emotion} />
+      </div>
     </section>
   );
 }
