@@ -1,0 +1,89 @@
+.quiet-room-scene {
+  background:
+    radial-gradient(ellipse at 70% 65%, #594052 0%, transparent 48%),
+    linear-gradient(180deg, #242740 0%, #343047 70%, #29243a 100%);
+  isolation: isolate;
+}
+
+.quiet-room-floor {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 79px,
+      #211d30 80px,
+      #211d30 82px
+    ),
+    #3b3045;
+}
+
+.quiet-room-window {
+  background: linear-gradient(180deg, #121a35, #343552);
+
+  box-shadow:
+    inset 0 0 0 5px #55465f,
+    6px 6px 0 #191b2e;
+
+  overflow: hidden;
+}
+
+.quiet-room-rain {
+  position: absolute;
+  inset: 0;
+
+  background-image: repeating-linear-gradient(
+    110deg,
+    transparent 0px,
+    transparent 18px,
+    #b8c9e633 19px,
+    transparent 21px,
+    transparent 35px
+  );
+
+  background-size: 100px 180px;
+
+  animation: quiet-room-rainfall 3s linear infinite;
+
+  pointer-events: none;
+}
+
+.quiet-room-lamp-glow {
+  background: radial-gradient(
+    circle,
+    #f9cd843d,
+    #efb66b10 45%,
+    transparent 70%
+  );
+
+  pointer-events: none;
+
+  animation: quiet-room-glow 5s ease-in-out infinite;
+}
+
+@keyframes quiet-room-rainfall {
+  from {
+    background-position: 0 -180px;
+  }
+
+  to {
+    background-position: -100px 0;
+  }
+}
+
+@keyframes quiet-room-glow {
+  0%,
+  100% {
+    opacity: 0.7;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quiet-room-rain,
+  .quiet-room-lamp-glow {
+    animation: none;
+  }
+}
