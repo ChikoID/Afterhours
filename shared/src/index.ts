@@ -26,3 +26,17 @@ export {
   calculateAreaScale,
   calculateTransformedArea,
 } from "./matrix/determinant.js";
+
+export type {
+  EmotionVector,
+  RGB,
+  EmotionColorResult,
+} from "./types/emotion.js";
+
+export {
+  EMOTION_COLOR_MATRIX,
+  NEUTRAL_COLOR,
+  isEmotionVector,
+  normalizeEmotion,
+  calculateEmotionColor,
+} from "./matrix/emotion.js";
