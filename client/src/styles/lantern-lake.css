@@ -1,0 +1,77 @@
+.lantern-lake-scene {
+  container-type: inline-size;
+  isolation: isolate;
+}
+
+.floating-lantern-target {
+  width: clamp(44px, 10cqw, 96px);
+  height: clamp(44px, 10cqw, 96px);
+}
+
+.lake-lantern-ripple {
+  position: absolute;
+  left: 50%;
+  top: 76%;
+
+  width: 46%;
+  height: 12%;
+
+  transform: translate(-50%, -50%);
+
+  border: 1px solid currentColor;
+  border-radius: 50%;
+
+  animation: lake-ripple-expand 4s ease-out infinite;
+
+  pointer-events: none;
+}
+
+.lake-lantern-reflection {
+  position: absolute;
+  left: 50%;
+  top: 81%;
+
+  width: 30%;
+  height: 18%;
+
+  transform: translateX(-50%);
+
+  filter: blur(3px);
+
+  animation: lake-reflection 3s ease-in-out infinite;
+
+  pointer-events: none;
+}
+
+@keyframes lake-ripple-expand {
+  0% {
+    transform: translate(-50%, -50%) scale(0.7);
+
+    opacity: 0.65;
+  }
+
+  100% {
+    transform: translate(-50%, -50%) scale(1.9);
+
+    opacity: 0;
+  }
+}
+
+@keyframes lake-reflection {
+  0%,
+  100% {
+    opacity: 0.12;
+  }
+
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lake-lantern-ripple,
+  .lake-lantern-reflection {
+    animation: none;
+    opacity: 0.2;
+  }
+}
