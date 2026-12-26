@@ -6,7 +6,7 @@ import type {
   StoryListResponse,
 } from "@/types/story";
 
-const ENDPOINT = "/stories";
+const ENDPOINT = "/api/stories";
 
 export const storyService = {
   getAll(beforeId?: number) {
