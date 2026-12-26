@@ -7,6 +7,7 @@ import WorldPage from "@/pages/WorldPage";
 import LocationPage from "@/pages/LocationPage";
 import NotFoundPage from "@/pages/NotFoundPage";
 import MatrixLabPage from "@/pages/MatrixLabPage";
+import ProfilePage from "@/pages/ProfilePage";
 
 import { locations } from "@/config/locations";
 
@@ -17,6 +18,7 @@ export default function App() {
 
       <Route element={<MainLayout />}>
         <Route path="/world" element={<WorldPage />} />
+        <Route path="/profile" element={<ProfilePage />} />
 
         {locations.map((location) => (
           <Route
