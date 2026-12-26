@@ -11,29 +11,38 @@ import ProfilePage from "@/pages/ProfilePage";
 
 import { locations } from "@/config/locations";
 
+import LoginPage from "@/pages/LoginPage";
+import RegisterPage from "@/pages/RegisterPage";
+
+import { ProtectedRoute } from "@/components/auth/ProtectedRoute";
+
+import { GuestRoute } from "@/components/auth/GuestRoute";
+
 export default function App() {
   return (
     <Routes>
+      {/* Public Routes */}
       <Route path="/" element={<LandingPage />} />
 
-      <Route element={<MainLayout />}>
+      {/* Guest Routes */}
+      <Route element={<GuestRoute />}>
+        <Route path="/login" element={<LoginPage />} />
+
+        <Route path="/register" element={<RegisterPage />} />
+      </Route>
+
+      {/* Protected Routes */}
+      <Route element={<ProtectedRoute />}>
         <Route path="/world" element={<WorldPage />} />
+
         <Route path="/profile" element={<ProfilePage />} />
 
-        {locations.map((location) => (
-          <Route
-            key={location.id}
-            path={location.path}
-            element={<LocationPage location={location} />}
-          />
-        ))}
-
-        {import.meta.env.DEV && (
-          <Route path="/matrix-lab" element={<MatrixLabPage />} />
-        )}
-
-        <Route path="*" element={<NotFoundPage />} />
+        {/* Pindahkan route empat lokasi
+        virtual world ke kelompok ini. */}
       </Route>
+
+      {/* Pertahankan Not Found Route */}
+      <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );
 }
