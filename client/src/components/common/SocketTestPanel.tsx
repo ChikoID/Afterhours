@@ -5,6 +5,7 @@ import { useSocket } from "../../hooks/useSocket";
 import { cn } from "../../utils/cn";
 
 import type { PingResponse, SocketStatus } from "../../types/socket";
+import ConnectionStatus from "../ui/ConnectionStatus";
 
 type SocketTestPanelProps = {
   className?: string;
@@ -17,20 +18,10 @@ const statusVariants: Record<SocketStatus, string> = {
   error: "border-dusty-rose/30",
 };
 
-const statusLabels: Record<SocketStatus, string> = {
-  connecting: "Connecting",
-  connected: "Connected",
-  disconnected: "Disconnected",
-  error: "Connection Error",
-};
-
 export default function SocketTestPanel({ className }: SocketTestPanelProps) {
   const { status, isConnected, serverMessage, error, pingServer } = useSocket();
-
   const [response, setResponse] = useState<PingResponse | null>(null);
-
   const [loading, setLoading] = useState(false);
-
   const [pingError, setPingError] = useState<string | null>(null);
 
   async function handlePing() {
@@ -62,22 +53,7 @@ export default function SocketTestPanel({ className }: SocketTestPanelProps) {
           Realtime Connection
         </h2>
 
-        <div
-          role="status"
-          className={cn(
-            "flex items-center gap-2 text-xs font-semibold",
-            isConnected ? "text-sage" : "text-dusty-rose",
-          )}
-        >
-          <span
-            className={cn(
-              "h-2 w-2 rounded-full",
-              isConnected ? "bg-sage" : "bg-dusty-rose",
-            )}
-          />
-
-          {statusLabels[status]}
-        </div>
+        <ConnectionStatus status={status} />
       </div>
 
       {serverMessage && (

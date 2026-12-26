@@ -6,7 +6,12 @@ import { locations } from "../config/locations";
 import SocketTestPanel from "../components/common/SocketTestPanel";
 import HealthTestPanel from "../components/common/HealthTestPanel";
 
+import ConnectionStatus from "../components/ui/ConnectionStatus";
+import { useSocket } from "../hooks/useSocket";
+
 export default function MainLayout() {
+  const { status } = useSocket();
+
   return (
     <div className="relative isolate flex min-h-screen flex-col bg-midnight">
       <NightSky />
@@ -65,8 +70,14 @@ export default function MainLayout() {
         <Outlet />
       </main>
 
-      <footer className="border-t border-white/10 px-6 py-6 text-center text-xs text-starlight/50">
-        AFTERHOURS — Chirha Production
+      <footer className="border-t border-white/10 px-6 py-6">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4">
+          <p className="text-xs text-starlight/50">
+            AFTERHOURS — Chirha Production
+          </p>
+
+          <ConnectionStatus status={status} />
+        </div>
       </footer>
     </div>
   );
