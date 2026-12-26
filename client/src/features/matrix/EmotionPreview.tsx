@@ -2,11 +2,14 @@ import { useState } from "react";
 import { calculateEmotionColor } from "@afterhours/matrix";
 import type { EmotionVector } from "@afterhours/matrix";
 import { cn } from "../../utils/cn";
+import { DEFAULT_EMOTION } from "./defaults";
 
 import EmotionSlider from "../../components/ui/EmotionSlider";
 import { matrixService } from "../../services/matrix.service";
 
 type EmotionPreviewProps = {
+  emotion: EmotionVector;
+  onEmotionChange: (value: EmotionVector) => void;
   className?: string;
 };
 
@@ -15,8 +18,6 @@ type Verification = {
   matches: boolean;
   serverHex: string;
 };
-
-const DEFAULT_EMOTION: EmotionVector = [0.8, 0.6, 0.4, 0.2];
 
 const emotionControls = [
   {
@@ -41,13 +42,15 @@ const emotionControls = [
   },
 ] as const;
 
-export default function EmotionPreview({ className }: EmotionPreviewProps) {
-  const [emotion, setEmotion] = useState<EmotionVector>(DEFAULT_EMOTION);
+export default function EmotionPreview({
+  emotion,
+  onEmotionChange,
+  className,
+}: EmotionPreviewProps) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [verification, setVerification] = useState<Verification | null>(null);
 
-  // Perhitungan langsung dari Shared Matrix Engine.
   const result = calculateEmotionColor(emotion);
 
   const verificationIsCurrent =
@@ -55,13 +58,9 @@ export default function EmotionPreview({ className }: EmotionPreviewProps) {
     false;
 
   function updateEmotion(index: 0 | 1 | 2 | 3, value: number) {
-    setEmotion((previous) => {
-      const next: [number, number, number, number] = [...previous];
-
-      next[index] = value / 100;
-
-      return next;
-    });
+    const next: [number, number, number, number] = [...emotion];
+    next[index] = value / 100;
+    onEmotionChange(next);
   }
 
   async function verifyBackend() {
@@ -69,9 +68,7 @@ export default function EmotionPreview({ className }: EmotionPreviewProps) {
     setError(null);
     setVerification(null);
 
-    // Simpan input yang benar-benar dikirim.
     const submittedEmotion = emotion;
-
     const expected = calculateEmotionColor(submittedEmotion);
 
     try {
@@ -102,7 +99,6 @@ export default function EmotionPreview({ className }: EmotionPreviewProps) {
         className,
       )}
     >
-      {/* Emotion inputs */}
       <div className="space-y-4">
         <h2 className="font-pixel text-3xl text-warm-light">
           Emotion Crafting
@@ -121,7 +117,7 @@ export default function EmotionPreview({ className }: EmotionPreviewProps) {
         <button
           type="button"
           onClick={() => {
-            setEmotion(DEFAULT_EMOTION);
+            onEmotionChange(DEFAULT_EMOTION);
             setVerification(null);
             setError(null);
           }}
