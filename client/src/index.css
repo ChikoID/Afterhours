@@ -1,9 +1,26 @@
 @import "tailwindcss";
 
+@theme {
+  /* AFTERHOURS Color Palette */
+
+  --color-midnight: #15182c;
+  --color-panel: #20243b;
+  --color-lavender: #9381bd;
+  --color-dusty-rose: #d9a0b4;
+  --color-warm-light: #f4d5a0;
+  --color-sage: #8cb5ac;
+  --color-starlight: #f8f5ff;
+
+  /* Typography */
+
+  --font-sans: "DM Sans", sans-serif;
+  --font-pixel: "Pixelify Sans", monospace;
+}
+
 :root {
-  font-family: Arial, Helvetica, sans-serif;
-  color: #f8f5ff;
-  background-color: #15182c;
+  font-family: var(--font-sans);
+  color: var(--color-starlight);
+  background-color: var(--color-midnight);
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -26,6 +43,44 @@ button {
 }
 
 ::selection {
-  background-color: #9381bd;
-  color: #15182c;
+  background-color: var(--color-lavender);
+  color: var(--color-midnight);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-warm-light);
+  outline-offset: 4px;
+}
+
+/* Atmospheric Night Sky */
+
+.night-stars {
+  background-image:
+    radial-gradient(1px 1px at 25px 30px, #f4d5a0 99%, transparent),
+    radial-gradient(1px 1px at 90px 70px, #9381bd 99%, transparent),
+    radial-gradient(2px 2px at 160px 140px, #ffffff 99%, transparent);
+
+  background-size:
+    220px 200px,
+    280px 260px,
+    370px 310px;
+
+  animation: twinkle 5s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  from {
+    opacity: 0.25;
+  }
+
+  to {
+    opacity: 0.8;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .night-stars {
+    animation: none;
+    opacity: 0.5;
+  }
 }

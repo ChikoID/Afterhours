@@ -1,0 +1,64 @@
+import { Link, NavLink, Outlet } from "react-router";
+import { FaMoon } from "react-icons/fa6";
+
+import NightSky from "../components/common/NightSky";
+import { locations } from "../config/locations";
+
+export default function MainLayout() {
+  return (
+    <div className="relative isolate flex min-h-screen flex-col bg-midnight">
+      <NightSky />
+
+      <header className="border-b border-white/10 bg-midnight/80 backdrop-blur-md">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-5 px-6 py-5">
+          <Link to="/" className="flex items-center gap-3">
+            <FaMoon className="text-warm-light" />
+
+            <span className="font-pixel text-2xl tracking-wider text-warm-light">
+              AFTERHOURS
+            </span>
+          </Link>
+
+          <nav
+            aria-label="Navigasi utama"
+            className="flex flex-wrap items-center gap-4 text-sm"
+          >
+            <NavLink
+              to="/world"
+              end
+              className={({ isActive }) =>
+                isActive
+                  ? "text-warm-light"
+                  : "text-starlight/60 hover:text-warm-light"
+              }
+            >
+              World
+            </NavLink>
+
+            {locations.map((location) => (
+              <NavLink
+                key={location.id}
+                to={location.path}
+                className={({ isActive }) =>
+                  isActive
+                    ? "text-warm-light"
+                    : "text-starlight/60 hover:text-warm-light"
+                }
+              >
+                {location.name}
+              </NavLink>
+            ))}
+          </nav>
+        </div>
+      </header>
+
+      <main className="mx-auto w-full max-w-7xl flex-1 px-6 py-12">
+        <Outlet />
+      </main>
+
+      <footer className="border-t border-white/10 px-6 py-6 text-center text-xs text-starlight/50">
+        AFTERHOURS — Chirha Production
+      </footer>
+    </div>
+  );
+}
