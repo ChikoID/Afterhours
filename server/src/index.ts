@@ -2,13 +2,18 @@ import { createServer } from "node:http";
 
 import app from "./app.js";
 import { env } from "./config/env.js";
+
 import { connectDatabase, pool } from "./config/database.js";
+
+import { initializeSocket } from "./sockets/index.js";
 
 const server = createServer(app);
 
 async function startServer(): Promise<void> {
   try {
     await connectDatabase();
+
+    initializeSocket(server);
 
     server.listen(env.PORT, () => {
       console.log("----------------------------------------");
@@ -17,6 +22,7 @@ async function startServer(): Promise<void> {
       console.log(`  Environment : ${env.NODE_ENV}`);
       console.log(`  Server      : http://localhost:${env.PORT}`);
       console.log(`  Database    : ${env.DB_NAME}`);
+      console.log("  Realtime    : Socket.IO");
       console.log("----------------------------------------");
     });
   } catch (error) {

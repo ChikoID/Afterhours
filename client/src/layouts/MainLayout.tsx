@@ -3,6 +3,7 @@ import { FaMoon } from "react-icons/fa6";
 
 import NightSky from "../components/common/NightSky";
 import { locations } from "../config/locations";
+import SocketTestPanel from "../components/common/SocketTestPanel";
 
 export default function MainLayout() {
   return (
@@ -53,6 +54,8 @@ export default function MainLayout() {
       </header>
 
       <main className="mx-auto w-full max-w-7xl flex-1 px-6 py-12">
+        {import.meta.env.DEV && <SocketTestPanel className="mb-8" />}
+
         <Outlet />
       </main>
 
