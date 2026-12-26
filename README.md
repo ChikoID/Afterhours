@@ -3,30 +3,114 @@
 > Everyone deserves a place to be heard.
 
 AFTERHOURS adalah website interaktif berbasis dunia
-virtual 2D yang menerapkan konsep Aljabar Matriks
-sebagai fondasi visualisasi emosi dan interaksi pengguna.
+virtual 2D yang menggunakan konsep Aljabar Matriks
+sebagai fondasi visualisasi emosi dan interaksi sosial.
+
+## Virtual World
+
+- The Quiet Room
+- Lantern Lake
+- Heartbreak Café
+- Midnight Square
 
 ## Technology Stack
+
+### Frontend
 
 - React
 - Vite
 - TypeScript
 - Tailwind CSS
-- Express.js
-- MySQL
-- Socket.IO
 - Motion
 - React Icons
+- React Router
+
+### Backend
+
+- Express.js
+- TypeScript
+- MySQL2
+- MySQL
+- Socket.IO
+- Dotenv
+
+### Development Tools
+
 - Concurrently
+- Laragon
+- Git
+- GitHub
+
+## Installation
+
+### 1. Install dependencies
+
+Jalankan dari folder utama proyek.
+
+```bash
+npm ci
+npm --prefix client ci
+npm --prefix server ci
+```
+
+### 2. Database
+
+- Jalankan MySQL melalui Laragon.
+- Import file database/schema.sql.
+- Buat akun database aplikasi dengan akses ke
+  database afterhours.
+
+### 3. Environment variables
+
+Buat file .env pada client dan server berdasarkan
+masing-masing file .env.example.
+
+Sesuaikan konfigurasi database dengan akun MySQL
+yang digunakan.
+
+### 4. Run Development Server
+
+```bash
+npm run dev
+```
+
+Frontend:
+
+http://localhost:5173
+
+Backend:
+
+http://localhost:3001
+
+### 5. Testing
+
+```bash
+npm run check
+npm run build
+npm run db:test
+```
+
+## Development Roadmap
+
+- [x] Phase 01 - Project Foundation
+- [ ] Phase 02 - Matrix Engine
+- [ ] Phase 03 - Landing Page & Virtual World
+- [ ] Phase 04 - The Quiet Room & Matrix Lens
+- [ ] Phase 05 - Lantern Lake & Story Discovery
+- [ ] Phase 06 - Social Interaction & Midnight Square
+- [ ] Phase 07 - Interactive Story & Idle Management
+- [ ] Phase 08 - Testing, Polishing & Release
 
 ## Developers
 
 - Chiko
 - Rhazmi
 
+Chirha Production
+
 Teknik Informatika
 Politeknik Caltex Riau
 
 ## Project Status
 
-Phase 01 - Project Foundation
+Project Foundation
