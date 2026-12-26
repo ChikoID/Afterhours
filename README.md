@@ -95,9 +95,9 @@ npm run db:test
 ## Development Roadmap
 
 - [x] Phase 01 - Project Foundation
-- [ ] Phase 02 - Matrix Engine
-- [ ] Phase 03 - Landing Page & Virtual World
-- [ ] Phase 04 - The Quiet Room & Matrix Lens
+- [x] Phase 02 — Matrix Engine
+- [x] Phase 03 — Landing Page, Authentication & Virtual World
+- [ ] Phase 04 — The Quiet Room & Lantern Lake
 - [ ] Phase 05 - Lantern Lake & Story Discovery
 - [ ] Phase 06 - Social Interaction & Midnight Square
 - [ ] Phase 07 - Interactive Story & Idle Management

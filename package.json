@@ -11,7 +11,7 @@
     "build:shared": "npm --prefix shared run build",
     "build": "npm run build:shared && npm --prefix client run build && npm --prefix server run build",
     "check": "npm --prefix shared run typecheck && npm run build:shared && npm --prefix client run lint && npm --prefix server run typecheck",
-    "test": "npm run build:shared && npm run test:matrix && npm run test:api",
+    "test": "npm run build:shared && npm run test:matrix && npm run test:api && npm --prefix client run test",
     "test:matrix": "npm --prefix shared run test",
     "test:api": "npm --prefix server run test",
     "db:test": "npm --prefix server run db:test"
