@@ -13,9 +13,9 @@ import { locations } from "@/config/locations";
 export default function App() {
   return (
     <Routes>
-      <Route element={<MainLayout />}>
-        <Route index element={<LandingPage />} />
+      <Route path="/" element={<LandingPage />} />
 
+      <Route element={<MainLayout />}>
         <Route path="/world" element={<WorldPage />} />
 
         {locations.map((location) => (
