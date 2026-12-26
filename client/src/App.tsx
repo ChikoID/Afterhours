@@ -15,30 +15,27 @@ import { locations } from "@/config/locations";
 import LoginPage from "@/pages/LoginPage";
 import RegisterPage from "@/pages/RegisterPage";
 
-import { ProtectedRoute } from "@/components/auth/ProtectedRoute";
+import LanternLakePage from "@/pages/LanternLakePage";
 
+import { ProtectedRoute } from "@/components/auth/ProtectedRoute";
 import { GuestRoute } from "@/components/auth/GuestRoute";
 
 export default function App() {
   return (
     <Routes>
-      {/* Public Routes */}
       <Route path="/" element={<LandingPage />} />
 
-      {/* Guest Routes */}
       <Route element={<GuestRoute />}>
         <Route path="/login" element={<LoginPage />} />
 
         <Route path="/register" element={<RegisterPage />} />
       </Route>
 
-      {/* Protected Routes */}
       <Route element={<ProtectedRoute />}>
         <Route element={<MainLayout />}>
           <Route path="/world" element={<WorldPage />} />
 
           <Route path="/profile" element={<ProfilePage />} />
-          <Route path="/world/quiet-room" element={<QuietRoomPage />} />
 
           {locations.map((location) => (
             <Route
@@ -47,6 +44,8 @@ export default function App() {
               element={
                 location.path === "/world/quiet-room" ? (
                   <QuietRoomPage />
+                ) : location.path === "/world/lantern-lake" ? (
+                  <LanternLakePage />
                 ) : (
                   <LocationPage location={location} />
                 )
@@ -60,7 +59,6 @@ export default function App() {
         </Route>
       </Route>
 
-      {/* Pertahankan Not Found Route */}
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );
