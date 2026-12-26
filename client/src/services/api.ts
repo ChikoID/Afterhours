@@ -28,6 +28,7 @@ async function apiRequest<T>(path: string, options: RequestInit): Promise<T> {
     response = await fetch(`${baseURL}${path}`, {
       ...options,
       headers,
+      credentials: "include",
       signal: AbortSignal.timeout(5000),
     });
   } catch {
