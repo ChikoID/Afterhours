@@ -49,6 +49,8 @@ Jalankan dari folder utama proyek.
 
 ```bash
 npm ci
+npm --prefix shared ci
+npm run build:shared
 npm --prefix client ci
 npm --prefix server ci
 ```

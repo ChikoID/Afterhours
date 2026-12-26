@@ -10,6 +10,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@afterhours/matrix": "file:../shared",
     "@fontsource/dm-sans": "^6.0.0",
     "@fontsource/pixelify-sans": "^6.0.0",
     "@tailwindcss/vite": "^4.3.5",

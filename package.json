@@ -4,11 +4,14 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "predev": "npm run build:shared",
     "dev": "concurrently -k -n CLIENT,SERVER -c cyan,magenta \"npm run dev:client\" \"npm run dev:server\"",
     "dev:client": "npm --prefix client run dev",
     "dev:server": "npm --prefix server run dev",
-    "build": "npm --prefix client run build && npm --prefix server run build",
-    "check": "npm --prefix client run lint && npm --prefix server run typecheck",
+    "build:shared": "npm --prefix shared run build",
+    "build": "npm run build:shared && npm --prefix client run build && npm --prefix server run build",
+    "check": "npm --prefix shared run typecheck && npm run build:shared && npm --prefix client run lint && npm --prefix server run typecheck",
+    "test": "npm --prefix shared run test",
     "db:test": "npm --prefix server run db:test"
   },
   "keywords": [],
