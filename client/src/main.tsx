@@ -9,6 +9,7 @@ import "@fontsource/dm-sans/600.css";
 import "@fontsource/dm-sans/700.css";
 
 import SocketProvider from "@/contexts/SocketProvider";
+import { AuthProvider } from "@/contexts/AuthProvider";
 
 import App from "@/App.tsx";
 import "./index.css";
@@ -16,11 +17,13 @@ import "./index.css";
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <BrowserRouter>
-      <MotionConfig reducedMotion="user">
-        <SocketProvider>
-          <App />
-        </SocketProvider>
-      </MotionConfig>
+      <AuthProvider>
+        <MotionConfig reducedMotion="user">
+          <SocketProvider>
+            <App />
+          </SocketProvider>
+        </MotionConfig>
+      </AuthProvider>
     </BrowserRouter>
   </StrictMode>,
 );

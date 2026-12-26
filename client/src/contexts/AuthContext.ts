@@ -1,9 +1,6 @@
 import { createContext } from "react";
 
-import type {
-  AuthCredentials,
-  AuthUser,
-} from "@/types/auth";
+import type { AuthCredentials, AuthUser } from "@/types/auth";
 
 export type AuthState =
   | {
@@ -24,20 +21,11 @@ export type AuthState =
     };
 
 export type AuthContextValue = AuthState & {
-  login: (
-    credentials: AuthCredentials,
-  ) => Promise<void>;
-
-  register: (
-    credentials: AuthCredentials,
-  ) => Promise<void>;
-
+  login: (credentials: AuthCredentials) => Promise<void>;
+  register: (credentials: AuthCredentials) => Promise<void>;
   logout: () => Promise<void>;
-
   refreshSession: () => Promise<void>;
-
   updateUser: (user: AuthUser) => void;
 };
 
-export const AuthContext =
-  createContext<AuthContextValue | null>(null);
+export const AuthContext = createContext<AuthContextValue | null>(null);
