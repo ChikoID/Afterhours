@@ -40,3 +40,13 @@ export {
   normalizeEmotion,
   calculateEmotionColor,
 } from "./matrix/emotion.js";
+
+export type { LanternTransformationResult } from "./types/lantern.js";
+
+export {
+  LANTERN_POINTS,
+  LANTERN_AREA,
+  isLanternTransformationParams,
+  emotionToTransformation,
+  calculateLanternTransformation,
+} from "./matrix/lantern.js";
