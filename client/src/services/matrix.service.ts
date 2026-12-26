@@ -1,10 +1,11 @@
-import { apiPost } from "./api";
+import { apiPost } from "@/services/api";
 
 import type {
   EmotionVector,
   EmotionColorResult,
   TransformationParams,
   LanternTransformationResult,
+  SimilarityResult,
 } from "@afterhours/matrix";
 
 export const matrixService = {
@@ -17,6 +18,16 @@ export const matrixService = {
   ): Promise<LanternTransformationResult> {
     return apiPost<LanternTransformationResult>("/api/matrix/transformation", {
       params,
+    });
+  },
+
+  compareEmotions(
+    reference: EmotionVector,
+    candidate: EmotionVector,
+  ): Promise<SimilarityResult> {
+    return apiPost<SimilarityResult>("/api/matrix/similarity", {
+      reference,
+      candidate,
     });
   },
 };

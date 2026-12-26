@@ -3,6 +3,7 @@ import { useState } from "react";
 import type { EmotionVector } from "@afterhours/matrix";
 import EmotionPreview from "@/features/matrix/EmotionPreview";
 import TransformationPreview from "@/features/matrix/TransformationPreview";
+import SimilarityPreview from "@/features/matrix/SimilarityPreview";
 import { DEFAULT_EMOTION } from "@/features/matrix/defaults";
 
 export default function MatrixLabPage() {
@@ -22,6 +23,7 @@ export default function MatrixLabPage() {
 
       <EmotionPreview emotion={emotion} onEmotionChange={setEmotion} />
       <TransformationPreview emotion={emotion} />
+      <SimilarityPreview emotion={emotion} />
     </section>
   );
 }
