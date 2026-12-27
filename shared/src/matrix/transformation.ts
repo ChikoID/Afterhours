@@ -7,8 +7,17 @@ import type {
 
 import { getMatrixShape, multiplyMatrices } from "./operations.js";
 
-function isWithinRange(value: unknown, min: number, max: number): value is number {
-  return typeof value === "number" && Number.isFinite(value) && value >= min && value <= max;
+function isWithinRange(
+  value: unknown,
+  min: number,
+  max: number,
+): value is number {
+  return (
+    typeof value === "number" &&
+    Number.isFinite(value) &&
+    value >= min &&
+    value <= max
+  );
 }
 
 export function isLanternTransformationParams(
@@ -100,7 +109,7 @@ export function createShearMatrix(shearX: number): Matrix2x2 {
 /**
  * Menggabungkan transformasi:
  *
- * T = R × H × S
+ * T = R x H x S
  */
 export function composeTransformation(
   params: TransformationParams,
@@ -127,7 +136,7 @@ export function composeTransformation(
  * Menerapkan matriks transformasi
  * pada koordinat objek 2D.
  *
- * P baru = T × P awal
+ * P baru = T x P awal
  */
 export function applyTransformation(
   transformation: Matrix,

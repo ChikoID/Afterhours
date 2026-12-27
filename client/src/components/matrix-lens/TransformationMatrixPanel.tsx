@@ -97,7 +97,7 @@ export default function TransformationMatrixPanel({
         </p>
 
         <p className="wrap-break-word font-mono text-xs text-slate-300">
-          ({a.toFixed(4)} x {d.toFixed(4)}){" − "}({b.toFixed(4)} ×{" "}
+          ({a.toFixed(4)} x {d.toFixed(4)}){" − "}({b.toFixed(4)} x{" "}
           {c.toFixed(4)})
         </p>
 

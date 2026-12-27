@@ -36,7 +36,7 @@ export default function TransitionCalculation({
         <p className="mt-1 text-xs text-slate-400">{result.choiceLabel}</p>
       </header>
 
-      <p className="font-mono text-sm text-violet-200">x(t+1) = A × x(t)</p>
+      <p className="font-mono text-sm text-violet-200">x(t+1) = A x x(t)</p>
 
       <div
         className={cn(
@@ -80,7 +80,7 @@ export default function TransitionCalculation({
               {result.matrix[index]
                 .map(
                   (coefficient, col) =>
-                    `(${coefficient.toFixed(3)} × ${result.previousState[col].toFixed(3)})`,
+                    `(${coefficient.toFixed(3)} x ${result.previousState[col].toFixed(3)})`,
                 )
                 .join(" + ")}
             </p>

@@ -56,7 +56,7 @@ export default function SimilarityBreakdown({
 
         <p className="font-mono">||B|| = {normB.toFixed(4)}</p>
 
-        <p className="font-mono">cos(θ) = A · B / (||A|| × ||B||)</p>
+        <p className="font-mono">cos(θ) = A · B / (||A|| x ||B||)</p>
       </div>
 
       {similarity === null ? (

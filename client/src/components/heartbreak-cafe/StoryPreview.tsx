@@ -6,7 +6,7 @@ import { cn } from "@/utils/cn";
 import StoryThemeBadge from "@/components/heartbreak-cafe/StoryThemeBadge";
 import type { InteractiveStoryPreview } from "@/types/interactive-story";
 import StateTransitionLab from "@/components/state-transition/StateTransitionLab";
-import StorySessionPanel from "@/components/story-session/StorySessionPanel";
+import { StorySessionPanel } from "@/components/story-session/StorySessionPanel";
 import type { CafeFocusRequest } from "@/types/cafe-hotspot";
 
 interface StoryPreviewProps {

@@ -39,7 +39,7 @@ Matriks warna:
 | Green |     105 |      90 |  183 |      205 |
 | Blue  |     230 |     215 |   90 |      174 |
 
-RGB = C × E_normalized
+RGB = C x E_normalized
 
 Vektor nol menghasilkan warna netral #F4D5A0.
 
@@ -47,7 +47,7 @@ Vektor nol menghasilkan warna netral #F4D5A0.
 
 Transformasi gabungan:
 
-T = R × H × S
+T = R x H x S
 
 S = Scaling
 H = Shear
@@ -55,26 +55,26 @@ R = Rotation
 
 Transformasi titik:
 
-P_new = T × P_original
+P_new = T x P_original
 
 Transformasi objek dilakukan melalui perkalian
 matriks, bukan hanya manipulasi visual CSS.
 
 ## 4. Determinant
 
-Untuk matriks 2 × 2:
+Untuk matriks 2 x 2:
 
 det(T) = ad - bc
 
 Luas baru:
 
-Area_new = |det(T)| × Area_original
+Area_new = |det(T)| x Area_original
 
 ## 5. Vector Space
 
 Cosine similarity:
 
-similarity = dot(u, v) / (norm(u) × norm(v))
+similarity = dot(u, v) / (norm(u) x norm(v))
 
 Vektor nol menghasilkan similarity null.
 
@@ -83,10 +83,10 @@ dimasukkan ke dalam rekomendasi.
 
 ## 6. Emotion Transformation Mapping
 
-- scaleX = 1 + 0.5 × hope
-- scaleY = 1 + 0.5 × sadness
-- rotation = 20 × (anxiety - calmness)
-- shearX = 0.35 × (anxiety - calmness)
+- scaleX = 1 + 0.5 x hope
+- scaleY = 1 + 0.5 x sadness
+- rotation = 20 x (anxiety - calmness)
+- shearX = 0.35 x (anxiety - calmness)
 
 Mapping tersebut merupakan aturan visual
 rancangan pengembang, bukan model psikologis.
@@ -112,7 +112,7 @@ Pengujian database sebenarnya dilakukan terpisah.
 ## 9. Limitations
 
 - Emotion Engine menggunakan empat dimensi.
-- Transformasi objek menggunakan matriks 2 × 2.
+- Transformasi objek menggunakan matriks 2 x 2.
 - Discovery membandingkan maksimal 200 kandidat publik.
 - Discovery menampilkan maksimal 10 hasil.
 - Similarity bukan ukuran kondisi psikologis.

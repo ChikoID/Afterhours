@@ -19,7 +19,7 @@ export default function MatrixDisplay({
         <span className="text-xs font-medium text-slate-300">{label}</span>
 
         <span className="text-xs text-slate-500">
-          {matrix.length} × {matrix[0]?.length ?? 0}
+          {matrix.length} x {matrix[0]?.length ?? 0}
         </span>
       </div>
 
