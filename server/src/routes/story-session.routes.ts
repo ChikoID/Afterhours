@@ -24,6 +24,7 @@ import {
 } from "../services/story-session.service.js";
 
 import { parseStorySlug } from "../services/interactive-story.service.js";
+import { withStoryMatrixSummary } from "../services/story-matrix.service.js";
 
 const router = Router();
 
@@ -53,7 +54,11 @@ router.get("/by-story/:slug", async (req, res, next) => {
 
     const session = await getStorySession(req.authUser!.id, slug);
 
-    return sendSuccess(res, { session }, "Story progress retrieved.");
+    return sendSuccess(
+      res,
+      { session: session ? withStoryMatrixSummary(session) : null },
+      "Story progress retrieved.",
+    );
   } catch (error) {
     handleSessionError(error, res, next);
   }
@@ -69,7 +74,11 @@ router.post("/start", async (req, res, next) => {
 
     const session = await startStorySession(req.authUser!.id, input.slug);
 
-    return sendSuccess(res, { session }, "Story session ready.");
+    return sendSuccess(
+      res,
+      { session: withStoryMatrixSummary(session) },
+      "Story session ready.",
+    );
   } catch (error) {
     handleSessionError(error, res, next);
   }
@@ -92,7 +101,11 @@ router.post("/:id/choose", async (req, res, next) => {
       input.expectedRevision,
     );
 
-    return sendSuccess(res, { session }, "Story progress saved.");
+    return sendSuccess(
+      res,
+      { session: withStoryMatrixSummary(session) },
+      "Story progress saved.",
+    );
   } catch (error) {
     handleSessionError(error, res, next);
   }
@@ -114,7 +127,11 @@ router.post("/:id/restart", async (req, res, next) => {
       input.expectedRevision,
     );
 
-    return sendSuccess(res, { session }, "Story restarted successfully.");
+    return sendSuccess(
+      res,
+      { session: withStoryMatrixSummary(session) },
+      "Story restarted successfully.",
+    );
   } catch (error) {
     handleSessionError(error, res, next);
   }
