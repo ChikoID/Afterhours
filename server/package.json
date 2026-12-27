@@ -4,8 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "vitest run --exclude tests/lantern-interactions.integration.test.ts",
+    "test": "vitest run --exclude tests/lantern-interactions.integration.test.ts --exclude tests/story-session.integration.test.ts",
     "test:integration": "vitest run tests/lantern-interactions.integration.test.ts",
+    "test:story-sessions": "vitest run tests/story-session.integration.test.ts",
     "dev": "tsx watch src/index.ts",
     "build": "tsc",
     "start": "node dist/index.js",

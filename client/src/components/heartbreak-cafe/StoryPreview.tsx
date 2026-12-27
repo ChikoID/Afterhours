@@ -5,6 +5,7 @@ import { cn } from "@/utils/cn";
 import StoryThemeBadge from "@/components/heartbreak-cafe/StoryThemeBadge";
 import type { InteractiveStoryPreview } from "@/types/interactive-story";
 import StateTransitionLab from "@/components/state-transition/StateTransitionLab";
+import StorySessionPanel from "@/components/story-session/StorySessionPanel";
 
 interface StoryPreviewProps {
   story: InteractiveStoryPreview;
@@ -86,10 +87,6 @@ export default function StoryPreview({
             </li>
           ))}
         </ul>
-
-        <p className="text-xs text-slate-500">
-          Story preview — interactive play will be available in a later update.
-        </p>
       </div>
 
       <div className="space-y-4">
@@ -110,6 +107,12 @@ export default function StoryPreview({
 
           {showStateLab ? "Close State Lab" : "Explore State Matrix"}
         </button>
+
+        <StorySessionPanel
+          key={story.slug}
+          slug={story.slug}
+          className="mt-5"
+        />
 
         {showStateLab && (
           <StateTransitionLab key={story.slug} slug={story.slug} />
