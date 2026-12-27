@@ -15,7 +15,7 @@ interface StorySessionPanelProps {
   className?: string;
 }
 
-export default function StorySessionPanel({
+export function StorySessionPanel({
   slug,
   className,
 }: StorySessionPanelProps) {
@@ -267,3 +267,5 @@ export default function StorySessionPanel({
     </section>
   );
 }
+
+export default StorySessionPanel;
