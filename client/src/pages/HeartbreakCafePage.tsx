@@ -1,58 +1,135 @@
+import { useRef, useState } from "react";
 import { Link } from "react-router";
-
+import { motion, useReducedMotion } from "motion/react";
 import { FiArrowLeft, FiCoffee } from "react-icons/fi";
 
 import { cn } from "@/utils/cn";
 
-import StoryCatalog from "@/components/heartbreak-cafe/StoryCatalog";
+import { StoryCatalog } from "@/components/heartbreak-cafe/StoryCatalog";
+import { HeartbreakCafeScene } from "@/components/heartbreak-cafe/HeartbreakCafeScene";
+import { useInteractiveStories } from "@/hooks/useInteractiveStories";
+
+import type {
+  CafeFocusRequest,
+  CafeHotspotId,
+} from "@/types/cafe-hotspot";
+
+const DEFAULT_STORY_SLUG = "the-last-cup";
 
 export default function HeartbreakCafePage() {
+  const catalog = useInteractiveStories();
+  const reduceMotion = useReducedMotion();
+  const catalogRef = useRef<HTMLElement>(null);
+  const requestId = useRef(0);
+
+  const [activeHotspot, setActiveHotspot] =
+    useState<CafeHotspotId | null>(null);
+  const [focusRequest, setFocusRequest] =
+    useState<CafeFocusRequest | null>(null);
+
+  function handleHotspotSelect(id: CafeHotspotId) {
+    setActiveHotspot(id);
+
+    if (id === "catalog") {
+      setFocusRequest(null);
+      catalogRef.current?.focus({ preventScroll: true });
+      catalogRef.current?.scrollIntoView({
+        behavior: reduceMotion ? "auto" : "smooth",
+        block: "start",
+      });
+      return;
+    }
+
+    const slug =
+      id === "opening"
+        ? DEFAULT_STORY_SLUG
+        : catalog.selectedSlug || DEFAULT_STORY_SLUG;
+
+    catalog.selectStory(slug);
+    requestId.current += 1;
+    setFocusRequest({
+      id: requestId.current,
+      slug,
+      target: id,
+    });
+
+    catalogRef.current?.scrollIntoView({
+      behavior: reduceMotion ? "auto" : "smooth",
+      block: "start",
+    });
+  }
+
+  function handleClearFocus() {
+    setFocusRequest(null);
+    setActiveHotspot(null);
+  }
+
   return (
-    <main
-      className={cn("mx-auto w-full max-w-6xl", "space-y-8 px-4 py-8 md:px-8")}
+    <motion.main
+      initial={reduceMotion ? false : { opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: reduceMotion ? 0 : 0.4 }}
+      className={cn(
+        "mx-auto w-full max-w-7xl",
+        "space-y-8 px-4 py-6 sm:px-6 lg:px-8",
+      )}
     >
       <Link
         to="/world"
         className={cn(
           "inline-flex items-center gap-2",
-          "text-sm text-slate-400",
-          "transition-colors hover:text-rose-100",
+          "text-sm text-slate-400 transition-colors",
+          "hover:text-amber-200",
         )}
       >
         <FiArrowLeft aria-hidden="true" />
         Back to World
       </Link>
 
-      <header
-        className={cn(
-          "flex flex-col items-center gap-4",
-          "rounded-3xl px-6 py-12",
-          "border border-rose-300/10",
-          "bg-linear-to-br from-slate-900",
-          "via-slate-900 to-rose-950/30",
-          "text-center",
-        )}
-      >
+      <header className="flex items-center gap-4">
         <div
           className={cn(
-            "flex h-16 w-16 items-center",
+            "flex size-14 shrink-0 items-center",
             "justify-center rounded-2xl",
+            "border border-amber-300/20",
             "bg-amber-300/10 text-amber-200",
           )}
         >
-          <FiCoffee size={30} aria-hidden="true" />
+          <FiCoffee className="size-7" aria-hidden="true" />
         </div>
 
-        <h1 className="text-3xl font-semibold text-rose-100 md:text-4xl">
-          Heartbreak Café
-        </h1>
+        <div>
+          <h1
+            className={cn(
+              "text-2xl font-semibold tracking-tight",
+              "text-amber-100 sm:text-3xl",
+            )}
+          >
+            Heartbreak Café
+          </h1>
 
-        <p className="max-w-md text-sm leading-relaxed text-slate-400">
-          Every heart has a story.
-        </p>
+          <p className="mt-1 text-sm text-slate-400">
+            Some stories are better shared over a warm cup of coffee.
+          </p>
+        </div>
       </header>
 
-      <StoryCatalog />
-    </main>
+      <HeartbreakCafeScene
+        activeHotspot={activeHotspot}
+        onHotspotSelect={handleHotspotSelect}
+      />
+
+      <section
+        ref={catalogRef}
+        tabIndex={-1}
+        className="scroll-mt-24 focus:outline-none"
+      >
+        <StoryCatalog
+          catalog={catalog}
+          focusRequest={focusRequest}
+          onClearFocus={handleClearFocus}
+        />
+      </section>
+    </motion.main>
   );
 }

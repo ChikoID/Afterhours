@@ -8,13 +8,21 @@ import InteractiveStoryCard from "@/components/heartbreak-cafe/InteractiveStoryC
 import StoryPreview from "@/components/heartbreak-cafe/StoryPreview";
 import EmptyState from "@/components/ui/EmptyState";
 
+import type { CafeFocusRequest } from "@/types/cafe-hotspot";
+
 interface StoryCatalogProps {
+  catalog: ReturnType<typeof useInteractiveStories>;
+  focusRequest?: CafeFocusRequest | null;
+  onClearFocus: () => void;
   className?: string;
 }
 
-export default function StoryCatalog({ className }: StoryCatalogProps) {
-  const catalog = useInteractiveStories();
-
+export function StoryCatalog({
+  catalog,
+  focusRequest,
+  onClearFocus,
+  className,
+}: StoryCatalogProps) {
   return (
     <section className={cn("space-y-6", className)}>
       <header>
@@ -67,10 +75,13 @@ export default function StoryCatalog({ className }: StoryCatalogProps) {
         <div className="grid gap-4">
           {catalog.stories.map((story) => (
             <InteractiveStoryCard
-              key={story.id}
+              key={story.slug}
               story={story}
               selected={catalog.selectedSlug === story.slug}
-              onSelect={catalog.selectStory}
+              onSelect={() => {
+                onClearFocus();
+                catalog.selectStory(story.slug);
+              }}
             />
           ))}
         </div>
@@ -95,8 +106,17 @@ export default function StoryCatalog({ className }: StoryCatalogProps) {
               </div>
             ) : catalog.preview ? (
               <StoryPreview
+                key={catalog.preview.slug}
                 story={catalog.preview}
-                onClose={catalog.closePreview}
+                focusRequest={
+                  focusRequest?.slug === catalog.preview.slug
+                    ? focusRequest
+                    : null
+                }
+                onClose={() => {
+                  onClearFocus();
+                  catalog.closePreview();
+                }}
               />
             ) : null}
           </div>

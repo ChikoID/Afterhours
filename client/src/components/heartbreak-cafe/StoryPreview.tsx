@@ -1,24 +1,59 @@
-import { useState } from "react";
-import { FiX, FiCoffee, FiGrid } from "react-icons/fi";
+import { useEffect, useRef, useState } from "react";
+import { useReducedMotion } from "motion/react";
+import { FiX, FiCoffee } from "react-icons/fi";
 import { cn } from "@/utils/cn";
 
 import StoryThemeBadge from "@/components/heartbreak-cafe/StoryThemeBadge";
 import type { InteractiveStoryPreview } from "@/types/interactive-story";
 import StateTransitionLab from "@/components/state-transition/StateTransitionLab";
 import StorySessionPanel from "@/components/story-session/StorySessionPanel";
+import type { CafeFocusRequest } from "@/types/cafe-hotspot";
 
 interface StoryPreviewProps {
   story: InteractiveStoryPreview;
+  focusRequest?: CafeFocusRequest | null;
   onClose: () => void;
   className?: string;
 }
 
 export default function StoryPreview({
   story,
+  focusRequest,
   onClose,
   className,
 }: StoryPreviewProps) {
   const [showStateLab, setShowStateLab] = useState(false);
+  const openingRef = useRef<HTMLDivElement>(null);
+  const stateLabRef = useRef<HTMLDivElement>(null);
+  const sessionRef = useRef<HTMLDivElement>(null);
+  const reduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    if (!focusRequest) return;
+    if (focusRequest.slug !== story.slug) return;
+
+    const targets = {
+      opening: openingRef.current,
+      session: sessionRef.current,
+      "state-lab": stateLabRef.current,
+    };
+
+    const target = targets[focusRequest.target];
+
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView({
+      behavior: reduceMotion ? "auto" : "smooth",
+      block: "start",
+    });
+
+    if (focusRequest.target !== "state-lab") return;
+
+    const frame = window.requestAnimationFrame(() => {
+      setShowStateLab(true);
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, [focusRequest, story.slug, reduceMotion]);
 
   return (
     <section
@@ -56,16 +91,17 @@ export default function StoryPreview({
       </div>
 
       <div
-        className={cn(
-          "space-y-4 rounded-2xl p-5",
-          "border border-white/10 bg-slate-950/50",
-        )}
+        ref={openingRef}
+        tabIndex={-1}
+        className="scroll-mt-24 rounded-2xl border border-white/10 bg-slate-950/50 p-5 focus:outline-none"
       >
         <FiCoffee size={26} className="text-amber-200" aria-hidden="true" />
 
-        <h3 className="font-medium text-amber-100">{story.opening.title}</h3>
+        <h3 className="mt-3 text-xl font-semibold text-slate-100">
+          {story.opening.title}
+        </h3>
 
-        <p className="whitespace-pre-wrap text-sm leading-7 text-slate-300">
+        <p className="mt-3 whitespace-pre-line leading-relaxed text-slate-300">
           {story.opening.narrative}
         </p>
       </div>
@@ -90,33 +126,48 @@ export default function StoryPreview({
       </div>
 
       <div className="space-y-4">
-        <button
-          type="button"
-          aria-expanded={showStateLab}
-          onClick={() => setShowStateLab((previous) => !previous)}
-          className={cn(
-            "inline-flex w-full items-center",
-            "justify-center gap-2 px-4 py-3",
-            "rounded-xl border border-violet-300/20",
-            "bg-violet-400/10",
-            "text-sm font-medium text-violet-200",
-            "hover:bg-violet-400/20",
-          )}
+        <div
+          ref={stateLabRef}
+          tabIndex={-1}
+          className="mt-5 scroll-mt-24 focus:outline-none"
         >
-          <FiGrid aria-hidden="true" />
+          <button
+            type="button"
+            aria-expanded={showStateLab}
+            onClick={() => setShowStateLab((previous) => !previous)}
+            className={cn(
+              "rounded-lg border px-4 py-2.5 text-sm",
+              "transition-colors",
+              showStateLab
+                ? "border-violet-300/30 bg-violet-400/15 text-violet-200"
+                : "border-white/10 bg-white/5 text-slate-300 hover:bg-white/10",
+            )}
+          >
+            {showStateLab
+              ? "Hide State Transition Lab"
+              : "Explore State Transition Lab"}
+          </button>
 
-          {showStateLab ? "Close State Lab" : "Explore State Matrix"}
-        </button>
+          {showStateLab && (
+            <StateTransitionLab
+              key={story.slug}
+              slug={story.slug}
+              className="mt-4"
+            />
+          )}
+        </div>
 
-        <StorySessionPanel
-          key={story.slug}
-          slug={story.slug}
-          className="mt-5"
-        />
-
-        {showStateLab && (
-          <StateTransitionLab key={story.slug} slug={story.slug} />
-        )}
+        <div
+          ref={sessionRef}
+          tabIndex={-1}
+          className="scroll-mt-24 focus:outline-none"
+        >
+          <StorySessionPanel
+            key={story.slug}
+            slug={story.slug}
+            className="mt-5"
+          />
+        </div>
       </div>
     </section>
   );
