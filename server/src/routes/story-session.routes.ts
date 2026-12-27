@@ -1,12 +1,12 @@
 import { Router } from "express";
-
-import type { NextFunction, Response } from "express";
-
+import type { NextFunction, Request, Response } from "express";
 import { requireAuth } from "../middlewares/auth.middleware.js";
-
 import { requireTrustedOrigin } from "../middlewares/origin.middleware.js";
-
 import { sendSuccess, sendError } from "../utils/response.js";
+
+import type { Server } from "socket.io";
+
+import { notifyStoryOwner } from "../sockets/story-session.socket.js";
 
 import {
   getStorySession,
@@ -25,6 +25,10 @@ import {
 
 import { parseStorySlug } from "../services/interactive-story.service.js";
 import { withStoryMatrixSummary } from "../services/story-matrix.service.js";
+import {
+  getStoryCollection,
+  getCompletedJourney,
+} from "../repositories/story-collection.repository.js";
 
 const router = Router();
 
@@ -74,6 +78,8 @@ router.post("/start", async (req, res, next) => {
 
     const session = await startStorySession(req.authUser!.id, input.slug);
 
+    publishStoryChange(req);
+
     return sendSuccess(
       res,
       { session: withStoryMatrixSummary(session) },
@@ -101,6 +107,8 @@ router.post("/:id/choose", async (req, res, next) => {
       input.expectedRevision,
     );
 
+    publishStoryChange(req);
+
     return sendSuccess(
       res,
       { session: withStoryMatrixSummary(session) },
@@ -127,6 +135,8 @@ router.post("/:id/restart", async (req, res, next) => {
       input.expectedRevision,
     );
 
+    publishStoryChange(req);
+
     return sendSuccess(
       res,
       { session: withStoryMatrixSummary(session) },
@@ -136,5 +146,67 @@ router.post("/:id/restart", async (req, res, next) => {
     handleSessionError(error, res, next);
   }
 });
+
+router.get("/collection", async (req, res, next) => {
+  try {
+    const rawCursor = req.query.beforeId;
+
+    const cursor = rawCursor === undefined ? null : parseSessionId(rawCursor);
+
+    if (rawCursor !== undefined && cursor === null) {
+      return sendError(
+        res,
+        400,
+        "INVALID_CURSOR",
+        "Invalid collection cursor.",
+      );
+    }
+
+    const collection = await getStoryCollection(req.authUser!.id, cursor);
+
+    return sendSuccess(res, collection, "Story collection retrieved.");
+  } catch (error) {
+    handleSessionError(error, res, next);
+  }
+});
+
+router.get("/collection/:endingId", async (req, res, next) => {
+  try {
+    const endingId = parseSessionId(req.params.endingId);
+
+    if (endingId === null) {
+      return sendError(res, 400, "INVALID_ENDING_ID", "Invalid ending ID.");
+    }
+
+    const journey = await getCompletedJourney(req.authUser!.id, endingId);
+
+    if (!journey) {
+      return sendError(
+        res,
+        404,
+        "JOURNEY_NOT_FOUND",
+        "Story journey not found.",
+      );
+    }
+
+    return sendSuccess(res, { journey }, "Completed journey retrieved.");
+  } catch (error) {
+    handleSessionError(error, res, next);
+  }
+});
+
+function publishStoryChange(req: Request) {
+  const io = req.app.get("io") as Server | undefined;
+
+  const userId = req.authUser?.id;
+
+  if (!io || userId === undefined) {
+    return;
+  }
+
+  void notifyStoryOwner(io, userId).catch(() => {
+    console.error("Story progress notification failed.");
+  });
+}
 
 export default router;
