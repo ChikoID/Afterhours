@@ -10,6 +10,7 @@ import { notFound } from "./middlewares/notFound.js";
 import { errorHandler } from "./middlewares/errorHandler.js";
 
 import { sendSuccess } from "./utils/response.js";
+import interactionRoutes from "./routes/interaction.routes.js";
 
 const app = express();
 
@@ -27,6 +28,7 @@ app.get("/", (_req, res) => {
 });
 
 app.use("/api", routes);
+app.use("/api/interactions", interactionRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

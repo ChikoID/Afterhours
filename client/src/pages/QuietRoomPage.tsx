@@ -10,6 +10,7 @@ import { QuietRoomScene } from "@/components/quiet-room/QuietRoomScene";
 import { StoryEditor } from "@/components/quiet-room/StoryEditor";
 import { StoryJournal } from "@/components/quiet-room/StoryJournal";
 import ReleaseLanternButton from "@/components/quiet-room/ReleaseLanternButton";
+import QuietRoomCollections from "@/components/quiet-room/QuietRoomCollections";
 
 export default function QuietRoomPage() {
   const room = useQuietRoom();
@@ -178,6 +179,8 @@ export default function QuietRoomPage() {
             onNew={handleNewStory}
           />
         </div>
+
+        <QuietRoomCollections className="mt-10" />
       </div>
     </motion.main>
   );

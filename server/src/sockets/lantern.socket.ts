@@ -34,8 +34,38 @@ export function setupLanternSocket(io: Server) {
       }
 
       next();
+      socket.data.userId = user.id;
+      socket.data.sessionHash = hashSessionToken(token);
     } catch {
       next(new Error("Connection rejected"));
     }
   });
+
+  namespace.on("connection", (socket) => {
+    void socket.join(`support:user:${socket.data.userId}`);
+  });
+}
+
+export async function notifySupportOwner(io: Server, ownerId: number) {
+  const namespace = io.of("/lanterns");
+
+  const sockets = await namespace.in(`support:user:${ownerId}`).fetchSockets();
+
+  for (const socket of sockets) {
+    const hash = socket.data.sessionHash;
+
+    if (typeof hash !== "string") {
+      socket.disconnect(true);
+      continue;
+    }
+
+    const user = await findSessionUser(hash);
+
+    if (!user || user.id !== ownerId) {
+      socket.disconnect(true);
+      continue;
+    }
+
+    socket.emit("support:received");
+  }
 }

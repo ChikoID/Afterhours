@@ -11,6 +11,7 @@ import type { EmotionVector } from "@afterhours/matrix";
 import MatrixLens from "@/components/matrix-lens/MatrixLens";
 
 import type { LakeStory } from "@/types/lantern-lake";
+import LanternInteractions from "@/components/interaction/LanternInteractions";
 
 interface LanternStoryDialogProps {
   story: LakeStory;
@@ -22,6 +23,7 @@ interface LanternStoryDialogProps {
   referenceEmotions?: EmotionVector;
 
   onDiscoverSimilar?: (story: LakeStory) => void;
+  onInteractionChanged?: () => void;
 }
 
 export function LanternStoryDialog({
@@ -31,6 +33,7 @@ export function LanternStoryDialog({
   referenceEmotions,
   onDiscoverSimilar,
   className,
+  onInteractionChanged,
 }: LanternStoryDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
 
@@ -129,6 +132,13 @@ export function LanternStoryDialog({
           Return to the lake
         </button>
       </footer>
+
+      <LanternInteractions
+        key={story.id}
+        storyId={story.id}
+        onChanged={onInteractionChanged}
+        className="mt-5"
+      />
 
       <MatrixLens
         key={`${story.id}:${story.emotions.join(",")}`}
