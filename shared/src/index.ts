@@ -62,3 +62,5 @@ export {
   cosineSimilarity,
   rankEmotionCandidates,
 } from "./matrix/similarity.js";
+
+export * from "./matrix/state-transition.js";

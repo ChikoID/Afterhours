@@ -1,10 +1,10 @@
-import { FiX, FiCoffee } from "react-icons/fi";
-
+import { useState } from "react";
+import { FiX, FiCoffee, FiGrid } from "react-icons/fi";
 import { cn } from "@/utils/cn";
 
 import StoryThemeBadge from "@/components/heartbreak-cafe/StoryThemeBadge";
-
 import type { InteractiveStoryPreview } from "@/types/interactive-story";
+import StateTransitionLab from "@/components/state-transition/StateTransitionLab";
 
 interface StoryPreviewProps {
   story: InteractiveStoryPreview;
@@ -17,6 +17,8 @@ export default function StoryPreview({
   onClose,
   className,
 }: StoryPreviewProps) {
+  const [showStateLab, setShowStateLab] = useState(false);
+
   return (
     <section
       aria-labelledby="story-preview-title"
@@ -88,6 +90,30 @@ export default function StoryPreview({
         <p className="text-xs text-slate-500">
           Story preview — interactive play will be available in a later update.
         </p>
+      </div>
+
+      <div className="space-y-4">
+        <button
+          type="button"
+          aria-expanded={showStateLab}
+          onClick={() => setShowStateLab((previous) => !previous)}
+          className={cn(
+            "inline-flex w-full items-center",
+            "justify-center gap-2 px-4 py-3",
+            "rounded-xl border border-violet-300/20",
+            "bg-violet-400/10",
+            "text-sm font-medium text-violet-200",
+            "hover:bg-violet-400/20",
+          )}
+        >
+          <FiGrid aria-hidden="true" />
+
+          {showStateLab ? "Close State Lab" : "Explore State Matrix"}
+        </button>
+
+        {showStateLab && (
+          <StateTransitionLab key={story.slug} slug={story.slug} />
+        )}
       </div>
     </section>
   );

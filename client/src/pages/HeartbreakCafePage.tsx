@@ -28,7 +28,7 @@ export default function HeartbreakCafePage() {
           "flex flex-col items-center gap-4",
           "rounded-3xl px-6 py-12",
           "border border-rose-300/10",
-          "bg-gradient-to-br from-slate-900",
+          "bg-linear-to-br from-slate-900",
           "via-slate-900 to-rose-950/30",
           "text-center",
         )}

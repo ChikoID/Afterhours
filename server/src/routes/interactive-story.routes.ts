@@ -13,6 +13,15 @@ import {
 
 import { parseStorySlug } from "../services/interactive-story.service.js";
 
+import { applyStateTransition } from "@afterhours/matrix";
+
+import { findStoryStateLab } from "../repositories/interactive-story.repository.js";
+
+import {
+  prepareStateLab,
+  parseStateLabInput,
+} from "../services/state-transition.service.js";
+
 const router = Router();
 
 router.use((_req, res, next) => {
@@ -57,6 +66,88 @@ router.get("/:slug", async (req, res, next) => {
     }
 
     return sendSuccess(res, story, "Interactive story retrieved successfully.");
+  } catch (error) {
+    next(error);
+  }
+});
+
+router.get("/:slug/state-lab", async (req, res, next) => {
+  try {
+    const slug = parseStorySlug(req.params.slug);
+
+    if (slug === null) {
+      return sendError(res, 400, "INVALID_SLUG", "Invalid story slug.");
+    }
+
+    const data = await findStoryStateLab(slug);
+
+    if (!data) {
+      return sendError(
+        res,
+        404,
+        "STORY_NOT_FOUND",
+        "Interactive story not found.",
+      );
+    }
+
+    const lab = prepareStateLab(data);
+
+    return sendSuccess(res, lab, "State lab retrieved successfully.");
+  } catch (error) {
+    next(error);
+  }
+});
+
+router.post("/:slug/state-lab", async (req, res, next) => {
+  try {
+    const slug = parseStorySlug(req.params.slug);
+
+    const input = parseStateLabInput(req.body);
+
+    if (slug === null || input === null) {
+      return sendError(
+        res,
+        400,
+        "INVALID_TRANSITION",
+        "Invalid transition input.",
+      );
+    }
+
+    const data = await findStoryStateLab(slug);
+
+    if (!data) {
+      return sendError(
+        res,
+        404,
+        "STORY_NOT_FOUND",
+        "Interactive story not found.",
+      );
+    }
+
+    const lab = prepareStateLab(data);
+
+    const choice = lab.choices.find((item) => item.id === input.choiceId);
+
+    if (!choice) {
+      return sendError(
+        res,
+        404,
+        "CHOICE_NOT_FOUND",
+        "Choice not available in this state lab.",
+      );
+    }
+
+    const result = applyStateTransition(input.state, choice.matrix);
+
+    return sendSuccess(
+      res,
+      {
+        choiceId: choice.id,
+        choiceLabel: choice.label,
+        ...result,
+      },
+      "State transition calculated successfully.",
+    );
   } catch (error) {
     next(error);
   }
