@@ -20,6 +20,11 @@ Chirha Production — Teknik Informatika, Politeknik Caltex Riau.
 - Matrix Lens serta pratinjau transformasi emosi
 - Personal memories dan pesan dukungan anonim
 - Pelaporan cerita, Socket.IO realtime, profil, dan autentikasi sesi
+- Heartbreak Cafe dan interactive story bercabang
+- State Transition Matrix dan State Matrix Lens
+- Story Session dengan penyimpanan progres
+- Multiple endings dan Story Memory Shelf
+- Sinkronisasi progres cerita secara realtime
 
 ## Teknologi
 
@@ -45,19 +50,30 @@ database dan origin frontend.
 
 ## Database
 
-Untuk instalasi baru, import [database/schema.sql](database/schema.sql).
+Untuk instalasi baru:
 
-Untuk database lama, jalankan migrasi berurutan satu kali pada database
-`afterhours` memakai akun yang memiliki hak `ALTER` dan `CREATE`:
+1. Import `database/schema.sql`.
+2. Jalankan `database/migrations/006_interactive_stories.sql`.
+3. Jalankan `database/migrations/007_story_sessions.sql`.
+4. Jalankan `database/seeds/006_heartbreak_cafe.sql`.
 
-1. `database/migrations/001_create_sessions.sql`
-2. `database/migrations/002_create_stories.sql`
-3. `database/migrations/003_story_reports.sql`
-4. `database/migrations/004_lantern_publishing.sql`
-5. `database/migrations/005_memories_and_support.sql`
+Untuk database lama, jalankan migrasi yang belum
+diterapkan secara berurutan.
 
-Migrasi harus dijalankan berurutan dan tidak boleh dilewati. Jangan menjalankan
-migrasi berulang setelah perubahan berhasil diterapkan.
+- `001_create_sessions.sql`
+- `002_create_stories.sql`
+- `003_story_reports.sql`
+- `004_lantern_publishing.sql`
+- `005_memories_and_support.sql`
+- `006_interactive_stories.sql`
+- `007_story_sessions.sql`
+
+Seluruh file migrasi berada di `database/migrations/`.
+
+Setelah migrasi, jalankan seed Heartbreak Cafe
+jika belum tersedia.
+
+Jangan menjalankan migrasi yang sama berulang kali.
 
 ## Menjalankan Aplikasi
 
@@ -94,6 +110,7 @@ test integrasi terhadap database aplikasi.
 
 - [Landing dan Virtual World](docs/landing-world.md)
 - [Cerita, Lentera, dan Interaksi](docs/core-features.md)
+- [Heartbreak Cafe dan Interactive Story](docs/interactive-story.md)
 
 ## Privasi dan Batasan
 
