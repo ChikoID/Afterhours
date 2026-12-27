@@ -1,4 +1,8 @@
-import type { NarrativeState, StateTransitionMatrix } from "@afterhours/matrix";
+import type {
+  NarrativeState,
+  StateJourneySummary,
+  StateTransitionMatrix,
+} from "@afterhours/matrix";
 
 export type StorySessionStatus = "in_progress" | "completed";
 
@@ -51,6 +55,7 @@ export interface StorySession {
   choices: ActiveStoryChoice[];
 
   history: StoryStep[];
+  matrixSummary: StateJourneySummary;
 }
 
 export interface StorySessionResponse {

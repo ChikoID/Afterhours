@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { FiPlay, FiRotateCcw, FiArrowRight, FiBookOpen } from "react-icons/fi";
+import { FiPlay, FiRotateCcw, FiBookOpen } from "react-icons/fi";
 
 import { cn } from "@/utils/cn";
 
@@ -8,7 +8,7 @@ import { useStorySession } from "@/hooks/useStorySession";
 
 import StoryProgressBadge from "@/components/story-session/StoryProgressBadge";
 
-import StateVectorBars from "@/components/state-transition/StateVectorBars";
+import { InteractiveStoryPlayer } from "@/components/story-player/InteractiveStoryPlayer";
 
 interface StorySessionPanelProps {
   slug: string;
@@ -24,8 +24,6 @@ export function StorySessionPanel({
   const [expanded, setExpanded] = useState(false);
 
   const session = progress.session;
-
-  const lastStep = session?.history[session.history.length - 1];
 
   async function startStory() {
     const started = await progress.start();
@@ -158,109 +156,16 @@ export function StorySessionPanel({
               {progress.isCompleted ? "View Ending" : "Resume Story"}
             </button>
           ) : (
-            <>
-              <div
-                className={cn(
-                  "space-y-3 rounded-2xl p-5",
-                  "border border-white/10",
-                  "bg-slate-950/40",
-                )}
-              >
-                {session.currentNode.isEnding && (
-                  <span className="text-xs font-medium text-emerald-200">
-                    Story ending
-                  </span>
-                )}
-
-                <h4 className="text-lg font-medium text-amber-100">
-                  {session.currentNode.title}
-                </h4>
-
-                <p className="whitespace-pre-wrap text-sm leading-7 text-slate-300">
-                  {session.currentNode.narrative}
-                </p>
-              </div>
-
-              <StateVectorBars
-                state={session.state}
-                previousState={lastStep?.stateBefore}
-              />
-
-              {!progress.isCompleted && (
-                <div className="space-y-3">
-                  {session.choices.map((choice) => (
-                    <button
-                      key={choice.id}
-                      type="button"
-                      disabled={progress.busy}
-                      onClick={() => void progress.choose(choice.id)}
-                      className={cn(
-                        "flex w-full items-center",
-                        "justify-between gap-3",
-                        "rounded-xl border p-4",
-                        "border-rose-300/15",
-                        "bg-rose-300/5",
-                        "text-left text-sm text-rose-100",
-                        "hover:bg-rose-300/10",
-                        "disabled:opacity-40",
-                      )}
-                    >
-                      {choice.label}
-
-                      <FiArrowRight aria-hidden="true" />
-                    </button>
-                  ))}
-                </div>
-              )}
-
-              {progress.busy && (
-                <p role="status" className="text-xs text-slate-400">
-                  Saving story progress...
-                </p>
-              )}
-
-              {progress.isCompleted && (
-                <p
-                  role="status"
-                  className={cn(
-                    "rounded-xl p-4",
-                    "bg-emerald-400/5",
-                    "text-sm text-emerald-200",
-                  )}
-                >
-                  Your journey is complete.
-                </p>
-              )}
-
-              {session.history.length > 0 && (
-                <div className="space-y-2">
-                  <h4 className="text-xs font-medium text-slate-400">
-                    Recent choices
-                  </h4>
-
-                  {session.history.slice(-3).map((step) => (
-                    <p key={step.stepNumber} className="text-xs text-slate-300">
-                      {step.stepNumber}. {step.choiceLabel}
-                    </p>
-                  ))}
-                </div>
-              )}
-
-              <button
-                type="button"
-                disabled={progress.busy}
-                onClick={() => setExpanded(false)}
-                className={cn(
-                  "w-full rounded-xl p-3",
-                  "border border-white/10",
-                  "text-sm text-slate-300",
-                  "hover:bg-white/5",
-                  "disabled:opacity-40",
-                )}
-              >
-                Save and close
-              </button>
-            </>
+            <InteractiveStoryPlayer
+              session={session}
+              busy={progress.busy || progress.loading}
+              blocked={Boolean(progress.error)}
+              onChoose={(choiceId) => {
+                if (!progress.error) {
+                  void progress.choose(choiceId);
+                }
+              }}
+            />
           )}
         </>
       )}

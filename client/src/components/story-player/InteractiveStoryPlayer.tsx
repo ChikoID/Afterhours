@@ -1,11 +1,13 @@
 import { motion, useReducedMotion } from "motion/react";
-import { FiCheckCircle, FiCloudRain, FiCoffee } from "react-icons/fi";
+import { FiCloudRain, FiCoffee } from "react-icons/fi";
 
-import cafeImage from "@/assets/world/heartbreak-cafe.png";
+const cafeImage = `${import.meta.env.BASE_URL}assets/world/heartbreak-cafe.png`;
 
 import { StoryScene } from "@/components/story-player/StoryScene";
 import { StoryChoiceList } from "@/components/story-player/StoryChoiceList";
+import { StoryEndingScreen } from "@/components/story-player/StoryEndingScreen";
 import StateVectorBars from "@/components/state-transition/StateVectorBars";
+import { StateMatrixLens } from "@/components/state-transition/StateMatrixLens";
 
 import { cn } from "@/utils/cn";
 import type { StorySession } from "@/types/story-session";
@@ -13,6 +15,7 @@ import type { StorySession } from "@/types/story-session";
 interface InteractiveStoryPlayerProps {
   session: StorySession;
   busy?: boolean;
+  blocked?: boolean;
   onChoose: (choiceId: StorySession["choices"][number]["id"]) => void;
   className?: string;
 }
@@ -20,6 +23,7 @@ interface InteractiveStoryPlayerProps {
 export function InteractiveStoryPlayer({
   session,
   busy = false,
+  blocked = false,
   onChoose,
   className,
 }: InteractiveStoryPlayerProps) {
@@ -102,31 +106,11 @@ export function InteractiveStoryPlayer({
           />
 
           {isCompleted ? (
-            <div
-              className={cn(
-                "flex items-start gap-3 rounded-xl border",
-                "border-emerald-300/20 bg-emerald-400/5 p-4",
-              )}
-            >
-              <FiCheckCircle
-                aria-hidden="true"
-                className="mt-0.5 shrink-0 text-emerald-300"
-              />
-
-              <div>
-                <h4 className="text-sm font-medium text-emerald-200">
-                  Journey completed
-                </h4>
-
-                <p className="mt-1 text-sm text-slate-400">
-                  You have reached an ending. Your journey has been saved.
-                </p>
-              </div>
-            </div>
+            <StoryEndingScreen session={session} />
           ) : (
             <StoryChoiceList
               choices={session.choices}
-              disabled={busy}
+              disabled={busy || blocked}
               onChoose={onChoose}
             />
           )}
@@ -172,14 +156,40 @@ export function InteractiveStoryPlayer({
             role="status"
             className={cn(
               "text-xs",
-              busy ? "text-amber-200" : "text-emerald-300",
+              blocked
+                ? "text-rose-300"
+                : busy
+                  ? "text-amber-200"
+                  : "text-emerald-300",
             )}
           >
-            {busy
-              ? "Updating your journey..."
-              : "Last confirmed progress saved"}
+            {blocked
+              ? "Reload progress before continuing."
+              : busy
+                ? "Updating your journey..."
+                : "Last confirmed progress saved"}
           </p>
         </aside>
+      </div>
+
+      <div className="border-t border-white/10 p-4 sm:p-6">
+        <details className="space-y-4">
+          <summary
+            className={cn(
+              "cursor-pointer rounded-lg p-2",
+              "text-sm font-medium text-violet-200",
+              "focus-visible:outline-none",
+              "focus-visible:ring-2 focus-visible:ring-violet-300",
+            )}
+          >
+            Explore the Matrix Lens
+          </summary>
+
+          <StateMatrixLens
+            key={`${session.id}:${session.runNumber}`}
+            session={session}
+          />
+        </details>
       </div>
     </section>
   );
