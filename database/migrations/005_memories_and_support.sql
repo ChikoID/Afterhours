@@ -1,5 +1,7 @@
+USE afterhours;
+
 CREATE TABLE
-    story_memories (
+    IF NOT EXISTS story_memories (
         id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
         user_id INT UNSIGNED NOT NULL,
         story_id INT UNSIGNED NOT NULL,
@@ -11,7 +13,7 @@ CREATE TABLE
     );
 
 CREATE TABLE
-    story_supports (
+    IF NOT EXISTS story_supports (
         id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
         story_id INT UNSIGNED NOT NULL,
         sender_id INT UNSIGNED NOT NULL,
