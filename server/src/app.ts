@@ -13,6 +13,7 @@ import { sendSuccess } from "./utils/response.js";
 import interactionRoutes from "./routes/interaction.routes.js";
 import interactiveStoryRoutes from "./routes/interactive-story.routes.js";
 import storySessionRoutes from "./routes/story-session.routes.js";
+import squareRoutes from "./routes/square.routes.js";
 
 const app = express();
 
@@ -33,6 +34,7 @@ app.use("/api", routes);
 app.use("/api/interactions", interactionRoutes);
 app.use("/api/interactive-stories", interactiveStoryRoutes);
 app.use("/api/story-sessions", storySessionRoutes);
+app.use("/api/midnight-square", squareRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
