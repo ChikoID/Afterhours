@@ -11,6 +11,7 @@ import { errorHandler } from "./middlewares/errorHandler.js";
 
 import { sendSuccess } from "./utils/response.js";
 import interactionRoutes from "./routes/interaction.routes.js";
+import interactiveStoryRoutes from "./routes/interactive-story.routes.js";
 
 const app = express();
 
@@ -29,6 +30,7 @@ app.get("/", (_req, res) => {
 
 app.use("/api", routes);
 app.use("/api/interactions", interactionRoutes);
+app.use("/api/interactive-stories", interactiveStoryRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

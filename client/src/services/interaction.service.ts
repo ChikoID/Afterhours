@@ -8,7 +8,7 @@ import type {
   SupportKind,
 } from "@/types/interaction";
 
-const BASE_URL = "/interactions";
+const BASE_URL = "/api/interactions";
 
 function cursorQuery(cursor: number | null) {
   return cursor === null ? "" : `?beforeId=${cursor}`;
