@@ -17,12 +17,10 @@ interface TestUser {
   tokenHash: string;
 }
 
-const ENABLED = process.env.RUN_PHASE04_INTEGRATION === "1";
-
 const TEST_DATABASE = "afterhours_test";
 const TEST_EMOTIONS = [0.8, 0.6, 0, 0];
 
-describe.skipIf(!ENABLED)("Phase 04 — Integration Testing", () => {
+describe("Lantern and social interactions — Integration Testing", () => {
   let pool: Pool | undefined;
   let httpServer: ReturnType<typeof createServer>;
   let io: Server | undefined;
@@ -43,13 +41,13 @@ describe.skipIf(!ENABLED)("Phase 04 — Integration Testing", () => {
     const { SESSION_COOKIE_NAME, hashSessionToken } =
       await import("../src/utils/session.js");
 
-    const username = `phase04_${randomBytes(5).toString("hex")}`;
+    const username = `integration_${randomBytes(5).toString("hex")}`;
 
     const [result] = await pool!.execute<ResultSetHeader>(
       `
             INSERT INTO users (
               username,
-              password_hash
+              password
             )
             VALUES (?, ?)
           `,
@@ -106,7 +104,7 @@ describe.skipIf(!ENABLED)("Phase 04 — Integration Testing", () => {
 
   async function createPrivateStory() {
     const response = await post("/api/stories", owner, {
-      title: "Phase 04 integration story",
+      title: "Integration test story",
       content: "Synthetic story for testing.",
       emotions: TEST_EMOTIONS,
     }).expect(201);
