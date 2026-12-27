@@ -14,6 +14,7 @@ import {
 import { cn } from "@/utils/cn";
 
 import { calculateLantern } from "@afterhours/matrix";
+import EmptyState from "@/components/ui/EmptyState";
 import { useLanternLake } from "@/hooks/useLanternLake";
 import { LanternLakeScene } from "@/components/lantern-lake/LanternLakeScene";
 import { LanternStoryDialog } from "@/components/lantern-lake/LanternStoryDialog";
@@ -146,14 +147,10 @@ export default function LanternLakePage() {
       />
 
       {!lake.loading && !lake.error && lake.totalStories === 0 && (
-        <div className="py-6 text-center">
-          <h3 className="text-lg font-medium text-amber-100">A quiet night.</h3>
-
-          <p className="mt-2 text-sm text-slate-400">
-            No lanterns are floating yet. Release your story from The Quiet
-            Room.
-          </p>
-        </div>
+        <EmptyState
+          title="A quiet night."
+          description="No lanterns are floating yet."
+        />
       )}
 
       <section aria-label="Choose a lantern" className="space-y-3">

@@ -79,6 +79,7 @@ export function RoomHotspot({
         "group absolute z-20",
         "rounded-xl border-2 border-transparent",
         "cursor-pointer transition-colors duration-300",
+        "motion-reduce:transition-none",
         "focus-visible:outline-none",
         "disabled:cursor-not-allowed",
         "disabled:opacity-50",
@@ -112,6 +113,8 @@ export function RoomHotspot({
             "backdrop-blur-sm",
             "transition-transform",
             "group-hover:scale-105",
+            "motion-reduce:transition-none",
+            "motion-reduce:group-hover:scale-100",
             variant.marker,
           )}
         >

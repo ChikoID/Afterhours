@@ -37,6 +37,9 @@ export default function WorldHotspot({
         "transition-transform",
         "hover:scale-110",
         "focus-visible:scale-110",
+        "motion-reduce:transition-none",
+        "motion-reduce:hover:scale-100",
+        "motion-reduce:focus-visible:scale-100",
 
         selected ? "z-20" : "z-10",
 
@@ -50,6 +53,7 @@ export default function WorldHotspot({
           "pointer-events-none absolute",
           "-inset-2 rounded-full",
           "border-2 transition-opacity",
+          "motion-reduce:transition-none",
 
           selected
             ? "border-warm-light/70 opacity-100 motion-safe:animate-pulse"
@@ -91,6 +95,7 @@ export default function WorldHotspot({
           "bg-midnight/95 px-3 py-2",
           "font-pixel text-sm text-warm-light",
           "hidden transition-opacity sm:block",
+          "motion-reduce:transition-none",
 
           selected
             ? "opacity-100"

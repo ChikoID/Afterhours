@@ -74,13 +74,15 @@ export function EmotionalLantern({
         <motion.div
           initial={false}
           animate={floating ? { y: [0, -5, 0] } : { y: 0 }}
-          transition={{
-            duration: 4,
-
-            repeat: floating ? Infinity : 0,
-
-            ease: "easeInOut",
-          }}
+          transition={
+            floating
+              ? {
+                  duration: 4,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }
+              : { duration: 0 }
+          }
         >
           <div
             style={{

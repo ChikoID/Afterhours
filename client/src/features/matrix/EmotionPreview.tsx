@@ -134,7 +134,7 @@ export default function EmotionPreview({
       {/* Lantern Preview */}
       <div className="space-y-5">
         <div className="relative isolate flex h-64 items-center justify-center overflow-hidden rounded-2xl bg-midnight">
-          <div className="night-stars absolute inset-0 -z-10" />
+          <div className="night-stars absolute inset-0 -z-10 motion-reduce:animate-none" />
 
           <div
             role="img"

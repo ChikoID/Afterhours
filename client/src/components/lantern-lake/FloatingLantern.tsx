@@ -48,7 +48,10 @@ export function FloatingLantern({
     >
       <span
         aria-hidden="true"
-        className="lake-lantern-reflection"
+        className={cn(
+          "lake-lantern-reflection",
+          "motion-reduce:animate-none",
+        )}
         style={{
           backgroundColor: color,
           animationDelay: `${index * 0.3}s`,
@@ -57,7 +60,7 @@ export function FloatingLantern({
 
       <span
         aria-hidden="true"
-        className="lake-lantern-ripple"
+        className={cn("lake-lantern-ripple", "motion-reduce:animate-none")}
         style={{
           color,
           animationDelay: `${index * 0.45}s`,
@@ -86,6 +89,7 @@ export function FloatingLantern({
           "px-2 py-1 text-[10px]",
           "text-violet-100 opacity-0",
           "transition-opacity",
+          "motion-reduce:transition-none",
           "group-hover:opacity-100",
           "group-focus-visible:opacity-100",
         )}
