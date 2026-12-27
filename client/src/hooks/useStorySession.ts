@@ -1,5 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 
+import { useStoryRealtime } from "@/contexts/story-realtime-context";
+
+import { ApiRequestError } from "@/services/api";
+
 import { storySessionService } from "@/services/story-session.service";
 
 import type {
@@ -7,138 +11,200 @@ import type {
   UpdatedStorySessionResponse,
 } from "@/types/story-session";
 
+interface SessionView {
+  slug: string;
+  session: StorySession | null;
+  busy: boolean;
+  error: string;
+}
+
+interface SessionController {
+  slug: string;
+  refresh: () => Promise<void>;
+
+  mutate: (
+    action: () => Promise<UpdatedStorySessionResponse>,
+  ) => Promise<boolean>;
+}
+
+function getErrorMessage(error: unknown, fallback: string) {
+  return error instanceof Error ? error.message : fallback;
+}
+
 export function useStorySession(slug: string) {
-  const [session, setSession] = useState<StorySession | null>(null);
+  const { subscribe } = useStoryRealtime();
 
-  const [busy, setBusy] = useState(false);
-  const [busyKey, setBusyKey] = useState("");
-  const [actionError, setActionError] = useState<{
-    slug: string;
-    revision: number;
-    message: string;
-  } | null>(null);
+  const [view, setView] = useState<SessionView | null>(null);
 
-  const [revision, setRevision] = useState(0);
-  const [loadResult, setLoadResult] = useState<{
-    slug: string;
-    revision: number;
-    error: string | null;
-  } | null>(null);
-
-  const pending = useRef(false);
-  const generation = useRef(0);
-
-  const isCurrentLoad =
-    loadResult?.slug === slug && loadResult.revision === revision;
-  const loading = !isCurrentLoad;
-  const currentSession = isCurrentLoad ? session : null;
-  const busyActive = busy && busyKey === `${slug}:${revision}`;
-  const currentActionError =
-    actionError?.slug === slug && actionError.revision === revision
-      ? actionError.message
-      : "";
-  const error = isCurrentLoad
-    ? (loadResult.error ?? currentActionError)
-    : "";
+  const controller = useRef<SessionController | null>(null);
 
   useEffect(() => {
-    let active = true;
+    let disposed = false;
+    let running = false;
+    let refreshQueued = false;
 
-    const requestGeneration = ++generation.current;
-    pending.current = false;
+    function publish(session: StorySession | null, error = "") {
+      if (disposed) return;
 
-    storySessionService
-      .getByStory(slug)
-      .then((result) => {
-        if (!active || generation.current !== requestGeneration) return;
-
-        setSession(result.session);
-        setLoadResult({ slug, revision, error: null });
-      })
-      .catch((error) => {
-        if (!active || generation.current !== requestGeneration) return;
-
-        setSession(null);
-        setLoadResult({
-          slug,
-          revision,
-          error:
-            error instanceof Error
-              ? error.message
-              : "Unable to load story session.",
-        });
+      setView({
+        slug,
+        session,
+        busy: false,
+        error,
       });
+    }
+
+    function markBusy() {
+      if (disposed) return;
+
+      setView((previous) =>
+        previous?.slug === slug
+          ? {
+              ...previous,
+              busy: true,
+            }
+          : previous,
+      );
+    }
+
+    function finish() {
+      running = false;
+
+      if (refreshQueued && !disposed) {
+        refreshQueued = false;
+
+        void refresh();
+      }
+    }
+
+    async function refresh(): Promise<void> {
+      if (disposed) return;
+
+      if (running) {
+        refreshQueued = true;
+        return;
+      }
+
+      running = true;
+      markBusy();
+
+      try {
+        const result = await storySessionService.getByStory(slug);
+
+        publish(result.session);
+      } catch (error) {
+        if (disposed) return;
+
+        const unauthorized =
+          error instanceof ApiRequestError &&
+          (error.status === 401 || error.status === 403);
+
+        setView((previous) => ({
+          slug,
+
+          session:
+            !unauthorized && previous?.slug === slug ? previous.session : null,
+
+          busy: false,
+
+          error: getErrorMessage(error, "Unable to load story progress."),
+        }));
+      } finally {
+        finish();
+      }
+    }
+
+    async function mutate(
+      action: () => Promise<UpdatedStorySessionResponse>,
+    ): Promise<boolean> {
+      if (disposed || running) {
+        return false;
+      }
+
+      running = true;
+      markBusy();
+
+      try {
+        const result = await action();
+
+        if (disposed) {
+          return false;
+        }
+
+        publish(result.session);
+
+        return true;
+      } catch (error) {
+        if (disposed) {
+          return false;
+        }
+
+        const message = getErrorMessage(error, "Unable to update story.");
+
+        // Confirm the current server state,
+        // even if the mutation response failed.
+        try {
+          const latest = await storySessionService.getByStory(slug);
+
+          publish(latest.session, message);
+        } catch {
+          publish(
+            null,
+            "Unable to confirm progress. Reload before continuing.",
+          );
+        }
+
+        return false;
+      } finally {
+        finish();
+      }
+    }
+
+    const currentController = {
+      slug,
+      refresh,
+      mutate,
+    };
+
+    controller.current = currentController;
+
+    const unsubscribe = subscribe(() => {
+      void refresh();
+    });
+
+    // Initial load without resetting
+    // an existing view synchronously.
+    queueMicrotask(() => {
+      if (!disposed) {
+        void refresh();
+      }
+    });
 
     return () => {
-      active = false;
+      disposed = true;
+      unsubscribe();
+
+      if (controller.current === currentController) {
+        controller.current = null;
+      }
     };
-  }, [slug, revision]);
+  }, [slug, subscribe]);
 
-  async function runAction(
-    action: () => Promise<UpdatedStorySessionResponse>,
-  ): Promise<boolean> {
-    if (pending.current || loading) {
-      return false;
+  const current = view?.slug === slug ? view : null;
+
+  const session = current?.session ?? null;
+  const loading = current === null;
+  const busy = current?.busy ?? false;
+  const error = current?.error ?? "";
+
+  function runAction(action: () => Promise<UpdatedStorySessionResponse>) {
+    const active = controller.current;
+
+    if (!active || active.slug !== slug || loading || busy || error) {
+      return Promise.resolve(false);
     }
 
-    const requestGeneration = generation.current;
-
-    pending.current = true;
-
-    setBusyKey(`${slug}:${revision}`);
-    setBusy(true);
-    setActionError(null);
-
-    try {
-      const result = await action();
-
-      if (generation.current !== requestGeneration) {
-        return false;
-      }
-
-      setSession(result.session);
-
-      return true;
-    } catch (error) {
-      if (generation.current !== requestGeneration) {
-        return false;
-      }
-
-      setActionError({
-        slug,
-        revision,
-        message:
-          error instanceof Error ? error.message : "Unable to update story.",
-      });
-
-      // Synchronize with the server again.
-      // The request may have failed after
-      // its transaction was committed.
-      try {
-        const latest = await storySessionService.getByStory(slug);
-
-        if (generation.current === requestGeneration) {
-          setSession(latest.session);
-        }
-      } catch {
-        if (generation.current === requestGeneration) {
-          setActionError({
-            slug,
-            revision,
-            message: "Unable to confirm progress. Reload before continuing.",
-          });
-
-          setSession(null);
-        }
-      }
-
-      return false;
-    } finally {
-      if (generation.current === requestGeneration) {
-        pending.current = false;
-        setBusy(false);
-      }
-    }
+    return active.mutate(action);
   }
 
   function start() {
@@ -147,45 +213,40 @@ export function useStorySession(slug: string) {
 
   function choose(choiceId: number) {
     if (
-      !currentSession ||
-      currentSession.status !== "in_progress" ||
-      !currentSession.choices.some((choice) => choice.id === choiceId)
+      !session ||
+      session.status !== "in_progress" ||
+      !session.choices.some((choice) => choice.id === choiceId)
     ) {
       return Promise.resolve(false);
     }
 
     return runAction(() =>
-      storySessionService.choose(
-        currentSession.id,
-        choiceId,
-        currentSession.revision,
-      ),
+      storySessionService.choose(session.id, choiceId, session.revision),
     );
   }
 
   function restart() {
-    if (!currentSession) {
+    if (!session) {
       return Promise.resolve(false);
     }
 
     return runAction(() =>
-      storySessionService.restart(
-        currentSession.id,
-        currentSession.revision,
-      ),
+      storySessionService.restart(session.id, session.revision),
     );
   }
 
   function reload() {
-    if (pending.current) return;
+    const active = controller.current;
 
-    setRevision((previous) => previous + 1);
+    if (active?.slug === slug) {
+      void active.refresh();
+    }
   }
 
   return {
-    session: currentSession,
+    session,
     loading,
-    busy: busyActive,
+    busy,
     error,
 
     start,
@@ -193,6 +254,6 @@ export function useStorySession(slug: string) {
     restart,
     reload,
 
-    isCompleted: currentSession?.status === "completed",
+    isCompleted: session?.status === "completed",
   };
 }

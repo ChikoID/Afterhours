@@ -33,7 +33,7 @@ export const CAFE_HOTSPOTS: CafeHotspotData[] = [
   {
     id: "session",
     title: "Memory Shelf",
-    description: "Revisit the progress of your journey.",
+    description: "Explore your saved journeys and collected endings.",
     x: 88,
     y: 34,
     icon: FiArchive,

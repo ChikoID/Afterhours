@@ -5,6 +5,11 @@ import type {
   UpdatedStorySessionResponse,
 } from "@/types/story-session";
 
+import type {
+  StoryCollectionResponse,
+  CompletedJourneyResponse,
+} from "@/types/story-collection";
+
 const BASE_URL = "/api/story-sessions";
 
 export const storySessionService = {
@@ -32,6 +37,18 @@ export const storySessionService = {
     return apiPost<UpdatedStorySessionResponse>(
       `${BASE_URL}/${sessionId}/restart`,
       { expectedRevision },
+    );
+  },
+
+  getCollection(beforeId?: number) {
+    const query = beforeId === undefined ? "" : `?beforeId=${beforeId}`;
+
+    return apiGet<StoryCollectionResponse>(`${BASE_URL}/collection${query}`);
+  },
+
+  getCompletedJourney(endingId: number) {
+    return apiGet<CompletedJourneyResponse>(
+      `${BASE_URL}/collection/${endingId}`,
     );
   },
 };

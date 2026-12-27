@@ -15,10 +15,7 @@ interface StorySessionPanelProps {
   className?: string;
 }
 
-export function StorySessionPanel({
-  slug,
-  className,
-}: StorySessionPanelProps) {
+export function StorySessionPanel({ slug, className }: StorySessionPanelProps) {
   const progress = useStorySession(slug);
 
   const [expanded, setExpanded] = useState(false);
@@ -82,7 +79,7 @@ export function StorySessionPanel({
 
           <button
             type="button"
-            disabled={progress.busy}
+            disabled={progress.busy || Boolean(progress.error)}
             onClick={progress.reload}
             className="underline disabled:opacity-50"
           >
@@ -94,7 +91,7 @@ export function StorySessionPanel({
       {!progress.loading && !session && !progress.error && (
         <button
           type="button"
-          disabled={progress.busy}
+          disabled={progress.busy || Boolean(progress.error)}
           onClick={() => void startStory()}
           className={cn(
             "flex w-full items-center",
@@ -122,7 +119,7 @@ export function StorySessionPanel({
 
             <button
               type="button"
-              disabled={progress.busy}
+              disabled={progress.busy || Boolean(progress.error)}
               onClick={() => void restartStory()}
               className={cn(
                 "inline-flex items-center gap-2",
@@ -140,7 +137,7 @@ export function StorySessionPanel({
           {!expanded ? (
             <button
               type="button"
-              disabled={progress.busy}
+              disabled={progress.busy || Boolean(progress.error)}
               onClick={() => setExpanded(true)}
               className={cn(
                 "flex w-full items-center",

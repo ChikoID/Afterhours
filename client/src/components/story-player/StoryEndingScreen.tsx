@@ -50,7 +50,7 @@ export function StoryEndingScreen({
       className={cn(
         "space-y-6 rounded-2xl border p-5 sm:p-7",
         "border-amber-300/20",
-        "bg-gradient-to-b from-amber-300/10 to-violet-400/5",
+        "bg-linear-to-b from-amber-300/10 to-violet-400/5",
         className,
       )}
     >

@@ -9,34 +9,70 @@ import { StoryCatalog } from "@/components/heartbreak-cafe/StoryCatalog";
 import { HeartbreakCafeScene } from "@/components/heartbreak-cafe/HeartbreakCafeScene";
 import { useInteractiveStories } from "@/hooks/useInteractiveStories";
 
-import type {
-  CafeFocusRequest,
-  CafeHotspotId,
-} from "@/types/cafe-hotspot";
+import { StoryRealtimeProvider } from "@/contexts/StoryRealtimeProvider";
+
+import { StoryMemoryShelf } from "@/components/heartbreak-cafe/StoryMemoryShelf";
+
+import { useAuth } from "@/hooks/useAuth";
+
+import type { CafeFocusRequest, CafeHotspotId } from "@/types/cafe-hotspot";
 
 const DEFAULT_STORY_SLUG = "the-last-cup";
 
 export default function HeartbreakCafePage() {
+  const { user } = useAuth();
+
+  return (
+    <StoryRealtimeProvider key={user?.id ?? "guest"}>
+      <HeartbreakCafeContent />
+    </StoryRealtimeProvider>
+  );
+}
+
+function HeartbreakCafeContent() {
+  const memoryShelfRef = useRef<HTMLElement>(null);
   const catalog = useInteractiveStories();
   const reduceMotion = useReducedMotion();
   const catalogRef = useRef<HTMLElement>(null);
   const requestId = useRef(0);
 
-  const [activeHotspot, setActiveHotspot] =
-    useState<CafeHotspotId | null>(null);
-  const [focusRequest, setFocusRequest] =
-    useState<CafeFocusRequest | null>(null);
+  const [activeHotspot, setActiveHotspot] = useState<CafeHotspotId | null>(
+    null,
+  );
+  const [focusRequest, setFocusRequest] = useState<CafeFocusRequest | null>(
+    null,
+  );
 
   function handleHotspotSelect(id: CafeHotspotId) {
     setActiveHotspot(id);
 
     if (id === "catalog") {
       setFocusRequest(null);
-      catalogRef.current?.focus({ preventScroll: true });
+
+      catalogRef.current?.focus({
+        preventScroll: true,
+      });
+
       catalogRef.current?.scrollIntoView({
         behavior: reduceMotion ? "auto" : "smooth",
         block: "start",
       });
+
+      return;
+    }
+
+    if (id === "session") {
+      setFocusRequest(null);
+
+      memoryShelfRef.current?.focus({
+        preventScroll: true,
+      });
+
+      memoryShelfRef.current?.scrollIntoView({
+        behavior: reduceMotion ? "auto" : "smooth",
+        block: "start",
+      });
+
       return;
     }
 
@@ -46,11 +82,32 @@ export default function HeartbreakCafePage() {
         : catalog.selectedSlug || DEFAULT_STORY_SLUG;
 
     catalog.selectStory(slug);
+
     requestId.current += 1;
+
     setFocusRequest({
       id: requestId.current,
       slug,
       target: id,
+    });
+
+    catalogRef.current?.scrollIntoView({
+      behavior: reduceMotion ? "auto" : "smooth",
+      block: "start",
+    });
+  }
+
+  function handleResumeFromShelf(slug: string) {
+    setActiveHotspot("session");
+
+    catalog.selectStory(slug);
+
+    requestId.current += 1;
+
+    setFocusRequest({
+      id: requestId.current,
+      slug,
+      target: "session",
     });
 
     catalogRef.current?.scrollIntoView({
@@ -129,6 +186,14 @@ export default function HeartbreakCafePage() {
           focusRequest={focusRequest}
           onClearFocus={handleClearFocus}
         />
+      </section>
+
+      <section
+        ref={memoryShelfRef}
+        tabIndex={-1}
+        className="scroll-mt-24 focus:outline-none"
+      >
+        <StoryMemoryShelf onResume={handleResumeFromShelf} />
       </section>
     </motion.main>
   );
