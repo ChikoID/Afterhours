@@ -10,6 +10,7 @@ import MatrixLabPage from "@/pages/MatrixLabPage";
 import ProfilePage from "@/pages/ProfilePage";
 import QuietRoomPage from "@/pages/QuietRoomPage";
 import HeartbreakCafePage from "@/pages/HeartbreakCafePage";
+import MidnightSquarePage from "@/pages/MidnightSquarePage";
 
 import { locations } from "@/config/locations";
 
@@ -49,6 +50,8 @@ export default function App() {
                   <LanternLakePage />
                 ) : location.path === "/world/heartbreak-cafe" ? (
                   <HeartbreakCafePage />
+                ) : location.path === "/world/midnight-square" ? (
+                  <MidnightSquarePage />
                 ) : (
                   <LocationPage location={location} />
                 )
