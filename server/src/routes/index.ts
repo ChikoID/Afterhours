@@ -11,6 +11,7 @@ import interactionRoutes from "./interaction.routes.js";
 import interactiveStoryRoutes from "./interactive-story.routes.js";
 import storySessionRoutes from "./story-session.routes.js";
 import squareRoutes from "./square.routes.js";
+import personalRoomRoutes from "./personal-room.routes.js";
 
 const router = Router();
 
@@ -25,5 +26,6 @@ router.use("/interactions", interactionRoutes);
 router.use("/interactive-stories", interactiveStoryRoutes);
 router.use("/story-sessions", storySessionRoutes);
 router.use("/midnight-square", squareRoutes);
+router.use("/personal-room", personalRoomRoutes);
 
 export default router;
