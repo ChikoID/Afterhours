@@ -525,3 +525,41 @@ describe("Perspective Dashboard API", () => {
     expect(response.body.code).toBe("INVALID_PERSPECTIVE");
   });
 });
+
+describe("API Security", () => {
+  it("includes security headers", async () => {
+    const response = await request(app)
+      .get("/api/matrix/modules")
+      .expect(200);
+
+    expect(response.headers["x-content-type-options"])
+      .toBe("nosniff");
+
+    expect(response.headers["x-frame-options"])
+      .toBe("DENY");
+
+    expect(response.headers["referrer-policy"])
+      .toBe("no-referrer");
+
+    expect(response.headers["cache-control"])
+      .toBe("no-store");
+
+    expect(response.headers["x-powered-by"])
+      .toBeUndefined();
+  });
+
+  it("rejects oversized request bodies", async () => {
+    const response = await request(app)
+      .post("/api/matrix/emotion")
+      .send({
+        emotion: [1, 0, 0, 0],
+        content: "x".repeat(70 * 1024),
+      })
+      .expect(413);
+
+    expect(response.body.code)
+      .toBe("PAYLOAD_TOO_LARGE");
+
+    expect(queryMock).not.toHaveBeenCalled();
+  });
+});

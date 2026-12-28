@@ -521,6 +521,7 @@ describe.skipIf(!ENABLED)("Personal Room — Integration Testing", () => {
   it("rejects unauthenticated production preview", async () => {
     await request(app)
       .post(API + "/production/preview")
+      .set("Origin", origin)
       .send({
         decorationIds: [],
         elapsedMinutes: 60,

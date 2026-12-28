@@ -354,14 +354,9 @@ function publishRoomChange(
     return;
   }
 
-  void notifyRoomOwner(io, userId, revision).catch(
-    (error: unknown) => {
-      console.error(
-        "Failed to notify personal room change:",
-        error
-      );
-    }
-  );
+  void notifyRoomOwner(io, userId, revision).catch(() => {
+    console.error("Personal room notification failed.");
+  });
 }
 
 /**

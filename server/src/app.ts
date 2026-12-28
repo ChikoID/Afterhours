@@ -12,6 +12,7 @@ import { errorHandler } from "./middlewares/errorHandler.js";
 import { sendSuccess } from "./utils/response.js";
 
 const app = express();
+import { apiSecurityHeaders } from "./middlewares/security.middleware.js";
 
 app.use(
   cors({
@@ -20,8 +21,17 @@ app.use(
   }),
 );
 
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+app.disable("x-powered-by");
+
+app.use("/api", apiSecurityHeaders);
+app.use(express.json({ limit: "64kb" }));
+app.use(
+  express.urlencoded({
+    extended: true,
+    limit: "64kb",
+    parameterLimit: 100,
+  }),
+);
 app.use(cookieParser());
 
 app.get("/", (_req, res) => {

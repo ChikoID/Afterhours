@@ -14,8 +14,11 @@ import {
 import { matrixModules } from "../services/matrix-modules.service.js";
 
 import { sendSuccess } from "../utils/response.js";
+import { matrixRateLimiter } from "../middlewares/public-rate-limit.middleware.js";
 
 const router = Router();
+
+router.use(matrixRateLimiter);
 
 router.get("/modules", (_req, res) => {
   sendSuccess(res, matrixModules, "Matrix modules retrieved successfully.");

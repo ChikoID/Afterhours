@@ -17,11 +17,20 @@ export function initializeSocket(httpServer: HTTPServer) {
         methods: ["GET", "POST"],
         credentials: true,
       },
+      allowRequest: (req, callback) => {
+        const origin = req.headers.origin;
+
+        const allowed =
+          origin === undefined ||
+          origin === env.CLIENT_ORIGIN;
+
+        callback(null, allowed);
+      },
     },
   );
 
   io.on("connection", (socket) => {
-    console.log(`[Socket.IO] Connected: ${socket.id}`);
+    console.log("[Socket.IO] Client connected.");
     socket.emit("server:ready", "AFTERHOURS realtime server connected.");
 
     if (env.NODE_ENV === "development") {
@@ -38,10 +47,8 @@ export function initializeSocket(httpServer: HTTPServer) {
       });
     }
 
-    socket.on("disconnect", (reason) => {
-      console.log(`[Socket.IO] Disconnected: ${socket.id}`);
-
-      console.log(`[Socket.IO] Reason: ${reason}`);
+    socket.on("disconnect", () => {
+      console.log("[Socket.IO] Client disconnected.");
     });
   });
 
