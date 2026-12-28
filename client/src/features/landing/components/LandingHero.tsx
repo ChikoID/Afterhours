@@ -11,7 +11,7 @@ export default function LandingHero() {
   const enterWorldPath = status === "authenticated" ? "/world" : "/login";
 
   return (
-    <section className="relative isolate flex min-h-svh items-center overflow-hidden px-6 pb-24 pt-32 lg:px-12">
+    <section className="relative isolate flex min-h-svh items-center overflow-hidden">
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-midnight">
         <img
           src={backgroundImage}
@@ -25,7 +25,7 @@ export default function LandingHero() {
         <div className="absolute inset-x-0 bottom-0 h-40 bg-linear-to-t from-midnight to-transparent" />
       </div>
 
-      <div className="mx-auto w-full max-w-7xl">
+      <div className="mx-auto w-full max-w-7xl px-4 pb-24 pt-32 sm:px-6 lg:px-12">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}

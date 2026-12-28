@@ -5,9 +5,9 @@ export default function LandingPlaces() {
   return (
     <section
       id="places"
-      className="scroll-mt-8 bg-midnight px-6 py-20 lg:px-12"
+      className="scroll-mt-8 bg-midnight"
     >
-      <div className="mx-auto max-w-7xl">
+      <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-12">
         <div className="mb-10 max-w-xl">
           <h2 className="font-pixel text-4xl text-warm-light sm:text-5xl">
             Find your own space.

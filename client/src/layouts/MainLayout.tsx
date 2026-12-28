@@ -58,7 +58,7 @@ export default function MainLayout() {
         tabIndex={-1}
         className={cn(
           "mx-auto w-full min-w-0 max-w-7xl flex-1",
-          "px-4 py-7 sm:px-6 sm:py-10",
+          "px-4 py-7 sm:px-6 sm:py-10 lg:px-12",
         )}
       >
         {import.meta.env.DEV && pathname === "/matrix-lab" && (

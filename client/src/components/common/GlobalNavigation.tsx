@@ -99,7 +99,7 @@ export default function GlobalNavigation() {
         }
       }}
     >
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-12">
         <div className="flex min-h-17 items-center justify-between gap-3">
           <Link to="/world" className="flex min-w-0 items-center gap-2">
             <FaMoon className="shrink-0 text-warm-light" />
