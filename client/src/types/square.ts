@@ -101,3 +101,39 @@ export interface PerspectiveDiscoveryResponse {
 
   items: PerspectiveDiscoveryItem[];
 }
+
+export type SquareContributionKind = "posts" | "replies";
+
+export type SquareModerationStatus = "visible" | "hidden";
+
+export interface SquareContribution {
+  id: number;
+
+  postId: number;
+
+  title: string | null;
+
+  content: string;
+
+  perspective: PerspectiveVector | null;
+
+  moderationStatus: SquareModerationStatus;
+
+  publiclyVisible: boolean;
+
+  createdAt: string;
+}
+
+export interface SquareContributionsResponse {
+  kind: SquareContributionKind;
+
+  items: SquareContribution[];
+
+  nextCursor: number | null;
+}
+
+export interface WithdrawContributionResponse {
+  withdrawn: boolean;
+}
+
+export type SquareChangeScope = "posts" | "replies";

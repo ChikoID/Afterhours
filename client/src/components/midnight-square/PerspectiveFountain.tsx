@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useState, useEffect } from "react";
 
 import { FiCompass, FiSearch, FiLoader, FiRefreshCw } from "react-icons/fi";
 
@@ -17,6 +17,10 @@ import { PerspectiveMatrixLens } from "@/components/midnight-square/PerspectiveM
 
 import { PerspectiveDiscoveryCard } from "@/components/midnight-square/PerspectiveDiscoveryCard";
 
+import { useSquareRealtime } from "@/hooks/useSquareRealtime";
+
+import type { PerspectiveDiscoveryInput } from "@/types/square";
+
 import type { SquareTopic, PerspectiveDiscoveryResponse } from "@/types/square";
 
 const DEFAULT_PERSPECTIVE: PerspectiveVector = [0.5, 0.5, 0.5, 0.5];
@@ -29,38 +33,93 @@ interface PerspectiveFountainProps {
   className?: string;
 }
 
+interface DiscoveryState {
+  request: PerspectiveDiscoveryInput;
+
+  data: PerspectiveDiscoveryResponse | null;
+
+  error: string | null;
+}
+
 export function PerspectiveFountain({
   topics,
   className,
 }: PerspectiveFountainProps) {
+  const { postsRevision } = useSquareRealtime();
+
   const [perspective, setPerspective] = useState<PerspectiveVector>([
     0.8, 0.6, 0.3, 0.4,
   ]);
 
   const [topicId, setTopicId] = useState<number | null>(null);
 
-  const [result, setResult] = useState<PerspectiveDiscoveryResponse | null>(
+  const [request, setRequest] = useState<PerspectiveDiscoveryInput | null>(
     null,
   );
 
+  const [discovery, setDiscovery] = useState<DiscoveryState | null>(null);
+
   const [selectedPostId, setSelectedPostId] = useState<number | null>(null);
-
-  const [searching, setSearching] = useState(false);
-
-  const [error, setError] = useState<string | null>(null);
-
-  const searchingRef = useRef(false);
 
   const valid = isPerspectiveVector(perspective);
 
-  const selectedItem = result?.items.find(
-    (item) => item.post.id === selectedPostId,
-  );
+  const current =
+    request !== null && discovery?.request === request ? discovery : null;
+
+  const result = current?.data ?? null;
+
+  const error = current?.error ?? null;
+
+  const searching = request !== null && current === null;
+
+  const selectedItem =
+    result?.items.find((item) => item.post.id === selectedPostId) ??
+    result?.items[0];
+
+  useEffect(() => {
+    if (request === null) {
+      return;
+    }
+
+    let active = true;
+
+    squareService
+      .discoverPerspectives(request)
+      .then((data) => {
+        if (!active) return;
+
+        setDiscovery({
+          request,
+
+          data,
+
+          error: null,
+        });
+      })
+      .catch((error: unknown) => {
+        if (!active) return;
+
+        setDiscovery({
+          request,
+
+          data: null,
+
+          error:
+            error instanceof Error
+              ? error.message
+              : "Unable to discover similar perspectives.",
+        });
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [request, postsRevision]);
 
   function clearResult() {
-    setResult(null);
+    setRequest(null);
+
     setSelectedPostId(null);
-    setError(null);
   }
 
   function handlePerspectiveChange(value: PerspectiveVector) {
@@ -77,34 +136,18 @@ export function PerspectiveFountain({
     clearResult();
   }
 
-  async function handleDiscovery() {
-    if (!valid || searchingRef.current) return;
-
-    searchingRef.current = true;
-
-    setSearching(true);
-    clearResult();
-
-    try {
-      const data = await squareService.discoverPerspectives({
-        perspective: [...perspective],
-
-        topicId,
-      });
-
-      setResult(data);
-
-      setSelectedPostId(data.items[0]?.post.id ?? null);
-    } catch (error: unknown) {
-      setError(
-        error instanceof Error
-          ? error.message
-          : "Unable to discover similar perspectives.",
-      );
-    } finally {
-      searchingRef.current = false;
-      setSearching(false);
+  function handleDiscovery() {
+    if (!valid || searching) {
+      return;
     }
+
+    setSelectedPostId(null);
+
+    setRequest({
+      perspective: [...perspective],
+
+      topicId,
+    });
   }
 
   return (
@@ -312,7 +355,7 @@ export function PerspectiveFountain({
                 <PerspectiveDiscoveryCard
                   key={item.post.id}
                   item={item}
-                  active={item.post.id === selectedPostId}
+                  active={item.post.id === selectedItem?.post.id}
                   onInspect={() => {
                     setSelectedPostId(item.post.id);
                   }}

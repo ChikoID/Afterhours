@@ -32,7 +32,28 @@ import { SquareDiscussionBoard } from "@/components/midnight-square/SquareDiscus
 
 import { PerspectiveFountain } from "@/components/midnight-square/PerspectiveFountain";
 
+import { ReflectionJournal } from "@/components/midnight-square/ReflectionJournal";
+
+import { SquareRealtimeProvider } from "@/contexts/SquareRealtimeProvider";
+
+import { useSquareRealtime } from "@/hooks/useSquareRealtime";
+
+import { useAuth } from "@/hooks/useAuth";
+
 export default function MidnightSquarePage() {
+  const { user } = useAuth();
+
+  const userId = user?.id;
+
+  return (
+    <SquareRealtimeProvider key={userId ?? "guest"} userId={userId}>
+      <MidnightSquareContent />
+    </SquareRealtimeProvider>
+  );
+}
+
+function MidnightSquareContent() {
+  const { connected } = useSquareRealtime();
   const reduceMotion = useReducedMotion();
   const topicsRef = useRef<HTMLElement>(null);
 
@@ -125,7 +146,8 @@ export default function MidnightSquarePage() {
           <FiMessageSquare className="size-7" aria-hidden="true" />
         </div>
 
-        <div>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
           <h1
             className={cn(
               "text-2xl font-semibold tracking-tight",
@@ -138,6 +160,29 @@ export default function MidnightSquarePage() {
           <p className="mt-1 text-sm text-slate-400">
             Different thoughts, shared under the same sky.
           </p>
+          </div>
+
+          <div
+            role="status"
+            className={cn(
+              "inline-flex items-center gap-2",
+              "rounded-full border px-3 py-1.5",
+              "text-xs",
+              connected
+                ? "border-emerald-300/15 bg-emerald-300/5 text-emerald-200"
+                : "border-amber-300/15 bg-amber-300/5 text-amber-200",
+            )}
+          >
+            <span
+              aria-hidden="true"
+              className={cn(
+                "size-2 rounded-full",
+                connected ? "bg-emerald-300" : "bg-amber-300",
+              )}
+            />
+
+            {connected ? "Live connection" : "Periodic synchronization"}
+          </div>
         </div>
       </header>
 
@@ -164,6 +209,8 @@ export default function MidnightSquarePage() {
             />
           ) : selectedHotspot.id === "perspective" ? (
             <PerspectiveFountain topics={topics} />
+          ) : selectedHotspot.id === "journal" ? (
+            <ReflectionJournal />
           ) : (
             <SquareHotspotPanel
               key={selectedHotspot.id}

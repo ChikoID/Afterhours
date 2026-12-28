@@ -4,6 +4,8 @@ import { squareService } from "@/services/square.service";
 
 import type { SquareRepliesResponse } from "@/types/square";
 
+import { useSquareRealtime } from "@/hooks/useSquareRealtime";
+
 interface ReplyResult {
   queryKey: string;
 
@@ -13,13 +15,14 @@ interface ReplyResult {
 }
 
 export function useSquareReplies(postId: number) {
+  const { repliesRevision } = useSquareRealtime();
   const [beforeId, setBeforeId] = useState<number | null>(null);
 
   const [revision, setRevision] = useState(0);
 
   const [result, setResult] = useState<ReplyResult | null>(null);
 
-  const queryKey = `${postId}:${beforeId ?? "latest"}:${revision}`;
+  const queryKey = `${postId}:${beforeId ?? "latest"}`;
 
   useEffect(() => {
     let active = true;
@@ -52,7 +55,7 @@ export function useSquareReplies(postId: number) {
     return () => {
       active = false;
     };
-  }, [postId, beforeId, queryKey]);
+  }, [postId, beforeId, queryKey, revision, repliesRevision]);
 
   const current = result?.queryKey === queryKey ? result : null;
 
