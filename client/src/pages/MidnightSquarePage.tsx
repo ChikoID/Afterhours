@@ -16,8 +16,53 @@ import { useSquareTopics } from "@/hooks/useSquareTopics";
 
 import { SquareTopicCard } from "@/components/midnight-square/SquareTopicCard";
 
+import { useEffect, useRef, useState } from "react";
+
+import { MidnightSquareScene } from "@/components/midnight-square/MidnightSquareScene";
+
+import { SquareHotspotPanel } from "@/components/midnight-square/SquareHotspotPanel";
+
+import { SQUARE_HOTSPOTS } from "@/constants/square-hotspots";
+
+import type { SquareHotspotId } from "@/types/square-hotspot";
+
 export default function MidnightSquarePage() {
   const reduceMotion = useReducedMotion();
+  const topicsRef = useRef<HTMLElement>(null);
+
+  const panelRef = useRef<HTMLElement>(null);
+
+  const [selection, setSelection] = useState<{
+    id: SquareHotspotId;
+  } | null>(null);
+
+  const activeHotspot = selection?.id ?? null;
+
+  const selectedHotspot = SQUARE_HOTSPOTS.find(
+    (hotspot) => hotspot.id === activeHotspot,
+  );
+
+  function handleHotspotSelect(id: SquareHotspotId) {
+    setSelection({ id });
+  }
+
+  useEffect(() => {
+    if (!selection) return;
+
+    const target =
+      selection.id === "discussion" ? topicsRef.current : panelRef.current;
+
+    if (!target) return;
+
+    target.focus({
+      preventScroll: true,
+    });
+
+    target.scrollIntoView({
+      behavior: reduceMotion ? "auto" : "smooth",
+      block: "start",
+    });
+  }, [selection, reduceMotion]);
 
   const { topics, loading, error, reload } = useSquareTopics();
 
@@ -75,11 +120,38 @@ export default function MidnightSquarePage() {
         </div>
       </header>
 
+      {/* Midnight Square Environment */}
+      <MidnightSquareScene
+        activeHotspot={activeHotspot}
+        onHotspotSelect={handleHotspotSelect}
+      />
+
+      {/* Interactive Hotspot Panel */}
+      {selectedHotspot && selectedHotspot.id !== "discussion" && (
+        <section
+          ref={panelRef}
+          tabIndex={-1}
+          aria-label={selectedHotspot.title}
+          className={cn("scroll-mt-24 rounded-3xl", "focus:outline-none")}
+        >
+          <SquareHotspotPanel
+            key={selectedHotspot.id}
+            hotspot={selectedHotspot}
+            onBrowseTopics={() => {
+              handleHotspotSelect("discussion");
+            }}
+          />
+        </section>
+      )}
+
       {/* Discussion topics */}
       <section
+        ref={topicsRef}
+        tabIndex={-1}
         aria-labelledby="square-topics-heading"
         aria-busy={loading}
         className={cn(
+          "scroll-mt-24 focus:outline-none",
           "space-y-6 rounded-3xl",
           "border border-white/10",
           "bg-slate-900/40 p-5 sm:p-7",
