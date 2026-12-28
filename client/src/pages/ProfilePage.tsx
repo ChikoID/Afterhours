@@ -113,7 +113,7 @@ export default function ProfilePage() {
 
   if (loading) {
     return (
-      <main
+      <section
         className={cn(
           "flex min-h-[60vh] items-center",
           "justify-center text-violet-300",
@@ -123,13 +123,13 @@ export default function ProfilePage() {
           <FiLoader className="motion-safe:animate-spin" />
           Loading your profile...
         </div>
-      </main>
+      </section>
     );
   }
 
   if (!user) {
     return (
-      <main className="mx-auto max-w-lg px-6 py-20">
+      <section className="mx-auto max-w-lg py-20">
         <div className="space-y-4 rounded-2xl border border-white/10 bg-white/5 p-6">
           <h1 className="text-xl font-semibold text-slate-100">
             Profile unavailable
@@ -151,16 +151,16 @@ export default function ProfilePage() {
             Try again
           </button>
         </div>
-      </main>
+      </section>
     );
   }
 
   return (
-    <motion.main
+    <motion.section
       initial={reduceMotion ? false : { opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35 }}
-      className="mx-auto max-w-3xl px-5 py-10 sm:px-8"
+      className="mx-auto min-w-0 max-w-3xl space-y-6"
     >
       <Link
         to="/world"
@@ -175,7 +175,7 @@ export default function ProfilePage() {
       </Link>
 
       <header className="mb-8">
-        <h1 className="text-3xl font-semibold tracking-tight text-violet-100 sm:text-4xl">
+        <h1 className="page-title">
           Your little corner
         </h1>
 
@@ -314,6 +314,6 @@ export default function ProfilePage() {
           {saving ? "Saving..." : "Save changes"}
         </button>
       </form>
-    </motion.main>
+    </motion.section>
   );
 }

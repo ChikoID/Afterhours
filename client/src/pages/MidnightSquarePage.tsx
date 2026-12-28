@@ -109,16 +109,13 @@ function MidnightSquareContent() {
   }
 
   return (
-    <motion.main
+    <motion.section
       initial={reduceMotion ? false : { opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{
         duration: reduceMotion ? 0 : 0.4,
       }}
-      className={cn(
-        "mx-auto w-full max-w-7xl",
-        "space-y-8 px-4 py-6 sm:px-6 lg:px-8",
-      )}
+      className="min-w-0 space-y-8"
     >
       {/* Navigation */}
       <Link
@@ -148,12 +145,7 @@ function MidnightSquareContent() {
 
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-          <h1
-            className={cn(
-              "text-2xl font-semibold tracking-tight",
-              "text-violet-100 sm:text-3xl",
-            )}
-          >
+          <h1 className="page-title">
             Midnight Square
           </h1>
 
@@ -367,6 +359,6 @@ function MidnightSquareContent() {
         key={`${selectedTopicId ?? "all"}:${postRevision}`}
         topicId={selectedTopicId}
       />
-    </motion.main>
+    </motion.section>
   );
 }

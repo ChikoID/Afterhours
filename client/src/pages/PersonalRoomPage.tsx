@@ -17,12 +17,12 @@ export default function PersonalRoomPage() {
     : room?.inventory.find((item) => item.isActive)?.decoration.id ?? room?.inventory[0]?.decoration.id ?? null;
 
   return (
-    <motion.main initial={reduceMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }}
-      transition={{ duration: 0.35 }} className={cn("mx-auto max-w-7xl", "space-y-6 px-4 py-8 sm:px-8")}>
+    <motion.section initial={reduceMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }}
+      transition={{ duration: 0.35 }} className="min-w-0 space-y-6">
       <header>
         <div className="mb-3 flex items-center gap-2 text-xs text-warm-light"><FiHome /> AFTERHOURS</div>
-        <h1 className="text-3xl font-semibold tracking-tight text-violet-100 sm:text-5xl">My Sanctuary</h1>
-        <p className="mt-3 max-w-xl leading-relaxed text-slate-400">A little corner of the night that belongs only to you. Make it feel like home.</p>
+        <h1 className="page-title">My Sanctuary</h1>
+        <p className="page-description mt-3">A little corner of the night that belongs only to you. Make it feel like home.</p>
       </header>
       {state.loading && <p role="status" className="rounded-xl border border-white/10 bg-panel/70 p-4 text-sm text-slate-300">Preparing your sanctuary…</p>}
       {state.error && (
@@ -106,6 +106,6 @@ export default function PersonalRoomPage() {
       ) : (
         <Link to="/world/quiet-room" className="inline-flex items-center gap-2 text-sm text-slate-300 hover:text-warm-light"><FiArrowLeft /> Back to The Quiet Room</Link>
       )}
-    </motion.main>
+    </motion.section>
   );
 }

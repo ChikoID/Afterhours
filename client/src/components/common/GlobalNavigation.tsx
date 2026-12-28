@@ -54,15 +54,18 @@ export default function GlobalNavigation() {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="flex min-h-17 items-center justify-between gap-3">
-          <Link to="/world" className="flex shrink-0 items-center gap-2.5">
-            <FaMoon className="text-xl text-warm-light" />
+          <Link to="/world" className="flex min-w-0 items-center gap-2">
+            <FaMoon className="shrink-0 text-lg text-warm-light sm:text-xl" />
 
-            <span className="font-pixel text-xl tracking-wide text-warm-light sm:text-2xl">
+            <span className={cn(
+              "truncate font-pixel text-lg tracking-wide",
+              "text-warm-light min-[400px]:text-xl sm:text-2xl",
+            )}>
               AFTERHOURS
             </span>
           </Link>
 
-          <div className="flex min-w-0 items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <Link
               to="/profile"
               aria-label="Your profile"
@@ -103,7 +106,9 @@ export default function GlobalNavigation() {
           className={cn(
             "gap-2 border-t border-white/5 py-3",
             "lg:flex lg:flex-wrap lg:items-center",
-            open ? "grid grid-cols-1 sm:grid-cols-2" : "hidden",
+            open
+              ? "grid grid-cols-1 min-[420px]:grid-cols-2"
+              : "hidden",
           )}
         >
           {navigationItems.map((item) => {
@@ -117,7 +122,7 @@ export default function GlobalNavigation() {
                 onClick={() => setOpen(false)}
                 className={({ isActive }) =>
                   cn(
-                    "flex min-w-0 items-center gap-2 rounded-xl",
+                    "flex min-h-11 min-w-0 items-center gap-2 rounded-xl",
                     "border px-3 py-2.5 text-sm transition-colors",
                     isActive
                       ? "border-lavender/25 bg-lavender/10 text-warm-light"

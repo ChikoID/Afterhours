@@ -46,11 +46,11 @@ export default function QuietRoomPage() {
   }
 
   return (
-    <motion.main
+    <motion.section
       initial={reduceMotion ? false : { opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.4 }}
-      className={cn("mx-auto max-w-7xl", "space-y-8 px-5 py-8 sm:px-8")}
+      className="min-w-0 space-y-8"
     >
       <Link
         to="/world"
@@ -75,11 +75,11 @@ export default function QuietRoomPage() {
           AFTERHOURS
         </div>
 
-        <h1 className="text-3xl font-semibold tracking-tight text-violet-100 sm:text-5xl">
+        <h1 className="page-title">
           The Quiet Room
         </h1>
 
-        <p className="mt-3 max-w-xl leading-relaxed text-slate-400">
+        <p className="page-description mt-3">
           Take your time. Write down what's on your mind, or revisit something
           you have saved.
         </p>
@@ -220,6 +220,6 @@ export default function QuietRoomPage() {
 
         <QuietRoomCollections className="mt-10" />
       </div>
-    </motion.main>
+    </motion.section>
   );
 }

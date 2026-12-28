@@ -225,7 +225,7 @@ export default function MatrixDashboardPage() {
             MATRIX-DRIVEN EMOTIONAL WORLD
           </p>
 
-          <h1 className="mt-4 font-pixel text-4xl text-warm-light sm:text-6xl">
+          <h1 className="page-title mt-4">
             Behind the magic.
           </h1>
 

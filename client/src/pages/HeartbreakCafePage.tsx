@@ -122,14 +122,11 @@ function HeartbreakCafeContent() {
   }
 
   return (
-    <motion.main
+    <motion.section
       initial={reduceMotion ? false : { opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: reduceMotion ? 0 : 0.4 }}
-      className={cn(
-        "mx-auto w-full max-w-7xl",
-        "space-y-8 px-4 py-6 sm:px-6 lg:px-8",
-      )}
+      className="min-w-0 space-y-8"
     >
       <Link
         to="/world"
@@ -156,12 +153,7 @@ function HeartbreakCafeContent() {
         </div>
 
         <div>
-          <h1
-            className={cn(
-              "text-2xl font-semibold tracking-tight",
-              "text-amber-100 sm:text-3xl",
-            )}
-          >
+          <h1 className="page-title">
             Heartbreak Café
           </h1>
 
@@ -195,6 +187,6 @@ function HeartbreakCafeContent() {
       >
         <StoryMemoryShelf onResume={handleResumeFromShelf} />
       </section>
-    </motion.main>
+    </motion.section>
   );
 }

@@ -63,11 +63,11 @@ export default function LanternLakePage() {
   }
 
   return (
-    <motion.main
+    <motion.section
       initial={reduceMotion ? false : { opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.4 }}
-      className={cn("mx-auto max-w-7xl", "space-y-6 px-5 py-8 sm:px-8")}
+      className="min-w-0 space-y-6"
     >
       <Link
         to="/world"
@@ -84,7 +84,7 @@ export default function LanternLakePage() {
 
       <header className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h1 className="text-3xl font-semibold tracking-tight text-violet-100 sm:text-5xl">
+          <h1 className="page-title">
             Lantern Lake
           </h1>
 
@@ -260,6 +260,6 @@ export default function LanternLakePage() {
         onChanged={lake.refresh}
         className="mt-8"
       />
-    </motion.main>
+    </motion.section>
   );
 }

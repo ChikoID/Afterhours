@@ -22,7 +22,7 @@ export default function WorldPage() {
     <section className="space-y-7">
       {/* Page heading */}
       <div>
-        <h1 className="font-pixel text-4xl text-warm-light sm:text-5xl">
+        <h1 className="page-title">
           Explore the Night
         </h1>
 

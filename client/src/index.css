@@ -52,6 +52,10 @@ button {
   outline-offset: 4px;
 }
 
+button:disabled {
+  cursor: not-allowed;
+}
+
 /* Atmospheric Night Sky */
 
 .night-stars {
@@ -89,19 +93,23 @@ button {
   }
 }
 
-:where(
-  button,
-  a,
-  input,
-  textarea,
-  select,
-  [tabindex="0"]
-):focus-visible {
-  outline: 2px solid #c4b5fd;
-  outline-offset: 4px;
-}
+@layer components {
+  .page-title {
+    font-family: var(--font-pixel);
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    line-height: 1.15;
+    color: var(--color-warm-light);
+    overflow-wrap: anywhere;
+  }
 
-::selection {
-  background: #c4b5fd;
-  color: #111827;
+  .page-description {
+    max-width: 42rem;
+    font-size: 0.9375rem;
+    line-height: 1.75;
+    color: color-mix(
+      in srgb,
+      var(--color-starlight) 70%,
+      transparent
+    );
+  }
 }

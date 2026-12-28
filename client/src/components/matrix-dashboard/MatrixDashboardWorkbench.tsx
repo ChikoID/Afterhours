@@ -112,7 +112,7 @@ export default function MatrixDashboardWorkbench({
           "p-6 sm:p-9",
         )}
       >
-        <h1 className="font-pixel text-4xl text-warm-light sm:text-5xl">
+        <h1 className="page-title">
           {active.label}
         </h1>
 
@@ -122,7 +122,10 @@ export default function MatrixDashboardWorkbench({
         </p>
       </header>
 
-      <nav aria-label="Matrix workbench" className="grid gap-2 sm:grid-cols-3 lg:grid-cols-6">
+      <nav
+        aria-label="Matrix workbench"
+        className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-6"
+      >
         {workbenchModules.map((module) => {
           const Icon = module.icon;
 
@@ -134,16 +137,18 @@ export default function MatrixDashboardWorkbench({
               to={`/matrix-dashboard?module=${module.id}`}
               aria-current={selected ? "page" : undefined}
               className={cn(
-                "flex items-center justify-center gap-2",
-                "rounded-xl border px-4 py-3 text-sm",
+                "flex min-h-12 min-w-0 items-center justify-center gap-2",
+                "rounded-xl border px-3 py-3 text-center text-xs sm:text-sm",
                 "transition-colors",
                 selected
                   ? "border-lavender/30 bg-lavender/15 text-warm-light"
                   : "border-white/10 bg-panel/60 text-starlight/60 hover:bg-white/5",
               )}
             >
-              <Icon size={17} />
-              {module.label}
+              <Icon size={17} className="shrink-0" aria-hidden />
+              <span className="min-w-0 wrap-break-word">
+                {module.label}
+              </span>
             </Link>
           );
         })}
