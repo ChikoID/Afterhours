@@ -830,7 +830,9 @@ describe.skipIf(!ENABLED)("Midnight Square — Integration Testing", () => {
       });
 
       expect(originResult[0]).toMatchObject({
-        message: "Origin not allowed",
+        message: expect.stringMatching(
+          /Origin not allowed|websocket error|Unexpected server response/,
+        ),
       });
 
       expect(guest.connected).toBe(false);

@@ -125,60 +125,101 @@ npm run dev
 ## Pengujian
 
 ```bash
-npm run check
-npm test
-npm run build
+npm run validate
+```
+
+`validate` mencakup lint/type checking, seluruh unit dan API test,
+serta production build. Pengujian database/integration dijalankan terpisah.
+
+### Database Connectivity
+
+```bash
 npm run db:test
 ```
 
-### Midnight Square Integration Testing
+Pastikan variabel database pada `.env` server sudah benar dan database
+target tersedia.
+
+### Database Integration Testing
+
+Perintah berikut menyiapkan database khusus `afterhours_test` secara otomatis
+(schema, migration, dan seed), lalu menjalankan suite terkait. Database test
+di-reset sebelum setiap suite. Konfigurasi MySQL dibaca dari `server/.env`;
+akun database harus memiliki hak CREATE/DROP database dan akses TCP ke MySQL.
+
+```powershell
+npm --prefix server run test:integration
+npm --prefix server run test:story-sessions
+npm --prefix server run test:midnight-square
+npm --prefix server run test:personal-room
+```
+
+#### Midnight Square
+
+Alternatif menjalankan hanya Midnight Square:
 
 ```powershell
 npm run build:shared
 
-$env:DB_NAME = "afterhours_test"
-$env:RUN_PHASE06_INTEGRATION = "1"
-
 npm --prefix server run test:midnight-square
-
-Remove-Item Env:RUN_PHASE06_INTEGRATION
-Remove-Item Env:DB_NAME
 ```
 
 Integration test dijalankan menggunakan database
 khusus `afterhours_test` dengan skema yang lengkap.
 
-### Personal Room Integration Testing
+#### Personal Room
+
+Alternatif menjalankan hanya Personal Room:
 
 ```powershell
 npm run build:shared
 
-$env:DB_NAME = "afterhours_test"
-$env:RUN_PHASE07_INTEGRATION = "1"
-
 npm --prefix server run test:personal-room
-
-Remove-Item Env:RUN_PHASE07_INTEGRATION
-Remove-Item Env:DB_NAME
 ```
 
 Integration testing menggunakan database khusus
 `afterhours_test` dengan migration dan seed lengkap.
 
-### Full Project Validation
+### Production Build
 
 ```bash
-npm run validate
+npm run build
 ```
 
-Perintah ini menjalankan static checking, automated
-testing dan production build.
+Untuk menjalankan build lokal melalui PowerShell:
 
-Integration testing MySQL dijalankan terpisah
-menggunakan database afterhours_test.
+```powershell
+$env:NODE_ENV="demo"
+$env:SERVE_CLIENT="true"
+$env:CLIENT_ORIGIN="http://localhost:3001"
+$env:PORT="3001"
+
+npm start
+```
+
+Aplikasi: http://localhost:3001
+
+### Production Smoke Testing
+
+Jalankan ketika production server sedang aktif:
+
+```bash
+npm run test:smoke
+```
+
+Jika server dijalankan pada URL lain:
+
+```powershell
+$env:SMOKE_BASE_URL="http://localhost:3001"
+npm run test:smoke
+```
+
+Dokumentasi pengujian:
+[Regression Testing](docs/regression-testing.md)
 
 ## Dokumentasi
 
+- [Indeks Dokumentasi](docs/README.md)
 - [Landing dan Virtual World](docs/landing-world.md)
 - [Cerita, Lentera, dan Interaksi](docs/core-features.md)
 - [Heartbreak Cafe dan Interactive Story](docs/interactive-story.md)
@@ -186,6 +227,7 @@ menggunakan database afterhours_test.
 - [Personal Room dan Idle Management](docs/personal-room.md)
 - [Matrix Dashboard](docs/matrix-dashboard.md)
 - [Penerapan Aljabar Matriks](docs/matrix-algebra.md)
+- [Regression Testing](docs/regression-testing.md)
 
 ## Privasi dan Batasan
 

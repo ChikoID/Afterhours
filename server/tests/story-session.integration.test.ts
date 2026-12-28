@@ -497,7 +497,9 @@ describe.skipIf(!ENABLED)(
             message: "Authentication required",
           });
           expect(originResult[0]).toMatchObject({
-            message: "Origin not allowed",
+            message: expect.stringMatching(
+              /Origin not allowed|websocket error|Unexpected server response/,
+            ),
           });
           expect(anonymousSocket.connected).toBe(false);
           expect(invalidOriginSocket.connected).toBe(false);

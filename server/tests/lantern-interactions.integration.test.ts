@@ -109,7 +109,7 @@ describe("Lantern and social interactions — Integration Testing", () => {
       emotions: TEST_EMOTIONS,
     }).expect(201);
 
-    const id = response.body.data.id;
+    const id = response.body.data.story.id;
 
     expect(Number.isInteger(id)).toBe(true);
 
