@@ -25,6 +25,12 @@ Chirha Production — Teknik Informatika, Politeknik Caltex Riau.
 - Story Session dengan penyimpanan progres
 - Multiple endings dan Story Memory Shelf
 - Sinkronisasi progres cerita secara realtime
+- Midnight Square dan ruang diskusi anonim
+- Perspective Vector dan Matrix-Driven Discovery
+- Perspective Matrix Lens dan Gram Matrix
+- Anonymous Discussion Threads dan reporting
+- Reflection Journal dan pengelolaan kontribusi pribadi
+- Sinkronisasi diskusi secara realtime melalui Socket.IO
 
 ## Teknologi
 
@@ -55,7 +61,11 @@ Untuk instalasi baru:
 1. Import `database/schema.sql`.
 2. Jalankan `database/migrations/006_interactive_stories.sql`.
 3. Jalankan `database/migrations/007_story_sessions.sql`.
-4. Jalankan `database/seeds/006_heartbreak_cafe.sql`.
+4. Jalankan `database/migrations/008_midnight_square.sql`.
+5. Jalankan `database/migrations/009_square_perspectives.sql`.
+6. Jalankan `database/migrations/010_square_threads.sql`.
+7. Jalankan `database/seeds/006_heartbreak_cafe.sql`.
+8. Jalankan `database/seeds/008_midnight_square_topics.sql`.
 
 Untuk database lama, jalankan migrasi yang belum
 diterapkan secara berurutan.
@@ -68,6 +78,8 @@ diterapkan secara berurutan.
 - `006_interactive_stories.sql`
 - `007_story_sessions.sql`
 - `008_midnight_square.sql`
+- `009_square_perspectives.sql`
+- `010_square_threads.sql`
 
 Seluruh file migrasi berada di `database/migrations/`.
 
@@ -94,24 +106,29 @@ npm run build
 npm run db:test
 ```
 
-Pengujian unit server menjalankan seluruh test server kecuali test integrasi
-database. Test integrasi dijalankan terpisah pada database khusus:
+### Midnight Square Integration Testing
 
-```bash
-# PowerShell
-$env:DB_NAME="afterhours_test"
-npm --prefix server run test:integration
+```powershell
+npm run build:shared
+
+$env:DB_NAME = "afterhours_test"
+$env:RUN_PHASE06_INTEGRATION = "1"
+
+npm --prefix server run test:midnight-square
+
+Remove-Item Env:RUN_PHASE06_INTEGRATION
+Remove-Item Env:DB_NAME
 ```
 
-Database `afterhours_test` harus sudah dibuat, berisi skema AFTERHOURS yang
-sama dengan database aplikasi, dan dapat diakses oleh akun test. Jangan jalankan
-test integrasi terhadap database aplikasi.
+Integration test dijalankan menggunakan database
+khusus `afterhours_test` dengan skema yang lengkap.
 
 ## Dokumentasi
 
 - [Landing dan Virtual World](docs/landing-world.md)
 - [Cerita, Lentera, dan Interaksi](docs/core-features.md)
 - [Heartbreak Cafe dan Interactive Story](docs/interactive-story.md)
+- [Midnight Square dan Perspective Matrix](docs/midnight-square.md)
 
 ## Privasi dan Batasan
 
