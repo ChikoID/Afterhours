@@ -86,6 +86,16 @@ Seluruh file migrasi berada di `database/migrations/`.
 Setelah migrasi, jalankan seed Heartbreak Cafe
 jika belum tersedia.
 
+Semua migration memiliki seed pendamping pada `database/seeds/` dan dapat
+dijalankan ulang secara aman (idempotent) melalui:
+
+```bash
+npm run db:seed
+```
+
+Runner tersebut memuat seed dalam urutan dependensi dan menggunakan variabel
+database serta kredensial yang sama dengan konfigurasi server.
+
 Jangan menjalankan migrasi yang sama berulang kali.
 
 ## Menjalankan Aplikasi
