@@ -3,6 +3,7 @@ import type { PoolConnection, RowDataPacket } from "mysql2/promise";
 import {
   calculateRoomProduction,
   settleRoomProduction,
+  type RoomProductionResult,
   type RoomResourceVector,
 } from "@afterhours/matrix";
 
@@ -234,10 +235,10 @@ async function findRoomPlacements(
  *
  * Inactive catalog items remain owned but do not produce.
  */
-function getRoomProductionRate(
+function getRoomProduction(
   inventory: RoomInventoryItem[],
   placements: RoomPlacement[],
-): RoomResourceVector {
+): RoomProductionResult {
   const availableDecorations = inventory
     .filter((item) => item.isActive)
     .map((item) => item.decoration);
@@ -250,8 +251,10 @@ function getRoomProductionRate(
     .map((placement) => placement.decorationId)
     .filter((id) => availableIds.has(id));
 
-  return calculateRoomProduction(availableDecorations, activeDecorationIds)
-    .productionPerMinute;
+  return calculateRoomProduction(
+    availableDecorations,
+    activeDecorationIds,
+  );
 }
 
 async function readRoomSnapshot(
@@ -275,7 +278,8 @@ async function readRoomSnapshot(
 
     placements,
 
-    productionPerMinute: getRoomProductionRate(inventory, placements),
+    productionPerMinute: getRoomProduction(inventory, placements)
+      .productionPerMinute,
   };
 }
 
@@ -291,25 +295,24 @@ async function prepareRoomSettlement(
 
   const placements = await findRoomPlacements(connection, room.user_id);
 
+  const production = getRoomProduction(inventory, placements);
+
   const lastSettledAtMs = Number(room.last_settled_ms);
 
   const databaseNowMs = await getServerTimeMs(connection);
 
-  // Never move the settlement clock backwards.
   const nowMs = Math.max(databaseNowMs, lastSettledAtMs);
 
   const settlement = settleRoomProduction({
     balance: getRoomBalance(room),
-
-    productionPerMinute: getRoomProductionRate(inventory, placements),
-
+    productionPerMinute: production.productionPerMinute,
     lastSettledAtMs,
-
     nowMs,
   });
 
   return {
     nowMs,
+    production,
     settlement,
   };
 }
@@ -724,13 +727,12 @@ export async function getRoomIdleStatus(
   return withRoomTransaction(async (connection) => {
     const room = await requireLockedRoom(connection, userId);
 
-    const { settlement } = await prepareRoomSettlement(
-      connection,
-      room,
-    );
+    const { production, settlement } =
+      await prepareRoomSettlement(connection, room);
 
     return {
       revision: room.revision,
+      production,
       settlement,
     };
   });

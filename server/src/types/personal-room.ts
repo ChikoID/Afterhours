@@ -1,4 +1,5 @@
 import type {
+  RoomProductionResult,
   RoomResourceVector,
   RoomSettlementResult,
 } from "@afterhours/matrix";
@@ -62,5 +63,6 @@ export interface UpsertRoomPlacementInput extends RoomRevisionInput {
 
 export interface RoomIdleStatus {
   revision: number;
+  production: RoomProductionResult;
   settlement: RoomSettlementResult;
 }
