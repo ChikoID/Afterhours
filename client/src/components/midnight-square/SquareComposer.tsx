@@ -12,6 +12,13 @@ import { squareService } from "@/services/square.service";
 
 import type { SquareTopic } from "@/types/square";
 
+import {
+  isPerspectiveVector,
+  type PerspectiveVector,
+} from "@afterhours/matrix";
+
+import { PerspectiveVectorEditor } from "@/components/midnight-square/PerspectiveVectorEditor";
+
 interface SquareComposerProps {
   topics: SquareTopic[];
 
@@ -46,6 +53,9 @@ export function SquareComposer({
   const [title, setTitle] = useState("");
 
   const [content, setContent] = useState("");
+  const [perspective, setPerspective] = useState<PerspectiveVector | null>(
+    null,
+  );
 
   const [publishing, setPublishing] = useState(false);
 
@@ -61,6 +71,7 @@ export function SquareComposer({
     title.trim().length <= 120 &&
     content.trim().length >= 10 &&
     content.trim().length <= 2000 &&
+    (perspective === null || isPerspectiveVector(perspective)) &&
     !publishing;
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -78,12 +89,16 @@ export function SquareComposer({
         topicId: Number(topicId),
 
         title: title.trim(),
+
         content: content.trim(),
+
+        perspective,
       });
 
       // Reset hanya setelah API berhasil.
       setTitle("");
       setContent("");
+      setPerspective(null);
 
       onPublished(Number(topicId));
     } catch (error: unknown) {
@@ -230,6 +245,49 @@ export function SquareComposer({
             placeholder="Everyone sees life differently. Tell us how you see it..."
             className={cn(fieldClass, "min-h-40 resize-y")}
           />
+        </div>
+
+        {/* Optional perspective vector */}
+        <div className="space-y-4">
+          <label
+            className={cn(
+              "flex cursor-pointer items-start gap-3",
+              "rounded-xl border border-violet-300/15",
+              "bg-violet-300/5 p-4",
+            )}
+          >
+            <input
+              type="checkbox"
+              checked={perspective !== null}
+              disabled={publishing}
+              onChange={(event) => {
+                setPerspective(
+                  event.target.checked ? [0.5, 0.5, 0.5, 0.5] : null,
+                );
+              }}
+              className="mt-1 accent-violet-300"
+            />
+
+            <div>
+              <p className="text-sm font-medium text-violet-200">
+                Share a perspective vector
+              </p>
+
+              <p className="mt-1 text-xs leading-relaxed text-slate-400">
+                Optionally include your perspective with this post. These values
+                will be visible anonymously and may later be used to find
+                related discussions.
+              </p>
+            </div>
+          </label>
+
+          {perspective !== null && (
+            <PerspectiveVectorEditor
+              value={perspective}
+              onChange={setPerspective}
+              disabled={publishing}
+            />
+          )}
         </div>
 
         {/* Anonymous notice */}

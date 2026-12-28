@@ -10,6 +10,8 @@ import { cn } from "@/utils/cn";
 
 import { useSquarePosts } from "@/hooks/useSquarePosts";
 
+import { PerspectiveSummary } from "@/components/midnight-square/PerspectiveSummary";
+
 interface SquareDiscussionBoardProps {
   topicId: number | null;
 
@@ -177,6 +179,10 @@ export function SquareDiscussionBoard({
               >
                 {post.content}
               </p>
+
+              {post.perspective && (
+                <PerspectiveSummary perspective={post.perspective} />
+              )}
             </article>
           ))}
         </div>

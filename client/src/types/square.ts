@@ -1,3 +1,5 @@
+import type { PerspectiveVector } from "@afterhours/matrix";
+
 export interface SquareTopic {
   id: number;
   slug: string;
@@ -17,6 +19,8 @@ export interface SquarePost {
   title: string;
   content: string;
 
+  perspective: PerspectiveVector | null;
+
   createdAt: string;
 }
 
@@ -34,6 +38,8 @@ export interface CreateSquarePostInput {
   topicId: number;
   title: string;
   content: string;
+
+  perspective?: PerspectiveVector | null;
 }
 
 export interface CreateSquarePostResponse {

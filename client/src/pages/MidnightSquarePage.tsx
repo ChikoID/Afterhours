@@ -30,6 +30,8 @@ import { SquareComposer } from "@/components/midnight-square/SquareComposer";
 
 import { SquareDiscussionBoard } from "@/components/midnight-square/SquareDiscussionBoard";
 
+import { PerspectiveFountain } from "@/components/midnight-square/PerspectiveFountain";
+
 export default function MidnightSquarePage() {
   const reduceMotion = useReducedMotion();
   const topicsRef = useRef<HTMLElement>(null);
@@ -160,6 +162,8 @@ export default function MidnightSquarePage() {
               defaultTopicId={selectedTopicId}
               onPublished={handlePublished}
             />
+          ) : selectedHotspot.id === "perspective" ? (
+            <PerspectiveFountain />
           ) : (
             <SquareHotspotPanel
               key={selectedHotspot.id}
