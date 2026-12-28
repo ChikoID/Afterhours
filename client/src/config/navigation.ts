@@ -1,0 +1,45 @@
+import { FiMap, FiGrid, FiHome } from "react-icons/fi";
+
+import type { IconType } from "react-icons";
+
+import { locations } from "@/config/locations";
+
+export interface NavigationItem {
+  id: string;
+  label: string;
+  path: string;
+  icon: IconType;
+  end?: boolean;
+}
+
+export const navigationItems: NavigationItem[] = [
+  {
+    id: "world",
+    label: "World",
+    path: "/world",
+    icon: FiMap,
+    end: true,
+  },
+
+  ...locations.map((location) => ({
+    id: location.id,
+    label: location.name,
+    path: location.path,
+    icon: location.icon,
+    end: true,
+  })),
+
+  {
+    id: "sanctuary",
+    label: "My Sanctuary",
+    path: "/world/quiet-room/sanctuary",
+    icon: FiHome,
+    end: true,
+  },
+  {
+    id: "matrix",
+    label: "Matrix",
+    path: "/matrix-dashboard",
+    icon: FiGrid,
+  },
+];

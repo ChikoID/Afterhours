@@ -1,13 +1,13 @@
-import { Link, NavLink, Outlet, useLocation } from "react-router";
-import { FaMoon } from "react-icons/fa6";
-import { FiGrid } from "react-icons/fi";
+import { Outlet, useLocation } from "react-router";
+
 import { cn } from "@/utils/cn";
 
 import NightSky from "@/components/common/NightSky";
-import { locations } from "@/config/locations";
+import GlobalNavigation from "@/components/common/GlobalNavigation";
 import SocketTestPanel from "@/components/common/SocketTestPanel";
 import HealthTestPanel from "@/components/common/HealthTestPanel";
 import ConnectionStatus from "@/components/ui/ConnectionStatus";
+
 import { useSocket } from "@/hooks/useSocket";
 
 export default function MainLayout() {
@@ -15,69 +15,32 @@ export default function MainLayout() {
   const { pathname } = useLocation();
 
   return (
-    <div className="relative isolate flex min-h-screen flex-col bg-midnight">
+    <div
+      className={cn("relative isolate flex min-h-dvh flex-col", "bg-midnight")}
+    >
       <NightSky />
 
-      <header className="border-b border-white/10 bg-midnight/80 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-5 px-6 py-5">
-          <Link to="/" className="flex items-center gap-3">
-            <FaMoon className="text-warm-light" />
+      <a
+        href="#main-content"
+        className={cn(
+          "sr-only focus:not-sr-only",
+          "fixed left-4 top-4 z-50 rounded-lg",
+          "bg-warm-light px-4 py-3 text-midnight",
+        )}
+      >
+        Skip to content
+      </a>
 
-            <span className="font-pixel text-2xl tracking-wider text-warm-light">
-              AFTERHOURS
-            </span>
-          </Link>
+      <GlobalNavigation key={pathname} />
 
-          <nav
-            aria-label="Navigasi utama"
-            className="flex flex-wrap items-center gap-4 text-sm"
-          >
-            <NavLink
-              to="/world"
-              end
-              className={({ isActive }) =>
-                isActive
-                  ? "text-warm-light"
-                  : "text-starlight/60 hover:text-warm-light"
-              }
-            >
-              World
-            </NavLink>
-
-            {locations.map((location) => (
-              <NavLink
-                key={location.id}
-                to={location.path}
-                className={({ isActive }) =>
-                  isActive
-                    ? "text-warm-light"
-                    : "text-starlight/60 hover:text-warm-light"
-                }
-              >
-                {location.name}
-              </NavLink>
-            ))}
-
-            <NavLink
-              to="/matrix-dashboard"
-              className={({ isActive }) =>
-                cn(
-                  "inline-flex items-center gap-2 rounded-lg px-3 py-2",
-                  "border transition-colors",
-                  isActive
-                    ? "border-lavender/30 bg-lavender/10 text-warm-light"
-                    : "border-transparent text-starlight/60 hover:text-warm-light",
-                )
-              }
-            >
-              <FiGrid size={16} />
-              Matrix
-            </NavLink>
-          </nav>
-        </div>
-      </header>
-
-      <main className="mx-auto w-full max-w-7xl flex-1 px-6 py-12">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className={cn(
+          "mx-auto w-full min-w-0 max-w-7xl flex-1",
+          "px-4 py-7 sm:px-6 sm:py-10",
+        )}
+      >
         {import.meta.env.DEV && pathname === "/matrix-lab" && (
           <div className="mb-8 grid gap-4 lg:grid-cols-2">
             <HealthTestPanel />
@@ -88,8 +51,13 @@ export default function MainLayout() {
         <Outlet />
       </main>
 
-      <footer className="border-t border-white/10 px-6 py-6">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4">
+      <footer className="border-t border-white/10 bg-midnight/70">
+        <div
+          className={cn(
+            "mx-auto flex max-w-7xl flex-wrap",
+            "items-center justify-between gap-4 px-4 py-6 sm:px-6",
+          )}
+        >
           <p className="text-xs text-starlight/50">
             AFTERHOURS — Chirha Production
           </p>
