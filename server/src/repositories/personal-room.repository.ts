@@ -7,7 +7,7 @@ import type {
   RoomDecorationCategory,
 } from "../types/personal-room.js";
 
-interface RoomDecorationRow extends RowDataPacket {
+export interface RoomDecorationRow extends RowDataPacket {
   id: number;
 
   slug: string;
@@ -31,7 +31,7 @@ interface RoomDecorationRow extends RowDataPacket {
   sort_order: number;
 }
 
-function mapRoomDecoration(row: RoomDecorationRow): RoomDecoration {
+export function mapRoomDecoration(row: RoomDecorationRow): RoomDecoration {
   return {
     id: row.id,
 
