@@ -4,13 +4,13 @@ import {
   composeStateTransitions,
   createIdentityStateMatrix,
   summarizeStateJourney,
-} from "./state-journey.js";
+} from "../src/matrix/state-journey.js";
 
 import {
   applyStateTransition,
   type NarrativeState,
   type StateTransitionMatrix,
-} from "./state-transition.js";
+} from "../src/matrix/state-transition.js";
 
 const INITIAL_STATE: NarrativeState = [0.5, 0.3, 0.2];
 
