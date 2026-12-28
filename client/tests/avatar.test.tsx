@@ -19,12 +19,12 @@ function AvatarSelectorTest() {
 }
 
 describe("Avatar Catalog", () => {
-  it("memiliki enam pilihan avatar unik", () => {
-    expect(AVATARS).toHaveLength(6);
+  it("memiliki 18 pilihan avatar unik", () => {
+    expect(AVATARS).toHaveLength(18);
 
     expect(
       new Set(AVATARS.map((avatar: AvatarCatalogEntry) => avatar.id)).size,
-    ).toBe(6);
+    ).toBe(18);
   });
 
   it("menggunakan matriks piksel 8 x 8", () => {

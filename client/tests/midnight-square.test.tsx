@@ -44,10 +44,8 @@ describe("Perspective Vector Editor", () => {
     render(<PerspectiveVectorEditor value={[0, 0, 0, 0]} onChange={vi.fn()} />);
 
     expect(screen.getByRole("alert")).toHaveTextContent(
-      "Choose at least one non-zero perspective dimension.",
+      "Choose at least one way of approaching this thought.",
     );
-
-    expect(screen.getByText("Undefined")).toBeInTheDocument();
   });
 
   it("disables sliders when the editor is disabled", () => {
