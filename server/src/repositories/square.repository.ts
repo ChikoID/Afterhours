@@ -12,6 +12,11 @@ import {
   type PerspectiveVector,
 } from "@afterhours/matrix";
 
+import type {
+  SquareContributionKind,
+  SquareContributionFilters,
+} from "../services/square.service.js";
+
 interface SquareTopicRow extends RowDataPacket {
   id: number;
   slug: string;
@@ -253,4 +258,169 @@ export async function findSquarePerspectiveCandidates(
       },
     ];
   });
+}
+
+const CONTRIBUTION_PAGE_SIZE = 12;
+
+interface SquareContributionRow extends RowDataPacket {
+  id: number;
+
+  post_id: number;
+
+  title: string | null;
+
+  content: string;
+
+  perspective_vector: unknown;
+
+  moderation_status: "visible" | "hidden";
+
+  public_visible: number | boolean;
+
+  created_at: Date;
+}
+
+/**
+ * Membaca kontribusi pribadi berdasarkan user ID
+ * yang diperoleh dari autentikasi session.
+ */
+export async function findSquareContributions(
+  userId: number,
+  filters: SquareContributionFilters,
+) {
+  const query =
+    filters.kind === "posts"
+      ? `
+        SELECT
+          p.id,
+          p.id AS post_id,
+          p.title,
+          p.content,
+          p.perspective_vector,
+          p.moderation_status,
+
+          (
+            p.moderation_status = 'visible'
+            AND t.is_active = TRUE
+          ) AS public_visible,
+
+          p.created_at
+
+        FROM square_posts p
+
+        INNER JOIN square_topics t
+          ON t.id = p.topic_id
+
+        WHERE p.user_id = ?
+          AND p.moderation_status <> 'deleted'
+          AND (? IS NULL OR p.id < ?)
+
+        ORDER BY p.id DESC
+
+        LIMIT ${CONTRIBUTION_PAGE_SIZE + 1}
+      `
+      : `
+        SELECT
+          r.id,
+          r.post_id,
+
+          CASE
+            WHEN p.moderation_status = 'visible'
+              AND t.is_active = TRUE
+            THEN p.title
+            ELSE NULL
+          END AS title,
+
+          r.content,
+          NULL AS perspective_vector,
+          r.moderation_status,
+
+          (
+            r.moderation_status = 'visible'
+            AND p.moderation_status = 'visible'
+            AND t.is_active = TRUE
+          ) AS public_visible,
+
+          r.created_at
+
+        FROM square_replies r
+
+        INNER JOIN square_posts p
+          ON p.id = r.post_id
+
+        INNER JOIN square_topics t
+          ON t.id = p.topic_id
+
+        WHERE r.user_id = ?
+          AND r.moderation_status <> 'deleted'
+          AND (? IS NULL OR r.id < ?)
+
+        ORDER BY r.id DESC
+
+        LIMIT ${CONTRIBUTION_PAGE_SIZE + 1}
+      `;
+
+  const [rows] = await pool.execute<SquareContributionRow[]>(query, [
+    userId,
+    filters.beforeId,
+    filters.beforeId,
+  ]);
+
+  const hasMore = rows.length > CONTRIBUTION_PAGE_SIZE;
+
+  const page = rows.slice(0, CONTRIBUTION_PAGE_SIZE);
+
+  return {
+    kind: filters.kind,
+
+    items: page.map((row) => ({
+      id: row.id,
+
+      postId: row.post_id,
+
+      title: row.title,
+
+      content: row.content,
+
+      perspective: parseStoredPerspective(row.perspective_vector),
+
+      moderationStatus: row.moderation_status,
+
+      publiclyVisible: Boolean(row.public_visible),
+
+      createdAt: row.created_at.toISOString(),
+    })),
+
+    nextCursor: hasMore ? (page[page.length - 1]?.id ?? null) : null,
+  };
+}
+
+/**
+ * Menarik kontribusi sendiri menggunakan soft delete.
+ */
+export async function withdrawSquareContribution(
+  userId: number,
+  kind: SquareContributionKind,
+  id: number,
+): Promise<boolean> {
+  const query =
+    kind === "posts"
+      ? `
+        UPDATE square_posts
+        SET moderation_status = 'deleted'
+        WHERE id = ?
+          AND user_id = ?
+          AND moderation_status <> 'deleted'
+      `
+      : `
+        UPDATE square_replies
+        SET moderation_status = 'deleted'
+        WHERE id = ?
+          AND user_id = ?
+          AND moderation_status <> 'deleted'
+      `;
+
+  const [result] = await pool.execute<ResultSetHeader>(query, [id, userId]);
+
+  return result.affectedRows === 1;
 }

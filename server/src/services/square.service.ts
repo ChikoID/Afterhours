@@ -200,3 +200,42 @@ export function parseSquareReportInput(
     reason,
   };
 }
+
+export type SquareContributionKind = "posts" | "replies";
+
+export interface SquareContributionFilters {
+  kind: SquareContributionKind;
+
+  beforeId: number | null;
+}
+
+export function parseSquareContributionKind(
+  value: unknown,
+): SquareContributionKind | null {
+  if (value !== "posts" && value !== "replies") {
+    return null;
+  }
+
+  return value;
+}
+
+export function parseSquareContributionFilters(
+  query: Record<string, unknown>,
+): SquareContributionFilters | null {
+  const kind =
+    query.kind === undefined
+      ? "posts"
+      : parseSquareContributionKind(query.kind);
+
+  const beforeId =
+    query.beforeId === undefined ? null : parseQueryId(query.beforeId);
+
+  if (kind === null || (query.beforeId !== undefined && beforeId === null)) {
+    return null;
+  }
+
+  return {
+    kind,
+    beforeId,
+  };
+}
