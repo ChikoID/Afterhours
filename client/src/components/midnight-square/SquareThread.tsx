@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from "react";
+import { useId, useRef, useState, type FormEvent } from "react";
 
 import {
   FiMessageCircle,
@@ -40,14 +40,11 @@ function formatReplyDate(value: string) {
 }
 
 function SquareThreadPanel({ postId }: { postId: number }) {
+  const replyInputId = useId();
   const thread = useSquareReplies(postId);
-
   const [content, setContent] = useState("");
-
   const [submitting, setSubmitting] = useState(false);
-
   const [error, setError] = useState("");
-
   const submittingRef = useRef(false);
 
   const canReply =
@@ -224,10 +221,7 @@ function SquareThreadPanel({ postId }: { postId: number }) {
 
       <form onSubmit={handleSubmit} className="space-y-3">
         <div className="flex items-center justify-between">
-          <label
-            htmlFor={`square-reply-${postId}`}
-            className="text-sm text-slate-300"
-          >
+          <label htmlFor={replyInputId} className="text-sm text-slate-300">
             Your response
           </label>
 
@@ -235,7 +229,7 @@ function SquareThreadPanel({ postId }: { postId: number }) {
         </div>
 
         <textarea
-          id={`square-reply-${postId}`}
+          id={replyInputId}
           value={content}
           rows={4}
           minLength={3}

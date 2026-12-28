@@ -353,6 +353,9 @@ router.post("/posts/:postId/replies", threadLimiter, async (req, res, next) => {
       );
     }
 
+    // Notify clients after the reply has been saved.
+    publishSquareChange(req, "replies");
+
     return sendSuccess(
       res,
       {
