@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router";
 
 import { FaMoon } from "react-icons/fa6";
@@ -58,6 +58,7 @@ export default function GlobalNavigation() {
   const [error, setError] = useState("");
 
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
   const logoutPending = useRef(false);
 
   const currentLocation =
@@ -88,8 +89,28 @@ export default function GlobalNavigation() {
     setOpen(false);
   }
 
+  useEffect(() => {
+    if (!open) return;
+
+    function handleOutsideClick(event: PointerEvent) {
+      if (
+        event.target instanceof Node &&
+        !headerRef.current?.contains(event.target)
+      ) {
+        setOpen(false);
+      }
+    }
+
+    document.addEventListener("pointerdown", handleOutsideClick);
+
+    return () => {
+      document.removeEventListener("pointerdown", handleOutsideClick);
+    };
+  }, [open]);
+
   return (
     <header
+      ref={headerRef}
       className={cn(
         "sticky top-0 z-40",
         "border-b border-white/10",
@@ -104,7 +125,11 @@ export default function GlobalNavigation() {
     >
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-12">
         <div className="flex min-h-17 items-center justify-between gap-3">
-          <Link to="/world" className="flex min-w-0 items-center gap-2">
+          <Link
+            to="/world"
+            onClick={closeMenu}
+            className="flex min-w-0 items-center gap-2"
+          >
             <FaMoon className="shrink-0 text-warm-light" />
 
             <span
@@ -130,6 +155,7 @@ export default function GlobalNavigation() {
           <div className="flex shrink-0 items-center gap-2">
             <Link
               to="/profile"
+              onClick={closeMenu}
               aria-label="Your profile"
               className={cn(
                 "flex size-11 items-center justify-center",

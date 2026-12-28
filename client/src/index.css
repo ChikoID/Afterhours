@@ -34,6 +34,10 @@ body {
   min-height: 100vh;
 }
 
+html {
+  scroll-padding-top: 8rem;
+}
+
 #root {
   min-height: 100vh;
 }

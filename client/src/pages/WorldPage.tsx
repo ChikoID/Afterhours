@@ -1,9 +1,13 @@
 import { useState } from "react";
+import { Link } from "react-router";
+import { FiHome, FiArrowRight } from "react-icons/fi";
 
 import { worldHotspots } from "@/features/world/world-map.config";
 import WorldMap from "@/features/world/components/WorldMap";
 import LocationPanel from "@/features/world/components/LocationPanel";
 import LocationSelector from "@/features/world/components/LocationSelector";
+import { cn } from "@/utils/cn";
+import { PERSONAL_ROOM_IMAGE } from "@/config/personalRoomAssets";
 
 export default function WorldPage() {
   const [selectedId, setSelectedId] = useState<string>(
@@ -51,6 +55,42 @@ export default function WorldPage() {
           className="lg:min-h-64"
         />
       </div>
+
+      <Link
+        to="/world/quiet-room/sanctuary"
+        className={cn(
+          "group flex flex-col overflow-hidden",
+          "rounded-2xl border border-white/10",
+          "bg-panel/60 transition-colors",
+          "hover:border-lavender/40 sm:flex-row",
+        )}
+      >
+        <img
+          src={PERSONAL_ROOM_IMAGE}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          className="aspect-video w-full object-cover sm:w-64"
+        />
+
+        <div className="flex flex-1 items-center gap-4 p-5">
+          <div className="min-w-0 flex-1">
+            <h2 className="flex items-center gap-2 font-pixel text-2xl text-warm-light">
+              <FiHome />
+              My Sanctuary
+            </h2>
+
+            <p className="mt-2 text-sm leading-relaxed text-starlight/65">
+              Return to your own little corner of the night.
+            </p>
+          </div>
+
+          <FiArrowRight
+            aria-hidden
+            className="shrink-0 text-warm-light"
+          />
+        </div>
+      </Link>
     </section>
   );
 }
