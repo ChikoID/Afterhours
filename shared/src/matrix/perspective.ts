@@ -127,3 +127,101 @@ export function calculatePerspectiveSimilarity(
 
   return similarity;
 }
+
+export interface PerspectiveCandidate {
+  id: number;
+  perspective: PerspectiveVector;
+}
+
+export interface RankedPerspectiveCandidate<T extends PerspectiveCandidate> {
+  post: T;
+  similarity: number;
+}
+
+export interface PerspectiveMatrixLensResult {
+  referenceMagnitude: number;
+  candidateMagnitude: number;
+
+  inputMatrix: number[][];
+  normalizedMatrix: number[][];
+  transposedMatrix: number[][];
+
+  similarityMatrix: number[][];
+
+  similarity: number;
+}
+
+/**
+ * Mengurutkan kandidat menggunakan perkalian matriks:
+ *
+ * S = q̂ᵀ × U
+ *
+ * q̂ᵀ = normalized reference vector (1 × 4)
+ * U = normalized candidate matrix (4 × n)
+ * S = similarity matrix (1 × n)
+ */
+export function rankPerspectiveCandidates<T extends PerspectiveCandidate>(
+  reference: PerspectiveVector,
+  candidates: readonly T[],
+): RankedPerspectiveCandidate<T>[] {
+  if (!isPerspectiveVector(reference)) {
+    throw new Error("Vektor perspektif referensi tidak valid");
+  }
+
+  if (candidates.length === 0) {
+    return [];
+  }
+
+  const referenceMatrix = [normalizePerspectiveVector(reference)];
+
+  const candidateMatrix = createNormalizedPerspectiveMatrix(
+    candidates.map((candidate) => candidate.perspective),
+  );
+
+  const result = multiplyMatrices(referenceMatrix, candidateMatrix);
+
+  const similarities = result[0];
+
+  return candidates
+    .map((post, index) => ({
+      post,
+
+      similarity: Math.max(0, Math.min(1, similarities[index])),
+    }))
+    .sort(
+      (first, second) =>
+        second.similarity - first.similarity || second.post.id - first.post.id,
+    );
+}
+
+/**
+ * Menyediakan seluruh tahapan perhitungan untuk Matrix Lens.
+ */
+export function createPerspectiveMatrixLens(
+  reference: PerspectiveVector,
+  candidate: PerspectiveVector,
+): PerspectiveMatrixLensResult {
+  const vectors = [reference, candidate];
+
+  const inputMatrix = createPerspectiveMatrix(vectors);
+
+  const normalizedMatrix = createNormalizedPerspectiveMatrix(vectors);
+
+  const transposedMatrix = transposeMatrix(normalizedMatrix);
+
+  const similarityMatrix = multiplyMatrices(transposedMatrix, normalizedMatrix);
+
+  const similarity = Math.max(0, Math.min(1, similarityMatrix[0][1]));
+
+  return {
+    referenceMagnitude: getPerspectiveMagnitude(reference),
+
+    candidateMagnitude: getPerspectiveMagnitude(candidate),
+
+    inputMatrix,
+    normalizedMatrix,
+    transposedMatrix,
+    similarityMatrix,
+    similarity,
+  };
+}
