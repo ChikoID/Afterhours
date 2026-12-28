@@ -268,7 +268,7 @@ export function SquareComposer({
 
             <div>
               <p className="text-sm font-medium text-violet-200">
-                Share a perspective vector
+                Share your perspective
               </p>
 
               <p className="mt-1 text-xs leading-relaxed text-slate-400">

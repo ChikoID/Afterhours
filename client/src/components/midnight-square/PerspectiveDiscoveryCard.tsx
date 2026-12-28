@@ -54,22 +54,15 @@ export function PerspectiveDiscoveryCard({
         </div>
 
         <div className="text-right">
-          <p className="text-xl font-semibold text-emerald-200">
-            {percentage.toFixed(1)}%
+          <p className="text-sm font-semibold text-emerald-200">
+            {percentage >= 90
+              ? "Closely aligned"
+              : percentage >= 70
+                ? "Similar perspectives"
+                : "Shared viewpoints"}
           </p>
-
-          <p className="text-xs text-slate-400">Similar perspective</p>
         </div>
       </header>
-
-      <div className="h-1.5 overflow-hidden rounded-full bg-white/5">
-        <div
-          className="h-full rounded-full bg-emerald-300/70"
-          style={{
-            width: `${percentage}%`,
-          }}
-        />
-      </div>
 
       <h3 className="wrap-break-word text-lg font-semibold text-slate-100">
         {post.title}

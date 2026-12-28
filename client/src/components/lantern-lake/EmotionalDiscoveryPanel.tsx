@@ -108,8 +108,7 @@ export default function EmotionalDiscoveryPanel({
           </div>
 
           <p className="text-xs leading-relaxed text-slate-500">
-            Similarity compares emotion vectors, not personal identities or
-            diagnoses.
+            Discover stories with feelings similar to yours.
           </p>
         </div>
 
@@ -155,7 +154,6 @@ export default function EmotionalDiscoveryPanel({
         <LanternStoryDialog
           key={discovery.selectedStory.id}
           story={discovery.selectedStory}
-          referenceEmotions={discovery.reference ?? undefined}
           onClose={discovery.closeStory}
           onReported={() => {
             discovery.closeStory();

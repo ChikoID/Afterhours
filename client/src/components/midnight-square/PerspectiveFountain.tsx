@@ -261,7 +261,7 @@ export function PerspectiveFountain({
           </button>
 
           <p className="text-xs leading-relaxed text-slate-400">
-            Your search vector is not published as a discussion or stored as a
+            Your selected preferences are not published as a discussion or stored as a
             personal profile.
           </p>
 
@@ -288,7 +288,7 @@ export function PerspectiveFountain({
             </p>
 
             <p className="mt-1 text-xs text-slate-500">
-              Minimum similarity: {(result.minimumSimilarity * 100).toFixed(0)}%
+              How closely perspectives match: {(result.minimumSimilarity * 100).toFixed(0)}%
             </p>
           </div>
 

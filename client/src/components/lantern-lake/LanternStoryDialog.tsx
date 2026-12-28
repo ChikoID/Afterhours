@@ -7,8 +7,6 @@ import { cn } from "@/utils/cn";
 import { EmotionalLantern } from "@/components/lantern/EmotionalLantern";
 import ReportLanternForm from "@/components/lantern-lake/ReportLanternForm";
 
-import type { EmotionVector } from "@afterhours/matrix";
-
 import type { LakeStory } from "@/types/lantern-lake";
 import LanternInteractions from "@/components/interaction/LanternInteractions";
 
@@ -19,7 +17,6 @@ interface LanternStoryDialogProps {
   onReported: () => void;
 
   className?: string;
-  referenceEmotions?: EmotionVector;
 
   onDiscoverSimilar?: (story: LakeStory) => void;
   onInteractionChanged?: () => void;

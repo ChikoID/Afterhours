@@ -228,7 +228,7 @@ export default function MatrixDashboardPage() {
           </p>
 
           <h1 className="page-title mt-4">
-            Behind the magic.
+            Matrix Studio
           </h1>
 
           <p className="mt-4 max-w-xl text-sm leading-relaxed text-starlight/65 sm:text-base">
@@ -250,7 +250,7 @@ export default function MatrixDashboardPage() {
           role="status"
           className="rounded-2xl border border-white/10 bg-panel/70 p-6 text-sm text-starlight/60"
         >
-          Preparing the Matrix Dashboard…
+          Preparing Matrix Studio…
         </div>
       ) : error ? (
         <div

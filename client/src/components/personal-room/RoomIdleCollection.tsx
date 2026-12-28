@@ -9,12 +9,10 @@ import { personalRoomService } from "@/services/personal-room.service";
 
 import type {
   RoomIdleStatus,
-  RoomInventoryItem,
 } from "@/types/personal-room";
 
 interface RoomIdleCollectionProps {
   revision: number;
-  inventory: RoomInventoryItem[];
   disabled?: boolean;
   className?: string;
   onCollect: () => void;

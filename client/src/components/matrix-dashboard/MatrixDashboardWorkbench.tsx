@@ -93,7 +93,7 @@ export default function MatrixDashboardWorkbench({
           className="inline-flex items-center gap-2 text-sm text-starlight/60 hover:text-warm-light"
         >
           <FiArrowLeft />
-          Back to Matrix Dashboard
+          Back to Matrix Studio
         </Link>
 
         <Link
