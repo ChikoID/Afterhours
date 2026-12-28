@@ -29,4 +29,14 @@ export const env = {
   DB_USER: requireEnv("DB_USER"),
   DB_PASSWORD: requireEnv("DB_PASSWORD", true),
   DB_NAME: requireEnv("DB_NAME"),
+  HOST: process.env.HOST ?? "127.0.0.1",
+  SERVE_CLIENT: process.env.SERVE_CLIENT === "true",
 };
+
+if (env.NODE_ENV === "production") {
+  const origin = new URL(env.CLIENT_ORIGIN);
+
+  if (origin.protocol !== "https:" || origin.origin !== env.CLIENT_ORIGIN) {
+    throw new Error("Production requires a valid HTTPS CLIENT_ORIGIN");
+  }
+}

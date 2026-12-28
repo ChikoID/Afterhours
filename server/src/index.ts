@@ -22,12 +22,17 @@ async function startServer(): Promise<void> {
     setupMidnightSquareSocket(io);
     setupPersonalRoomSocket(io);
 
-    server.listen(env.PORT, () => {
+    server.listen(env.PORT, env.HOST, () => {
       console.log("----------------------------------------");
       console.log("  AFTERHOURS - Backend Server");
       console.log("----------------------------------------");
-      console.log(`  Environment : ${env.NODE_ENV}`);
-      console.log(`  Server      : http://localhost:${env.PORT}`);
+      console.log(`Environment: ${env.NODE_ENV}`);
+      console.log(
+        `Frontend: ${
+          env.SERVE_CLIENT ? "Integrated" : "Separate"
+        }`,
+      );
+      console.log(`Server: ${env.CLIENT_ORIGIN}`);
       console.log(`  Database    : ${env.DB_NAME}`);
       console.log("----------------------------------------");
     });
