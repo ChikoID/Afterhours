@@ -13,3 +13,4 @@ export * from "./matrix/state-journey.js";
 export * from "./matrix/perspective.js";
 export * from "./types/room-production.js";
 export * from "./matrix/room-production.js";
+export * from "./matrix/room-transformation.js";
