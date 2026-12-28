@@ -186,3 +186,71 @@ export async function createSquarePost(
 
   return result.insertId;
 }
+
+const PERSPECTIVE_CANDIDATE_LIMIT = 200;
+
+type SquarePerspectiveCandidate = ReturnType<typeof mapSquarePost> & {
+  perspective: PerspectiveVector;
+};
+
+/**
+ * Mendapatkan kandidat perspective discovery.
+ *
+ * Hanya mengambil posting:
+ * - Berstatus visible
+ * - Berasal dari topik aktif
+ * - Memiliki perspective vector
+ * - Milik pengguna lain
+ */
+export async function findSquarePerspectiveCandidates(
+  userId: number,
+  topicId: number | null = null,
+): Promise<SquarePerspectiveCandidate[]> {
+  const [rows] = await pool.execute<SquarePostRow[]>(
+    `
+      SELECT
+        p.id,
+        p.title,
+        p.content,
+        p.perspective_vector,
+        p.created_at,
+
+        t.id AS topic_id,
+        t.slug AS topic_slug,
+        t.name AS topic_name
+
+      FROM square_posts p
+
+      INNER JOIN square_topics t
+        ON t.id = p.topic_id
+
+      WHERE p.moderation_status = 'visible'
+        AND t.is_active = TRUE
+        AND p.perspective_vector IS NOT NULL
+        AND p.user_id <> ?
+
+        AND (? IS NULL OR p.topic_id = ?)
+
+      ORDER BY p.id DESC
+
+      LIMIT ${PERSPECTIVE_CANDIDATE_LIMIT}
+    `,
+    [userId, topicId, topicId],
+  );
+
+  return rows.flatMap((row) => {
+    const post = mapSquarePost(row);
+
+    if (post.perspective === null) {
+      return [];
+    }
+
+    return [
+      {
+        ...post,
+
+        perspective: post.perspective,
+      },
+    ];
+  });
+}

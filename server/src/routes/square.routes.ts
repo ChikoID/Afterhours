@@ -36,6 +36,13 @@ import type { Response } from "express";
 
 import { sendSuccess, sendError } from "../utils/response.js";
 
+import { findSquarePerspectiveCandidates } from "../repositories/square.repository.js";
+
+import {
+  parsePerspectiveDiscoveryInput,
+  discoverPerspectives,
+} from "../services/perspective-discovery.service.js";
+
 const router = Router();
 
 const publishLimiter = rateLimit({
@@ -100,6 +107,28 @@ const reportLimiter = rateLimit({
       429,
       "SQUARE_REPORT_RATE_LIMIT",
       "Please wait before submitting another report.",
+    );
+  },
+});
+
+const perspectiveDiscoveryLimiter = rateLimit({
+  windowMs: 60_000,
+
+  limit: 20,
+
+  standardHeaders: "draft-7",
+  legacyHeaders: false,
+
+  keyGenerator: (req) => {
+    return `square-discovery:${req.authUser!.id}`;
+  },
+
+  handler: (_req, res) => {
+    sendError(
+      res,
+      429,
+      "PERSPECTIVE_DISCOVERY_RATE_LIMIT",
+      "Please wait before searching again.",
     );
   },
 });
@@ -353,6 +382,40 @@ router.post(
       );
 
       return sendSquareReportResult(res, result);
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+router.post(
+  "/perspectives/discover",
+  perspectiveDiscoveryLimiter,
+  async (req, res, next) => {
+    try {
+      const input = parsePerspectiveDiscoveryInput(req.body);
+
+      if (!input) {
+        return sendError(
+          res,
+          400,
+          "INVALID_PERSPECTIVE_DISCOVERY",
+          "Provide a valid non-zero perspective vector.",
+        );
+      }
+
+      const candidates = await findSquarePerspectiveCandidates(
+        req.authUser!.id,
+        input.topicId,
+      );
+
+      const result = discoverPerspectives(input.perspective, candidates);
+
+      return sendSuccess(
+        res,
+        result,
+        "Perspective discovery completed successfully.",
+      );
     } catch (error) {
       next(error);
     }
