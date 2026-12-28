@@ -381,6 +381,22 @@ describe.skipIf(!ENABLED)("Personal Room — Integration Testing", () => {
       owner,
     ).expect(200);
 
+    expect(pending.body.data.production).toMatchObject({
+      productionMatrix: [
+        [2, 1],
+        [1, 0],
+        [0, 2],
+      ],
+
+      activeVector: [1, 1],
+
+      productionPerMinute: [3, 1, 2],
+    });
+
+    expect(
+      pending.body.data.settlement.produced,
+    ).toEqual([6, 2, 4]);
+
     expect(pending.body.data.settlement.credited).toEqual([
       6, 2, 4,
     ]);
