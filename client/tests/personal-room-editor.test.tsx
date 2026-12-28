@@ -6,6 +6,13 @@ import { RoomDecorationEditor } from "@/components/personal-room/RoomDecorationE
 import { createPlacementDraft, ROOM_CELLS } from "@/components/personal-room/roomGrid";
 import type { PersonalRoom, RoomDecoration } from "@/types/personal-room";
 
+vi.mock(
+  "@/components/personal-room/RoomIdleCollection",
+  () => ({
+    RoomIdleCollection: () => null,
+  }),
+);
+
 const moon: RoomDecoration = {
   id: 1, slug: "moon-lamp", name: "Moon Lamp", description: "Golden light.",
   category: "lighting", price: [0, 0, 0], production: [2, 1, 0],
@@ -29,7 +36,8 @@ function setup() {
   const onRemove = vi.fn(async () => true);
   render(<MemoryRouter><RoomDecorationEditor room={room} catalog={[moon, plant]}
     selectedId={1} onSelect={vi.fn()} disabled={false} onSave={onSave}
-    onRemove={onRemove} onUnlock={vi.fn(async () => true)} /></MemoryRouter>);
+    onRemove={onRemove} onUnlock={vi.fn(async () => true)}
+    onCollect={vi.fn(async () => true)} /></MemoryRouter>);
   return { onSave, onRemove };
 }
 

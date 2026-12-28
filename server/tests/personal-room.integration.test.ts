@@ -349,4 +349,85 @@ describe.skipIf(!ENABLED)("Personal Room — Integration Testing", () => {
 
     expect(otherRoom.body.data.balance).toEqual([50, 20, 10]);
   }, 30_000);
+
+  it("collects idle resources without double collection", async () => {
+    const owner = await createUser();
+
+    const initialized = await api(
+      "post",
+      "/initialize",
+      owner,
+      {},
+    ).expect(200);
+
+    const room = initialized.body.data as PersonalRoom;
+
+    // Simulate two minutes of production for the test user.
+    await pool!.execute(
+      `
+        UPDATE personal_rooms
+        SET last_settled_at = DATE_SUB(
+          UTC_TIMESTAMP(3),
+          INTERVAL 2 MINUTE
+        )
+        WHERE user_id = ?
+      `,
+      [owner.id],
+    );
+
+    const pending = await api(
+      "get",
+      "/production/pending",
+      owner,
+    ).expect(200);
+
+    expect(pending.body.data.settlement.credited).toEqual([
+      6, 2, 4,
+    ]);
+
+    // Preview must not modify the stored balance.
+    const beforeCollection = await api(
+      "get",
+      "/me",
+      owner,
+    ).expect(200);
+
+    expect(beforeCollection.body.data.balance).toEqual(
+      room.balance,
+    );
+
+    const input = {
+      expectedRevision: room.revision,
+    };
+
+    // Concurrent requests cannot collect the same production twice.
+    const results = await Promise.all([
+      api("post", "/production/collect", owner, input),
+      api("post", "/production/collect", owner, input),
+    ]);
+
+    expect(
+      results.map((result) => result.status).sort((a, b) => a - b),
+    ).toEqual([200, 409]);
+
+    const refreshed = await api(
+      "get",
+      "/me",
+      owner,
+    ).expect(200);
+
+    expect(refreshed.body.data.balance).toEqual([
+      room.balance[0] + 6,
+      room.balance[1] + 2,
+      room.balance[2] + 4,
+    ]);
+
+    expect(refreshed.body.data.revision).toBe(
+      room.revision + 1,
+    );
+
+    await api("post", "/production/collect", owner, {
+      expectedRevision: -1,
+    }).expect(400);
+  }, 15_000);
 });
