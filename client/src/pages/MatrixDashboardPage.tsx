@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router";
+import { Link, useSearchParams } from "react-router";
 import { motion, useReducedMotion } from "motion/react";
 
 import {
@@ -18,8 +18,23 @@ import type { IconType } from "react-icons";
 
 import { cn } from "@/utils/cn";
 import { matrixService } from "@/services/matrix.service";
+import MatrixDashboardWorkbench from "@/components/matrix-dashboard/MatrixDashboardWorkbench";
 
-import type { MatrixModule, MatrixModuleId } from "@/types/matrix-dashboard";
+import type {
+  CoreMatrixModuleId,
+  MatrixModule,
+  MatrixModuleId,
+} from "@/types/matrix-dashboard";
+
+function isCoreModule(
+  id: string | null,
+): id is CoreMatrixModuleId {
+  return (
+    id === "emotion" ||
+    id === "transformation" ||
+    id === "similarity"
+  );
+}
 
 const moduleStyles: Record<
   MatrixModuleId,
@@ -64,10 +79,13 @@ const moduleStyles: Record<
 function MatrixModuleCard({ module }: { module: MatrixModule }) {
   const style = moduleStyles[module.id];
   const Icon = style.icon;
+  const destination = isCoreModule(module.id)
+    ? `/matrix-dashboard?module=${module.id}`
+    : module.path;
 
   return (
     <Link
-      to={module.path}
+      to={destination}
       className={cn(
         "group flex h-full min-w-0 flex-col rounded-2xl",
         "border border-white/10 bg-panel/80 p-5 sm:p-6",
@@ -121,6 +139,8 @@ function MatrixModuleCard({ module }: { module: MatrixModule }) {
 
 export default function MatrixDashboardPage() {
   const reduceMotion = useReducedMotion();
+  const [searchParams] = useSearchParams();
+  const activeModule = searchParams.get("module");
 
   const [modules, setModules] = useState<MatrixModule[]>([]);
   const [loading, setLoading] = useState(true);
@@ -161,6 +181,14 @@ export default function MatrixDashboardPage() {
     setLoading(true);
     setError("");
     setAttempt((previous) => previous + 1);
+  }
+
+  if (isCoreModule(activeModule)) {
+    return (
+      <MatrixDashboardWorkbench
+        activeModule={activeModule}
+      />
+    );
   }
 
   return (

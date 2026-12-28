@@ -19,6 +19,7 @@ type SimilarityVerification = {
 type SimilarityPreviewProps = {
   emotion: EmotionVector;
   className?: string;
+  showDiscovery?: boolean;
 };
 
 type DiscoverySnapshot = {
@@ -54,6 +55,7 @@ const DEFAULT_CANDIDATE: EmotionVector = [0.4, 0.3, 0.2, 0.1];
 export default function SimilarityPreview({
   emotion,
   className,
+  showDiscovery = true,
 }: SimilarityPreviewProps) {
   const [candidate, setCandidate] = useState<EmotionVector>(DEFAULT_CANDIDATE);
   const [loading, setLoading] = useState(false);
@@ -300,30 +302,32 @@ export default function SimilarityPreview({
             </p>
           )}
 
-          <button
-            type="button"
-            onClick={handleDiscovery}
-            disabled={loading}
-            className={cn(
-              "w-full rounded-xl bg-warm-light",
-              "px-4 py-3 font-semibold text-midnight",
-              "disabled:cursor-not-allowed",
-              "disabled:opacity-40",
-            )}
-          >
-            {loading ? "Discovering..." : "Discover Public Stories"}
-          </button>
+          {showDiscovery && (
+            <button
+              type="button"
+              onClick={handleDiscovery}
+              disabled={loading}
+              className={cn(
+                "w-full rounded-xl bg-warm-light",
+                "px-4 py-3 font-semibold text-midnight",
+                "disabled:cursor-not-allowed",
+                "disabled:opacity-40",
+              )}
+            >
+              {loading ? "Discovering..." : "Discover Public Stories"}
+            </button>
+          )}
         </div>
       </div>
 
-      {error && (
+      {showDiscovery && error && (
         <p role="alert" className="text-dusty-rose">
           {error}
         </p>
       )}
 
       {/* Discovery API results */}
-      {discovery && (
+      {showDiscovery && discovery && (
         <div className="space-y-3">
           {!discoveryIsCurrent ? (
             <p className="text-sm text-lavender">

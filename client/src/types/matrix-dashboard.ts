@@ -15,3 +15,5 @@ export interface MatrixModule {
   formula: string;
   path: string;
 }
+
+export type CoreMatrixModuleId = "emotion" | "transformation" | "similarity";
