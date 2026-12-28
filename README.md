@@ -1,237 +1,560 @@
 # AFTERHOURS
 
+### A World for Unspoken Feelings
+
 > Everyone deserves a place to be heard.
 
-AFTERHOURS adalah aplikasi dunia virtual 2D untuk bercerita, mengekspresikan
-emosi, dan menemukan dukungan anonim. Visual lentera dan transformasinya
-menggunakan Aljabar Matriks sebagai fondasi.
+AFTERHOURS adalah aplikasi web interaktif berbasis dunia virtual 2D
+bernuansa malam yang menyediakan ruang untuk bercerita, mengekspresikan
+perasaan, menemukan pengalaman serupa, dan membangun interaksi anonim
+yang suportif.
 
-## Kontribusi
+Menggabungkan cozy pixel art, interactive storytelling, realtime
+communication, dan Aljabar Matriks, AFTERHOURS menghadirkan pengalaman
+digital yang tidak berpusat pada followers, popularitas, maupun
+kompetisi sosial.
 
-- Chiko Maulana Ahmad — 2555301041
-- Muhammad Rhazmi — 2555301131
+---
 
-Chirha Production — Teknik Informatika, Politeknik Caltex Riau.
+## Daftar Isi
+
+- [Tentang Proyek](#tentang-proyek)
+- [Tim Pengembang](#tim-pengembang)
+- [Virtual World](#virtual-world)
+- [Fitur Utama](#fitur-utama)
+- [Penerapan Aljabar Matriks](#penerapan-aljabar-matriks)
+- [Teknologi](#teknologi)
+- [Arsitektur Sistem](#arsitektur-sistem)
+- [Struktur Repository](#struktur-repository)
+- [Instalasi](#instalasi)
+- [Konfigurasi Environment](#konfigurasi-environment)
+- [Database](#database)
+- [Menjalankan Aplikasi](#menjalankan-aplikasi)
+- [Production Build](#production-build)
+- [API](#api)
+- [Realtime Communication](#realtime-communication)
+- [Pengujian](#pengujian)
+- [Dokumentasi](#dokumentasi)
+- [Privasi dan Batasan](#privasi-dan-batasan)
+
+---
+
+## Tentang Proyek
+
+AFTERHOURS dikembangkan sebagai proyek mata kuliah Aljabar Matriks
+Program Studi Teknik Informatika, Politeknik Caltex Riau.
+
+Proyek ini bertujuan menunjukkan bahwa konsep matematika dapat
+diterapkan secara langsung sebagai fondasi pengembangan produk
+digital yang interaktif, kreatif, dan relevan dengan kehidupan
+generasi muda.
+
+Aljabar Matriks bekerja di balik visualisasi dan interaksi sistem,
+sedangkan Matrix Dashboard menyediakan lingkungan khusus untuk
+mempelajari proses perhitungannya.
+
+## Tim Pengembang
+
+**Chirha Production**
+
+| Nama                | NIM        | Peran               |
+| ------------------- | ---------- | ------------------- |
+| Chiko Maulana Ahmad | 2555301041 | Fullstack Developer |
+| Muhammad Rhazmi     | 2555301131 | Fullstack Developer |
+
+Program Studi Teknik Informatika
+Politeknik Caltex Riau
+
+Kedua anggota berkontribusi pada pengembangan frontend, backend,
+database, Matrix Engine, integrasi fitur, dan pengujian aplikasi.
+
+## Virtual World
+
+AFTERHOURS terdiri dari beberapa lokasi dengan pengalaman yang berbeda.
+
+| Lokasi          | Deskripsi                                                          |
+| --------------- | ------------------------------------------------------------------ |
+| The Quiet Room  | Ruang pribadi untuk menulis cerita dan mengekspresikan emosi.      |
+| Lantern Lake    | Danau virtual untuk menemukan dan membaca lentera anonim.          |
+| Heartbreak Café | Interactive storytelling dengan pilihan dan berbagai akhir cerita. |
+| Midnight Square | Ruang diskusi anonim untuk berbagi perspektif.                     |
+| My Sanctuary    | Kamar pribadi yang dapat didekorasi dan dikelola.                  |
+
+Selain dunia virtual, aplikasi menyediakan Matrix Dashboard
+sebagai pusat visualisasi dan pembelajaran matematika.
+
+### The Quiet Room
+
+- Personal journal
+- Emotional expression
+- Interactive lantern preview
+- Private story management
+- Anonymous lantern publishing
+
+### Lantern Lake
+
+- Interactive floating lanterns
+- Anonymous stories
+- Emotional discovery
+- Supportive responses
+- Personal memories
+- Story reporting
+- Realtime synchronization
+
+### Heartbreak Café
+
+- Interactive story catalog
+- Branching narrative
+- Choice-based progression
+- Persistent story sessions
+- Multiple endings
+- Story Memory Shelf
+- Realtime progress synchronization
+
+### Midnight Square
+
+- Anonymous discussions
+- Discussion topics
+- Replies and threads
+- Perspective editor
+- Similar perspective discovery
+- Reflection journal
+- Reporting and moderation
+
+### My Sanctuary
+
+- Personal room
+- Decoration inventory
+- Decoration placement
+- Rotation and scaling
+- Resource production
+- Idle resource collection
+- Realtime room synchronization
 
 ## Fitur Utama
 
-- The Quiet Room, diary privat, dan penerbitan lentera anonim
-- Lantern Lake dan emotional discovery
-- Matrix Lens serta pratinjau transformasi emosi
-- Personal memories dan pesan dukungan anonim
-- Pelaporan cerita, Socket.IO realtime, profil, dan autentikasi sesi
-- Heartbreak Cafe dan interactive story bercabang
-- State Transition Matrix dan State Matrix Lens
-- Story Session dengan penyimpanan progres
-- Multiple endings dan Story Memory Shelf
-- Sinkronisasi progres cerita secara realtime
-- Midnight Square dan ruang diskusi anonim
-- Perspective Vector dan Matrix-Driven Discovery
-- Perspective Matrix Lens dan Gram Matrix
-- Anonymous Discussion Threads dan reporting
-- Reflection Journal dan pengelolaan kontribusi pribadi
-- Sinkronisasi diskusi secara realtime melalui Socket.IO
-- Personal Room dan Decoration Editor
-- Room Inventory dan Resource Management
-- Resource Production Matrix Engine
-- Idle Resource Production dan Collection
-- Decoration Transformation Matrix dan Determinan
-- Production Matrix Lens
-- Realtime Personal Room Synchronization
-- Interactive Matrix Dashboard dengan enam modul matematika
-- State Transition dan Perspective Simulator
-- Resource Production Simulator
-- Frontend dan Backend Matrix Verification
-- Global Network dan Realtime Connection Status
-- Accessibility dan Route Error Handling
+### Authentication and Profile
+
+- Registrasi dan login
+- Session-based authentication
+- Protected routes
+- Profile management
+- Pixel avatar customization
+
+### Interactive Environment
+
+- Cozy pixel-inspired environment
+- World map
+- Interactive hotspots
+- Responsive navigation
+- Visual feedback
+- Motion-based animations
+- Accessibility support
+
+### Matrix Dashboard
+
+- Interactive mathematics workbench
+- Emotion Matrix
+- Linear Transformation
+- Cosine Similarity
+- State Transition Matrix
+- Perspective Matrix
+- Resource Production Matrix
+- Frontend and backend verification
+
+## Penerapan Aljabar Matriks
+
+AFTERHOURS mengimplementasikan konsep Matrix-Driven Emotional World.
+
+Karakteristik visual dan interaksi dunia virtual dihasilkan
+melalui operasi matematika yang berjalan pada Matrix Engine.
+
+| Konsep                    | Implementasi                                      | Lokasi                           |
+| ------------------------- | ------------------------------------------------- | -------------------------------- |
+| Operasi matriks           | Mengubah intensitas emosi menjadi warna RGB       | The Quiet Room                   |
+| Transformasi linier       | Rotasi, skala, dan kemiringan objek 2D            | Lentera dan dekorasi             |
+| Determinan                | Menghitung faktor perubahan luas objek            | Matrix Dashboard                 |
+| Ruang vektor              | Representasi karakteristik emosi dan perspektif   | Lantern Lake dan Midnight Square |
+| Cosine similarity         | Menemukan cerita dan perspektif serupa            | Discovery System                 |
+| Matriks perubahan keadaan | Menghitung perkembangan state berdasarkan pilihan | Heartbreak Café                  |
+| Gram Matrix               | Membandingkan hubungan antarperspektif            | Matrix Dashboard                 |
+| Matriks produksi          | Menghitung produksi sumber daya dekorasi          | My Sanctuary                     |
+
+### Matrix Engine
+
+Module matematika ditempatkan pada package bersama:
+
+    shared/
+
+Package tersebut digunakan oleh frontend dan backend agar
+perhitungan matematika memiliki implementasi yang konsisten.
+
+### Matrix Dashboard
+
+Matrix Dashboard memungkinkan pengguna mengeksplorasi
+input, proses perhitungan, dan hasil visual matematika secara
+interaktif tanpa mengganggu pengalaman utama dunia virtual.
 
 ## Teknologi
 
-- Frontend: React, Vite, TypeScript, Tailwind CSS, Motion, React Router
-- Backend: Express.js, TypeScript, MySQL2, Socket.IO
-- Database: MySQL/MariaDB
-- Pengembangan: npm workspaces/prefix scripts, concurrently, Laragon
+| Layer           | Teknologi               |
+| --------------- | ----------------------- |
+| Frontend        | React, Vite, TypeScript |
+| Styling         | Tailwind CSS            |
+| Routing         | React Router            |
+| Animation       | Motion                  |
+| Icons           | React Icons             |
+| Backend         | Express.js, TypeScript  |
+| Database        | MySQL / MariaDB         |
+| Database Driver | MySQL2                  |
+| Realtime        | Socket.IO               |
+| Environment     | dotenv                  |
+| Development     | Concurrently, Laragon   |
+| Testing         | Vitest, Supertest       |
+| Version Control | Git dan GitHub          |
+
+## Arsitektur Sistem
+
+```mermaid
+flowchart TD
+    U[User] --> C[React Client]
+    C <-->|REST API| S[Express Server]
+    C <-->|Realtime Events| IO[Socket.IO]
+    S --> D[(MySQL Database)]
+    C --> M[Shared Matrix Engine]
+    S --> M
+    S --- IO
+```
+
+Frontend menangani tampilan, interaksi, dan visualisasi.
+
+Backend menangani autentikasi, validasi, pengelolaan data,
+ownership, bisnis aplikasi, dan proses realtime.
+
+Shared Matrix Engine menyediakan fungsi matematika yang
+digunakan bersama oleh kedua sisi aplikasi.
+
+## Struktur Repository
+
+```text
+Afterhours/
+├── client/
+│   ├── public/
+│   │   └── assets/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── config/
+│   │   ├── constants/
+│   │   ├── contexts/
+│   │   ├── features/
+│   │   ├── hooks/
+│   │   ├── layouts/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   ├── types/
+│   │   └── utils/
+│   └── package.json
+├── server/
+│   ├── src/
+│   │   ├── config/
+│   │   ├── controllers/
+│   │   ├── middlewares/
+│   │   ├── routes/
+│   │   ├── services/
+│   │   └── utils/
+│   ├── tests/
+│   └── package.json
+├── shared/
+├── database/
+│   ├── migrations/
+│   ├── seeds/
+│   └── schema.sql
+├── docs/
+├── package.json
+└── README.md
+```
 
 ## Instalasi
 
-Jalankan dari root repository:
+### Prasyarat
+
+- Node.js dan npm yang kompatibel dengan dependencies proyek
+- Git
+- MySQL atau MariaDB
+- Laragon untuk development lokal di Windows
+
+Clone repository:
+
+```bash
+git clone https://github.com/ChikoID/Afterhours.git
+
+cd Afterhours
+```
+
+Install dependencies:
 
 ```bash
 npm ci
+
 npm --prefix shared ci
 npm run build:shared
+
 npm --prefix client ci
 npm --prefix server ci
 ```
 
-Salin `.env.example` pada client/server ke file `.env`, lalu sesuaikan nilai
-database dan origin frontend.
+## Konfigurasi Environment
+
+Salin `.env.example` pada client dan server menjadi `.env`.
+
+Melalui PowerShell:
+
+```powershell
+Copy-Item client/.env.example client/.env
+Copy-Item server/.env.example server/.env
+```
+
+Pastikan tidak menimpa konfigurasi lokal yang sudah digunakan.
+
+### Client
+
+```env
+VITE_API_URL=http://localhost:3001
+```
+
+### Server
+
+```env
+NODE_ENV=development
+PORT=3001
+HOST=127.0.0.1
+
+CLIENT_ORIGIN=http://localhost:5173
+SERVE_CLIENT=false
+
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_USER=afterhours_app
+DB_PASSWORD=
+DB_NAME=afterhours
+```
+
+Sesuaikan kredensial dengan akun MySQL lokal.
+
+Jangan menggunakan konfigurasi contoh sebagai kredensial production.
+
+File `.env` tidak boleh dimasukkan ke repository.
 
 ## Database
 
-Untuk instalasi baru:
+Aktifkan MySQL melalui Laragon.
 
-1. Import `database/schema.sql`.
-2. Jalankan `database/migrations/006_interactive_stories.sql`.
-3. Jalankan `database/migrations/007_story_sessions.sql`.
-4. Jalankan `database/migrations/008_midnight_square.sql`.
-5. Jalankan `database/migrations/009_square_perspectives.sql`.
-6. Jalankan `database/migrations/010_square_threads.sql`.
-7. Jalankan `database/migrations/011_personal_rooms.sql`.
-8. Jalankan `database/seeds/006_heartbreak_cafe.sql`.
-9. Jalankan `database/seeds/008_midnight_square_topics.sql`.
+Untuk instalasi baru, import `database/schema.sql`.
 
-Untuk database lama, jalankan migrasi yang belum
-diterapkan secara berurutan.
+Lanjutkan dengan migration berikut secara berurutan:
 
-- `001_create_sessions.sql`
-- `002_create_stories.sql`
-- `003_story_reports.sql`
-- `004_lantern_publishing.sql`
-- `005_memories_and_support.sql`
-- `006_interactive_stories.sql`
-- `007_story_sessions.sql`
-- `008_midnight_square.sql`
-- `009_square_perspectives.sql`
-- `010_square_threads.sql`
-- `011_personal_rooms.sql`
+```text
+006_interactive_stories.sql
+007_story_sessions.sql
+008_midnight_square.sql
+009_square_perspectives.sql
+010_square_threads.sql
+011_personal_rooms.sql
+```
 
-Seluruh file migrasi berada di `database/migrations/`.
+Migration 001–005 sudah tercakup dalam base schema
+untuk instalasi baru.
 
-Setelah migrasi, jalankan seed Heartbreak Cafe
-jika belum tersedia.
+Untuk database yang sudah ada, jalankan hanya migration
+yang belum diterapkan.
 
-Semua migration memiliki seed pendamping pada `database/seeds/` dan dapat
-dijalankan ulang secara aman (idempotent) melalui:
+Jalankan seed:
 
 ```bash
 npm run db:seed
 ```
 
-Runner tersebut memuat seed dalam urutan dependensi dan menggunakan variabel
-database serta kredensial yang sama dengan konfigurasi server.
-
-Jangan menjalankan migrasi yang sama berulang kali.
-
-## Menjalankan Aplikasi
-
-```bash
-npm run dev
-```
-
-- Frontend: http://localhost:5173
-- Backend: http://localhost:3001
-
-## Pengujian
-
-```bash
-npm run validate
-```
-
-`validate` mencakup lint/type checking, seluruh unit dan API test,
-serta production build. Pengujian database/integration dijalankan terpisah.
-
-### Database Connectivity
+Periksa koneksi database:
 
 ```bash
 npm run db:test
 ```
 
-Pastikan variabel database pada `.env` server sudah benar dan database
-target tersedia.
+## Menjalankan Aplikasi
 
-### Database Integration Testing
+Dari root repository:
 
-Perintah berikut menyiapkan database khusus `afterhours_test` secara otomatis
-(schema, migration, dan seed), lalu menjalankan suite terkait. Database test
-di-reset sebelum setiap suite. Konfigurasi MySQL dibaca dari `server/.env`;
-akun database harus memiliki hak CREATE/DROP database dan akses TCP ke MySQL.
-
-```powershell
-npm --prefix server run test:integration
-npm --prefix server run test:story-sessions
-npm --prefix server run test:midnight-square
-npm --prefix server run test:personal-room
+```bash
+npm run dev
 ```
 
-#### Midnight Square
+| Service        | Address                          |
+| -------------- | -------------------------------- |
+| React Client   | http://localhost:5173            |
+| Express Server | http://localhost:3001            |
+| API Health     | http://localhost:3001/api/health |
 
-Alternatif menjalankan hanya Midnight Square:
+Frontend dan backend dijalankan bersamaan menggunakan Concurrently.
 
-```powershell
-npm run build:shared
+## Production Build
 
-npm --prefix server run test:midnight-square
-```
-
-Integration test dijalankan menggunakan database
-khusus `afterhours_test` dengan skema yang lengkap.
-
-#### Personal Room
-
-Alternatif menjalankan hanya Personal Room:
-
-```powershell
-npm run build:shared
-
-npm --prefix server run test:personal-room
-```
-
-Integration testing menggunakan database khusus
-`afterhours_test` dengan migration dan seed lengkap.
-
-### Production Build
+Jalankan:
 
 ```bash
 npm run build
 ```
 
-Untuk menjalankan build lokal melalui PowerShell:
+Hasil build tersedia pada `client/dist`, `server/dist`,
+dan output build shared package.
+
+Untuk demonstrasi lokal menggunakan PowerShell:
 
 ```powershell
 $env:NODE_ENV="demo"
 $env:SERVE_CLIENT="true"
 $env:CLIENT_ORIGIN="http://localhost:3001"
-$env:PORT="3001"
 
 npm start
 ```
 
-Aplikasi: http://localhost:3001
+Aplikasi dapat diakses melalui:
 
-### Production Smoke Testing
+http://localhost:3001
 
-Jalankan ketika production server sedang aktif:
+Express akan menyajikan hasil build React, REST API,
+dan koneksi Socket.IO melalui satu server.
+
+Mode demo digunakan untuk pengujian lokal melalui HTTP.
+
+Deployment publik memerlukan konfigurasi HTTPS,
+environment production, reverse proxy yang mendukung WebSocket,
+dan kredensial database yang aman.
+
+## API
+
+Seluruh REST API dikelola melalui central router:
+
+    server/src/routes/index.ts
+
+Base path:
+
+    /api
+
+| Route                    | Fungsi                     |
+| ------------------------ | -------------------------- |
+| /api/health              | Health check               |
+| /api/auth                | Authentication             |
+| /api/profile             | User profile               |
+| /api/matrix              | Matrix calculation         |
+| /api/discovery           | Emotional discovery        |
+| /api/stories             | Personal stories           |
+| /api/lanterns            | Anonymous lanterns         |
+| /api/interactions        | Social interactions        |
+| /api/interactive-stories | Story catalog              |
+| /api/story-sessions      | Interactive story progress |
+| /api/midnight-square     | Anonymous discussions      |
+| /api/personal-room       | Personal room management   |
+
+## Realtime Communication
+
+Socket.IO digunakan untuk sinkronisasi:
+
+- Lantern Lake
+- Story sessions
+- Midnight Square
+- Personal Room
+- Global connection status
+
+Realtime events melengkapi REST API agar perubahan data
+dapat diterima tanpa melakukan reload halaman secara manual.
+
+## Pengujian
+
+Static checking:
 
 ```bash
-npm run test:smoke
+npm run check
 ```
 
-Jika server dijalankan pada URL lain:
+Automated tests:
+
+```bash
+npm test
+```
+
+Production build:
+
+```bash
+npm run build
+```
+
+Full project validation:
+
+```bash
+npm run validate
+```
+
+Integration testing menggunakan database terpisah:
+
+    afterhours_test
+
+Database testing harus memiliki schema, migration,
+dan seed yang lengkap.
 
 ```powershell
-$env:SMOKE_BASE_URL="http://localhost:3001"
-npm run test:smoke
-```
+$env:DB_NAME="afterhours_test"
+$env:RUN_PHASE05_INTEGRATION="1"
+$env:RUN_PHASE06_INTEGRATION="1"
+$env:RUN_PHASE07_INTEGRATION="1"
 
-Dokumentasi pengujian:
-[Regression Testing](docs/regression-testing.md)
+npm --prefix server run test:integration
+npm --prefix server run test:story-sessions
+npm --prefix server run test:midnight-square
+npm --prefix server run test:personal-room
+
+Remove-Item Env:DB_NAME
+Remove-Item Env:RUN_PHASE05_INTEGRATION
+Remove-Item Env:RUN_PHASE06_INTEGRATION
+Remove-Item Env:RUN_PHASE07_INTEGRATION
+```
 
 ## Dokumentasi
 
-- [Indeks Dokumentasi](docs/README.md)
-- [Landing dan Virtual World](docs/landing-world.md)
-- [Cerita, Lentera, dan Interaksi](docs/core-features.md)
-- [Heartbreak Cafe dan Interactive Story](docs/interactive-story.md)
-- [Midnight Square dan Perspective Matrix](docs/midnight-square.md)
-- [Personal Room dan Idle Management](docs/personal-room.md)
+- [Landing Page dan Virtual World](docs/landing-world.md)
+- [Stories, Lanterns, dan Interactions](docs/core-features.md)
+- [Interactive Story](docs/interactive-story.md)
+- [Midnight Square](docs/midnight-square.md)
+- [Personal Room](docs/personal-room.md)
 - [Matrix Dashboard](docs/matrix-dashboard.md)
 - [Penerapan Aljabar Matriks](docs/matrix-algebra.md)
-- [Regression Testing](docs/regression-testing.md)
 
 ## Privasi dan Batasan
 
-Cerita privat tidak dapat diakses pengguna lain. Cerita publik bersifat anonim,
-laporan dapat menyembunyikan cerita dari fitur publik, dan pesan dukungan
-menggunakan pilihan pesan yang telah ditentukan. AFTERHOURS adalah prototipe
-akademik, bukan layanan kesehatan mental profesional.
+AFTERHOURS dirancang untuk mendukung interaksi anonim
+dan penyampaian perasaan tanpa kompetisi popularitas.
+
+Sistem menerapkan autentikasi sesi, validasi input,
+pemeriksaan ownership data, pembatasan request tertentu,
+serta mekanisme pelaporan konten.
+
+Cerita privat dirancang agar hanya dapat diakses pemiliknya.
+Identitas pengguna tidak ditampilkan pada cerita anonim.
+
+AFTERHOURS merupakan prototipe akademik,
+bukan layanan kesehatan mental profesional,
+layanan konseling, atau layanan penanganan keadaan darurat.
+
+---
+
+<p align="center">
+  <strong>AFTERHOURS</strong>
+</p>
+
+<p align="center">
+  Everyone deserves a place to be heard.
+</p>
+
+<p align="center">
+  Developed by Chirha Production<br />
+  Politeknik Caltex Riau
+</p>
