@@ -302,3 +302,114 @@ describe("Error Handling", () => {
     expect(response.body.code).toBe("INVALID_JSON");
   });
 });
+
+describe("Matrix Dashboard API", () => {
+  it("menyediakan enam modul matematika", async () => {
+    const response = await request(app)
+      .get("/api/matrix/modules")
+      .expect(200);
+
+    expect(response.body.success).toBe(true);
+
+    expect(response.body.data).toHaveLength(6);
+
+    expect(
+      response.body.data.map(
+        (module: { id: string }) => module.id,
+      ),
+    ).toEqual([
+      "emotion",
+      "transformation",
+      "similarity",
+      "state-transition",
+      "perspective",
+      "production",
+    ]);
+
+    expect(queryMock).not.toHaveBeenCalled();
+  });
+
+  it("mengembalikan normalized emotion dan raw RGB", async () => {
+    const response = await request(app)
+      .post("/api/matrix/emotion")
+      .send({
+        emotion: [0.8, 0.6, 0.4, 0.2],
+      })
+      .expect(200);
+
+    const data = response.body.data;
+
+    const expectedNormalized = [0.4, 0.3, 0.2, 0.1];
+
+    const expectedRawRgb = [145.1, 126.1, 191.9];
+
+    expectedNormalized.forEach((value, index) => {
+      expect(data.normalized[index]).toBeCloseTo(value);
+    });
+
+    expectedRawRgb.forEach((value, index) => {
+      expect(data.rawRgb[index]).toBeCloseTo(value);
+    });
+
+    expect(data.rgb).toEqual([145, 126, 192]);
+
+    expect(data.hex).toBe("#917EC0");
+  });
+
+  it("menggunakan fallback warna untuk vektor nol", async () => {
+    const response = await request(app)
+      .post("/api/matrix/emotion")
+      .send({
+        emotion: [0, 0, 0, 0],
+      })
+      .expect(200);
+
+    expect(response.body.data.rawRgb).toBeNull();
+
+    expect(response.body.data.isNeutral).toBe(true);
+
+    expect(response.body.data.rgb).toEqual([
+      244, 213, 160,
+    ]);
+  });
+
+  it("mempertahankan luas dengan matriks identitas", async () => {
+    const response = await request(app)
+      .post("/api/matrix/transformation")
+      .send({
+        params: {
+          scaleX: 1,
+          scaleY: 1,
+          rotationDegrees: 0,
+          shearX: 0,
+        },
+      })
+      .expect(200);
+
+    const data = response.body.data;
+
+    expect(data.determinant).toBeCloseTo(1);
+
+    expect(data.transformedArea).toBeCloseTo(
+      data.originalArea,
+    );
+
+    expect(data.transformedPoints).toEqual(
+      data.originalPoints,
+    );
+  });
+
+  it("menghasilkan similarity nol pada vektor ortogonal", async () => {
+    const response = await request(app)
+      .post("/api/matrix/similarity")
+      .send({
+        reference: [1, 0, 0, 0],
+        candidate: [0, 1, 0, 0],
+      })
+      .expect(200);
+
+    expect(response.body.data.dotProduct).toBe(0);
+
+    expect(response.body.data.similarity).toBeCloseTo(0);
+  });
+});
