@@ -1,4 +1,4 @@
-import { Router } from "express";
+import { Router, type ErrorRequestHandler } from "express";
 
 import { rateLimit } from "express-rate-limit";
 
@@ -9,9 +9,25 @@ import { requireTrustedOrigin } from "../middlewares/origin.middleware.js";
 import { findRoomDecorations } from "../repositories/personal-room.repository.js";
 
 import {
+  initializePersonalRoom,
+  getPersonalRoom,
+  unlockRoomDecoration,
+  upsertRoomPlacement,
+  removeRoomPlacement,
+} from "../repositories/room-inventory.repository.js";
+
+import {
   parseRoomProductionPreview,
   prepareRoomProductionPreview,
 } from "../services/room-production.service.js";
+
+import {
+  PersonalRoomError,
+  parseRoomDecorationId,
+  parseRoomRevisionQuery,
+  parseUnlockRoomDecorationInput,
+  parseUpsertRoomPlacementInput,
+} from "../services/personal-room.service.js";
 
 import { sendSuccess, sendError } from "../utils/response.js";
 
@@ -19,16 +35,11 @@ const router = Router();
 
 const productionPreviewLimiter = rateLimit({
   windowMs: 60_000,
-
   limit: 30,
-
   standardHeaders: "draft-7",
-
   legacyHeaders: false,
 
-  keyGenerator: (req) => {
-    return `room-production-preview:$DIL1`;
-  },
+  keyGenerator: (req) => "room-production-preview:" + String(req.authUser!.id),
 
   handler: (_req, res) => {
     sendError(
@@ -36,6 +47,24 @@ const productionPreviewLimiter = rateLimit({
       429,
       "ROOM_PREVIEW_RATE_LIMIT",
       "Please wait before calculating production again.",
+    );
+  },
+});
+
+const roomMutationLimiter = rateLimit({
+  windowMs: 60_000,
+  limit: 60,
+  standardHeaders: "draft-7",
+  legacyHeaders: false,
+
+  keyGenerator: (req) => "room-mutation:" + String(req.authUser!.id),
+
+  handler: (_req, res) => {
+    sendError(
+      res,
+      429,
+      "ROOM_MUTATION_RATE_LIMIT",
+      "Please wait before making more changes.",
     );
   },
 });
@@ -69,9 +98,6 @@ router.get("/catalog", async (_req, res, next) => {
 
 /**
  * POST /api/personal-room/production/preview
- *
- * Read-only calculation.
- * Does not modify inventory or resource balance.
  */
 router.post(
   "/production/preview",
@@ -112,5 +138,150 @@ router.post(
     }
   },
 );
+
+/**
+ * POST /api/personal-room/initialize
+ */
+router.post("/initialize", roomMutationLimiter, async (req, res, next) => {
+  try {
+    const room = await initializePersonalRoom(req.authUser!.id);
+
+    return sendSuccess(res, room, "Your personal room is ready.");
+  } catch (error) {
+    next(error);
+  }
+});
+
+/**
+ * GET /api/personal-room/me
+ */
+router.get("/me", async (req, res, next) => {
+  try {
+    const room = await getPersonalRoom(req.authUser!.id);
+
+    return sendSuccess(res, room, "Personal room retrieved successfully.");
+  } catch (error) {
+    next(error);
+  }
+});
+
+/**
+ * POST /api/personal-room/decorations/unlock
+ */
+router.post(
+  "/decorations/unlock",
+  roomMutationLimiter,
+  async (req, res, next) => {
+    try {
+      const input = parseUnlockRoomDecorationInput(req.body);
+
+      if (!input) {
+        return sendError(
+          res,
+          400,
+          "INVALID_ROOM_UNLOCK_INPUT",
+          "Provide a valid decoration ID and room revision.",
+        );
+      }
+
+      const room = await unlockRoomDecoration(req.authUser!.id, input);
+
+      return sendSuccess(res, room, "Decoration unlocked successfully.", 201);
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+/**
+ * PUT /api/personal-room/placements/:decorationId
+ */
+router.put(
+  "/placements/:decorationId",
+  roomMutationLimiter,
+  async (req, res, next) => {
+    try {
+      const decorationId = parseRoomDecorationId(req.params.decorationId);
+
+      const input = parseUpsertRoomPlacementInput(req.body);
+
+      if (decorationId === null || !input) {
+        return sendError(
+          res,
+          400,
+          "INVALID_ROOM_PLACEMENT",
+          "Provide a valid decoration placement.",
+        );
+      }
+
+      const room = await upsertRoomPlacement(
+        req.authUser!.id,
+        decorationId,
+        input,
+      );
+
+      return sendSuccess(res, room, "Decoration placement saved successfully.");
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+/**
+ * DELETE /api/personal-room/placements/:decorationId
+ */
+router.delete(
+  "/placements/:decorationId",
+  roomMutationLimiter,
+  async (req, res, next) => {
+    try {
+      const decorationId = parseRoomDecorationId(req.params.decorationId);
+
+      const expectedRevision = parseRoomRevisionQuery(
+        req.query.expectedRevision,
+      );
+
+      if (decorationId === null || expectedRevision === null) {
+        return sendError(
+          res,
+          400,
+          "INVALID_ROOM_PLACEMENT",
+          "Provide a valid decoration ID and room revision.",
+        );
+      }
+
+      const room = await removeRoomPlacement(
+        req.authUser!.id,
+        decorationId,
+        expectedRevision,
+      );
+
+      return sendSuccess(res, room, "Decoration returned to your inventory.");
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+/**
+ * Converts known room errors into API responses.
+ * Unknown errors continue to the global error handler.
+ */
+const handlePersonalRoomError: ErrorRequestHandler = (
+  error,
+  _req,
+  res,
+  next,
+) => {
+  if (!res.headersSent && error instanceof PersonalRoomError) {
+    sendError(res, error.status, error.code, error.message);
+
+    return;
+  }
+
+  next(error);
+};
+
+router.use(handlePersonalRoomError);
 
 export default router;
