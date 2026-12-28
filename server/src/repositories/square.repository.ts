@@ -7,6 +7,11 @@ import type {
   SquarePostFilters,
 } from "../services/square.service.js";
 
+import {
+  isPerspectiveVector,
+  type PerspectiveVector,
+} from "@afterhours/matrix";
+
 interface SquareTopicRow extends RowDataPacket {
   id: number;
   slug: string;
@@ -63,6 +68,24 @@ interface SquarePostRow extends RowDataPacket {
   created_at: Date;
 }
 
+function parseStoredPerspective(value: unknown): PerspectiveVector | null {
+  if (value === null) {
+    return null;
+  }
+
+  let parsed: unknown = value;
+
+  if (typeof value === "string") {
+    parsed = JSON.parse(value);
+  }
+
+  if (!isPerspectiveVector(parsed)) {
+    throw new Error("Invalid stored perspective vector");
+  }
+
+  return parsed;
+}
+
 function mapSquarePost(row: SquarePostRow) {
   return {
     id: row.id,
@@ -76,6 +99,8 @@ function mapSquarePost(row: SquarePostRow) {
     title: row.title,
     content: row.content,
 
+    perspective: parseStoredPerspective(row.perspective_vector),
+
     createdAt: row.created_at.toISOString(),
   };
 }
@@ -87,6 +112,7 @@ export async function findSquarePosts(filters: SquarePostFilters) {
         p.id,
         p.title,
         p.content,
+        p.perspective_vector,
         p.created_at,
 
         t.id AS topic_id,
@@ -126,26 +152,31 @@ export async function createSquarePost(
   userId: number,
   input: CreateSquarePostInput,
 ): Promise<number | null> {
+  const perspective =
+    input.perspective === null ? null : JSON.stringify(input.perspective);
+
   const [result] = await pool.execute<ResultSetHeader>(
     `
-        INSERT INTO square_posts (
-          user_id,
-          topic_id,
-          title,
-          content,
-          moderation_status
-        )
-        SELECT
-          ?,
-          t.id,
-          ?,
-          ?,
-          'visible'
-        FROM square_topics t
-        WHERE t.id = ?
-          AND t.is_active = TRUE
-      `,
-    [userId, input.title, input.content, input.topicId],
+      INSERT INTO square_posts (
+        user_id,
+        topic_id,
+        title,
+        content,
+        perspective_vector,
+        moderation_status
+      )
+      SELECT
+        ?,
+        t.id,
+        ?,
+        ?,
+        ?,
+        'visible'
+      FROM square_topics t
+      WHERE t.id = ?
+        AND t.is_active = TRUE
+    `,
+    [userId, input.title, input.content, perspective, input.topicId],
   );
 
   if (result.affectedRows !== 1) {

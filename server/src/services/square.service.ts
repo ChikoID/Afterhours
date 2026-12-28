@@ -1,9 +1,15 @@
+import {
+  isPerspectiveVector,
+  type PerspectiveVector,
+} from "@afterhours/matrix";
+
 const MAX_UNSIGNED_INT = 4_294_967_295;
 
 export interface CreateSquarePostInput {
   topicId: number;
   title: string;
   content: string;
+  perspective: PerspectiveVector | null;
 }
 
 export interface SquarePostFilters {
@@ -59,10 +65,21 @@ export function parseSquarePostInput(
     return null;
   }
 
+  let perspective: PerspectiveVector | null = null;
+
+  if (body.perspective !== undefined && body.perspective !== null) {
+    if (!isPerspectiveVector(body.perspective)) {
+      return null;
+    }
+
+    perspective = body.perspective;
+  }
+
   return {
     topicId: body.topicId,
     title,
     content,
+    perspective,
   };
 }
 

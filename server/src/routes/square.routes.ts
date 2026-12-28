@@ -99,7 +99,7 @@ router.post("/posts", publishLimiter, async (req, res, next) => {
         res,
         400,
         "INVALID_SQUARE_POST",
-        "Choose a topic and provide a valid title and content.",
+        "Provide a valid topic, title, content, and optional perspective vector.",
       );
     }
 

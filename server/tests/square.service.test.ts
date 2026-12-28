@@ -13,7 +13,10 @@ describe("Square post validation", () => {
   };
 
   it("accepts a valid anonymous post", () => {
-    expect(parseSquarePostInput(valid)).toEqual(valid);
+    expect(parseSquarePostInput(valid)).toEqual({
+      ...valid,
+      perspective: null,
+    });
   });
 
   it("trims title and content", () => {
@@ -27,7 +30,56 @@ describe("Square post validation", () => {
       topicId: 1,
       title: "My thought",
       content: "A different perspective.",
+      perspective: null,
     });
+  });
+
+  it("accepts a valid perspective vector", () => {
+    const perspective = [0.8, 0.5, 0.6, 0.4];
+
+    expect(
+      parseSquarePostInput({
+        ...valid,
+        perspective,
+      }),
+    ).toEqual({
+      ...valid,
+      perspective,
+    });
+  });
+
+  it("accepts an explicitly omitted perspective", () => {
+    expect(
+      parseSquarePostInput({
+        ...valid,
+        perspective: null,
+      }),
+    ).toEqual({
+      ...valid,
+      perspective: null,
+    });
+  });
+
+  it("rejects invalid perspective vectors", () => {
+    const invalid = [
+      [],
+      [1, 0, 0],
+      [0, 0, 0, 0],
+      [1.5, 0, 0, 0],
+      [-1, 0, 0, 0],
+      ["1", 0, 0, 0],
+      [NaN, 0, 0, 0],
+      { empathy: 1 },
+    ];
+
+    for (const perspective of invalid) {
+      expect(
+        parseSquarePostInput({
+          ...valid,
+          perspective,
+        }),
+      ).toBeNull();
+    }
   });
 
   it.each([0, -1, 1.5, "1", NaN, 4_294_967_296])(
@@ -67,7 +119,10 @@ describe("Square post validation", () => {
         userId: 999,
         moderationStatus: "visible",
       }),
-    ).toEqual(valid);
+    ).toEqual({
+      ...valid,
+      perspective: null,
+    });
   });
 });
 
