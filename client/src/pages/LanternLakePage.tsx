@@ -57,7 +57,7 @@ export default function LanternLakePage() {
     }));
 
     document.getElementById("emotional-discovery")?.scrollIntoView({
-      behavior: "smooth",
+      behavior: reduceMotion ? "auto" : "smooth",
       block: "start",
     });
   }

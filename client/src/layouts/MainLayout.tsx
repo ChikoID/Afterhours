@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { Suspense, useEffect, useRef } from "react";
 import { Outlet, useLocation } from "react-router";
 
 import { cn } from "@/utils/cn";
@@ -10,6 +10,7 @@ import HealthTestPanel from "@/components/common/HealthTestPanel";
 import ConnectionStatus from "@/components/ui/ConnectionStatus";
 import GlobalConnectionNotice from "@/components/common/GlobalConnectionNotice";
 import RouteErrorBoundary from "@/components/common/RouteErrorBoundary";
+import PageLoading from "@/components/common/PageLoading";
 
 import { useSocket } from "@/hooks/useSocket";
 
@@ -70,7 +71,9 @@ export default function MainLayout() {
         <GlobalConnectionNotice status={status} />
 
         <RouteErrorBoundary key={pathname}>
-          <Outlet />
+          <Suspense fallback={<PageLoading />}>
+            <Outlet />
+          </Suspense>
         </RouteErrorBoundary>
       </main>
 

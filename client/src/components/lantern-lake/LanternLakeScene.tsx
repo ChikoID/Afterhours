@@ -3,6 +3,7 @@ import { cn } from "@/utils/cn";
 import { LANTERN_LAKE_SLOTS } from "@/config/lanternLakeSlots";
 import { FloatingLantern } from "@/components/lantern-lake/FloatingLantern";
 import type { LakeStory } from "@/types/lantern-lake";
+import AmbientEffects from "@/components/common/AmbientEffects";
 import "@/styles/lantern-lake.css";
 
 const lanternLakeImage = `${import.meta.env.BASE_URL}assets/world/lantern-lake.png`;
@@ -34,9 +35,14 @@ export function LanternLakeScene({
         alt="A peaceful midnight lake surrounded by cherry blossom trees, a wooden cabin and a small dock."
         width={1672}
         height={941}
+        decoding="async"
+        loading="eager"
+        fetchPriority="high"
         draggable={false}
         className={cn("block h-auto w-full", "select-none")}
       />
+
+      <AmbientEffects variant="water" />
 
       {stories.map((story, index) => {
         const slot = LANTERN_LAKE_SLOTS[index];

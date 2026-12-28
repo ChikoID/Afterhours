@@ -3,6 +3,7 @@ import { FiArrowUpRight } from "react-icons/fi";
 
 import { CAFE_HOTSPOTS } from "@/constants/cafe-hotspots";
 import { CafeHotspot } from "@/components/heartbreak-cafe/CafeHotspot";
+import AmbientEffects from "@/components/common/AmbientEffects";
 import { cn } from "@/utils/cn";
 
 import type { CafeHotspotId } from "@/types/cafe-hotspot";
@@ -42,9 +43,14 @@ export function HeartbreakCafeScene({
           alt="A warm pixel art café with a story notebook, rainy window seat, letter desk, and memory shelf."
           width={1672}
           height={941}
+          decoding="async"
+          loading="eager"
+          fetchPriority="high"
           draggable={false}
           className="block h-auto w-full select-none"
         />
+
+        <AmbientEffects variant="dust" />
 
         <div
           aria-hidden="true"

@@ -1,0 +1,134 @@
+.ambient-effects {
+  z-index: 0;
+  pointer-events: none;
+}
+
+.ambient-particle {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+
+/* Rain */
+
+.ambient-effects--rain .ambient-particle {
+  width: 1px;
+  height: 24px;
+
+  background: linear-gradient(transparent, rgba(180, 195, 255, 0.4));
+
+  animation: ambient-rain linear infinite;
+}
+
+@keyframes ambient-rain {
+  from {
+    transform: translate(5px, -100px);
+    opacity: 0;
+  }
+
+  30% {
+    opacity: 0.5;
+  }
+
+  to {
+    transform: translate(-20px, 160px);
+    opacity: 0;
+  }
+}
+
+/* Fireflies */
+
+.ambient-effects--fireflies .ambient-particle {
+  width: 3px;
+  height: 3px;
+
+  border-radius: 50%;
+  background: #f4d5a0;
+
+  box-shadow: 0 0 7px #f4d5a0;
+
+  animation: ambient-firefly ease-in-out infinite;
+}
+
+@keyframes ambient-firefly {
+  0%,
+  100% {
+    transform: translate(0, 0);
+    opacity: 0.1;
+  }
+
+  50% {
+    transform: translate(12px, -18px);
+    opacity: 0.8;
+  }
+}
+
+/* Indoor dust */
+
+.ambient-effects--dust .ambient-particle {
+  width: 2px;
+  height: 2px;
+
+  border-radius: 50%;
+  background: #f4d5a0;
+
+  animation: ambient-dust ease-in-out infinite;
+}
+
+@keyframes ambient-dust {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.05;
+  }
+
+  50% {
+    transform: translateY(-20px);
+    opacity: 0.5;
+  }
+}
+
+/* Water shimmer */
+
+.ambient-effects--water .ambient-particle {
+  width: 4%;
+  height: 2px;
+
+  border-radius: 50%;
+  background: rgba(180, 170, 240, 0.4);
+
+  animation: ambient-water ease-in-out infinite;
+}
+
+@keyframes ambient-water {
+  0%,
+  100% {
+    transform: scaleX(0.3);
+    opacity: 0;
+  }
+
+  50% {
+    transform: scaleX(1.3);
+    opacity: 0.6;
+  }
+}
+
+.ambient-effects--paused .ambient-particle {
+  animation-play-state: paused;
+}
+
+@media (max-width: 640px) {
+  .ambient-particle:nth-child(n + 9) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-effects {
+    display: none;
+  }
+
+  .ambient-particle {
+    animation: none;
+  }
+}

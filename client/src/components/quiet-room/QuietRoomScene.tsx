@@ -6,6 +6,7 @@ import { cn } from "@/utils/cn";
 import { QUIET_ROOM_HOTSPOTS } from "@/config/quietRoomHotspots";
 
 import { RoomHotspot } from "@/components/quiet-room/RoomHotspot";
+import AmbientEffects from "@/components/common/AmbientEffects";
 const quietRoomImage = `${import.meta.env.BASE_URL}assets/world/quiet-room.png`;
 
 interface QuietRoomSceneProps {
@@ -37,7 +38,7 @@ export function QuietRoomScene({
   return (
     <section
       className={cn(
-        "relative overflow-hidden",
+        "relative isolate overflow-hidden",
         "rounded-3xl border border-violet-400/15",
         "bg-[#151426]",
         className,
@@ -50,9 +51,14 @@ export function QuietRoomScene({
         alt="A cozy wooden bedroom at night with a bookshelf, rainy window, bed and writing desk."
         width={1672}
         height={941}
+        decoding="async"
+        loading="eager"
+        fetchPriority="high"
         draggable={false}
         className={cn("block h-auto w-full", "select-none")}
       />
+
+      <AmbientEffects variant="dust" />
 
       {/* Warm desk lamp glow */}
       <motion.div

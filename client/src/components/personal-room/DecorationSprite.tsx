@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { FiPackage } from "react-icons/fi";
 
 import { cn } from "@/utils/cn";
@@ -8,7 +9,7 @@ interface DecorationSpriteProps {
   className?: string;
 }
 
-export function DecorationSprite({ slug, className }: DecorationSpriteProps) {
+function DecorationSpriteComponent({ slug, className }: DecorationSpriteProps) {
   const position = getDecorationPosition(slug);
   if (!position) {
     return <span aria-hidden="true" className={cn("grid aspect-square place-items-center text-lavender", className)}><FiPackage className="h-1/2 w-1/2" /></span>;
@@ -25,3 +26,5 @@ export function DecorationSprite({ slug, className }: DecorationSpriteProps) {
     />
   );
 }
+
+export const DecorationSprite = memo(DecorationSpriteComponent);

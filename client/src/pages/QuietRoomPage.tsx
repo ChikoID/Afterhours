@@ -104,6 +104,8 @@ export default function QuietRoomPage() {
         <img
           src={PERSONAL_ROOM_IMAGE}
           alt=""
+          loading="lazy"
+          decoding="async"
           className="aspect-video w-full object-cover sm:w-1/3"
         />
         <div className="flex flex-1 items-center justify-between gap-4 p-5">

@@ -5,6 +5,7 @@ import {
   type WorldHotspotLocation,
 } from "@/features/world/world-map.config";
 import WorldHotspot from "@/features/world/components/WorldHotspot";
+import AmbientEffects from "@/components/common/AmbientEffects";
 
 type WorldMapProps = {
   locations: readonly WorldHotspotLocation[];
@@ -35,9 +36,15 @@ export default function WorldMap({
       <img
         src={WORLD_MAP_IMAGE}
         alt="Peta desa AFTERHOURS dengan kamar pribadi, danau lentera, kafe, dan alun-alun"
+        decoding="async"
+        loading="eager"
+        fetchPriority="high"
         draggable={false}
         className="block h-auto w-full select-none"
       />
+
+      <AmbientEffects variant="rain" />
+      <AmbientEffects variant="fireflies" />
 
       {/* Ambient darkness */}
       <div

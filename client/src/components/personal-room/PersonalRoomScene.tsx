@@ -12,6 +12,7 @@ import {
 } from "@/config/personalRoomAssets";
 import { DecorationSprite } from "@/components/personal-room/DecorationSprite";
 import { ROOM_CELLS, findOccupant } from "@/components/personal-room/roomGrid";
+import AmbientEffects from "@/components/common/AmbientEffects";
 import type { PersonalRoom, RoomPlacement } from "@/types/personal-room";
 
 interface PersonalRoomSceneProps {
@@ -73,14 +74,25 @@ export function PersonalRoomScene({
         </button>
       </div>
       <div className="overflow-x-auto">
-        <div className="relative min-w-135 overflow-hidden bg-[#191827]">
+        <div className="relative isolate min-w-135 overflow-hidden bg-[#191827]">
           <img
             src={PERSONAL_ROOM_IMAGE}
             alt="A warm wooden sanctuary at night, with a rain-lit window and open floor."
             width={1672}
             height={941}
+            decoding="async"
+            loading="eager"
+            fetchPriority="high"
             draggable={false}
             className="block h-auto w-full select-none"
+          />
+          <AmbientEffects variant="dust" />
+          <div
+            aria-hidden="true"
+            className={cn(
+              "pointer-events-none absolute inset-0",
+              "bg-[radial-gradient(ellipse_at_70%_25%,rgba(244,213,160,0.12),transparent_55%)]",
+            )}
           />
           <div className="absolute left-[8%] right-[8%] top-[52%] bottom-[5%]">
             <div

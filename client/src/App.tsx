@@ -1,28 +1,29 @@
 import { Routes, Route } from "react-router";
+import { lazy } from "react";
 
 import MainLayout from "@/layouts/MainLayout";
 
 import LandingPage from "@/pages/LandingPage";
-import WorldPage from "@/pages/WorldPage";
-import LocationPage from "@/pages/LocationPage";
 import NotFoundPage from "@/pages/NotFoundPage";
-import MatrixLabPage from "@/pages/MatrixLabPage";
-import ProfilePage from "@/pages/ProfilePage";
-import QuietRoomPage from "@/pages/QuietRoomPage";
-import HeartbreakCafePage from "@/pages/HeartbreakCafePage";
-import MidnightSquarePage from "@/pages/MidnightSquarePage";
-import PersonalRoomPage from "@/pages/PersonalRoomPage";
-import MatrixDashboardPage from "@/pages/MatrixDashboardPage";
 
 import { locations } from "@/config/locations";
 
 import LoginPage from "@/pages/LoginPage";
 import RegisterPage from "@/pages/RegisterPage";
 
-import LanternLakePage from "@/pages/LanternLakePage";
-
 import { ProtectedRoute } from "@/components/auth/ProtectedRoute";
 import { GuestRoute } from "@/components/auth/GuestRoute";
+
+const WorldPage = lazy(() => import("@/pages/WorldPage"));
+const LocationPage = lazy(() => import("@/pages/LocationPage"));
+const ProfilePage = lazy(() => import("@/pages/ProfilePage"));
+const QuietRoomPage = lazy(() => import("@/pages/QuietRoomPage"));
+const LanternLakePage = lazy(() => import("@/pages/LanternLakePage"));
+const HeartbreakCafePage = lazy(() => import("@/pages/HeartbreakCafePage"));
+const MidnightSquarePage = lazy(() => import("@/pages/MidnightSquarePage"));
+const PersonalRoomPage = lazy(() => import("@/pages/PersonalRoomPage"));
+const MatrixDashboardPage = lazy(() => import("@/pages/MatrixDashboardPage"));
+const MatrixLabPage = lazy(() => import("@/pages/MatrixLabPage"));
 
 export default function App() {
   return (

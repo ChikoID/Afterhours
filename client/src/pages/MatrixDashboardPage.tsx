@@ -151,6 +151,8 @@ export default function MatrixDashboardPage() {
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
+    if (isCoreModule(activeModule)) return;
+
     let cancelled = false;
 
     void matrixService
@@ -178,7 +180,7 @@ export default function MatrixDashboardPage() {
     return () => {
       cancelled = true;
     };
-  }, [attempt]);
+  }, [attempt, activeModule]);
 
   function retry() {
     setLoading(true);

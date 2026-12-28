@@ -7,6 +7,7 @@ import { cn } from "@/utils/cn";
 import { SQUARE_HOTSPOTS } from "@/constants/square-hotspots";
 
 import { SquareHotspot } from "@/components/midnight-square/SquareHotspot";
+import AmbientEffects from "@/components/common/AmbientEffects";
 
 import type { SquareHotspotId } from "@/types/square-hotspot";
 
@@ -54,9 +55,14 @@ export function MidnightSquareScene({
           alt="A moonlit pixel art town square with a wooden discussion board, microphone stage, stone fountain, and journal beside a bench."
           width={1672}
           height={941}
+          decoding="async"
+          loading="eager"
+          fetchPriority="high"
           draggable={false}
           className={cn("block h-auto w-full", "select-none")}
         />
+
+        <AmbientEffects variant="fireflies" />
 
         {/* Lighting overlay */}
         <div
