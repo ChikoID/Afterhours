@@ -104,3 +104,99 @@ export function parseSquarePostFilters(
     beforeId,
   };
 }
+
+export const SQUARE_REPORT_REASONS = [
+  "privacy",
+  "harassment",
+  "unsafe",
+  "other",
+] as const;
+
+export type SquareReportReason = (typeof SQUARE_REPORT_REASONS)[number];
+
+export interface CreateSquareReplyInput {
+  content: string;
+}
+
+export interface SquareReplyFilters {
+  beforeId: number | null;
+}
+
+export interface CreateSquareReportInput {
+  reason: SquareReportReason;
+}
+
+/**
+ * Memvalidasi ID yang berasal dari route parameter.
+ */
+export function parseSquareResourceId(value: unknown): number | null {
+  return parseQueryId(value);
+}
+
+/**
+ * Memvalidasi anonymous reply.
+ */
+export function parseSquareReplyInput(
+  input: unknown,
+): CreateSquareReplyInput | null {
+  if (!input || typeof input !== "object" || Array.isArray(input)) {
+    return null;
+  }
+
+  const body = input as Record<string, unknown>;
+
+  if (typeof body.content !== "string") {
+    return null;
+  }
+
+  const content = body.content.trim();
+
+  if (content.length < 3 || content.length > 1000) {
+    return null;
+  }
+
+  return {
+    content,
+  };
+}
+
+/**
+ * Memvalidasi cursor pagination.
+ */
+export function parseSquareReplyFilters(
+  query: Record<string, unknown>,
+): SquareReplyFilters | null {
+  const beforeId =
+    query.beforeId === undefined ? null : parseQueryId(query.beforeId);
+
+  if (query.beforeId !== undefined && beforeId === null) {
+    return null;
+  }
+
+  return {
+    beforeId,
+  };
+}
+
+/**
+ * Memvalidasi alasan pelaporan.
+ */
+export function parseSquareReportInput(
+  input: unknown,
+): CreateSquareReportInput | null {
+  if (!input || typeof input !== "object" || Array.isArray(input)) {
+    return null;
+  }
+
+  const body = input as Record<string, unknown>;
+
+  const reason = SQUARE_REPORT_REASONS.find((item) => item === body.reason);
+
+  if (!reason) {
+    return null;
+  }
+
+  return {
+    reason,
+  };
+}

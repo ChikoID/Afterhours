@@ -66,6 +66,7 @@ interface SquarePostRow extends RowDataPacket {
   content: string;
 
   created_at: Date;
+  perspective_vector: unknown;
 }
 
 function parseStoredPerspective(value: unknown): PerspectiveVector | null {

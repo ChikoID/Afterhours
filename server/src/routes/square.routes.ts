@@ -17,6 +17,23 @@ import {
   parseSquarePostFilters,
 } from "../services/square.service.js";
 
+import {
+  findSquareReplies,
+  createSquareReply,
+  reportSquarePost,
+  reportSquareReply,
+  type SquareReportResult,
+} from "../repositories/square-thread.repository.js";
+
+import {
+  parseSquareResourceId,
+  parseSquareReplyInput,
+  parseSquareReplyFilters,
+  parseSquareReportInput,
+} from "../services/square.service.js";
+
+import type { Response } from "express";
+
 import { sendSuccess, sendError } from "../utils/response.js";
 
 const router = Router();
@@ -42,6 +59,79 @@ const publishLimiter = rateLimit({
     );
   },
 });
+
+const threadLimiter = rateLimit({
+  windowMs: 60_000,
+
+  limit: 10,
+
+  standardHeaders: "draft-7",
+  legacyHeaders: false,
+
+  keyGenerator: (req) => {
+    return `square-thread:${req.authUser!.id}`;
+  },
+
+  handler: (_req, res) => {
+    sendError(
+      res,
+      429,
+      "SQUARE_THREAD_RATE_LIMIT",
+      "Please wait before sending another response.",
+    );
+  },
+});
+
+const reportLimiter = rateLimit({
+  windowMs: 60_000,
+
+  limit: 5,
+
+  standardHeaders: "draft-7",
+  legacyHeaders: false,
+
+  keyGenerator: (req) => {
+    return `square-report:${req.authUser!.id}`;
+  },
+
+  handler: (_req, res) => {
+    sendError(
+      res,
+      429,
+      "SQUARE_REPORT_RATE_LIMIT",
+      "Please wait before submitting another report.",
+    );
+  },
+});
+
+function sendSquareReportResult(res: Response, result: SquareReportResult) {
+  if (result === "duplicate") {
+    return sendError(
+      res,
+      409,
+      "SQUARE_ALREADY_REPORTED",
+      "You have already reported this contribution.",
+    );
+  }
+
+  if (result === "unavailable") {
+    return sendError(
+      res,
+      404,
+      "SQUARE_REPORT_UNAVAILABLE",
+      "This contribution cannot be reported.",
+    );
+  }
+
+  return sendSuccess(
+    res,
+    {
+      reported: true,
+    },
+    "Your report has been submitted for review.",
+    201,
+  );
+}
 
 router.use((_req, res, next) => {
   res.setHeader("Cache-Control", "no-store");
@@ -128,5 +218,145 @@ router.post("/posts", publishLimiter, async (req, res, next) => {
     next(error);
   }
 });
+
+// Get anonymous discussion replies
+router.get("/posts/:postId/replies", async (req, res, next) => {
+  try {
+    const postId = parseSquareResourceId(req.params.postId);
+
+    const filters = parseSquareReplyFilters(req.query);
+
+    if (postId === null || !filters) {
+      return sendError(
+        res,
+        400,
+        "INVALID_SQUARE_THREAD",
+        "Invalid discussion ID or cursor.",
+      );
+    }
+
+    const result = await findSquareReplies(postId, filters);
+
+    if (!result) {
+      return sendError(
+        res,
+        404,
+        "SQUARE_THREAD_NOT_FOUND",
+        "This discussion is unavailable.",
+      );
+    }
+
+    return sendSuccess(
+      res,
+      result,
+      "Discussion replies retrieved successfully.",
+    );
+  } catch (error) {
+    next(error);
+  }
+});
+
+// Publish an anonymous reply
+router.post("/posts/:postId/replies", threadLimiter, async (req, res, next) => {
+  try {
+    const postId = parseSquareResourceId(req.params.postId);
+
+    const input = parseSquareReplyInput(req.body);
+
+    if (postId === null || !input) {
+      return sendError(
+        res,
+        400,
+        "INVALID_SQUARE_REPLY",
+        "Provide a valid reply between 3 and 1000 characters.",
+      );
+    }
+
+    const replyId = await createSquareReply(req.authUser!.id, postId, input);
+
+    if (replyId === null) {
+      return sendError(
+        res,
+        404,
+        "SQUARE_THREAD_NOT_FOUND",
+        "This discussion is unavailable.",
+      );
+    }
+
+    return sendSuccess(
+      res,
+      {
+        id: replyId,
+      },
+      "Your reply has been shared anonymously.",
+      201,
+    );
+  } catch (error) {
+    next(error);
+  }
+});
+
+// Report an anonymous post
+router.post("/posts/:postId/report", reportLimiter, async (req, res, next) => {
+  try {
+    const postId = parseSquareResourceId(req.params.postId);
+
+    const input = parseSquareReportInput(req.body);
+
+    if (postId === null || !input) {
+      return sendError(
+        res,
+        400,
+        "INVALID_SQUARE_REPORT",
+        "Provide a valid reporting reason.",
+      );
+    }
+
+    const result = await reportSquarePost(
+      req.authUser!.id,
+      postId,
+      input.reason,
+    );
+
+    return sendSquareReportResult(res, result);
+  } catch (error) {
+    next(error);
+  }
+});
+
+// Report an anonymous reply
+router.post(
+  "/posts/:postId/replies/:replyId/report",
+  reportLimiter,
+  async (req, res, next) => {
+    try {
+      const postId = parseSquareResourceId(req.params.postId);
+
+      const replyId = parseSquareResourceId(req.params.replyId);
+
+      const input = parseSquareReportInput(req.body);
+
+      if (postId === null || replyId === null || !input) {
+        return sendError(
+          res,
+          400,
+          "INVALID_SQUARE_REPORT",
+          "Provide a valid reporting reason.",
+        );
+      }
+
+      const result = await reportSquareReply(
+        req.authUser!.id,
+        postId,
+        replyId,
+        input.reason,
+      );
+
+      return sendSquareReportResult(res, result);
+    } catch (error) {
+      next(error);
+    }
+  },
+);
 
 export default router;
