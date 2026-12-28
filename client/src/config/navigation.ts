@@ -1,5 +1,4 @@
 import { FiMap, FiGrid, FiHome } from "react-icons/fi";
-
 import type { IconType } from "react-icons";
 
 import { locations } from "@/config/locations";
@@ -36,10 +35,12 @@ export const navigationItems: NavigationItem[] = [
     icon: FiHome,
     end: true,
   },
-  {
-    id: "matrix",
-    label: "Matrix",
-    path: "/matrix-dashboard",
-    icon: FiGrid,
-  },
 ];
+
+export const matrixNavigation: NavigationItem = {
+  id: "matrix",
+  label: "Matrix Studio",
+  path: "/matrix-dashboard",
+  icon: FiGrid,
+  end: true,
+};

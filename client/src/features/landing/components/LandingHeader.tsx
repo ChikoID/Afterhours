@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 
 import BrandLogo from "@/components/common/BrandLogo";
 import { NavbarAuth } from "@/components/layout/NavbarAuth";
-import ButtonLink from "@/components/ui/ButtonLink";
 import { cn } from "@/utils/cn";
 
 export default function LandingHeader() {
@@ -27,7 +26,7 @@ export default function LandingHeader() {
           : "py-6",
       )}
     >
-      <div className="flex w-full max-w-7xl mx-auto items-center justify-between gap-4 px-6 lg:px-12">
+      <div className="flex w-full max-w-7xl mx-auto items-center justify-between gap-4 px-4 sm:px-6 lg:px-12">
         <BrandLogo />
 
         <nav
@@ -36,20 +35,12 @@ export default function LandingHeader() {
         >
           <a
             href="#places"
-            className="text-sm text-starlight/80 transition-colors hover:text-warm-light"
+            className="hidden text-sm text-starlight/80 transition-colors hover:text-warm-light sm:inline-flex"
           >
             The World
           </a>
 
           <NavbarAuth className="" />
-
-          <ButtonLink
-            to="/world"
-            variant="secondary"
-            className="hidden sm:inline-flex"
-          >
-            Enter
-          </ButtonLink>
         </nav>
       </div>
     </header>

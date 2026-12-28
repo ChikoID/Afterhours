@@ -22,9 +22,7 @@ export default function WorldPage() {
     <section className="space-y-7">
       {/* Page heading */}
       <div>
-        <h1 className="page-title">
-          Explore the Night
-        </h1>
+        <h1 className="page-title">Explore the Night</h1>
 
         <p className="mt-3 text-sm text-starlight/60 sm:text-base">
           Pilih sebuah tempat untuk memulai perjalananmu.
@@ -44,7 +42,6 @@ export default function WorldPage() {
             locations={worldHotspots}
             selectedId={selectedLocation.id}
             onSelect={setSelectedId}
-            className="lg:hidden"
           />
         </div>
 
