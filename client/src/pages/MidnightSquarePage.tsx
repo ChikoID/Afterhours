@@ -163,7 +163,7 @@ export default function MidnightSquarePage() {
               onPublished={handlePublished}
             />
           ) : selectedHotspot.id === "perspective" ? (
-            <PerspectiveFountain />
+            <PerspectiveFountain topics={topics} />
           ) : (
             <SquareHotspotPanel
               key={selectedHotspot.id}

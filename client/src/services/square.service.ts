@@ -16,6 +16,11 @@ import type {
   SquareReportResponse,
 } from "@/types/square";
 
+import type {
+  PerspectiveDiscoveryInput,
+  PerspectiveDiscoveryResponse,
+} from "@/types/square";
+
 const BASE_URL = "/api/midnight-square";
 
 export const squareService = {
@@ -78,6 +83,13 @@ export const squareService = {
       {
         reason,
       },
+    );
+  },
+
+  discoverPerspectives(input: PerspectiveDiscoveryInput) {
+    return apiPost<PerspectiveDiscoveryResponse>(
+      `${BASE_URL}/perspectives/discover`,
+      input,
     );
   },
 };

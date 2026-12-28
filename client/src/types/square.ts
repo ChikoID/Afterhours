@@ -75,3 +75,29 @@ export type SquareReportReason = "privacy" | "harassment" | "unsafe" | "other";
 export interface SquareReportResponse {
   reported: boolean;
 }
+
+export interface PerspectiveDiscoveryInput {
+  perspective: PerspectiveVector;
+
+  topicId?: number | null;
+}
+
+export interface PerspectiveDiscoveryItem {
+  post: SquarePost & {
+    perspective: PerspectiveVector;
+  };
+
+  similarity: number;
+}
+
+export interface PerspectiveDiscoveryResponse {
+  reference: PerspectiveVector;
+
+  candidateCount: number;
+
+  matchCount: number;
+
+  minimumSimilarity: number;
+
+  items: PerspectiveDiscoveryItem[];
+}

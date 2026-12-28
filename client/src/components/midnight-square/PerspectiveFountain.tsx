@@ -1,41 +1,115 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 
-import { FiCompass } from "react-icons/fi";
+import { FiCompass, FiSearch, FiLoader, FiRefreshCw } from "react-icons/fi";
 
 import {
   isPerspectiveVector,
-  createPerspectiveSimilarityMatrix,
-  calculatePerspectiveSimilarity,
   type PerspectiveVector,
 } from "@afterhours/matrix";
 
 import { cn } from "@/utils/cn";
 
+import { squareService } from "@/services/square.service";
+
 import { PerspectiveVectorEditor } from "@/components/midnight-square/PerspectiveVectorEditor";
 
-const REFERENCE_VECTOR: PerspectiveVector = [0.5, 0.5, 0.5, 0.5];
+import { PerspectiveMatrixLens } from "@/components/midnight-square/PerspectiveMatrixLens";
+
+import { PerspectiveDiscoveryCard } from "@/components/midnight-square/PerspectiveDiscoveryCard";
+
+import type { SquareTopic, PerspectiveDiscoveryResponse } from "@/types/square";
+
+const DEFAULT_PERSPECTIVE: PerspectiveVector = [0.5, 0.5, 0.5, 0.5];
+
+const EXAMPLE_VECTOR: PerspectiveVector = [0.8, 0.6, 0, 0];
 
 interface PerspectiveFountainProps {
+  topics: SquareTopic[];
+
   className?: string;
 }
 
-export function PerspectiveFountain({ className }: PerspectiveFountainProps) {
+export function PerspectiveFountain({
+  topics,
+  className,
+}: PerspectiveFountainProps) {
   const [perspective, setPerspective] = useState<PerspectiveVector>([
     0.8, 0.6, 0.3, 0.4,
   ]);
 
+  const [topicId, setTopicId] = useState<number | null>(null);
+
+  const [result, setResult] = useState<PerspectiveDiscoveryResponse | null>(
+    null,
+  );
+
+  const [selectedPostId, setSelectedPostId] = useState<number | null>(null);
+
+  const [searching, setSearching] = useState(false);
+
+  const [error, setError] = useState<string | null>(null);
+
+  const searchingRef = useRef(false);
+
   const valid = isPerspectiveVector(perspective);
 
-  const matrix = valid
-    ? createPerspectiveSimilarityMatrix([perspective, REFERENCE_VECTOR])
-    : null;
+  const selectedItem = result?.items.find(
+    (item) => item.post.id === selectedPostId,
+  );
 
-  const similarity = valid
-    ? calculatePerspectiveSimilarity(perspective, REFERENCE_VECTOR)
-    : null;
+  function clearResult() {
+    setResult(null);
+    setSelectedPostId(null);
+    setError(null);
+  }
+
+  function handlePerspectiveChange(value: PerspectiveVector) {
+    setPerspective(value);
+
+    clearResult();
+  }
+
+  function handleReset() {
+    setPerspective([...DEFAULT_PERSPECTIVE]);
+
+    setTopicId(null);
+
+    clearResult();
+  }
+
+  async function handleDiscovery() {
+    if (!valid || searchingRef.current) return;
+
+    searchingRef.current = true;
+
+    setSearching(true);
+    clearResult();
+
+    try {
+      const data = await squareService.discoverPerspectives({
+        perspective: [...perspective],
+
+        topicId,
+      });
+
+      setResult(data);
+
+      setSelectedPostId(data.items[0]?.post.id ?? null);
+    } catch (error: unknown) {
+      setError(
+        error instanceof Error
+          ? error.message
+          : "Unable to discover similar perspectives.",
+      );
+    } finally {
+      searchingRef.current = false;
+      setSearching(false);
+    }
+  }
 
   return (
     <section
+      aria-busy={searching}
       className={cn(
         "space-y-6 rounded-3xl",
         "border border-emerald-300/15",
@@ -43,6 +117,7 @@ export function PerspectiveFountain({ className }: PerspectiveFountainProps) {
         className,
       )}
     >
+      {/* Header */}
       <header className="flex items-start gap-4">
         <div
           className={cn(
@@ -61,126 +136,192 @@ export function PerspectiveFountain({ className }: PerspectiveFountainProps) {
           </h2>
 
           <p className="mt-1 text-sm text-slate-400">
-            Explore how different perspectives connect through mathematics.
+            Discover anonymous thoughts that share a similar perspective.
           </p>
         </div>
       </header>
 
-      <div className="grid gap-5 lg:grid-cols-2">
-        <PerspectiveVectorEditor
-          value={perspective}
-          onChange={setPerspective}
-        />
-
+      {/* Search and Matrix Lens */}
+      <div className="grid items-start gap-6 lg:grid-cols-2">
         <div className="space-y-4">
-          <div
+          <PerspectiveVectorEditor
+            value={perspective}
+            onChange={handlePerspectiveChange}
+            disabled={searching}
+          />
+
+          {/* Topic filter */}
+          <label className="block space-y-2">
+            <span className="text-sm text-slate-300">Discussion Topic</span>
+
+            <select
+              disabled={searching}
+              value={topicId ?? ""}
+              onChange={(event) => {
+                setTopicId(
+                  event.target.value ? Number(event.target.value) : null,
+                );
+
+                clearResult();
+              }}
+              className={cn(
+                "w-full rounded-xl border",
+                "border-white/10 bg-slate-950/60",
+                "px-4 py-3 text-sm text-slate-200",
+                "focus:outline-none focus:ring-2",
+                "focus:ring-emerald-300/20",
+                "disabled:opacity-50",
+              )}
+            >
+              <option value="">All topics</option>
+
+              {topics.map((topic) => (
+                <option key={topic.id} value={topic.id}>
+                  {topic.name}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          {/* Discover button */}
+          <button
+            type="button"
+            disabled={!valid || searching}
+            onClick={handleDiscovery}
             className={cn(
-              "space-y-3 rounded-2xl",
-              "border border-white/10",
-              "bg-slate-950/40 p-5",
+              "flex w-full items-center justify-center",
+              "gap-2 rounded-xl px-4 py-3",
+              "text-sm font-medium transition-colors",
+
+              valid && !searching
+                ? "bg-emerald-300/15 text-emerald-200 hover:bg-emerald-300/25"
+                : "cursor-not-allowed bg-white/5 text-slate-500",
             )}
           >
-            <h3 className="text-sm font-medium text-slate-200">
-              Example Reference Vector
-            </h3>
-
-            <p className="font-mono text-sm text-violet-200">
-              [{REFERENCE_VECTOR.join(", ")}]
-            </p>
-
-            <p className="text-xs text-slate-400">
-              This is a sample vector for mathematical exploration, not another
-              user's data.
-            </p>
-          </div>
-
-          {matrix && similarity !== null && (
-            <>
-              <div
-                className={cn(
-                  "space-y-4 rounded-2xl",
-                  "border border-violet-300/15",
-                  "bg-violet-300/5 p-5",
-                )}
-              >
-                <h3 className="font-medium text-violet-100">Gram Matrix</h3>
-
-                <p className="font-mono text-sm text-slate-400">G = Uᵀ × U</p>
-
-                <div
-                  className={cn(
-                    "mx-auto grid max-w-56",
-                    "grid-cols-2 gap-3",
-                    "border-x border-violet-300/30 px-3",
-                  )}
-                >
-                  {matrix.flatMap((row, rowIndex) =>
-                    row.map((element, columnIndex) => (
-                      <div
-                        key={`${rowIndex}-${columnIndex}`}
-                        className={cn(
-                          "rounded-lg p-3 text-center",
-                          "font-mono text-sm",
-                          rowIndex === columnIndex
-                            ? "bg-white/5 text-slate-300"
-                            : "bg-violet-300/10 text-violet-200",
-                        )}
-                      >
-                        {element.toFixed(3)}
-                      </div>
-                    )),
-                  )}
-                </div>
-              </div>
-
-              <div
-                className={cn(
-                  "space-y-3 rounded-2xl",
-                  "border border-emerald-300/15",
-                  "bg-emerald-300/5 p-5",
-                )}
-              >
-                <p className="text-xs text-slate-400">Cosine Similarity</p>
-
-                <p className="text-3xl font-semibold text-emerald-200">
-                  {(similarity * 100).toFixed(1)}%
-                </p>
-
-                <div className="h-2 overflow-hidden rounded-full bg-white/5">
-                  <div
-                    className={cn(
-                      "h-full rounded-full",
-                      "bg-emerald-300/70",
-                      "motion-safe:transition-all",
-                    )}
-                    style={{
-                      width: `${similarity * 100}%`,
-                    }}
-                  />
-                </div>
-
-                <p className="text-xs text-slate-400">
-                  Mathematical similarity between the two perspective vectors.
-                </p>
-              </div>
-            </>
-          )}
+            {searching ? (
+              <>
+                <FiLoader
+                  aria-hidden="true"
+                  className="motion-safe:animate-spin"
+                />
+                Discovering...
+              </>
+            ) : (
+              <>
+                <FiSearch aria-hidden="true" />
+                Discover similar perspectives
+              </>
+            )}
+          </button>
 
           <button
             type="button"
-            onClick={() => {
-              setPerspective([0.5, 0.5, 0.5, 0.5]);
-            }}
+            disabled={searching}
+            onClick={handleReset}
             className={cn(
-              "w-full rounded-xl border border-white/10",
+              "flex w-full items-center justify-center",
+              "gap-2 rounded-xl border border-white/10",
               "px-4 py-3 text-sm text-slate-300",
               "transition-colors hover:bg-white/5",
+              "disabled:opacity-50",
             )}
           >
+            <FiRefreshCw aria-hidden="true" />
             Reset Perspective
           </button>
+
+          <p className="text-xs leading-relaxed text-slate-400">
+            Your search vector is not published as a discussion or stored as a
+            personal profile.
+          </p>
+
+          {error && (
+            <p role="alert" className="text-sm text-rose-200">
+              {error}
+            </p>
+          )}
         </div>
+
+        {/* Matrix Lens */}
+        {valid && (
+          <div className="space-y-3">
+            {result && selectedItem ? (
+              <PerspectiveMatrixLens
+                reference={result.reference}
+                candidate={selectedItem.post.perspective}
+                candidateTitle={selectedItem.post.title}
+              />
+            ) : (
+              <>
+                <p className="text-xs text-slate-400">
+                  Sample comparison — not a discovery result.
+                </p>
+
+                <PerspectiveMatrixLens
+                  reference={perspective}
+                  candidate={EXAMPLE_VECTOR}
+                  candidateTitle="Example perspective"
+                />
+              </>
+            )}
+          </div>
+        )}
       </div>
+
+      {/* Discovery results */}
+      {result && (
+        <section className="space-y-4">
+          <div>
+            <h3 className="text-lg font-semibold text-emerald-100">
+              Similar Perspectives
+            </h3>
+
+            <p role="status" className="mt-1 text-xs text-slate-400">
+              Showing {result.items.length} of {result.matchCount} matching
+              discussions from {result.candidateCount} candidates.
+            </p>
+
+            <p className="mt-1 text-xs text-slate-500">
+              Minimum similarity: {(result.minimumSimilarity * 100).toFixed(0)}%
+            </p>
+          </div>
+
+          {result.items.length === 0 ? (
+            <div
+              className={cn(
+                "rounded-2xl border border-dashed",
+                "border-white/10 p-8 text-center",
+              )}
+            >
+              <FiCompass
+                aria-hidden="true"
+                className="mx-auto mb-3 size-8 text-emerald-300/40"
+              />
+
+              <p className="text-sm text-slate-300">
+                No similar discussions found.
+              </p>
+
+              <p className="mt-2 text-xs text-slate-500">
+                Try a different perspective or topic.
+              </p>
+            </div>
+          ) : (
+            <div className="grid items-start gap-4 lg:grid-cols-2">
+              {result.items.map((item) => (
+                <PerspectiveDiscoveryCard
+                  key={item.post.id}
+                  item={item}
+                  active={item.post.id === selectedPostId}
+                  onInspect={() => {
+                    setSelectedPostId(item.post.id);
+                  }}
+                />
+              ))}
+            </div>
+          )}
+        </section>
+      )}
     </section>
   );
 }
