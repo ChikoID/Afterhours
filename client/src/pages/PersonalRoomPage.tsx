@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router";
 import { motion, useReducedMotion } from "motion/react";
-import { FiAlertCircle, FiArrowLeft, FiCheckCircle, FiHome, FiRefreshCw } from "react-icons/fi";
+import { FiAlertCircle, FiArrowLeft, FiCheckCircle, FiHome, FiRefreshCw, FiWifi, FiWifiOff } from "react-icons/fi";
 
 import { cn } from "@/utils/cn";
 import { usePersonalRoom } from "@/hooks/usePersonalRoom";
@@ -34,6 +34,60 @@ export default function PersonalRoomPage() {
       )}
       {state.notice && <p role="status" className="flex items-center gap-2 rounded-xl border border-sage/30 bg-sage/10 p-4 text-sm text-sage"><FiCheckCircle /> {state.notice}</p>}
       {state.busy && <p role="status" className="text-sm text-warm-light">Saving room changes…</p>}
+      <div className="space-y-3">
+        <div
+          role="status"
+          className={cn(
+            "flex w-fit items-center gap-2",
+            "rounded-full border px-3 py-1.5 text-xs",
+            state.connected
+              ? "border-emerald-400/20 bg-emerald-400/10 text-emerald-300"
+              : "border-amber-400/20 bg-amber-400/10 text-amber-200",
+          )}
+        >
+          {state.connected ? <FiWifi size={14} /> : <FiWifiOff size={14} />}
+          <span>{state.connected ? "Live synchronization" : "Periodic synchronization"}</span>
+        </div>
+
+        {state.hasRemoteChange && (
+          <div
+            role="status"
+            className={cn(
+              "flex flex-col gap-4 rounded-2xl",
+              "border border-amber-300/20",
+              "bg-amber-300/5 p-4",
+              "sm:flex-row sm:items-center sm:justify-between",
+            )}
+          >
+            <div>
+              <p className="text-sm font-medium text-amber-200">Your room has changed</p>
+              <p className="mt-1 text-xs leading-relaxed text-slate-300">
+                Changes were detected from another tab.
+                Synchronize your room before saving again.
+              </p>
+            </div>
+            <button
+              type="button"
+              disabled={state.busy || state.loading || state.blocked}
+              onClick={() => {
+                if (window.confirm("Discard unsaved changes and synchronize?")) {
+                  state.syncNow();
+                }
+              }}
+              className={cn(
+                "inline-flex shrink-0 items-center justify-center",
+                "gap-2 rounded-xl px-4 py-2.5 text-xs",
+                "bg-amber-200 font-medium text-slate-900",
+                "transition-colors hover:bg-amber-100",
+                "disabled:cursor-not-allowed disabled:opacity-50",
+              )}
+            >
+              <FiRefreshCw size={14} />
+              Synchronize
+            </button>
+          </div>
+        )}
+      </div>
       {state.data && room ? (
         <RoomDecorationEditor
           key={String(room.revision) + ":" + String(selectedId)}
@@ -47,6 +101,7 @@ export default function PersonalRoomPage() {
           onRemove={state.remove}
           onUnlock={state.unlock}
           onCollect={state.collect}
+          onDraftChange={state.markDraft}
         />
       ) : (
         <Link to="/world/quiet-room" className="inline-flex items-center gap-2 text-sm text-slate-300 hover:text-warm-light"><FiArrowLeft /> Back to The Quiet Room</Link>

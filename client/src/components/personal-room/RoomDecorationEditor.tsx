@@ -109,6 +109,7 @@ interface RoomDecorationEditorProps {
   onRemove: (id: number) => Promise<boolean>;
   onUnlock: (id: number) => Promise<boolean>;
   onCollect: () => Promise<boolean>;
+  onDraftChange?: (dirty: boolean) => void;
 }
 
 export function RoomDecorationEditor({
@@ -122,6 +123,7 @@ export function RoomDecorationEditor({
   onRemove,
   onUnlock,
   onCollect,
+  onDraftChange,
 }: RoomDecorationEditorProps) {
   const selected = room.inventory.find(
     (item) => item.decoration.id === selectedId,
@@ -152,34 +154,42 @@ export function RoomDecorationEditor({
   }
 
   function select(id: number) {
-    if (!disabled && id !== selectedId && confirmDiscard()) onSelect(id);
+    if (!disabled && id !== selectedId && confirmDiscard()) {
+      onDraftChange?.(false);
+      onSelect(id);
+    }
   }
 
   function changeCell(gridX: number, gridY: number) {
     if (!active || disabled || !selected) return;
     const occupant = findOccupant(room.placements, gridX, gridY);
     if (occupant && occupant.decorationId !== selected.decoration.id) return;
-    setTouched(true);
-    setDraft((previous) => ({
+    const next: RoomPlacement = {
       decorationId: selected.decoration.id,
       gridX,
       gridY,
-      rotationDegrees: previous?.rotationDegrees ?? 0,
-      scalePercent: previous?.scalePercent ?? 100,
-    }));
+      rotationDegrees: draft?.rotationDegrees ?? 0,
+      scalePercent: draft?.scalePercent ?? 100,
+    };
+    onDraftChange?.(!isSamePlacement(next, saved));
+    setTouched(true);
+    setDraft(next);
   }
 
   function updateTransform(
     patch: Partial<Pick<RoomPlacement, "rotationDegrees" | "scalePercent">>,
   ) {
-    if (!active || disabled) return;
+    if (!active || disabled || !draft) return;
+    const next = { ...draft, ...patch };
+    onDraftChange?.(!isSamePlacement(next, saved));
     setTouched(true);
-    setDraft((previous) => (previous ? { ...previous, ...patch } : previous));
+    setDraft(next);
   }
 
   function reset() {
     if (!selected || !active) return;
     setDraft(createPlacementDraft(selected.decoration.id, room.placements));
+    onDraftChange?.(false);
     setTouched(false);
   }
 

@@ -1,6 +1,9 @@
-import { Router, type ErrorRequestHandler } from "express";
+import { Router, type ErrorRequestHandler, type Request } from "express";
 
 import { rateLimit } from "express-rate-limit";
+import type { Server } from "socket.io";
+
+import { notifyRoomOwner } from "../sockets/personal-room.socket.js";
 
 import { requireAuth } from "../middlewares/auth.middleware.js";
 
@@ -189,6 +192,10 @@ router.post(
 
       const room = await unlockRoomDecoration(req.authUser!.id, input);
 
+      if (room.revision !== input.expectedRevision) {
+        publishRoomChange(req, room.revision);
+      }
+
       return sendSuccess(res, room, "Decoration unlocked successfully.", 201);
     } catch (error) {
       next(error);
@@ -222,6 +229,10 @@ router.put(
         decorationId,
         input,
       );
+
+      if (room.revision !== input.expectedRevision) {
+        publishRoomChange(req, room.revision);
+      }
 
       return sendSuccess(res, room, "Decoration placement saved successfully.");
     } catch (error) {
@@ -258,6 +269,10 @@ router.delete(
         decorationId,
         expectedRevision,
       );
+
+      if (room.revision !== expectedRevision) {
+        publishRoomChange(req, room.revision);
+      }
 
       return sendSuccess(res, room, "Decoration returned to your inventory.");
     } catch (error) {
@@ -313,6 +328,10 @@ router.post(
         input.expectedRevision,
       );
 
+      if (room.revision !== input.expectedRevision) {
+        publishRoomChange(req, room.revision);
+      }
+
       return sendSuccess(
         res,
         room,
@@ -323,6 +342,27 @@ router.post(
     }
   },
 );
+
+function publishRoomChange(
+  req: Request,
+  revision: number
+) {
+  const io = req.app.get("io") as Server | undefined;
+  const userId = req.authUser?.id;
+
+  if (!io || userId === undefined) {
+    return;
+  }
+
+  void notifyRoomOwner(io, userId, revision).catch(
+    (error: unknown) => {
+      console.error(
+        "Failed to notify personal room change:",
+        error
+      );
+    }
+  );
+}
 
 /**
  * Converts known room errors into API responses.

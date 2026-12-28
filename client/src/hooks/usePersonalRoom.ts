@@ -1,7 +1,14 @@
-import { useEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 
 import { ApiRequestError } from "@/services/api";
 import { personalRoomService } from "@/services/personal-room.service";
+import { createPersonalRoomSocket } from "@/lib/personalRoomSocket";
+import { useAuth } from "@/hooks/useAuth";
 import type {
   PersonalRoom,
   RoomDecoration,
@@ -24,9 +31,22 @@ export function usePersonalRoom() {
   const [attempt, setAttempt] = useState(0);
   const inFlight = useRef(false);
 
+  const { user } = useAuth();
+  const userId = user?.id;
+
+  const [connected, setConnected] = useState(false);
+  const [syncTick, setSyncTick] = useState(0);
+  const [remoteRevision, setRemoteRevision] = useState<number | null>(null);
+  const draftDirty = useRef(false);
+
+  const canSync = !!data && !loading && !busy && !blocked;
+  const hasRemoteChange =
+    remoteRevision !== null &&
+    data !== null &&
+    remoteRevision > data.room.revision;
+
   useEffect(() => {
     let cancelled = false;
-    // The initialize endpoint is idempotent, including under StrictMode.
     void Promise.all([
       personalRoomService.initialize(),
       personalRoomService.getCatalog(),
@@ -44,6 +64,96 @@ export function usePersonalRoom() {
     return () => { cancelled = true; };
   }, [attempt]);
 
+  useEffect(() => {
+    if (userId === undefined) return;
+
+    const socket = createPersonalRoomSocket();
+
+    function invalidate() {
+      setSyncTick((value) => value + 1);
+    }
+
+    function handleReady() {
+      setConnected(true);
+      invalidate();
+    }
+
+    function handleDisconnected() {
+      setConnected(false);
+    }
+
+    function handleRoomChanged(payload: { revision: number }) {
+      setRemoteRevision(payload.revision);
+      invalidate();
+    }
+
+    socket.on("room:ready", handleReady);
+    socket.on("room:changed", handleRoomChanged);
+    socket.on("disconnect", handleDisconnected);
+    socket.on("connect_error", handleDisconnected);
+
+    socket.connect();
+
+    const interval = window.setInterval(invalidate, 20_000);
+    window.addEventListener("focus", invalidate);
+
+    return () => {
+      window.clearInterval(interval);
+      window.removeEventListener("focus", invalidate);
+      socket.disconnect();
+      socket.removeAllListeners();
+    };
+  }, [userId]);
+
+  useEffect(() => {
+    if (!canSync || syncTick === 0) return;
+
+    let cancelled = false;
+
+    void personalRoomService.getRoom()
+      .then((room) => {
+        if (cancelled || inFlight.current) return;
+
+        if (draftDirty.current) {
+          setRemoteRevision((previous) =>
+            Math.max(previous ?? 0, room.revision)
+          );
+          return;
+        }
+
+        setData((previous) => {
+          if (!previous) return previous;
+          if (room.revision <= previous.room.revision) return previous;
+          return { ...previous, room };
+        });
+
+        setRemoteRevision((previous) =>
+          previous !== null && previous <= room.revision
+            ? null
+            : previous
+        );
+      })
+      .catch(() => {
+        // Synchronization retries on the next interval or event.
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [canSync, syncTick]);
+
+  const markDraft = useCallback((dirty: boolean) => {
+    if (draftDirty.current === dirty) return;
+    draftDirty.current = dirty;
+    if (!dirty) setSyncTick((value) => value + 1);
+  }, []);
+
+  function syncNow() {
+    if (inFlight.current || loading || blocked) return;
+    markDraft(false);
+    setSyncTick((value) => value + 1);
+  }
+
   function reload() {
     if (inFlight.current || loading) return;
     setLoading(true);
@@ -59,23 +169,27 @@ export function usePersonalRoom() {
       | ((next: PersonalRoom, previous: PersonalRoom) => string),
   ): Promise<boolean> {
     if (!data || loading || blocked || inFlight.current) return false;
+    if (hasRemoteChange) {
+      setError("Your room changed elsewhere. Sync before saving.");
+      return false;
+    }
+
     inFlight.current = true;
     setBusy(true);
     setError("");
     setNotice("");
     try {
       const previousRoom = data.room;
-
       const room = await action(previousRoom.revision);
 
-      setData((previous) => previous ? { ...previous, room } : previous);
+      if (room.revision !== previousRoom.revision) markDraft(false);
 
+      setData((previous) => previous ? { ...previous, room } : previous);
       setNotice(
         typeof success === "function"
           ? success(room, previousRoom)
           : success,
       );
-
       return true;
     } catch (reason: unknown) {
       const uncertain = !(reason instanceof ApiRequestError)
@@ -87,6 +201,7 @@ export function usePersonalRoom() {
       if (uncertain) {
         try {
           const room = await personalRoomService.getRoom();
+          if (room.revision !== data.room.revision) markDraft(false);
           setData((previous) => previous ? { ...previous, room } : previous);
           setError("Room refreshed after a failed request. Check the current layout before trying again. " + message(reason));
         } catch {
@@ -105,6 +220,10 @@ export function usePersonalRoom() {
 
   return {
     data, loading, busy, blocked, error, notice, reload,
+    connected,
+    hasRemoteChange,
+    markDraft,
+    syncNow,
     unlock: (decorationId: number) => mutate(
       (expectedRevision) => personalRoomService.unlockDecoration({ decorationId, expectedRevision }),
       "Decoration unlocked. Choose a place for it.",
@@ -133,7 +252,6 @@ export function usePersonalRoom() {
           const collected = next.balance.some(
             (value, index) => value > previous.balance[index],
           );
-
           return collected
             ? "Your resources have been collected."
             : "No additional resources were credited.";

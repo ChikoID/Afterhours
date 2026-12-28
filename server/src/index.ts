@@ -7,6 +7,7 @@ import { initializeSocket } from "./sockets/index.js";
 import { setupLanternSocket } from "./sockets/lantern.socket.js";
 import { setupStorySessionSocket } from "./sockets/story-session.socket.js";
 import { setupMidnightSquareSocket } from "./sockets/midnight-square.socket.js";
+import { setupPersonalRoomSocket } from "./sockets/personal-room.socket.js";
 
 const server = createServer(app);
 
@@ -19,6 +20,7 @@ async function startServer(): Promise<void> {
     setupLanternSocket(io);
     setupStorySessionSocket(io);
     setupMidnightSquareSocket(io);
+    setupPersonalRoomSocket(io);
 
     server.listen(env.PORT, () => {
       console.log("----------------------------------------");
