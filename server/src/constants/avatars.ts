@@ -5,6 +5,18 @@ export const AVATAR_IDS = [
   "star",
   "cloud",
   "frog",
+  "rabbit",
+  "owl",
+  "bear",
+  "ghost",
+  "flower",
+  "mushroom",
+  "cactus",
+  "lantern",
+  "whale",
+  "planet",
+  "penguin",
+  "bird",
 ] as const;
 
 export type AvatarId = (typeof AVATAR_IDS)[number];

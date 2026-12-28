@@ -52,7 +52,13 @@ export function AvatarSelector({
         </button>
       </div>
 
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+      <div
+        className={cn(
+          "grid grid-cols-3 gap-2",
+          "sm:grid-cols-4 sm:gap-3",
+          "md:grid-cols-6",
+        )}
+      >
         {AVATARS.map((avatar) => {
           const selected = value === avatar.id;
 
@@ -67,7 +73,7 @@ export function AvatarSelector({
               onClick={() => onChange(avatar.id)}
               className={cn(
                 "relative flex flex-col items-center",
-                "gap-2 rounded-2xl border p-4",
+                "gap-2 rounded-2xl border p-2 sm:p-3",
                 "transition-colors",
                 "focus-visible:outline-2",
                 "focus-visible:outline-violet-400",
@@ -89,15 +95,16 @@ export function AvatarSelector({
                 </span>
               )}
 
-              <PixelAvatar avatarId={avatar.id} size="lg" />
+              <PixelAvatar
+                avatarId={avatar.id}
+                size="md"
+                className="sm:size-16"
+              />
 
               <span className="text-sm font-medium text-slate-200">
                 {avatar.name}
               </span>
 
-              <span className="text-center text-xs text-slate-400">
-                {avatar.description}
-              </span>
             </motion.button>
           );
         })}
