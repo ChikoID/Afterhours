@@ -15,7 +15,8 @@
     "test:matrix": "npm --prefix shared run test",
     "test:api": "npm --prefix server run test",
     "db:test": "npm --prefix server run db:test",
-    "db:seed": "npm --prefix server run db:seed"
+    "db:seed": "npm --prefix server run db:seed",
+    "validate": "npm run check && npm run test && npm run build"
   },
   "keywords": [],
   "author": "",

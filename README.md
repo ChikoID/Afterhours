@@ -38,6 +38,12 @@ Chirha Production — Teknik Informatika, Politeknik Caltex Riau.
 - Decoration Transformation Matrix dan Determinan
 - Production Matrix Lens
 - Realtime Personal Room Synchronization
+- Interactive Matrix Dashboard dengan enam modul matematika
+- State Transition dan Perspective Simulator
+- Resource Production Simulator
+- Frontend dan Backend Matrix Verification
+- Global Network dan Realtime Connection Status
+- Accessibility dan Route Error Handling
 
 ## Teknologi
 
@@ -159,6 +165,18 @@ Remove-Item Env:DB_NAME
 Integration testing menggunakan database khusus
 `afterhours_test` dengan migration dan seed lengkap.
 
+### Full Project Validation
+
+```bash
+npm run validate
+```
+
+Perintah ini menjalankan static checking, automated
+testing dan production build.
+
+Integration testing MySQL dijalankan terpisah
+menggunakan database afterhours_test.
+
 ## Dokumentasi
 
 - [Landing dan Virtual World](docs/landing-world.md)
@@ -166,6 +184,8 @@ Integration testing menggunakan database khusus
 - [Heartbreak Cafe dan Interactive Story](docs/interactive-story.md)
 - [Midnight Square dan Perspective Matrix](docs/midnight-square.md)
 - [Personal Room dan Idle Management](docs/personal-room.md)
+- [Matrix Dashboard](docs/matrix-dashboard.md)
+- [Penerapan Aljabar Matriks](docs/matrix-algebra.md)
 
 ## Privasi dan Batasan
 
