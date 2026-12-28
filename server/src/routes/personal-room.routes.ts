@@ -14,6 +14,8 @@ import {
   unlockRoomDecoration,
   upsertRoomPlacement,
   removeRoomPlacement,
+  getRoomIdleStatus,
+  collectRoomResources,
 } from "../repositories/room-inventory.repository.js";
 
 import {
@@ -27,6 +29,7 @@ import {
   parseRoomRevisionQuery,
   parseUnlockRoomDecorationInput,
   parseUpsertRoomPlacementInput,
+  parseRoomCollectionInput,
 } from "../services/personal-room.service.js";
 
 import { sendSuccess, sendError } from "../utils/response.js";
@@ -257,6 +260,64 @@ router.delete(
       );
 
       return sendSuccess(res, room, "Decoration returned to your inventory.");
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+/**
+ * GET /api/personal-room/production/pending
+ */
+router.get(
+  "/production/pending",
+  productionPreviewLimiter,
+  async (req, res, next) => {
+    try {
+      const result = await getRoomIdleStatus(
+        req.authUser!.id,
+      );
+
+      return sendSuccess(
+        res,
+        result,
+        "Pending production retrieved successfully.",
+      );
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+/**
+ * POST /api/personal-room/production/collect
+ */
+router.post(
+  "/production/collect",
+  roomMutationLimiter,
+  async (req, res, next) => {
+    try {
+      const input = parseRoomCollectionInput(req.body);
+
+      if (!input) {
+        return sendError(
+          res,
+          400,
+          "INVALID_ROOM_COLLECTION_INPUT",
+          "Provide a valid room revision.",
+        );
+      }
+
+      const room = await collectRoomResources(
+        req.authUser!.id,
+        input.expectedRevision,
+      );
+
+      return sendSuccess(
+        res,
+        room,
+        "Resource collection completed.",
+      );
     } catch (error) {
       next(error);
     }

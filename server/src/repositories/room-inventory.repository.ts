@@ -20,6 +20,7 @@ import {
 
 import type {
   PersonalRoom,
+  RoomIdleStatus,
   RoomInventoryItem,
   RoomPlacement,
   UnlockRoomDecorationInput,
@@ -709,6 +710,62 @@ export async function removeRoomPlacement(
     );
 
     await saveRoomState(connection, userId, settlement.nextBalance, nowMs);
+
+    return readRoomSnapshot(connection, userId);
+  });
+}
+
+/**
+ * Returns accumulated production without modifying the room.
+ */
+export async function getRoomIdleStatus(
+  userId: number,
+): Promise<RoomIdleStatus> {
+  return withRoomTransaction(async (connection) => {
+    const room = await requireLockedRoom(connection, userId);
+
+    const { settlement } = await prepareRoomSettlement(
+      connection,
+      room,
+    );
+
+    return {
+      revision: room.revision,
+      settlement,
+    };
+  });
+}
+
+/**
+ * Collects accumulated resources atomically.
+ */
+export async function collectRoomResources(
+  userId: number,
+  expectedRevision: number,
+): Promise<PersonalRoom> {
+  return withRoomTransaction(async (connection) => {
+    const room = await requireLockedRoom(connection, userId);
+
+    assertRoomRevision(room, expectedRevision);
+
+    const { settlement } = await prepareRoomSettlement(
+      connection,
+      room,
+    );
+
+    const lastSettledAtMs = Number(room.last_settled_ms);
+
+    // No completed production interval to settle.
+    if (settlement.nextSettledAtMs === lastSettledAtMs) {
+      return readRoomSnapshot(connection, userId);
+    }
+
+    await saveRoomState(
+      connection,
+      userId,
+      settlement.nextBalance,
+      settlement.nextSettledAtMs,
+    );
 
     return readRoomSnapshot(connection, userId);
   });

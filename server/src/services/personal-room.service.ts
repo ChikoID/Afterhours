@@ -6,6 +6,7 @@ import {
 } from "@afterhours/matrix";
 
 import type {
+  RoomRevisionInput,
   UnlockRoomDecorationInput,
   UpsertRoomPlacementInput,
 } from "../types/personal-room.js";
@@ -67,6 +68,20 @@ export function parseRoomRevisionQuery(value: unknown): number | null {
   const revision = Number(value);
 
   return isRoomRevision(revision) ? revision : null;
+}
+
+export function parseRoomCollectionInput(
+  input: unknown,
+): RoomRevisionInput | null {
+  const body = asRecord(input);
+
+  if (!body || !isRoomRevision(body.expectedRevision)) {
+    return null;
+  }
+
+  return {
+    expectedRevision: body.expectedRevision,
+  };
 }
 
 export function parseUnlockRoomDecorationInput(
