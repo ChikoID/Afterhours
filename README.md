@@ -31,6 +31,13 @@ Chirha Production — Teknik Informatika, Politeknik Caltex Riau.
 - Anonymous Discussion Threads dan reporting
 - Reflection Journal dan pengelolaan kontribusi pribadi
 - Sinkronisasi diskusi secara realtime melalui Socket.IO
+- Personal Room dan Decoration Editor
+- Room Inventory dan Resource Management
+- Resource Production Matrix Engine
+- Idle Resource Production dan Collection
+- Decoration Transformation Matrix dan Determinan
+- Production Matrix Lens
+- Realtime Personal Room Synchronization
 
 ## Teknologi
 
@@ -64,8 +71,9 @@ Untuk instalasi baru:
 4. Jalankan `database/migrations/008_midnight_square.sql`.
 5. Jalankan `database/migrations/009_square_perspectives.sql`.
 6. Jalankan `database/migrations/010_square_threads.sql`.
-7. Jalankan `database/seeds/006_heartbreak_cafe.sql`.
-8. Jalankan `database/seeds/008_midnight_square_topics.sql`.
+7. Jalankan `database/migrations/011_personal_rooms.sql`.
+8. Jalankan `database/seeds/006_heartbreak_cafe.sql`.
+9. Jalankan `database/seeds/008_midnight_square_topics.sql`.
 
 Untuk database lama, jalankan migrasi yang belum
 diterapkan secara berurutan.
@@ -80,6 +88,7 @@ diterapkan secara berurutan.
 - `008_midnight_square.sql`
 - `009_square_perspectives.sql`
 - `010_square_threads.sql`
+- `011_personal_rooms.sql`
 
 Seluruh file migrasi berada di `database/migrations/`.
 
@@ -133,12 +142,30 @@ Remove-Item Env:DB_NAME
 Integration test dijalankan menggunakan database
 khusus `afterhours_test` dengan skema yang lengkap.
 
+### Personal Room Integration Testing
+
+```powershell
+npm run build:shared
+
+$env:DB_NAME = "afterhours_test"
+$env:RUN_PHASE07_INTEGRATION = "1"
+
+npm --prefix server run test:personal-room
+
+Remove-Item Env:RUN_PHASE07_INTEGRATION
+Remove-Item Env:DB_NAME
+```
+
+Integration testing menggunakan database khusus
+`afterhours_test` dengan migration dan seed lengkap.
+
 ## Dokumentasi
 
 - [Landing dan Virtual World](docs/landing-world.md)
 - [Cerita, Lentera, dan Interaksi](docs/core-features.md)
 - [Heartbreak Cafe dan Interactive Story](docs/interactive-story.md)
 - [Midnight Square dan Perspective Matrix](docs/midnight-square.md)
+- [Personal Room dan Idle Management](docs/personal-room.md)
 
 ## Privasi dan Batasan
 
