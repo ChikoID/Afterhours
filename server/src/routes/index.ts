@@ -7,6 +7,10 @@ import matrixRoutes from "./matrix.routes.js";
 import discoveryRoutes from "./discovery.routes.js";
 import storyRoutes from "./story.routes.js";
 import lanternRoutes from "./lantern.routes.js";
+import interactionRoutes from "./interaction.routes.js";
+import interactiveStoryRoutes from "./interactive-story.routes.js";
+import storySessionRoutes from "./story-session.routes.js";
+import squareRoutes from "./square.routes.js";
 
 const router = Router();
 
@@ -17,5 +21,9 @@ router.use("/matrix", matrixRoutes);
 router.use("/discovery", discoveryRoutes);
 router.use("/stories", storyRoutes);
 router.use("/lanterns", lanternRoutes);
+router.use("/interactions", interactionRoutes);
+router.use("/interactive-stories", interactiveStoryRoutes);
+router.use("/story-sessions", storySessionRoutes);
+router.use("/midnight-square", squareRoutes);
 
 export default router;
