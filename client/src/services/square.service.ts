@@ -1,11 +1,39 @@
-import { apiGet } from "@/services/api";
+import { apiGet, apiPost } from "@/services/api";
 
-import type { SquareTopic } from "@/types/square";
+import type {
+  SquareTopic,
+  SquarePostResponse,
+  SquarePostFilters,
+  CreateSquarePostInput,
+  CreateSquarePostResponse,
+} from "@/types/square";
 
 const BASE_URL = "/api/midnight-square";
 
 export const squareService = {
   getTopics() {
     return apiGet<SquareTopic[]>(`${BASE_URL}/topics`);
+  },
+
+  getPosts(filters: SquarePostFilters = {}) {
+    const query = new URLSearchParams();
+
+    if (filters.topicId !== undefined) {
+      query.set("topicId", String(filters.topicId));
+    }
+
+    if (filters.beforeId !== undefined) {
+      query.set("beforeId", String(filters.beforeId));
+    }
+
+    const search = query.toString();
+
+    return apiGet<SquarePostResponse>(
+      `${BASE_URL}/posts${search ? `?${search}` : ""}`,
+    );
+  },
+
+  createPost(input: CreateSquarePostInput) {
+    return apiPost<CreateSquarePostResponse>(`${BASE_URL}/posts`, input);
   },
 };

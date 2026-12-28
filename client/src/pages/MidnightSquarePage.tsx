@@ -26,6 +26,10 @@ import { SQUARE_HOTSPOTS } from "@/constants/square-hotspots";
 
 import type { SquareHotspotId } from "@/types/square-hotspot";
 
+import { SquareComposer } from "@/components/midnight-square/SquareComposer";
+
+import { SquareDiscussionBoard } from "@/components/midnight-square/SquareDiscussionBoard";
+
 export default function MidnightSquarePage() {
   const reduceMotion = useReducedMotion();
   const topicsRef = useRef<HTMLElement>(null);
@@ -65,6 +69,21 @@ export default function MidnightSquarePage() {
   }, [selection, reduceMotion]);
 
   const { topics, loading, error, reload } = useSquareTopics();
+  const [selectedTopicId, setSelectedTopicId] = useState<number | null>(null);
+
+  const [postRevision, setPostRevision] = useState(0);
+
+  const [publishNotice, setPublishNotice] = useState<string | null>(null);
+
+  function handlePublished(topicId: number) {
+    setSelectedTopicId(topicId);
+
+    setPostRevision((previous) => previous + 1);
+
+    setPublishNotice("Your thought has been shared anonymously.");
+
+    handleHotspotSelect("discussion");
+  }
 
   return (
     <motion.main
@@ -127,6 +146,7 @@ export default function MidnightSquarePage() {
       />
 
       {/* Interactive Hotspot Panel */}
+      {/* Active hotspot panel */}
       {selectedHotspot && selectedHotspot.id !== "discussion" && (
         <section
           ref={panelRef}
@@ -134,13 +154,21 @@ export default function MidnightSquarePage() {
           aria-label={selectedHotspot.title}
           className={cn("scroll-mt-24 rounded-3xl", "focus:outline-none")}
         >
-          <SquareHotspotPanel
-            key={selectedHotspot.id}
-            hotspot={selectedHotspot}
-            onBrowseTopics={() => {
-              handleHotspotSelect("discussion");
-            }}
-          />
+          {selectedHotspot.id === "composer" ? (
+            <SquareComposer
+              topics={topics}
+              defaultTopicId={selectedTopicId}
+              onPublished={handlePublished}
+            />
+          ) : (
+            <SquareHotspotPanel
+              key={selectedHotspot.id}
+              hotspot={selectedHotspot}
+              onBrowseTopics={() => {
+                handleHotspotSelect("discussion");
+              }}
+            />
+          )}
         </section>
       )}
 
@@ -228,6 +256,26 @@ export default function MidnightSquarePage() {
           </p>
         )}
 
+        {!loading && !error && topics.length > 0 && (
+          <button
+            type="button"
+            aria-pressed={selectedTopicId === null}
+            onClick={() => {
+              setSelectedTopicId(null);
+            }}
+            className={cn(
+              "rounded-xl border px-4 py-2",
+              "text-sm transition-colors",
+
+              selectedTopicId === null
+                ? "border-violet-300/40 bg-violet-300/10 text-violet-200"
+                : "border-white/10 text-slate-400 hover:bg-white/5",
+            )}
+          >
+            All topics
+          </button>
+        )}
+
         {/* Topic cards */}
         {!loading && !error && topics.length > 0 && (
           <div
@@ -237,11 +285,37 @@ export default function MidnightSquarePage() {
             )}
           >
             {topics.map((topic) => (
-              <SquareTopicCard key={topic.id} topic={topic} />
+              <SquareTopicCard
+                key={topic.id}
+                topic={topic}
+                active={selectedTopicId === topic.id}
+                onSelect={(topicId) => {
+                  setSelectedTopicId(topicId);
+                }}
+              />
             ))}
           </div>
         )}
       </section>
+
+      {/* Successful publication */}
+      {publishNotice && (
+        <p
+          role="status"
+          className={cn(
+            "rounded-xl border border-emerald-300/15",
+            "bg-emerald-300/5 px-4 py-3",
+            "text-sm text-emerald-200",
+          )}
+        >
+          {publishNotice}
+        </p>
+      )}
+
+      <SquareDiscussionBoard
+        key={`${selectedTopicId ?? "all"}:${postRevision}`}
+        topicId={selectedTopicId}
+      />
     </motion.main>
   );
 }

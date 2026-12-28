@@ -53,10 +53,20 @@ const DEFAULT_APPEARANCE: TopicAppearance = {
 
 interface SquareTopicCardProps {
   topic: SquareTopic;
+
+  active?: boolean;
+
+  onSelect: (topicId: number) => void;
+
   className?: string;
 }
 
-export function SquareTopicCard({ topic, className }: SquareTopicCardProps) {
+export function SquareTopicCard({
+  topic,
+  active = false,
+  onSelect,
+  className,
+}: SquareTopicCardProps) {
   const appearance = Object.hasOwn(TOPIC_APPEARANCE, topic.slug)
     ? TOPIC_APPEARANCE[topic.slug]
     : DEFAULT_APPEARANCE;
@@ -64,16 +74,27 @@ export function SquareTopicCard({ topic, className }: SquareTopicCardProps) {
   const Icon = appearance.icon;
 
   return (
-    <article
+    <button
+      type="button"
+      aria-pressed={active}
+      onClick={() => {
+        onSelect(topic.id);
+      }}
       className={cn(
-        "flex h-full flex-col gap-4",
-        "rounded-2xl border border-white/10",
-        "bg-slate-900/60 p-5",
-        "transition-colors hover:border-violet-300/25",
+        "flex h-full w-full flex-col gap-4",
+        "rounded-2xl border p-5 text-left",
+        "transition-colors",
+        "focus-visible:outline-none focus-visible:ring-2",
+        "focus-visible:ring-violet-200",
+
+        active
+          ? "border-violet-300/40 bg-violet-300/10"
+          : "border-white/10 bg-slate-900/60 hover:border-violet-300/25",
+
         className,
       )}
     >
-      <div
+      <span
         className={cn(
           "flex size-12 items-center justify-center",
           "rounded-xl border",
@@ -81,15 +102,17 @@ export function SquareTopicCard({ topic, className }: SquareTopicCardProps) {
         )}
       >
         <Icon className="size-6" aria-hidden="true" />
-      </div>
+      </span>
 
-      <div className="space-y-2">
-        <h3 className="text-base font-semibold text-slate-100">{topic.name}</h3>
+      <span className="space-y-2">
+        <span className="block text-base font-semibold text-slate-100">
+          {topic.name}
+        </span>
 
-        <p className="text-sm leading-relaxed text-slate-400">
+        <span className="block text-sm leading-relaxed text-slate-400">
           {topic.description}
-        </p>
-      </div>
-    </article>
+        </span>
+      </span>
+    </button>
   );
 }
