@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import { FiArrowLeft, FiCheck, FiLock, FiPackage, FiRotateCcw, FiShoppingBag, FiStar, FiMoon, FiHeart } from "react-icons/fi";
 
 import { cn } from "@/utils/cn";
+import { RoomIdleCollection } from "@/components/personal-room/RoomIdleCollection";
 import { DecorationSprite } from "@/components/personal-room/DecorationSprite";
 import { PersonalRoomScene } from "@/components/personal-room/PersonalRoomScene";
 import { createPlacementDraft, findOccupant, isSamePlacement } from "@/components/personal-room/roomGrid";
@@ -59,10 +60,11 @@ interface RoomDecorationEditorProps {
   onSave: (placement: RoomPlacement) => Promise<boolean>;
   onRemove: (id: number) => Promise<boolean>;
   onUnlock: (id: number) => Promise<boolean>;
+  onCollect: () => Promise<boolean>;
 }
 
 export function RoomDecorationEditor({
-  room, catalog, selectedId, onSelect, disabled, navigationLocked = false, onSave, onRemove, onUnlock,
+  room, catalog, selectedId, onSelect, disabled, navigationLocked = false, onSave, onRemove, onUnlock, onCollect,
 }: RoomDecorationEditorProps) {
   const selected = room.inventory.find((item) => item.decoration.id === selectedId);
   const saved = room.placements.find((item) => item.decorationId === selectedId);
@@ -124,7 +126,15 @@ export function RoomDecorationEditor({
         <FiArrowLeft /> Back to The Quiet Room
       </Link>
       <RoomResourceSummary room={room} />
-      <p className="text-xs text-slate-400">Stored balances and saved layout production rates. Uncollected production is not included in the stored balance.</p>
+      <RoomIdleCollection
+        revision={room.revision}
+        disabled={disabled}
+        onCollect={() => {
+          if (confirmDiscard()) {
+            void onCollect();
+          }
+        }}
+      />
       <div className="grid min-w-0 items-start gap-5 xl:grid-cols-[minmax(0,1fr)_310px]">
         <PersonalRoomScene room={room} selectedId={selectedId} draft={draft}
           editing={active} disabled={disabled} showGrid={showGrid}

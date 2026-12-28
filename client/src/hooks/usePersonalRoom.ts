@@ -54,7 +54,9 @@ export function usePersonalRoom() {
 
   async function mutate(
     action: (revision: number) => Promise<PersonalRoom>,
-    success: string,
+    success:
+      | string
+      | ((next: PersonalRoom, previous: PersonalRoom) => string),
   ): Promise<boolean> {
     if (!data || loading || blocked || inFlight.current) return false;
     inFlight.current = true;
@@ -62,9 +64,18 @@ export function usePersonalRoom() {
     setError("");
     setNotice("");
     try {
-      const room = await action(data.room.revision);
+      const previousRoom = data.room;
+
+      const room = await action(previousRoom.revision);
+
       setData((previous) => previous ? { ...previous, room } : previous);
-      setNotice(success);
+
+      setNotice(
+        typeof success === "function"
+          ? success(room, previousRoom)
+          : success,
+      );
+
       return true;
     } catch (reason: unknown) {
       const uncertain = !(reason instanceof ApiRequestError)
@@ -112,5 +123,21 @@ export function usePersonalRoom() {
       (expectedRevision) => personalRoomService.removePlacement(decorationId, expectedRevision),
       "Decoration returned to your inventory.",
     ),
+    collect: () =>
+      mutate(
+        (expectedRevision) =>
+          personalRoomService.collectResources({
+            expectedRevision,
+          }),
+        (next, previous) => {
+          const collected = next.balance.some(
+            (value, index) => value > previous.balance[index],
+          );
+
+          return collected
+            ? "Your resources have been collected."
+            : "No additional resources were credited.";
+        },
+      ),
   };
 }

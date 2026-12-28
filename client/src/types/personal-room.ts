@@ -1,4 +1,7 @@
-import type { RoomResourceVector } from "@afterhours/matrix";
+import type {
+  RoomResourceVector,
+  RoomSettlementResult,
+} from "@afterhours/matrix";
 
 export type {
   RoomResourceVector,
@@ -61,4 +64,9 @@ export interface UpsertRoomPlacementInput extends RoomRevisionInput {
   gridY: number;
   rotationDegrees: number;
   scalePercent: number;
+}
+
+export interface RoomIdleStatus {
+  revision: number;
+  settlement: RoomSettlementResult;
 }

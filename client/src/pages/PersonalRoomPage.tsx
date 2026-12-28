@@ -46,6 +46,7 @@ export default function PersonalRoomPage() {
           onSave={state.save}
           onRemove={state.remove}
           onUnlock={state.unlock}
+          onCollect={state.collect}
         />
       ) : (
         <Link to="/world/quiet-room" className="inline-flex items-center gap-2 text-sm text-slate-300 hover:text-warm-light"><FiArrowLeft /> Back to The Quiet Room</Link>

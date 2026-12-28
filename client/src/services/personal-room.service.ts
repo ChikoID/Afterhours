@@ -5,6 +5,8 @@ import type {
   PersonalRoom,
   RoomProductionPreviewInput,
   RoomProductionPreviewResult,
+  RoomIdleStatus,
+  RoomRevisionInput,
   UnlockRoomDecorationInput,
   UpsertRoomPlacementInput,
 } from "@/types/personal-room";
@@ -19,6 +21,19 @@ export const personalRoomService = {
   previewProduction(input: RoomProductionPreviewInput) {
     return apiPost<RoomProductionPreviewResult>(
       BASE_URL + "/production/preview",
+      input,
+    );
+  },
+
+  getPendingProduction() {
+    return apiGet<RoomIdleStatus>(
+      BASE_URL + "/production/pending",
+    );
+  },
+
+  collectResources(input: RoomRevisionInput) {
+    return apiPost<PersonalRoom>(
+      BASE_URL + "/production/collect",
       input,
     );
   },
