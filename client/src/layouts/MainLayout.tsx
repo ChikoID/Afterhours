@@ -1,5 +1,7 @@
 import { Link, NavLink, Outlet, useLocation } from "react-router";
 import { FaMoon } from "react-icons/fa6";
+import { FiGrid } from "react-icons/fi";
+import { cn } from "@/utils/cn";
 
 import NightSky from "@/components/common/NightSky";
 import { locations } from "@/config/locations";
@@ -55,6 +57,22 @@ export default function MainLayout() {
                 {location.name}
               </NavLink>
             ))}
+
+            <NavLink
+              to="/matrix-dashboard"
+              className={({ isActive }) =>
+                cn(
+                  "inline-flex items-center gap-2 rounded-lg px-3 py-2",
+                  "border transition-colors",
+                  isActive
+                    ? "border-lavender/30 bg-lavender/10 text-warm-light"
+                    : "border-transparent text-starlight/60 hover:text-warm-light",
+                )
+              }
+            >
+              <FiGrid size={16} />
+              Matrix
+            </NavLink>
           </nav>
         </div>
       </header>

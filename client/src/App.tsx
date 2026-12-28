@@ -12,6 +12,7 @@ import QuietRoomPage from "@/pages/QuietRoomPage";
 import HeartbreakCafePage from "@/pages/HeartbreakCafePage";
 import MidnightSquarePage from "@/pages/MidnightSquarePage";
 import PersonalRoomPage from "@/pages/PersonalRoomPage";
+import MatrixDashboardPage from "@/pages/MatrixDashboardPage";
 
 import { locations } from "@/config/locations";
 
@@ -39,6 +40,8 @@ export default function App() {
           <Route path="/world" element={<WorldPage />} />
 
           <Route path="/profile" element={<ProfilePage />} />
+
+          <Route path="/matrix-dashboard" element={<MatrixDashboardPage />} />
 
           <Route
             path="/world/quiet-room/sanctuary"

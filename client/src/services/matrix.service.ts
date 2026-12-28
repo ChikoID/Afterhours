@@ -1,4 +1,6 @@
-import { apiPost } from "@/services/api";
+import { apiGet, apiPost } from "@/services/api";
+
+import type { MatrixModule } from "@/types/matrix-dashboard";
 
 import type {
   EmotionVector,
@@ -29,5 +31,9 @@ export const matrixService = {
       reference,
       candidate,
     });
+  },
+
+  getModules(): Promise<MatrixModule[]> {
+    return apiGet<MatrixModule[]>("/api/matrix/modules");
   },
 };
