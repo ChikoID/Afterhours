@@ -65,3 +65,4 @@ export {
 
 export * from "./matrix/state-transition.js";
 export * from "./matrix/state-journey.js";
+export * from "./matrix/perspective.js";
