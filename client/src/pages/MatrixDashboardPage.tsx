@@ -34,7 +34,8 @@ function isCoreModule(
     id === "transformation" ||
     id === "similarity" ||
     id === "state-transition" ||
-    id === "perspective"
+    id === "perspective" ||
+    id === "production"
   );
 }
 

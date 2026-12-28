@@ -9,6 +9,7 @@ import {
   FiArrowUpRight,
   FiGitBranch,
   FiMessageCircle,
+  FiBox,
 } from "react-icons/fi";
 
 import type { IconType } from "react-icons";
@@ -25,6 +26,7 @@ import SimilarityPreview from "@/features/matrix/SimilarityPreview";
 import EmotionMatrixReadout from "@/components/matrix-dashboard/EmotionMatrixReadout";
 import StateTransitionWorkbench from "@/components/matrix-dashboard/StateTransitionWorkbench";
 import PerspectiveWorkbench from "@/components/matrix-dashboard/PerspectiveWorkbench";
+import ProductionMatrixWorkbench from "@/components/matrix-dashboard/ProductionMatrixWorkbench";
 
 import type { CoreMatrixModuleId } from "@/types/matrix-dashboard";
 
@@ -63,6 +65,12 @@ const workbenchModules: {
     label: "Perspective",
     icon: FiMessageCircle,
     path: "/world/midnight-square",
+  },
+  {
+    id: "production",
+    label: "Production",
+    icon: FiBox,
+    path: "/world/quiet-room/sanctuary",
   },
 ];
 
@@ -114,7 +122,7 @@ export default function MatrixDashboardWorkbench({
         </p>
       </header>
 
-      <nav aria-label="Matrix workbench" className="grid gap-2 sm:grid-cols-3 lg:grid-cols-5">
+      <nav aria-label="Matrix workbench" className="grid gap-2 sm:grid-cols-3 lg:grid-cols-6">
         {workbenchModules.map((module) => {
           const Icon = module.icon;
 
@@ -195,6 +203,10 @@ export default function MatrixDashboardWorkbench({
 
       {activeModule === "perspective" && (
         <PerspectiveWorkbench />
+      )}
+
+      {activeModule === "production" && (
+        <ProductionMatrixWorkbench />
       )}
     </section>
   );
