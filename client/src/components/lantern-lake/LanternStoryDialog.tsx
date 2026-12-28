@@ -8,7 +8,6 @@ import { EmotionalLantern } from "@/components/lantern/EmotionalLantern";
 import ReportLanternForm from "@/components/lantern-lake/ReportLanternForm";
 
 import type { EmotionVector } from "@afterhours/matrix";
-import MatrixLens from "@/components/matrix-lens/MatrixLens";
 
 import type { LakeStory } from "@/types/lantern-lake";
 import LanternInteractions from "@/components/interaction/LanternInteractions";
@@ -30,7 +29,6 @@ export function LanternStoryDialog({
   story,
   onClose,
   onReported,
-  referenceEmotions,
   onDiscoverSimilar,
   className,
   onInteractionChanged,
@@ -137,13 +135,6 @@ export function LanternStoryDialog({
         key={story.id}
         storyId={story.id}
         onChanged={onInteractionChanged}
-        className="mt-5"
-      />
-
-      <MatrixLens
-        key={`${story.id}:${story.emotions.join(",")}`}
-        emotions={story.emotions}
-        referenceEmotions={referenceEmotions}
         className="mt-5"
       />
 

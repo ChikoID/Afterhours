@@ -22,7 +22,9 @@ export function initializeSocket(httpServer: HTTPServer) {
 
         const allowed =
           origin === undefined ||
-          origin === env.CLIENT_ORIGIN;
+          origin === env.CLIENT_ORIGIN ||
+          (env.NODE_ENV !== "production" &&
+            origin === "http://localhost:5173");
 
         callback(null, allowed);
       },

@@ -27,7 +27,6 @@ import type {
   RoomPlacement,
   RoomResourceVector,
 } from "@/types/personal-room";
-import { RoomTransformationLens } from "@/components/personal-room/RoomTransformationLens";
 
 const resources = [
   { name: "Stardust", icon: FiStar, color: "text-warm-light" },
@@ -317,10 +316,6 @@ export function RoomDecorationEditor({
                       className="mt-2 w-full accent-lavender"
                     />
                   </label>
-                  <RoomTransformationLens
-                    rotationDegrees={draft.rotationDegrees}
-                    scalePercent={draft.scalePercent}
-                  />
                   <p className="text-xs leading-relaxed text-slate-400">
                     {dirty
                       ? "Preview only. Save to update your room."

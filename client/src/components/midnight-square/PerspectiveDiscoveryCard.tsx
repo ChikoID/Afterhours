@@ -1,4 +1,4 @@
-import { FiGrid, FiUser } from "react-icons/fi";
+import { FiUser } from "react-icons/fi";
 
 import { cn } from "@/utils/cn";
 
@@ -13,17 +13,11 @@ import type { PerspectiveDiscoveryItem } from "@/types/square";
 interface PerspectiveDiscoveryCardProps {
   item: PerspectiveDiscoveryItem;
 
-  active: boolean;
-
-  onInspect: () => void;
-
   className?: string;
 }
 
 export function PerspectiveDiscoveryCard({
   item,
-  active,
-  onInspect,
   className,
 }: PerspectiveDiscoveryCardProps) {
   const { post, similarity } = item;
@@ -34,10 +28,8 @@ export function PerspectiveDiscoveryCard({
     <article
       className={cn(
         "space-y-4 rounded-2xl border",
+        "border-white/10",
         "bg-slate-950/40 p-5",
-
-        active ? "border-violet-300/40" : "border-white/10",
-
         className,
       )}
     >
@@ -93,25 +85,6 @@ export function PerspectiveDiscoveryCard({
       </p>
 
       <PerspectiveSummary perspective={post.perspective} />
-
-      <button
-        type="button"
-        aria-pressed={active}
-        onClick={onInspect}
-        className={cn(
-          "inline-flex items-center gap-2",
-          "rounded-xl border px-4 py-2",
-          "text-xs transition-colors",
-
-          active
-            ? "border-violet-300/30 bg-violet-300/15 text-violet-100"
-            : "border-white/10 text-violet-200 hover:bg-white/5",
-        )}
-      >
-        <FiGrid aria-hidden="true" />
-
-        {active ? "Inspecting in Matrix Lens" : "Inspect Matrix"}
-      </button>
 
       <div className="space-y-3 border-t border-white/10 pt-4">
         <SquareThread postId={post.id} />

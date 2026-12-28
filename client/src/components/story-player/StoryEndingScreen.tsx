@@ -151,7 +151,7 @@ export function StoryEndingScreen({
         </div>
       ) : (
         <p className="text-sm text-slate-400">
-          Reload your journey to view its matrix summary.
+          Reload to view your journey summary.
         </p>
       )}
 
@@ -170,8 +170,7 @@ export function StoryEndingScreen({
 
       {summary && !summary.consistent && (
         <p className="text-xs text-amber-200">
-          The saved journey contains a matrix inconsistency. Inspect the State
-          Matrix Lens for details.
+          Your saved progress could not be verified. Please reload your journey.
         </p>
       )}
     </motion.section>

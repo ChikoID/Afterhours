@@ -13,8 +13,6 @@ import { squareService } from "@/services/square.service";
 
 import { PerspectiveVectorEditor } from "@/components/midnight-square/PerspectiveVectorEditor";
 
-import { PerspectiveMatrixLens } from "@/components/midnight-square/PerspectiveMatrixLens";
-
 import { PerspectiveDiscoveryCard } from "@/components/midnight-square/PerspectiveDiscoveryCard";
 
 import { useSquareRealtime } from "@/hooks/useSquareRealtime";
@@ -26,8 +24,6 @@ import type {
 } from "@/types/square";
 
 const DEFAULT_PERSPECTIVE: PerspectiveVector = [0.5, 0.5, 0.5, 0.5];
-
-const EXAMPLE_VECTOR: PerspectiveVector = [0.8, 0.6, 0, 0];
 
 interface PerspectiveFountainProps {
   topics: SquareTopic[];
@@ -61,8 +57,6 @@ export function PerspectiveFountain({
 
   const [discovery, setDiscovery] = useState<DiscoveryState | null>(null);
 
-  const [selectedPostId, setSelectedPostId] = useState<number | null>(null);
-
   const valid = isPerspectiveVector(perspective);
 
   const current =
@@ -73,10 +67,6 @@ export function PerspectiveFountain({
   const error = current?.error ?? null;
 
   const searching = request !== null && current === null;
-
-  const selectedItem =
-    result?.items.find((item) => item.post.id === selectedPostId) ??
-    result?.items[0];
 
   useEffect(() => {
     if (request === null) {
@@ -120,8 +110,6 @@ export function PerspectiveFountain({
 
   function clearResult() {
     setRequest(null);
-
-    setSelectedPostId(null);
   }
 
   function handlePerspectiveChange(value: PerspectiveVector) {
@@ -142,8 +130,6 @@ export function PerspectiveFountain({
     if (!valid || searching) {
       return;
     }
-
-    setSelectedPostId(null);
 
     setRequest({
       perspective: [...perspective],
@@ -186,8 +172,7 @@ export function PerspectiveFountain({
         </div>
       </header>
 
-      {/* Search and Matrix Lens */}
-      <div className="grid items-start gap-6 lg:grid-cols-2">
+      <div className="mx-auto w-full max-w-2xl">
         <div className="space-y-4">
           <PerspectiveVectorEditor
             value={perspective}
@@ -287,30 +272,6 @@ export function PerspectiveFountain({
           )}
         </div>
 
-        {/* Matrix Lens */}
-        {valid && (
-          <div className="space-y-3">
-            {result && selectedItem ? (
-              <PerspectiveMatrixLens
-                reference={result.reference}
-                candidate={selectedItem.post.perspective}
-                candidateTitle={selectedItem.post.title}
-              />
-            ) : (
-              <>
-                <p className="text-xs text-slate-400">
-                  Sample comparison — not a discovery result.
-                </p>
-
-                <PerspectiveMatrixLens
-                  reference={perspective}
-                  candidate={EXAMPLE_VECTOR}
-                  candidateTitle="Example perspective"
-                />
-              </>
-            )}
-          </div>
-        )}
       </div>
 
       {/* Discovery results */}
@@ -357,10 +318,6 @@ export function PerspectiveFountain({
                 <PerspectiveDiscoveryCard
                   key={item.post.id}
                   item={item}
-                  active={item.post.id === selectedItem?.post.id}
-                  onInspect={() => {
-                    setSelectedPostId(item.post.id);
-                  }}
                 />
               ))}
             </div>

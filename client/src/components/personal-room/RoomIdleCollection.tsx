@@ -6,7 +6,6 @@ import { ROOM_MAX_IDLE_MINUTES } from "@afterhours/matrix";
 
 import { cn } from "@/utils/cn";
 import { personalRoomService } from "@/services/personal-room.service";
-import { RoomProductionMatrixLens } from "@/components/personal-room/RoomProductionMatrixLens";
 
 import type {
   RoomIdleStatus,
@@ -41,7 +40,6 @@ const resources = [
 
 export function RoomIdleCollection({
   revision,
-  inventory,
   disabled = false,
   className,
   onCollect,
@@ -229,12 +227,6 @@ export function RoomIdleCollection({
         </button>
       </div>
 
-      {status && settlement && (
-        <RoomProductionMatrixLens
-          status={status}
-          inventory={inventory}
-        />
-      )}
     </section>
   );
 }

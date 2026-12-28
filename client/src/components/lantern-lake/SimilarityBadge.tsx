@@ -14,7 +14,7 @@ export default function SimilarityBadge({
 
   return (
     <div
-      title="Cosine similarity of emotion vectors"
+      title="Based on shared emotional characteristics"
       className={cn(
         "inline-flex items-center gap-1.5",
         "rounded-full border px-3 py-1",
@@ -25,7 +25,11 @@ export default function SimilarityBadge({
       )}
     >
       <FiLink aria-hidden="true" />
-      {percentage.toFixed(1)}% similarity
+      {percentage >= 90
+        ? "Deeply resonates"
+        : percentage >= 70
+          ? "Similar feelings"
+          : "Some shared feelings"}
     </div>
   );
 }

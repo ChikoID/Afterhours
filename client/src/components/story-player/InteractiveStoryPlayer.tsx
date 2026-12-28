@@ -7,7 +7,6 @@ import { StoryScene } from "@/components/story-player/StoryScene";
 import { StoryChoiceList } from "@/components/story-player/StoryChoiceList";
 import { StoryEndingScreen } from "@/components/story-player/StoryEndingScreen";
 import StateVectorBars from "@/components/state-transition/StateVectorBars";
-import { StateMatrixLens } from "@/components/state-transition/StateMatrixLens";
 
 import { cn } from "@/utils/cn";
 import type { StorySession } from "@/types/story-session";
@@ -125,7 +124,7 @@ export function InteractiveStoryPlayer({
         >
           <div>
             <h3 className="text-sm font-medium text-violet-200">
-              Narrative State
+              Your Journey
             </h3>
 
             <p className="mt-1 text-xs leading-relaxed text-slate-400">
@@ -172,25 +171,6 @@ export function InteractiveStoryPlayer({
         </aside>
       </div>
 
-      <div className="border-t border-white/10 p-4 sm:p-6">
-        <details className="space-y-4">
-          <summary
-            className={cn(
-              "cursor-pointer rounded-lg p-2",
-              "text-sm font-medium text-violet-200",
-              "focus-visible:outline-none",
-              "focus-visible:ring-2 focus-visible:ring-violet-300",
-            )}
-          >
-            Explore the Matrix Lens
-          </summary>
-
-          <StateMatrixLens
-            key={`${session.id}:${session.runNumber}`}
-            session={session}
-          />
-        </details>
-      </div>
     </section>
   );
 }

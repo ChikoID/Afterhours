@@ -5,8 +5,6 @@ import { FiCompass } from "react-icons/fi";
 import {
   PERSPECTIVE_DIMENSIONS,
   isPerspectiveVector,
-  getPerspectiveMagnitude,
-  normalizePerspectiveVector,
   type PerspectiveVector,
 } from "@afterhours/matrix";
 
@@ -45,10 +43,6 @@ export function PerspectiveVectorEditor({
 
   const valid = isPerspectiveVector(value);
 
-  const magnitude = valid ? getPerspectiveMagnitude(value) : 0;
-
-  const normalized = valid ? normalizePerspectiveVector(value) : null;
-
   return (
     <section
       className={cn(
@@ -65,7 +59,7 @@ export function PerspectiveVectorEditor({
         />
 
         <div>
-          <h3 className="font-medium text-emerald-100">Perspective Vector</h3>
+          <h3 className="font-medium text-emerald-100">Your Perspective</h3>
 
           <p className="mt-1 text-xs text-slate-400">
             Choose how you approach this thought.
@@ -126,51 +120,9 @@ export function PerspectiveVectorEditor({
         })}
       </fieldset>
 
-      <div className="grid grid-cols-2 gap-3">
-        <div
-          className={cn("rounded-xl border border-white/10", "bg-white/5 p-3")}
-        >
-          <p className="text-xs text-slate-400">Input Vector</p>
-
-          <div className="mt-3 border-x border-slate-600 text-center">
-            {value.map((element, index) => (
-              <p key={index} className="font-mono text-sm text-slate-200">
-                {element.toFixed(2)}
-              </p>
-            ))}
-          </div>
-        </div>
-
-        <div
-          className={cn("rounded-xl border border-white/10", "bg-white/5 p-3")}
-        >
-          <p className="text-xs text-slate-400">Normalized Vector</p>
-
-          {normalized ? (
-            <div className="mt-3 border-x border-slate-600 text-center">
-              {normalized.map((element, index) => (
-                <p key={index} className="font-mono text-sm text-emerald-200">
-                  {element.toFixed(3)}
-                </p>
-              ))}
-            </div>
-          ) : (
-            <p className="mt-3 text-xs text-rose-200">Undefined</p>
-          )}
-        </div>
-      </div>
-
-      <div className="flex items-center justify-between">
-        <span className="text-xs text-slate-400">Vector magnitude</span>
-
-        <span className="font-mono text-sm text-violet-200">
-          {magnitude.toFixed(4)}
-        </span>
-      </div>
-
       {!valid && (
         <p role="alert" className="text-xs text-rose-200">
-          Choose at least one non-zero perspective dimension.
+          Choose at least one way of approaching this thought.
         </p>
       )}
     </section>

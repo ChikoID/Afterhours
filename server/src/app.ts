@@ -24,7 +24,15 @@ import { apiSecurityHeaders } from "./middlewares/security.middleware.js";
 
 app.use(
   cors({
-    origin: env.CLIENT_ORIGIN,
+    origin: (origin, callback) => {
+      const allowed =
+        origin === undefined ||
+        origin === env.CLIENT_ORIGIN ||
+        (env.NODE_ENV !== "production" &&
+          origin === "http://localhost:5173");
+
+      callback(null, allowed);
+    },
     credentials: true,
   }),
 );
