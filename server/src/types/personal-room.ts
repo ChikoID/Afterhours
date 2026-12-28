@@ -1,12 +1,6 @@
-/**
- * Resource vector order:
- * [Stardust, Moonlight, Warmth]
- */
-export type RoomResourceVector = [
-  stardust: number,
-  moonlight: number,
-  warmth: number,
-];
+import type { RoomResourceVector } from "@afterhours/matrix";
+
+export type { RoomResourceVector } from "@afterhours/matrix";
 
 export type RoomDecorationCategory =
   | "lighting"
