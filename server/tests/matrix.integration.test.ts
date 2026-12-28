@@ -413,3 +413,115 @@ describe("Matrix Dashboard API", () => {
     expect(response.body.data.similarity).toBeCloseTo(0);
   });
 });
+
+describe("State Transition Dashboard API", () => {
+  const matrix = [
+    [0.8, 0.2, 0.1],
+    [0.1, 0.7, 0.2],
+    [0.1, 0.1, 0.7],
+  ];
+
+  it("menghasilkan transisi keadaan yang benar", async () => {
+    const response = await request(app)
+      .post("/api/matrix/state-transition")
+      .send({
+        state: [0.6, 0.3, 0.1],
+        matrix,
+      })
+      .expect(200);
+
+    const data = response.body.data;
+
+    expect(response.body.success).toBe(true);
+
+    expect(data.nextState[0]).toBeCloseTo(0.55);
+    expect(data.nextState[1]).toBeCloseTo(0.29);
+    expect(data.nextState[2]).toBeCloseTo(0.16);
+
+    expect(data.nextSum).toBeCloseTo(1);
+
+    data.columnSums.forEach((sum: number) => {
+      expect(sum).toBeCloseTo(1);
+    });
+
+    expect(queryMock).not.toHaveBeenCalled();
+  });
+
+  it("menolak state yang tidak ternormalisasi", async () => {
+    const response = await request(app)
+      .post("/api/matrix/state-transition")
+      .send({
+        state: [0.8, 0.8, 0.8],
+        matrix,
+      })
+      .expect(400);
+
+    expect(response.body.code).toBe("INVALID_STATE");
+  });
+
+  it("menolak matriks transisi yang tidak valid", async () => {
+    const response = await request(app)
+      .post("/api/matrix/state-transition")
+      .send({
+        state: [0.6, 0.3, 0.1],
+        matrix: [
+          [1, 1, 1],
+          [1, 1, 1],
+          [1, 1, 1],
+        ],
+      })
+      .expect(400);
+
+    expect(response.body.code).toBe("INVALID_MATRIX");
+  });
+});
+
+describe("Perspective Dashboard API", () => {
+  it("menghasilkan Gram Matrix untuk vektor identik", async () => {
+    const response = await request(app)
+      .post("/api/matrix/perspective")
+      .send({
+        reference: [1, 0, 0, 0],
+        candidate: [1, 0, 0, 0],
+      })
+      .expect(200);
+
+    expect(response.body.data.similarity).toBeCloseTo(1);
+
+    expect(response.body.data.similarityMatrix).toEqual([
+      [1, 1],
+      [1, 1],
+    ]);
+
+    expect(queryMock).not.toHaveBeenCalled();
+  });
+
+  it("menghasilkan Gram Matrix untuk vektor ortogonal", async () => {
+    const response = await request(app)
+      .post("/api/matrix/perspective")
+      .send({
+        reference: [1, 0, 0, 0],
+        candidate: [0, 1, 0, 0],
+      })
+      .expect(200);
+
+    expect(response.body.data.similarity).toBeCloseTo(0);
+
+    expect(response.body.data.similarityMatrix).toEqual([
+      [1, 0],
+      [0, 1],
+    ]);
+  });
+
+  it("menolak perspective vector bernilai nol", async () => {
+    const response = await request(app)
+      .post("/api/matrix/perspective")
+      .send({
+        reference: [0, 0, 0, 0],
+        candidate: [1, 0, 0, 0],
+      })
+      .expect(400);
+
+    expect(response.body.code).toBe("INVALID_PERSPECTIVE");
+  });
+});

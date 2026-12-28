@@ -460,6 +460,74 @@ describe.skipIf(!ENABLED)("Personal Room — Integration Testing", () => {
     }).expect(400);
   }, 15_000);
 
+  it("previews production without modifying personal room", async () => {
+    const owner = await createUser();
+
+    const initialized = await api(
+      "post",
+      "/initialize",
+      owner,
+      {},
+    ).expect(200);
+
+    const before = initialized.body.data as PersonalRoom;
+
+    const catalog = await api(
+      "get",
+      "/catalog",
+      owner,
+    ).expect(200);
+
+    const decorations = catalog.body.data as RoomDecoration[];
+
+    const activeIds = decorations
+      .filter((item) => item.isStarter)
+      .map((item) => item.id);
+
+    const preview = await api(
+      "post",
+      "/production/preview",
+      owner,
+      {
+        decorationIds: activeIds,
+        elapsedMinutes: 600,
+      },
+    ).expect(200);
+
+    expect(preview.body.data.production.productionPerMinute)
+      .toEqual([3, 1, 2]);
+
+    expect(preview.body.data.idle).toMatchObject({
+      elapsedMinutes: 600,
+      effectiveMinutes: 480,
+      limitedByIdleCap: true,
+      produced: [1440, 480, 960],
+    });
+
+    const refreshed = await api(
+      "get",
+      "/me",
+      owner,
+    ).expect(200);
+
+    const after = refreshed.body.data as PersonalRoom;
+
+    expect(after.balance).toEqual(before.balance);
+    expect(after.revision).toBe(before.revision);
+    expect(after.placements).toEqual(before.placements);
+    expect(after.inventory).toEqual(before.inventory);
+  }, 15_000);
+
+  it("rejects unauthenticated production preview", async () => {
+    await request(app)
+      .post(API + "/production/preview")
+      .send({
+        decorationIds: [],
+        elapsedMinutes: 60,
+      })
+      .expect(401);
+  });
+
   it("synchronizes room changes only to the authenticated owner", async () => {
     const owner = await createUser();
     const outsider = await createUser();
