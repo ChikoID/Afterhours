@@ -41,6 +41,12 @@ export default function SocketProvider({ children }: SocketProviderProps) {
       setError(null);
     }
 
+    function handleReconnectFailed() {
+      setStatus("error");
+      setServerMessage("");
+      setError("Unable to reconnect to the realtime server.");
+    }
+
     function handleReady(message: string) {
       setServerMessage(message);
     }
@@ -51,6 +57,7 @@ export default function SocketProvider({ children }: SocketProviderProps) {
     socket.on("server:ready", handleReady);
 
     socket.io.on("reconnect_attempt", handleReconnectAttempt);
+    socket.io.on("reconnect_failed", handleReconnectFailed);
 
     socket.connect();
 
@@ -60,6 +67,7 @@ export default function SocketProvider({ children }: SocketProviderProps) {
       socket.off("connect_error", handleConnectError);
       socket.off("server:ready", handleReady);
       socket.io.off("reconnect_attempt", handleReconnectAttempt);
+      socket.io.off("reconnect_failed", handleReconnectFailed);
 
       socket.disconnect();
     };

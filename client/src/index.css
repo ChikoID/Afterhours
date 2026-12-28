@@ -83,4 +83,25 @@ button {
     animation: none;
     opacity: 0.5;
   }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+:where(
+  button,
+  a,
+  input,
+  textarea,
+  select,
+  [tabindex="0"]
+):focus-visible {
+  outline: 2px solid #c4b5fd;
+  outline-offset: 4px;
+}
+
+::selection {
+  background: #c4b5fd;
+  color: #111827;
 }

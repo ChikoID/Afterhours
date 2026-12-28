@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { Outlet, useLocation } from "react-router";
 
 import { cn } from "@/utils/cn";
@@ -7,12 +8,29 @@ import GlobalNavigation from "@/components/common/GlobalNavigation";
 import SocketTestPanel from "@/components/common/SocketTestPanel";
 import HealthTestPanel from "@/components/common/HealthTestPanel";
 import ConnectionStatus from "@/components/ui/ConnectionStatus";
+import GlobalConnectionNotice from "@/components/common/GlobalConnectionNotice";
+import RouteErrorBoundary from "@/components/common/RouteErrorBoundary";
 
 import { useSocket } from "@/hooks/useSocket";
 
 export default function MainLayout() {
   const { status } = useSocket();
   const { pathname } = useLocation();
+  const mainRef = useRef<HTMLElement>(null);
+  const previousPath = useRef(pathname);
+
+  useEffect(() => {
+    if (previousPath.current === pathname) return;
+
+    previousPath.current = pathname;
+    mainRef.current?.focus({ preventScroll: true });
+
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: "auto",
+    });
+  }, [pathname]);
 
   return (
     <div
@@ -34,6 +52,7 @@ export default function MainLayout() {
       <GlobalNavigation key={pathname} />
 
       <main
+        ref={mainRef}
         id="main-content"
         tabIndex={-1}
         className={cn(
@@ -48,7 +67,11 @@ export default function MainLayout() {
           </div>
         )}
 
-        <Outlet />
+        <GlobalConnectionNotice status={status} />
+
+        <RouteErrorBoundary key={pathname}>
+          <Outlet />
+        </RouteErrorBoundary>
       </main>
 
       <footer className="border-t border-white/10 bg-midnight/70">
