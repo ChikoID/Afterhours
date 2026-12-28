@@ -45,3 +45,33 @@ export interface CreateSquarePostInput {
 export interface CreateSquarePostResponse {
   id: number;
 }
+
+export interface SquareReply {
+  id: number;
+
+  content: string;
+
+  createdAt: string;
+}
+
+export interface SquareRepliesResponse {
+  postId: number;
+
+  replies: SquareReply[];
+
+  nextCursor: number | null;
+}
+
+export interface CreateSquareReplyInput {
+  content: string;
+}
+
+export interface CreateSquareReplyResponse {
+  id: number;
+}
+
+export type SquareReportReason = "privacy" | "harassment" | "unsafe" | "other";
+
+export interface SquareReportResponse {
+  reported: boolean;
+}

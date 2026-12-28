@@ -8,6 +8,14 @@ import type {
   CreateSquarePostResponse,
 } from "@/types/square";
 
+import type {
+  SquareRepliesResponse,
+  CreateSquareReplyInput,
+  CreateSquareReplyResponse,
+  SquareReportReason,
+  SquareReportResponse,
+} from "@/types/square";
+
 const BASE_URL = "/api/midnight-square";
 
 export const squareService = {
@@ -35,5 +43,41 @@ export const squareService = {
 
   createPost(input: CreateSquarePostInput) {
     return apiPost<CreateSquarePostResponse>(`${BASE_URL}/posts`, input);
+  },
+
+  getReplies(postId: number, beforeId?: number) {
+    const query = new URLSearchParams();
+
+    if (beforeId !== undefined) {
+      query.set("beforeId", String(beforeId));
+    }
+
+    const search = query.toString();
+
+    return apiGet<SquareRepliesResponse>(
+      `${BASE_URL}/posts/${postId}/replies${search ? `?${search}` : ""}`,
+    );
+  },
+
+  createReply(postId: number, input: CreateSquareReplyInput) {
+    return apiPost<CreateSquareReplyResponse>(
+      `${BASE_URL}/posts/${postId}/replies`,
+      input,
+    );
+  },
+
+  reportPost(postId: number, reason: SquareReportReason) {
+    return apiPost<SquareReportResponse>(`${BASE_URL}/posts/${postId}/report`, {
+      reason,
+    });
+  },
+
+  reportReply(postId: number, replyId: number, reason: SquareReportReason) {
+    return apiPost<SquareReportResponse>(
+      `${BASE_URL}/posts/${postId}/replies/${replyId}/report`,
+      {
+        reason,
+      },
+    );
   },
 };

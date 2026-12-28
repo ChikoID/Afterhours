@@ -12,6 +12,10 @@ import { useSquarePosts } from "@/hooks/useSquarePosts";
 
 import { PerspectiveSummary } from "@/components/midnight-square/PerspectiveSummary";
 
+import { SquareThread } from "@/components/midnight-square/SquareThread";
+
+import { SquareReportForm } from "@/components/midnight-square/SquareReportForm";
+
 interface SquareDiscussionBoardProps {
   topicId: number | null;
 
@@ -183,6 +187,12 @@ export function SquareDiscussionBoard({
               {post.perspective && (
                 <PerspectiveSummary perspective={post.perspective} />
               )}
+
+              <div className={cn("space-y-4 border-t", "border-white/10 pt-4")}>
+                <SquareThread postId={post.id} />
+
+                <SquareReportForm postId={post.id} />
+              </div>
             </article>
           ))}
         </div>
