@@ -67,6 +67,7 @@ diterapkan secara berurutan.
 - `005_memories_and_support.sql`
 - `006_interactive_stories.sql`
 - `007_story_sessions.sql`
+- `008_midnight_square.sql`
 
 Seluruh file migrasi berada di `database/migrations/`.
 
