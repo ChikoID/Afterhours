@@ -12,6 +12,7 @@ import {
 
 import { cn } from "@/utils/cn";
 import { useQuietRoom } from "@/hooks/useQuietRoom";
+import { useNavigationGuard } from "@/hooks/useNavigationGuard";
 import { QuietRoomScene } from "@/components/quiet-room/QuietRoomScene";
 import { StoryEditor } from "@/components/quiet-room/StoryEditor";
 import { StoryJournal } from "@/components/quiet-room/StoryJournal";
@@ -21,6 +22,12 @@ import { PERSONAL_ROOM_IMAGE } from "@/config/personalRoomAssets";
 
 export default function QuietRoomPage() {
   const room = useQuietRoom();
+  useNavigationGuard({
+    dirty: room.isDirty,
+    busy: room.isBusy,
+    message:
+      "Your writing hasn't been saved. Are you sure you want to leave?",
+  });
   const reduceMotion = useReducedMotion();
   const editorRef = useRef<HTMLDivElement>(null);
   const journalRef = useRef<HTMLDivElement>(null);
@@ -54,11 +61,6 @@ export default function QuietRoomPage() {
     >
       <Link
         to="/world"
-        onClick={(event) => {
-          if (room.isBusy || !room.confirmDiscard()) {
-            event.preventDefault();
-          }
-        }}
         className={cn(
           "inline-flex items-center gap-2",
           "text-sm text-slate-400",
@@ -93,9 +95,6 @@ export default function QuietRoomPage() {
 
       <Link
         to="/world/quiet-room/sanctuary"
-        onClick={(event) => {
-          if (room.isBusy || !room.confirmDiscard()) event.preventDefault();
-        }}
         className={cn(
           "group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-panel/60",
           "transition-colors hover:border-warm-light/50 sm:flex-row sm:items-center",

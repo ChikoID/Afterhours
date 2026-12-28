@@ -11,6 +11,7 @@ import { PixelAvatar } from "@/components/profile/PixelAvatar";
 import { AvatarSelector } from "@/components/profile/AvatarSelector";
 
 import { useAuth } from "@/hooks/useAuth";
+import { useNavigationGuard } from "@/hooks/useNavigationGuard";
 import { ApiRequestError } from "@/services/api";
 
 function normalizeAvatar(value: string | null): AvatarId | null {
@@ -80,6 +81,12 @@ export default function ProfilePage() {
     (normalizedUsername !== user.username || avatar !== user.avatar);
 
   const canSave = isValidUsername && hasChanges && !saving;
+
+  useNavigationGuard({
+    dirty: hasChanges,
+    busy: saving,
+    message: "Your profile changes haven't been saved. Leave this page?",
+  });
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

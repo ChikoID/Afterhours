@@ -1,4 +1,9 @@
-import { Routes, Route } from "react-router";
+import {
+  Route,
+  RouterProvider,
+  createBrowserRouter,
+  createRoutesFromElements,
+} from "react-router";
 import { lazy } from "react";
 
 import MainLayout from "@/layouts/MainLayout";
@@ -25,9 +30,9 @@ const PersonalRoomPage = lazy(() => import("@/pages/PersonalRoomPage"));
 const MatrixDashboardPage = lazy(() => import("@/pages/MatrixDashboardPage"));
 const MatrixLabPage = lazy(() => import("@/pages/MatrixLabPage"));
 
-export default function App() {
-  return (
-    <Routes>
+const router = createBrowserRouter(
+  createRoutesFromElements(
+    <>
       <Route path="/" element={<LandingPage />} />
 
       <Route element={<GuestRoute />}>
@@ -76,6 +81,10 @@ export default function App() {
       </Route>
 
       <Route path="*" element={<NotFoundPage />} />
-    </Routes>
-  );
+    </>,
+  ),
+);
+
+export default function App() {
+  return <RouterProvider router={router} />;
 }

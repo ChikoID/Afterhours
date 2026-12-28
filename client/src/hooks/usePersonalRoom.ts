@@ -38,6 +38,7 @@ export function usePersonalRoom() {
   const [syncTick, setSyncTick] = useState(0);
   const [remoteRevision, setRemoteRevision] = useState<number | null>(null);
   const draftDirty = useRef(false);
+  const [isDraftDirty, setIsDraftDirty] = useState(false);
 
   const canSync = !!data && !loading && !busy && !blocked;
   const hasRemoteChange =
@@ -146,8 +147,13 @@ export function usePersonalRoom() {
 
   const markDraft = useCallback((dirty: boolean) => {
     if (draftDirty.current === dirty) return;
+
     draftDirty.current = dirty;
-    if (!dirty) setSyncTick((value) => value + 1);
+    setIsDraftDirty(dirty);
+
+    if (!dirty) {
+      setSyncTick((value) => value + 1);
+    }
   }, []);
 
   async function syncNow() {
@@ -265,6 +271,7 @@ export function usePersonalRoom() {
     hasRemoteChange,
     markDraft,
     syncNow,
+    isDraftDirty,
     unlock: (decorationId: number) => mutate(
       (expectedRevision) => personalRoomService.unlockDecoration({ decorationId, expectedRevision }),
       "Decoration unlocked. Choose a place for it.",

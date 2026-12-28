@@ -117,7 +117,6 @@ export function RoomDecorationEditor({
   selectedId,
   onSelect,
   disabled,
-  navigationLocked = false,
   onSave,
   onRemove,
   onUnlock,
@@ -201,9 +200,6 @@ export function RoomDecorationEditor({
     <div className="space-y-5">
       <Link
         to="/world/quiet-room"
-        onClick={(event) => {
-          if (navigationLocked || !confirmDiscard()) event.preventDefault();
-        }}
         className="inline-flex items-center gap-2 text-sm text-slate-300 hover:text-warm-light"
       >
         <FiArrowLeft /> Back to The Quiet Room

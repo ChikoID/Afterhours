@@ -5,10 +5,17 @@ import { FiAlertCircle, FiArrowLeft, FiCheckCircle, FiHome, FiRefreshCw, FiWifi,
 
 import { cn } from "@/utils/cn";
 import { usePersonalRoom } from "@/hooks/usePersonalRoom";
+import { useNavigationGuard } from "@/hooks/useNavigationGuard";
 import { RoomDecorationEditor } from "@/components/personal-room/RoomDecorationEditor";
 
 export default function PersonalRoomPage() {
   const state = usePersonalRoom();
+  useNavigationGuard({
+    dirty: state.isDraftDirty,
+    busy: state.busy,
+    message:
+      "Your decoration layout hasn't been saved. Leave your sanctuary?",
+  });
   const reduceMotion = useReducedMotion();
   const [selected, setSelected] = useState<number | null>(null);
   const room = state.data?.room;

@@ -92,22 +92,6 @@ export function useQuietRoom() {
     };
   }, [loadVersion]);
 
-  useEffect(() => {
-    if (!isDirty) return;
-
-    function handleBeforeUnload(event: BeforeUnloadEvent) {
-      event.preventDefault();
-
-      event.returnValue = "";
-    }
-
-    window.addEventListener("beforeunload", handleBeforeUnload);
-
-    return () => {
-      window.removeEventListener("beforeunload", handleBeforeUnload);
-    };
-  }, [isDirty]);
-
   function reloadJournal() {
     setLoading(true);
 

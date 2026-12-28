@@ -6,6 +6,7 @@ import { FiMenu, FiX, FiLogOut, FiUser } from "react-icons/fi";
 
 import { cn } from "@/utils/cn";
 import { useAuth } from "@/hooks/useAuth";
+import { canRequestSignOut } from "@/hooks/useNavigationGuard";
 
 import {
   navigationItems,
@@ -66,6 +67,8 @@ export default function GlobalNavigation() {
 
   async function handleLogout() {
     if (logoutPending.current) return;
+
+    if (!canRequestSignOut()) return;
 
     logoutPending.current = true;
     setLoggingOut(true);
