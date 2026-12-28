@@ -1,10 +1,23 @@
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import {
+  afterAll,
+  beforeAll,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
 
 import { randomBytes } from "node:crypto";
+import { createServer } from "node:http";
+import type { AddressInfo } from "node:net";
 
 import type { Express } from "express";
 
 import request from "supertest";
+import {
+  io as createSocket,
+  type Socket,
+} from "socket.io-client";
 
 import type { Pool, ResultSetHeader, RowDataPacket } from "mysql2/promise";
 
@@ -446,4 +459,169 @@ describe.skipIf(!ENABLED)("Personal Room — Integration Testing", () => {
       expectedRevision: -1,
     }).expect(400);
   }, 15_000);
+
+  it("synchronizes room changes only to the authenticated owner", async () => {
+    const owner = await createUser();
+    const outsider = await createUser();
+
+    const initialized = await api(
+      "post",
+      "/initialize",
+      owner,
+      {},
+    ).expect(200);
+
+    const room = initialized.body.data as PersonalRoom;
+
+    await api(
+      "post",
+      "/initialize",
+      outsider,
+      {},
+    ).expect(200);
+
+    const { initializeSocket } =
+      await import("../src/sockets/index.js");
+
+    const { setupPersonalRoomSocket } =
+      await import("../src/sockets/personal-room.socket.js");
+
+    const httpServer = createServer(app);
+    const io = initializeSocket(httpServer);
+
+    const sockets: Socket[] = [];
+
+    app.set("io", io);
+    setupPersonalRoomSocket(io);
+
+    try {
+      await new Promise<void>((resolve, reject) => {
+        httpServer.once("error", reject);
+        httpServer.listen(0, "127.0.0.1", () => {
+          httpServer.off("error", reject);
+          resolve();
+        });
+      });
+
+      const address = httpServer.address() as AddressInfo;
+      const url =
+        "http://127.0.0.1:" +
+        address.port +
+        "/personal-room";
+
+      function makeSocket(
+        user?: TestUser,
+        requestOrigin = origin,
+      ) {
+        const socket = createSocket(url, {
+          autoConnect: false,
+          forceNew: true,
+          reconnection: false,
+          transports: ["websocket"],
+          extraHeaders: {
+            Origin: requestOrigin,
+            ...(user ? { Cookie: user.cookie } : {}),
+          },
+        });
+
+        sockets.push(socket);
+        return socket;
+      }
+
+      const firstTab = makeSocket(owner);
+      const secondTab = makeSocket(owner);
+      const outsiderTab = makeSocket(outsider);
+      const anonymous = makeSocket();
+      const rejectedOrigin = makeSocket(
+        owner,
+        "https://untrusted.example",
+      );
+
+      const firstReady = vi.fn();
+      const secondReady = vi.fn();
+      const outsiderReady = vi.fn();
+      const anonymousError = vi.fn();
+      const originError = vi.fn();
+      const firstChanged = vi.fn();
+      const secondChanged = vi.fn();
+      const outsiderChanged = vi.fn();
+
+      firstTab.on("room:ready", firstReady);
+      secondTab.on("room:ready", secondReady);
+      outsiderTab.on("room:ready", outsiderReady);
+      anonymous.on("connect_error", anonymousError);
+      rejectedOrigin.on("connect_error", originError);
+      firstTab.on("room:changed", firstChanged);
+      secondTab.on("room:changed", secondChanged);
+      outsiderTab.on("room:changed", outsiderChanged);
+
+      for (const socket of sockets) socket.connect();
+
+      await vi.waitFor(() => {
+        expect(firstReady).toHaveBeenCalledTimes(1);
+        expect(secondReady).toHaveBeenCalledTimes(1);
+        expect(outsiderReady).toHaveBeenCalledTimes(1);
+        expect(anonymousError).toHaveBeenCalled();
+        expect(originError).toHaveBeenCalled();
+      });
+
+      const placement = room.placements[0]!;
+      const input = {
+        gridX: placement.gridX,
+        gridY: placement.gridY,
+        rotationDegrees: 45,
+        scalePercent: 120,
+        expectedRevision: room.revision,
+      };
+      const path = "/placements/" + placement.decorationId;
+
+      const updated = await api(
+        "put",
+        path,
+        owner,
+        input,
+      ).expect(200);
+
+      const nextRoom = updated.body.data as PersonalRoom;
+      expect(nextRoom.revision).toBe(room.revision + 1);
+
+      await vi.waitFor(() => {
+        expect(firstChanged).toHaveBeenCalledWith({
+          revision: nextRoom.revision,
+        });
+        expect(secondChanged).toHaveBeenCalledWith({
+          revision: nextRoom.revision,
+        });
+      });
+
+      await api("put", path, owner, input).expect(409);
+
+      await new Promise<void>((resolve) => {
+        setTimeout(resolve, 300);
+      });
+
+      expect(firstChanged).toHaveBeenCalledTimes(1);
+      expect(secondChanged).toHaveBeenCalledTimes(1);
+      expect(outsiderChanged).not.toHaveBeenCalled();
+
+      const refreshed = await api("get", "/me", owner).expect(200);
+      expect(refreshed.body.data.revision).toBe(nextRoom.revision);
+      expect(
+        refreshed.body.data.placements.find(
+          (item: { decorationId: number }) =>
+            item.decorationId === placement.decorationId,
+        ),
+      ).toMatchObject({
+        rotationDegrees: 45,
+        scalePercent: 120,
+      });
+
+      const outsiderRoom = await api("get", "/me", outsider).expect(200);
+      expect(outsiderRoom.body.data.revision).toBe(0);
+    } finally {
+      for (const socket of sockets) socket.disconnect();
+      await new Promise<void>((resolve) => io.close(() => resolve()));
+      app.set("io", undefined);
+    }
+  }, 20_000);
 });

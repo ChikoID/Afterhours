@@ -71,7 +71,7 @@ export default function PersonalRoomPage() {
               disabled={state.busy || state.loading || state.blocked}
               onClick={() => {
                 if (window.confirm("Discard unsaved changes and synchronize?")) {
-                  state.syncNow();
+                  void state.syncNow();
                 }
               }}
               className={cn(

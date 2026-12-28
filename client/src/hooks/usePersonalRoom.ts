@@ -83,7 +83,9 @@ export function usePersonalRoom() {
     }
 
     function handleRoomChanged(payload: { revision: number }) {
-      setRemoteRevision(payload.revision);
+      setRemoteRevision((previous) =>
+        Math.max(previous ?? 0, payload.revision)
+      );
       invalidate();
     }
 
@@ -148,10 +150,49 @@ export function usePersonalRoom() {
     if (!dirty) setSyncTick((value) => value + 1);
   }, []);
 
-  function syncNow() {
-    if (inFlight.current || loading || blocked) return;
-    markDraft(false);
-    setSyncTick((value) => value + 1);
+  async function syncNow() {
+    if (!data || inFlight.current || loading || blocked) return;
+
+    inFlight.current = true;
+    setBusy(true);
+    setError("");
+    setNotice("");
+
+    try {
+      const room = await personalRoomService.getRoom();
+
+      if (
+        room.revision < data.room.revision ||
+        (remoteRevision !== null &&
+          room.revision < remoteRevision)
+      ) {
+        setError(
+          "The latest room changes are not available yet. Try again."
+        );
+        return;
+      }
+
+      markDraft(false);
+
+      setData((previous) =>
+        previous && room.revision >= previous.room.revision
+          ? { ...previous, room }
+          : previous
+      );
+
+      setRemoteRevision((previous) =>
+        previous !== null && previous <= room.revision
+          ? null
+          : previous
+      );
+
+      setNotice("Your room has been synchronized.");
+    } catch (reason: unknown) {
+      setError(message(reason));
+    } finally {
+      inFlight.current = false;
+      setBusy(false);
+    }
   }
 
   function reload() {
