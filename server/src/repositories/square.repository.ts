@@ -1,6 +1,11 @@
-import type { RowDataPacket } from "mysql2";
+import type { RowDataPacket, ResultSetHeader } from "mysql2";
 
 import { pool } from "../config/database.js";
+
+import type {
+  CreateSquarePostInput,
+  SquarePostFilters,
+} from "../services/square.service.js";
 
 interface SquareTopicRow extends RowDataPacket {
   id: number;
@@ -41,4 +46,111 @@ export async function findSquareTopics(): Promise<SquareTopic[]> {
   );
 
   return rows.map(mapTopic);
+}
+
+const SQUARE_PAGE_SIZE = 12;
+
+interface SquarePostRow extends RowDataPacket {
+  id: number;
+
+  topic_id: number;
+  topic_slug: string;
+  topic_name: string;
+
+  title: string;
+  content: string;
+
+  created_at: Date;
+}
+
+function mapSquarePost(row: SquarePostRow) {
+  return {
+    id: row.id,
+
+    topic: {
+      id: row.topic_id,
+      slug: row.topic_slug,
+      name: row.topic_name,
+    },
+
+    title: row.title,
+    content: row.content,
+
+    createdAt: row.created_at.toISOString(),
+  };
+}
+
+export async function findSquarePosts(filters: SquarePostFilters) {
+  const [rows] = await pool.execute<SquarePostRow[]>(
+    `
+      SELECT
+        p.id,
+        p.title,
+        p.content,
+        p.created_at,
+
+        t.id AS topic_id,
+        t.slug AS topic_slug,
+        t.name AS topic_name
+
+      FROM square_posts p
+
+      INNER JOIN square_topics t
+        ON t.id = p.topic_id
+
+      WHERE p.moderation_status = 'visible'
+        AND t.is_active = TRUE
+
+        AND (? IS NULL OR p.topic_id = ?)
+        AND (? IS NULL OR p.id < ?)
+
+      ORDER BY p.id DESC
+
+      LIMIT ${SQUARE_PAGE_SIZE + 1}
+    `,
+    [filters.topicId, filters.topicId, filters.beforeId, filters.beforeId],
+  );
+
+  const hasMore = rows.length > SQUARE_PAGE_SIZE;
+
+  const page = rows.slice(0, SQUARE_PAGE_SIZE);
+
+  return {
+    posts: page.map(mapSquarePost),
+
+    nextCursor: hasMore ? (page[page.length - 1]?.id ?? null) : null,
+  };
+}
+
+export async function createSquarePost(
+  userId: number,
+  input: CreateSquarePostInput,
+): Promise<number | null> {
+  const [result] = await pool.execute<ResultSetHeader>(
+    `
+        INSERT INTO square_posts (
+          user_id,
+          topic_id,
+          title,
+          content,
+          moderation_status
+        )
+        SELECT
+          ?,
+          t.id,
+          ?,
+          ?,
+          'visible'
+        FROM square_topics t
+        WHERE t.id = ?
+          AND t.is_active = TRUE
+      `,
+    [userId, input.title, input.content, input.topicId],
+  );
+
+  if (result.affectedRows !== 1) {
+    return null;
+  }
+
+  return result.insertId;
 }
