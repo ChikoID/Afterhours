@@ -202,6 +202,7 @@ export function RoomDecorationEditor({
       <RoomResourceSummary room={room} />
       <RoomIdleCollection
         revision={room.revision}
+        inventory={room.inventory}
         disabled={disabled}
         onCollect={() => {
           if (confirmDiscard()) {

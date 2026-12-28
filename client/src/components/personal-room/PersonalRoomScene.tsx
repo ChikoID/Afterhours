@@ -186,7 +186,7 @@ export function PersonalRoomScene({
         </div>
       </div>
       <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-xs text-slate-400">
-        <span>8 × 6 floor tiles · One decoration per tile</span>
+        <span>8 x 6 floor tiles · One decoration per tile</span>
         <span className="flex items-center gap-2">
           <span className="h-2 w-2 rounded-sm border border-warm-light bg-warm-light/20" />{" "}
           Selected tile

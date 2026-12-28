@@ -96,7 +96,7 @@ export function createNormalizedPerspectiveMatrix(
 
 /**
  * Menghitung Gram Matrix:
- * G = U^T × U
+ * G = U^T x U
  */
 export function createPerspectiveSimilarityMatrix(
   vectors: readonly PerspectiveVector[],
@@ -154,11 +154,11 @@ export interface PerspectiveMatrixLensResult {
 /**
  * Mengurutkan kandidat menggunakan perkalian matriks:
  *
- * S = q̂ᵀ × U
+ * S = q̂ᵀ x U
  *
- * q̂ᵀ = normalized reference vector (1 × 4)
- * U = normalized candidate matrix (4 × n)
- * S = similarity matrix (1 × n)
+ * q̂ᵀ = normalized reference vector (1 x 4)
+ * U = normalized candidate matrix (4 x n)
+ * S = similarity matrix (1 x n)
  */
 export function rankPerspectiveCandidates<T extends PerspectiveCandidate>(
   reference: PerspectiveVector,

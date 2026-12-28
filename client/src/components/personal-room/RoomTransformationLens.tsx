@@ -48,7 +48,7 @@ export function RoomTransformationLens({
 
         <MatrixDisplay label="R — Rotation matrix" matrix={result.rotation} />
 
-        <MatrixDisplay label="T = R × S" matrix={result.combined} />
+        <MatrixDisplay label="T = R x S" matrix={result.combined} />
 
         <div
           className={cn(
