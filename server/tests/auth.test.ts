@@ -110,6 +110,18 @@ describe("Authentication API", () => {
     expect(await verifyPassword(PASSWORD, stored.password)).toBe(true);
   });
 
+  it("menolak logout dari origin yang tidak dipercaya", async () => {
+    await request(app)
+      .post("/api/auth/logout")
+      .set("Origin", "https://untrusted.example")
+      .set("Cookie", COOKIE)
+      .expect(403);
+
+    expect(authStore.sessions.has(hashSessionToken(TOKEN))).toBe(true);
+
+    await request(app).get("/api/auth/me").set("Cookie", COOKIE).expect(200);
+  });
+
   it("menolak username duplikat", async () => {
     const response = await request(app)
       .post("/api/auth/register")
