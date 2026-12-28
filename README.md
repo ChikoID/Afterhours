@@ -4,6 +4,14 @@
 
 > Everyone deserves a place to be heard.
 
+<p align="center">
+  <img
+    src="client/public/assets/world/midnight-world.png"
+    alt="AFTERHOURS Virtual World"
+    width="100%"
+  />
+</p>
+
 AFTERHOURS adalah aplikasi web interaktif berbasis dunia virtual 2D
 bernuansa malam yang menyediakan ruang untuk bercerita, mengekspresikan
 perasaan, menemukan pengalaman serupa, dan membangun interaksi anonim
@@ -468,6 +476,18 @@ Socket.IO digunakan untuk sinkronisasi:
 Realtime events melengkapi REST API agar perubahan data
 dapat diterima tanpa melakukan reload halaman secara manual.
 
+### Production Smoke Testing
+
+Jalankan production build terlebih dahulu, kemudian:
+
+```bash
+npm run test:smoke
+```
+
+Pengujian ini mencakup production frontend, API health,
+authentication protection, security headers, asset loading,
+React Router fallback, dan Socket.IO handshake.
+
 ## Pengujian
 
 Static checking:
@@ -527,6 +547,7 @@ Remove-Item Env:RUN_PHASE07_INTEGRATION
 - [Personal Room](docs/personal-room.md)
 - [Matrix Dashboard](docs/matrix-dashboard.md)
 - [Penerapan Aljabar Matriks](docs/matrix-algebra.md)
+- [Regression Testing](docs/regression-testing.md)
 
 ## Privasi dan Batasan
 
