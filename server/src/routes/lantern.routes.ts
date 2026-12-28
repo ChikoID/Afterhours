@@ -10,6 +10,7 @@ import {
   releaseLantern,
   withdrawLantern,
   reportLantern,
+  findDiscoveryCandidates,
 } from "../repositories/lantern.repository.js";
 
 import {
@@ -17,8 +18,6 @@ import {
   parseLanternPage,
   parseReportReason,
 } from "../services/lantern.service.js";
-
-import { findDiscoveryCandidates } from "../repositories/lantern.repository.js";
 
 import {
   parseDiscoveryInput,

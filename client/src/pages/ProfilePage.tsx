@@ -1,15 +1,11 @@
-import { useEffect, useState } from "react";
-
-import type { FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 
 import { motion, useReducedMotion } from "motion/react";
 import { FiArrowLeft, FiCheck, FiLoader, FiSave } from "react-icons/fi";
 import { Link } from "react-router";
 import { cn } from "@/utils/cn";
 import type { AuthUser } from "@/types/auth";
-import type { AvatarId } from "@/constants/avatars";
-
-import { AVATAR_IDS, getAvatar } from "@/constants/avatars";
+import { AVATAR_IDS, getAvatar, type AvatarId } from "@/constants/avatars";
 import { profileService } from "@/services/profile.service";
 import { PixelAvatar } from "@/components/profile/PixelAvatar";
 import { AvatarSelector } from "@/components/profile/AvatarSelector";

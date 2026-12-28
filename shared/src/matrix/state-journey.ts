@@ -3,11 +3,8 @@ import { multiplyMatrices } from "./operations.js";
 import {
   applyStateTransition,
   isStateTransitionMatrix,
-} from "./state-transition.js";
-
-import type {
-  NarrativeState,
-  StateTransitionMatrix,
+  type NarrativeState,
+  type StateTransitionMatrix,
 } from "./state-transition.js";
 
 const EPSILON = 1e-9;

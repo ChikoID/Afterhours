@@ -1,5 +1,9 @@
-import { Router } from "express";
-import type { NextFunction, Request, Response } from "express";
+import {
+  Router,
+  type NextFunction,
+  type Request,
+  type Response,
+} from "express";
 import { requireAuth } from "../middlewares/auth.middleware.js";
 import { requireTrustedOrigin } from "../middlewares/origin.middleware.js";
 import { sendSuccess, sendError } from "../utils/response.js";

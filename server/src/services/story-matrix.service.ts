@@ -1,6 +1,5 @@
-import { summarizeStateJourney } from "@afterhours/matrix";
-
-import type {
+import {
+  summarizeStateJourney,
   NarrativeState,
   StateJourneyStep,
   StateJourneySummary,

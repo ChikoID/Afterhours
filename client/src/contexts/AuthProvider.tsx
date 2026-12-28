@@ -1,10 +1,17 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 
-import type { ReactNode } from "react";
-
-import { AuthContext } from "@/contexts/AuthContext";
-
-import type { AuthContextValue, AuthState } from "@/contexts/AuthContext";
+import {
+  AuthContext,
+  type AuthContextValue,
+  type AuthState,
+} from "@/contexts/AuthContext";
 
 import type { AuthCredentials, AuthUser } from "@/types/auth";
 

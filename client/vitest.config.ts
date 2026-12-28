@@ -16,5 +16,7 @@ export default defineConfig({
     include: ["tests/**/*.test.ts", "tests/**/*.test.tsx"],
     clearMocks: true,
     isolate: true,
+    maxWorkers: 1,
+    fileParallelism: false,
   },
 });

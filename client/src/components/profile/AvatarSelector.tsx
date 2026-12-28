@@ -4,9 +4,7 @@ import { FiCheck, FiRotateCcw } from "react-icons/fi";
 
 import { cn } from "@/utils/cn";
 
-import { AVATARS } from "@/constants/avatars";
-
-import type { AvatarId } from "@/constants/avatars";
+import { AVATARS, type AvatarId } from "@/constants/avatars";
 
 import { PixelAvatar } from "@/components/profile/PixelAvatar";
 

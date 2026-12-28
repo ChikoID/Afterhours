@@ -1,6 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
-
-import type { ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 
 import { SquareRealtimeContext } from "@/contexts/square-realtime-context";
 

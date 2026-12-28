@@ -4,9 +4,9 @@ import {
   calculateLantern,
   LANTERN_BODY_WIDTH,
   LANTERN_BODY_HEIGHT,
+  type EmotionVector,
 } from "@afterhours/matrix";
 
-import type { EmotionVector } from "@afterhours/matrix";
 import { cn } from "@/utils/cn";
 
 interface EmotionalLanternProps {

@@ -1,4 +1,4 @@
-import { Router } from "express";
+import { Router, type Request, type Response } from "express";
 
 import { rateLimit } from "express-rate-limit";
 
@@ -10,12 +10,10 @@ import {
   findSquareTopics,
   findSquarePosts,
   createSquarePost,
+  findSquarePerspectiveCandidates,
+  findSquareContributions,
+  withdrawSquareContribution,
 } from "../repositories/square.repository.js";
-
-import {
-  parseSquarePostInput,
-  parseSquarePostFilters,
-} from "../services/square.service.js";
 
 import {
   findSquareReplies,
@@ -30,13 +28,13 @@ import {
   parseSquareReplyInput,
   parseSquareReplyFilters,
   parseSquareReportInput,
+  parseSquarePostInput,
+  parseSquarePostFilters,
+  parseSquareContributionKind,
+  parseSquareContributionFilters,
 } from "../services/square.service.js";
 
-import type { Response } from "express";
-
 import { sendSuccess, sendError } from "../utils/response.js";
-
-import { findSquarePerspectiveCandidates } from "../repositories/square.repository.js";
 
 import {
   parsePerspectiveDiscoveryInput,
@@ -44,23 +42,11 @@ import {
 } from "../services/perspective-discovery.service.js";
 
 import {
-  findSquareContributions,
-  withdrawSquareContribution,
-} from "../repositories/square.repository.js";
-
-import {
-  parseSquareContributionKind,
-  parseSquareContributionFilters,
-} from "../services/square.service.js";
-
-import {
   notifySquareChange,
   type SquareChangeScope,
 } from "../sockets/midnight-square.socket.js";
 
 import type { Server } from "socket.io";
-
-import type { Request } from "express";
 
 const router = Router();
 

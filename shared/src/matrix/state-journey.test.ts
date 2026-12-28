@@ -6,11 +6,10 @@ import {
   summarizeStateJourney,
 } from "./state-journey.js";
 
-import { applyStateTransition } from "./state-transition.js";
-
-import type {
-  NarrativeState,
-  StateTransitionMatrix,
+import {
+  applyStateTransition,
+  type NarrativeState,
+  type StateTransitionMatrix,
 } from "./state-transition.js";
 
 const INITIAL_STATE: NarrativeState = [0.5, 0.3, 0.2];

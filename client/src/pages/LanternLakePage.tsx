@@ -1,7 +1,6 @@
 import { Link } from "react-router";
 import { motion, useReducedMotion } from "motion/react";
 import { useState } from "react";
-import type { EmotionVector } from "@afterhours/matrix";
 
 import {
   FiArrowLeft,
@@ -13,7 +12,7 @@ import {
 
 import { cn } from "@/utils/cn";
 
-import { calculateLantern } from "@afterhours/matrix";
+import { calculateLantern, type EmotionVector } from "@afterhours/matrix";
 import EmptyState from "@/components/ui/EmptyState";
 import { useLanternLake } from "@/hooks/useLanternLake";
 import { LanternLakeScene } from "@/components/lantern-lake/LanternLakeScene";

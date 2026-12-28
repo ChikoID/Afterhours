@@ -4,6 +4,8 @@ import { pool } from "../config/database.js";
 
 import type {
   CreateSquarePostInput,
+  SquareContributionFilters,
+  SquareContributionKind,
   SquarePostFilters,
 } from "../services/square.service.js";
 
@@ -11,11 +13,6 @@ import {
   isPerspectiveVector,
   type PerspectiveVector,
 } from "@afterhours/matrix";
-
-import type {
-  SquareContributionKind,
-  SquareContributionFilters,
-} from "../services/square.service.js";
 
 interface SquareTopicRow extends RowDataPacket {
   id: number;

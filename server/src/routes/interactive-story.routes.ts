@@ -9,13 +9,12 @@ import { sendSuccess, sendError } from "../utils/response.js";
 import {
   findInteractiveStories,
   findInteractiveStoryPreview,
+  findStoryStateLab,
 } from "../repositories/interactive-story.repository.js";
 
 import { parseStorySlug } from "../services/interactive-story.service.js";
 
 import { applyStateTransition } from "@afterhours/matrix";
-
-import { findStoryStateLab } from "../repositories/interactive-story.repository.js";
 
 import {
   prepareStateLab,

@@ -1,5 +1,4 @@
-import { locations } from "@/config/locations";
-import type { WorldLocation } from "@/config/locations";
+import { locations, type WorldLocation } from "@/config/locations";
 
 export type HotspotPosition = {
   x: number;

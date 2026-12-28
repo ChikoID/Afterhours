@@ -2,9 +2,9 @@ import {
   calculateEmotionColor,
   calculateLanternTransformation,
   calculateVectorSimilarity,
+  type EmotionVector,
+  type TransformationParams,
 } from "@afterhours/matrix";
-
-import type { EmotionVector, TransformationParams } from "@afterhours/matrix";
 
 export function calculateEmotion(emotion: EmotionVector) {
   return calculateEmotionColor(emotion);

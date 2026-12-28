@@ -4,9 +4,9 @@ import {
   calculateEmotionColor,
   emotionToTransformation,
   calculateLanternTransformation,
+  type EmotionVector,
+  type TransformationParams,
 } from "@afterhours/matrix";
-
-import type { EmotionVector, TransformationParams } from "@afterhours/matrix";
 
 import { cn } from "@/utils/cn";
 import { matrixService } from "@/services/matrix.service";

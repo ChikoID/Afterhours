@@ -1,6 +1,4 @@
-import { useRef, useState } from "react";
-
-import type { FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 
 import { FiMic, FiSend, FiShield, FiLoader } from "react-icons/fi";
 

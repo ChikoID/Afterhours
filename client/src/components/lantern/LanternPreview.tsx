@@ -1,7 +1,6 @@
 import { FiActivity, FiCircle } from "react-icons/fi";
 
-import { calculateLantern } from "@afterhours/matrix";
-import type { EmotionVector } from "@afterhours/matrix";
+import { calculateLantern, type EmotionVector } from "@afterhours/matrix";
 import { cn } from "@/utils/cn";
 import { EmotionalLantern } from "@/components/lantern/EmotionalLantern";
 

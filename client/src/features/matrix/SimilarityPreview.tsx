@@ -1,7 +1,10 @@
 import { useState } from "react";
 
-import { calculateVectorSimilarity } from "@afterhours/matrix";
-import type { EmotionVector, DiscoveryResult } from "@afterhours/matrix";
+import {
+  calculateVectorSimilarity,
+  type DiscoveryResult,
+  type EmotionVector,
+} from "@afterhours/matrix";
 import { cn } from "@/utils/cn";
 import EmotionSlider from "@/components/ui/EmotionSlider";
 import { discoveryService } from "@/services/discovery.service";

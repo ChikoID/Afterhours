@@ -6,22 +6,13 @@ import type {
   SquarePostFilters,
   CreateSquarePostInput,
   CreateSquarePostResponse,
-} from "@/types/square";
-
-import type {
   SquareRepliesResponse,
   CreateSquareReplyInput,
   CreateSquareReplyResponse,
   SquareReportReason,
   SquareReportResponse,
-} from "@/types/square";
-
-import type {
   PerspectiveDiscoveryInput,
   PerspectiveDiscoveryResponse,
-} from "@/types/square";
-
-import type {
   SquareContributionKind,
   SquareContributionsResponse,
   WithdrawContributionResponse,

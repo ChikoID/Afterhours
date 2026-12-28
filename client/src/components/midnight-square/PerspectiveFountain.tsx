@@ -19,9 +19,11 @@ import { PerspectiveDiscoveryCard } from "@/components/midnight-square/Perspecti
 
 import { useSquareRealtime } from "@/hooks/useSquareRealtime";
 
-import type { PerspectiveDiscoveryInput } from "@/types/square";
-
-import type { SquareTopic, PerspectiveDiscoveryResponse } from "@/types/square";
+import type {
+  PerspectiveDiscoveryInput,
+  PerspectiveDiscoveryResponse,
+  SquareTopic,
+} from "@/types/square";
 
 const DEFAULT_PERSPECTIVE: PerspectiveVector = [0.5, 0.5, 0.5, 0.5];
 

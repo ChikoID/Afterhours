@@ -1,7 +1,9 @@
 import { cn } from "@/utils/cn";
 
-import { WORLD_MAP_IMAGE } from "@/features/world/world-map.config";
-import type { WorldHotspotLocation } from "@/features/world/world-map.config";
+import {
+  WORLD_MAP_IMAGE,
+  type WorldHotspotLocation,
+} from "@/features/world/world-map.config";
 import WorldHotspot from "@/features/world/components/WorldHotspot";
 
 type WorldMapProps = {

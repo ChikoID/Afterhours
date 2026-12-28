@@ -1,6 +1,8 @@
 import { useState } from "react";
-import { calculateEmotionColor } from "@afterhours/matrix";
-import type { EmotionVector } from "@afterhours/matrix";
+import {
+  calculateEmotionColor,
+  type EmotionVector,
+} from "@afterhours/matrix";
 import { cn } from "@/utils/cn";
 import { DEFAULT_EMOTION } from "./defaults";
 
