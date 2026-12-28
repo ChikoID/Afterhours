@@ -6,6 +6,11 @@ import {
   postSimilarity,
 } from "../controllers/matrix.controller.js";
 
+import {
+  postStateTransition,
+  postPerspectiveMatrix,
+} from "../controllers/matrix-dashboard.controller.js";
+
 import { matrixModules } from "../services/matrix-modules.service.js";
 
 import { sendSuccess } from "../utils/response.js";
@@ -19,5 +24,7 @@ router.get("/modules", (_req, res) => {
 router.post("/emotion", postEmotion);
 router.post("/transformation", postTransformation);
 router.post("/similarity", postSimilarity);
+router.post("/state-transition", postStateTransition);
+router.post("/perspective", postPerspectiveMatrix);
 
 export default router;

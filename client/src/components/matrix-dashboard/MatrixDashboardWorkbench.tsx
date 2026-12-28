@@ -7,6 +7,8 @@ import {
   FiRotateCw,
   FiLayers,
   FiArrowUpRight,
+  FiGitBranch,
+  FiMessageCircle,
 } from "react-icons/fi";
 
 import type { IconType } from "react-icons";
@@ -21,6 +23,8 @@ import TransformationPreview from "@/features/matrix/TransformationPreview";
 import SimilarityPreview from "@/features/matrix/SimilarityPreview";
 
 import EmotionMatrixReadout from "@/components/matrix-dashboard/EmotionMatrixReadout";
+import StateTransitionWorkbench from "@/components/matrix-dashboard/StateTransitionWorkbench";
+import PerspectiveWorkbench from "@/components/matrix-dashboard/PerspectiveWorkbench";
 
 import type { CoreMatrixModuleId } from "@/types/matrix-dashboard";
 
@@ -47,6 +51,18 @@ const workbenchModules: {
     label: "Similarity",
     icon: FiLayers,
     path: "/world/lantern-lake",
+  },
+  {
+    id: "state-transition",
+    label: "State Transition",
+    icon: FiGitBranch,
+    path: "/world/heartbreak-cafe",
+  },
+  {
+    id: "perspective",
+    label: "Perspective",
+    icon: FiMessageCircle,
+    path: "/world/midnight-square",
   },
 ];
 
@@ -98,7 +114,7 @@ export default function MatrixDashboardWorkbench({
         </p>
       </header>
 
-      <nav aria-label="Matrix workbench" className="grid gap-2 sm:grid-cols-3">
+      <nav aria-label="Matrix workbench" className="grid gap-2 sm:grid-cols-3 lg:grid-cols-5">
         {workbenchModules.map((module) => {
           const Icon = module.icon;
 
@@ -125,23 +141,29 @@ export default function MatrixDashboardWorkbench({
         })}
       </nav>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-panel/60 p-4">
-        <div>
-          <p className="text-xs text-starlight/50">Shared emotion vector</p>
+      {(
+        activeModule === "emotion" ||
+        activeModule === "transformation" ||
+        activeModule === "similarity"
+      ) && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-panel/60 p-4">
+          <div>
+            <p className="text-xs text-starlight/50">Shared emotion vector</p>
 
-          <p className="mt-1 font-mono text-sm text-lavender">
-            [{emotion.map((value) => value.toFixed(2)).join(", ")}]
-          </p>
+            <p className="mt-1 font-mono text-sm text-lavender">
+              [{emotion.map((value) => value.toFixed(2)).join(", ")}]
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setEmotion(DEFAULT_EMOTION)}
+            className="rounded-lg border border-white/10 px-3 py-2 text-xs text-starlight/70 hover:bg-white/5"
+          >
+            Reset vector
+          </button>
         </div>
-
-        <button
-          type="button"
-          onClick={() => setEmotion(DEFAULT_EMOTION)}
-          className="rounded-lg border border-white/10 px-3 py-2 text-xs text-starlight/70 hover:bg-white/5"
-        >
-          Reset vector
-        </button>
-      </div>
+      )}
 
       {activeModule === "emotion" && (
         <>
@@ -165,6 +187,14 @@ export default function MatrixDashboardWorkbench({
           showDiscovery={false}
           className="min-w-0"
         />
+      )}
+
+      {activeModule === "state-transition" && (
+        <StateTransitionWorkbench />
+      )}
+
+      {activeModule === "perspective" && (
+        <PerspectiveWorkbench />
       )}
     </section>
   );

@@ -8,6 +8,11 @@ import type {
   TransformationParams,
   LanternTransformationResult,
   SimilarityResult,
+  NarrativeState,
+  StateTransitionMatrix,
+  StateTransitionResult,
+  PerspectiveVector,
+  PerspectiveMatrixLensResult,
 } from "@afterhours/matrix";
 
 export const matrixService = {
@@ -31,6 +36,26 @@ export const matrixService = {
       reference,
       candidate,
     });
+  },
+
+  calculateStateTransition(
+    state: NarrativeState,
+    matrix: StateTransitionMatrix,
+  ) {
+    return apiPost<StateTransitionResult>(
+      "/api/matrix/state-transition",
+      { state, matrix },
+    );
+  },
+
+  calculatePerspective(
+    reference: PerspectiveVector,
+    candidate: PerspectiveVector,
+  ) {
+    return apiPost<PerspectiveMatrixLensResult>(
+      "/api/matrix/perspective",
+      { reference, candidate },
+    );
   },
 
   getModules(): Promise<MatrixModule[]> {

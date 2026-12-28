@@ -16,4 +16,9 @@ export interface MatrixModule {
   path: string;
 }
 
-export type CoreMatrixModuleId = "emotion" | "transformation" | "similarity";
+export type CoreMatrixModuleId =
+  | "emotion"
+  | "transformation"
+  | "similarity"
+  | "state-transition"
+  | "perspective";

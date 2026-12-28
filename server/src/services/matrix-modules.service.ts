@@ -41,7 +41,7 @@ export const matrixModules = [
     location: "Midnight Square",
     concept: "Vector Similarity & Gram Matrix",
     description: "Explore relationships between different perspectives.",
-    formula: "G = VVᵀ",
+    formula: "G = UᵀU",
     path: "/world/midnight-square",
   },
   {

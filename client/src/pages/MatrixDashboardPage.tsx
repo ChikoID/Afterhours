@@ -32,7 +32,9 @@ function isCoreModule(
   return (
     id === "emotion" ||
     id === "transformation" ||
-    id === "similarity"
+    id === "similarity" ||
+    id === "state-transition" ||
+    id === "perspective"
   );
 }
 
