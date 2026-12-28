@@ -6,6 +6,7 @@ import { connectDatabase, pool } from "./config/database.js";
 import { initializeSocket } from "./sockets/index.js";
 import { setupLanternSocket } from "./sockets/lantern.socket.js";
 import { setupStorySessionSocket } from "./sockets/story-session.socket.js";
+import { setupMidnightSquareSocket } from "./sockets/midnight-square.socket.js";
 
 const server = createServer(app);
 
@@ -17,6 +18,7 @@ async function startServer(): Promise<void> {
     app.set("io", io);
     setupLanternSocket(io);
     setupStorySessionSocket(io);
+    setupMidnightSquareSocket(io);
 
     server.listen(env.PORT, () => {
       console.log("----------------------------------------");

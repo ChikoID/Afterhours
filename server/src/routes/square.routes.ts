@@ -43,6 +43,25 @@ import {
   discoverPerspectives,
 } from "../services/perspective-discovery.service.js";
 
+import {
+  findSquareContributions,
+  withdrawSquareContribution,
+} from "../repositories/square.repository.js";
+
+import {
+  parseSquareContributionKind,
+  parseSquareContributionFilters,
+} from "../services/square.service.js";
+
+import {
+  notifySquareChange,
+  type SquareChangeScope,
+} from "../sockets/midnight-square.socket.js";
+
+import type { Server } from "socket.io";
+
+import type { Request } from "express";
+
 const router = Router();
 
 const publishLimiter = rateLimit({
@@ -133,6 +152,28 @@ const perspectiveDiscoveryLimiter = rateLimit({
   },
 });
 
+const contributionLimiter = rateLimit({
+  windowMs: 60_000,
+
+  limit: 10,
+
+  standardHeaders: "draft-7",
+  legacyHeaders: false,
+
+  keyGenerator: (req) => {
+    return `square-contributions:${req.authUser!.id}`;
+  },
+
+  handler: (_req, res) => {
+    sendError(
+      res,
+      429,
+      "SQUARE_CONTRIBUTION_RATE_LIMIT",
+      "Please wait before making more changes.",
+    );
+  },
+});
+
 function sendSquareReportResult(res: Response, result: SquareReportResult) {
   if (result === "duplicate") {
     return sendError(
@@ -160,6 +201,18 @@ function sendSquareReportResult(res: Response, result: SquareReportResult) {
     "Your report has been submitted for review.",
     201,
   );
+}
+
+function publishSquareChange(req: Request, scope: SquareChangeScope) {
+  const io = req.app.get("io") as Server | undefined;
+
+  if (!io) {
+    return;
+  }
+
+  void notifySquareChange(io, scope).catch(() => {
+    console.error("Midnight Square notification failed.");
+  });
 }
 
 router.use((_req, res, next) => {
@@ -234,6 +287,8 @@ router.post("/posts", publishLimiter, async (req, res, next) => {
         "The selected discussion topic is unavailable.",
       );
     }
+
+    publishSquareChange(req, "posts");
 
     return sendSuccess(
       res,
@@ -415,6 +470,75 @@ router.post(
         res,
         result,
         "Perspective discovery completed successfully.",
+      );
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+router.get("/contributions", async (req, res, next) => {
+  try {
+    const filters = parseSquareContributionFilters(req.query);
+
+    if (!filters) {
+      return sendError(
+        res,
+        400,
+        "INVALID_SQUARE_CONTRIBUTION_FILTER",
+        "Invalid contribution filter.",
+      );
+    }
+
+    const data = await findSquareContributions(req.authUser!.id, filters);
+
+    return sendSuccess(res, data, "Personal contributions retrieved.");
+  } catch (error) {
+    next(error);
+  }
+});
+
+router.delete(
+  "/contributions/:kind/:id",
+  contributionLimiter,
+  async (req, res, next) => {
+    try {
+      const kind = parseSquareContributionKind(req.params.kind);
+
+      const id = parseSquareResourceId(req.params.id);
+
+      if (kind === null || id === null) {
+        return sendError(
+          res,
+          400,
+          "INVALID_SQUARE_CONTRIBUTION",
+          "Invalid contribution.",
+        );
+      }
+
+      const withdrawn = await withdrawSquareContribution(
+        req.authUser!.id,
+        kind,
+        id,
+      );
+
+      if (!withdrawn) {
+        return sendError(
+          res,
+          404,
+          "SQUARE_CONTRIBUTION_NOT_FOUND",
+          "This contribution is unavailable.",
+        );
+      }
+
+      publishSquareChange(req, kind);
+
+      return sendSuccess(
+        res,
+        {
+          withdrawn: true,
+        },
+        "Your contribution has been withdrawn.",
       );
     } catch (error) {
       next(error);
