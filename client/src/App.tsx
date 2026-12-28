@@ -11,6 +11,7 @@ import ProfilePage from "@/pages/ProfilePage";
 import QuietRoomPage from "@/pages/QuietRoomPage";
 import HeartbreakCafePage from "@/pages/HeartbreakCafePage";
 import MidnightSquarePage from "@/pages/MidnightSquarePage";
+import PersonalRoomPage from "@/pages/PersonalRoomPage";
 
 import { locations } from "@/config/locations";
 
@@ -38,6 +39,11 @@ export default function App() {
           <Route path="/world" element={<WorldPage />} />
 
           <Route path="/profile" element={<ProfilePage />} />
+
+          <Route
+            path="/world/quiet-room/sanctuary"
+            element={<PersonalRoomPage />}
+          />
 
           {locations.map((location) => (
             <Route

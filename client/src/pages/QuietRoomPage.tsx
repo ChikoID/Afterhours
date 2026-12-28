@@ -2,7 +2,13 @@ import { useRef } from "react";
 
 import { Link } from "react-router";
 import { motion, useReducedMotion } from "motion/react";
-import { FiArrowLeft, FiCheckCircle, FiMoon } from "react-icons/fi";
+import {
+  FiArrowLeft,
+  FiArrowRight,
+  FiCheckCircle,
+  FiHome,
+  FiMoon,
+} from "react-icons/fi";
 
 import { cn } from "@/utils/cn";
 import { useQuietRoom } from "@/hooks/useQuietRoom";
@@ -11,6 +17,7 @@ import { StoryEditor } from "@/components/quiet-room/StoryEditor";
 import { StoryJournal } from "@/components/quiet-room/StoryJournal";
 import ReleaseLanternButton from "@/components/quiet-room/ReleaseLanternButton";
 import QuietRoomCollections from "@/components/quiet-room/QuietRoomCollections";
+import { PERSONAL_ROOM_IMAGE } from "@/config/personalRoomAssets";
 
 export default function QuietRoomPage() {
   const room = useQuietRoom();
@@ -83,6 +90,37 @@ export default function QuietRoomPage() {
         onWrite={() => focusPanel(editorRef.current)}
         onOpenJournal={() => focusPanel(journalRef.current)}
       />
+
+      <Link
+        to="/world/quiet-room/sanctuary"
+        onClick={(event) => {
+          if (room.isBusy || !room.confirmDiscard()) event.preventDefault();
+        }}
+        className={cn(
+          "group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-panel/60",
+          "transition-colors hover:border-warm-light/50 sm:flex-row sm:items-center",
+        )}
+      >
+        <img
+          src={PERSONAL_ROOM_IMAGE}
+          alt=""
+          className="aspect-video w-full object-cover sm:w-1/3"
+        />
+        <div className="flex flex-1 items-center justify-between gap-4 p-5">
+          <div>
+            <span className="inline-flex items-center gap-2 text-xs text-warm-light">
+              <FiHome /> Personal room
+            </span>
+            <h2 className="mt-2 font-pixel text-2xl text-violet-100">
+              My Sanctuary
+            </h2>
+            <p className="mt-1 text-sm text-slate-400">
+              Arrange your decorations and make a space of your own.
+            </p>
+          </div>
+          <FiArrowRight className="shrink-0 text-warm-light transition-transform group-hover:translate-x-1" />
+        </div>
+      </Link>
 
       {room.success && (
         <div
