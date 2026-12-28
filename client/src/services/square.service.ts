@@ -1,4 +1,4 @@
-import { apiGet, apiPost } from "@/services/api";
+import { apiGet, apiPost, apiDelete } from "@/services/api";
 
 import type {
   SquareTopic,
@@ -19,6 +19,12 @@ import type {
 import type {
   PerspectiveDiscoveryInput,
   PerspectiveDiscoveryResponse,
+} from "@/types/square";
+
+import type {
+  SquareContributionKind,
+  SquareContributionsResponse,
+  WithdrawContributionResponse,
 } from "@/types/square";
 
 const BASE_URL = "/api/midnight-square";
@@ -90,6 +96,26 @@ export const squareService = {
     return apiPost<PerspectiveDiscoveryResponse>(
       `${BASE_URL}/perspectives/discover`,
       input,
+    );
+  },
+
+  getContributions(kind: SquareContributionKind, beforeId?: number) {
+    const query = new URLSearchParams({
+      kind,
+    });
+
+    if (beforeId !== undefined) {
+      query.set("beforeId", String(beforeId));
+    }
+
+    return apiGet<SquareContributionsResponse>(
+      `${BASE_URL}/contributions?${query.toString()}`,
+    );
+  },
+
+  withdrawContribution(kind: SquareContributionKind, id: number) {
+    return apiDelete<WithdrawContributionResponse>(
+      `${BASE_URL}/contributions/${kind}/${id}`,
     );
   },
 };
