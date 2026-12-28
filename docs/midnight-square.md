@@ -37,9 +37,9 @@ u = p / ||p||
 ### Perspective Discovery
 
 Kandidat perspektif direpresentasikan sebagai
-kolom-kolom dalam matriks U berukuran 4 × n.
+kolom-kolom dalam matriks U berukuran 4 x n.
 
-S = q̂ᵀ × U
+S = q̂ᵀ x U
 
 Hasil perkalian matriks menghasilkan nilai similarity
 untuk setiap kandidat.
@@ -58,9 +58,9 @@ P = [q p]
 
 U = normalized(P)
 
-G = Uᵀ × U
+G = Uᵀ x U
 
-Gram matrix berukuran 2 × 2.
+Gram matrix berukuran 2 x 2.
 
 Elemen di luar diagonal menunjukkan cosine similarity
 antara vektor referensi dan kandidat.

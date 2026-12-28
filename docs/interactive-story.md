@@ -25,15 +25,15 @@ Initial state The Last Cup:
 
 S0 = [0.5, 0.3, 0.2]
 
-Setiap pilihan menghasilkan matriks transisi berukuran 3 × 3.
+Setiap pilihan menghasilkan matriks transisi berukuran 3 x 3.
 
 Perubahan state dihitung menggunakan:
 
-S_next = T × S_current
+S_next = T x S_current
 
 Untuk beberapa pilihan berurutan:
 
-S_final = Tn × ... × T2 × T1 × S0
+S_final = Tn x ... x T2 x T1 x S0
 
 Urutan perkalian matriks harus dipertahankan karena
 perkalian matriks tidak selalu bersifat komutatif.
