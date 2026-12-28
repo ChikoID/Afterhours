@@ -6,11 +6,16 @@ import { ROOM_MAX_IDLE_MINUTES } from "@afterhours/matrix";
 
 import { cn } from "@/utils/cn";
 import { personalRoomService } from "@/services/personal-room.service";
+import { RoomProductionMatrixLens } from "@/components/personal-room/RoomProductionMatrixLens";
 
-import type { RoomIdleStatus } from "@/types/personal-room";
+import type {
+  RoomIdleStatus,
+  RoomInventoryItem,
+} from "@/types/personal-room";
 
 interface RoomIdleCollectionProps {
   revision: number;
+  inventory: RoomInventoryItem[];
   disabled?: boolean;
   className?: string;
   onCollect: () => void;
@@ -36,6 +41,7 @@ const resources = [
 
 export function RoomIdleCollection({
   revision,
+  inventory,
   disabled = false,
   className,
   onCollect,
@@ -222,6 +228,13 @@ export function RoomIdleCollection({
           Collect resources
         </button>
       </div>
+
+      {status && settlement && (
+        <RoomProductionMatrixLens
+          status={status}
+          inventory={inventory}
+        />
+      )}
     </section>
   );
 }
