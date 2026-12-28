@@ -16,20 +16,49 @@ export type RoomDecorationCategory =
 
 export interface RoomDecoration {
   id: number;
-
   slug: string;
-
   name: string;
-
   description: string;
-
   category: RoomDecorationCategory;
-
   price: RoomResourceVector;
-
   production: RoomResourceVector;
-
   isStarter: boolean;
-
   sortOrder: number;
+}
+
+export interface RoomInventoryItem {
+  decoration: RoomDecoration;
+  isActive: boolean;
+}
+
+export interface RoomPlacement {
+  decorationId: number;
+  gridX: number;
+  gridY: number;
+  rotationDegrees: number;
+  scalePercent: number;
+}
+
+export interface PersonalRoom {
+  balance: RoomResourceVector;
+  revision: number;
+  lastSettledAt: string;
+  inventory: RoomInventoryItem[];
+  placements: RoomPlacement[];
+  productionPerMinute: RoomResourceVector;
+}
+
+export interface RoomRevisionInput {
+  expectedRevision: number;
+}
+
+export interface UnlockRoomDecorationInput extends RoomRevisionInput {
+  decorationId: number;
+}
+
+export interface UpsertRoomPlacementInput extends RoomRevisionInput {
+  gridX: number;
+  gridY: number;
+  rotationDegrees: number;
+  scalePercent: number;
 }
