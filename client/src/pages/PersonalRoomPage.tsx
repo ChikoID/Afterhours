@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router";
 import { motion, useReducedMotion } from "motion/react";
-import { FiAlertCircle, FiArrowLeft, FiCheckCircle, FiHome, FiRefreshCw, FiWifi, FiWifiOff } from "react-icons/fi";
+import { FiAlertCircle, FiArrowLeft, FiCheckCircle, FiRefreshCw } from "react-icons/fi";
 import { cn } from "@/utils/cn";
 import { usePersonalRoom } from "@/hooks/usePersonalRoom";
 import { useNavigationGuard } from "@/hooks/useNavigationGuard";
@@ -25,8 +25,10 @@ export default function PersonalRoomPage() {
   return (
     <motion.section initial={reduceMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }}
       transition={{ duration: 0.35 }} className="page-stack">
+      <Link to="/world/quiet-room" className="page-back">
+        <FiArrowLeft /> Back to The Quiet Room
+      </Link>
       <header>
-        <div className="mb-3 flex items-center gap-2 text-xs text-warm-light"><FiHome /> AFTERHOURS</div>
         <h1 className="page-title">My Sanctuary</h1>
         <p className="page-description mt-3">A little corner of the night that belongs only to you. Make it feel like home.</p>
       </header>
@@ -41,20 +43,6 @@ export default function PersonalRoomPage() {
       {state.notice && <p role="status" className="flex items-center gap-2 rounded-xl border border-sage/30 bg-sage/10 p-4 text-sm text-sage"><FiCheckCircle /> {state.notice}</p>}
       {state.busy && <p role="status" className="text-sm text-warm-light">Saving room changes…</p>}
       <div className="space-y-3">
-        <div
-          role="status"
-          className={cn(
-            "flex w-fit items-center gap-2",
-            "rounded-full border px-3 py-1.5 text-xs",
-            state.connected
-              ? "border-emerald-400/20 bg-emerald-400/10 text-emerald-300"
-              : "border-amber-400/20 bg-amber-400/10 text-amber-200",
-          )}
-        >
-          {state.connected ? <FiWifi size={14} /> : <FiWifiOff size={14} />}
-          <span>{state.connected ? "Live synchronization" : "Periodic synchronization"}</span>
-        </div>
-
         {state.hasRemoteChange && (
           <div
             role="status"

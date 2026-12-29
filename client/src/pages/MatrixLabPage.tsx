@@ -12,11 +12,11 @@ export default function MatrixLabPage() {
   return (
     <section className="space-y-8">
       <div>
-        <h1 className="font-pixel text-5xl text-warm-light">
+        <h1 className="page-title">
           Matrix Laboratory
         </h1>
 
-        <p className="mt-3 text-starlight/60">
+        <p className="page-description mt-3">
           Emotional visualization powered by linear algebra.
         </p>
       </div>

@@ -2,7 +2,6 @@ import { Link } from "react-router";
 import { motion, useReducedMotion } from "motion/react";
 import {
   FiArrowLeft,
-  FiMessageSquare,
   FiLoader,
   FiRefreshCw,
   FiAlertCircle,
@@ -20,7 +19,6 @@ import { SquareDiscussionBoard } from "@/components/midnight-square/SquareDiscus
 import { PerspectiveFountain } from "@/components/midnight-square/PerspectiveFountain";
 import { ReflectionJournal } from "@/components/midnight-square/ReflectionJournal";
 import { SquareRealtimeProvider } from "@/contexts/SquareRealtimeProvider";
-import { useSquareRealtime } from "@/hooks/useSquareRealtime";
 import { useAuth } from "@/hooks/useAuth";
 
 export default function MidnightSquarePage() {
@@ -35,7 +33,6 @@ export default function MidnightSquarePage() {
 }
 
 function MidnightSquareContent() {
-  const { connected } = useSquareRealtime();
   const reduceMotion = useReducedMotion();
   const topicsRef = useRef<HTMLElement>(null);
   const panelRef = useRef<HTMLElement>(null);
@@ -101,49 +98,12 @@ function MidnightSquareContent() {
         Back to World
       </Link>
 
-      <header className="flex items-center gap-4">
-        <div
-          className={cn(
-            "flex size-14 shrink-0 items-center",
-            "justify-center rounded-2xl",
-            "border border-violet-300/20",
-            "bg-violet-300/10 text-violet-200",
-          )}
-        >
-          <FiMessageSquare className="size-7" aria-hidden="true" />
-        </div>
+      <header>
+        <h1 className="page-title">Midnight Square</h1>
 
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h1 className="page-title">Midnight Square</h1>
-
-            <p className="page-description mt-3">
-              Different thoughts, shared under the same sky.
-            </p>
-          </div>
-
-          <div
-            role="status"
-            className={cn(
-              "inline-flex items-center gap-2",
-              "rounded-full border px-3 py-1.5",
-              "text-xs",
-              connected
-                ? "border-emerald-300/15 bg-emerald-300/5 text-emerald-200"
-                : "border-amber-300/15 bg-amber-300/5 text-amber-200",
-            )}
-          >
-            <span
-              aria-hidden="true"
-              className={cn(
-                "size-2 rounded-full",
-                connected ? "bg-emerald-300" : "bg-amber-300",
-              )}
-            />
-
-            {connected ? "Live connection" : "Periodic synchronization"}
-          </div>
-        </div>
+        <p className="page-description mt-3">
+          Different thoughts, shared under the same sky.
+        </p>
       </header>
 
       <MidnightSquareScene

@@ -200,10 +200,7 @@ export default function MatrixDashboardPage() {
     >
       <Link
         to="/world"
-        className={cn(
-          "inline-flex items-center gap-2 text-sm",
-          "text-starlight/60 hover:text-warm-light",
-        )}
+        className="page-back"
       >
         <FiArrowLeft />
         Back to World
@@ -218,25 +215,15 @@ export default function MatrixDashboardPage() {
         )}
       >
         <div className="relative max-w-2xl">
-          <p className="text-xs tracking-widest text-lavender">
-            MATRIX-DRIVEN EMOTIONAL WORLD
-          </p>
-
-          <h1 className="page-title mt-4">
+          <h1 className="page-title">
             Matrix Studio
           </h1>
 
-          <p className="mt-4 max-w-xl text-sm leading-relaxed text-starlight/65 sm:text-base">
+          <p className="page-description mt-3">
             Explore how linear algebra shapes emotions, stories, perspectives,
             and the world of AFTERHOURS.
           </p>
 
-          {!loading && !error && (
-            <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-sage/20 bg-sage/10 px-3 py-2 text-xs text-sage">
-              <span className="size-2 rounded-full bg-sage" />
-              {modules.length} mathematical modules
-            </div>
-          )}
         </div>
       </header>
 

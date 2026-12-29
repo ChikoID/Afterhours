@@ -194,12 +194,6 @@ export function RoomDecorationEditor({
 
   return (
     <div className="space-y-5">
-      <Link
-        to="/world/quiet-room"
-        className="inline-flex items-center gap-2 text-sm text-slate-300 hover:text-warm-light"
-      >
-        <FiArrowLeft /> Back to The Quiet Room
-      </Link>
       <RoomResourceSummary room={room} />
       <RoomIdleCollection
         revision={room.revision}
@@ -355,9 +349,7 @@ export function RoomDecorationEditor({
       <section className={panel} aria-label="Decoration collection">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="section-title">
-              Decoration collection
-            </h2>
+            <h2 className="section-title">Decoration collection</h2>
             <p className="section-description">
               {room.placements.length} placed · {room.inventory.length} owned
             </p>

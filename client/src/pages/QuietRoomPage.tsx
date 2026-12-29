@@ -6,7 +6,6 @@ import {
   FiArrowRight,
   FiCheckCircle,
   FiHome,
-  FiMoon,
 } from "react-icons/fi";
 import { cn } from "@/utils/cn";
 import { useQuietRoom } from "@/hooks/useQuietRoom";
@@ -66,11 +65,6 @@ export default function QuietRoomPage() {
       </Link>
 
       <header>
-        <div className="mb-3 flex items-center gap-2 text-xs text-amber-200">
-          <FiMoon />
-          AFTERHOURS
-        </div>
-
         <h1 className="page-title">
           The Quiet Room
         </h1>

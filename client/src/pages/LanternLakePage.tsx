@@ -13,7 +13,6 @@ import EmptyState from "@/components/ui/EmptyState";
 import { useLanternLake } from "@/hooks/useLanternLake";
 import { LanternLakeScene } from "@/components/lantern-lake/LanternLakeScene";
 import { LanternStoryDialog } from "@/components/lantern-lake/LanternStoryDialog";
-import RealtimeStatus from "@/components/lantern-lake/RealtimeStatus";
 import MyReleasedLanterns from "@/components/lantern-lake/MyReleasedLanterns";
 import EmotionalDiscoveryPanel from "@/components/lantern-lake/EmotionalDiscoveryPanel";
 import { EmotionalLantern } from "@/components/lantern/EmotionalLantern";
@@ -73,32 +72,30 @@ export default function LanternLakePage() {
       </Link>
 
       <header className="space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
           <h1 className="page-title">Lantern Lake</h1>
-
-          <div className="flex flex-wrap items-center gap-3">
-            <RealtimeStatus connected={lake.realtime} />
-
-            <Link
-              to="/world/quiet-room"
-              className={cn(
-                "inline-flex items-center gap-2",
-                "rounded-xl border border-amber-300/20",
-                "bg-amber-300/5 px-4 py-2",
-                "text-sm text-amber-200",
-                "hover:bg-amber-300/10",
-              )}
-            >
-              <FiFeather />
-              Write a story
-            </Link>
-          </div>
         </div>
 
         <p className="page-description mt-3">
           Every lantern carries a story. Choose one to discover a moment someone
           has shared.
         </p>
+
+        <div className="flex flex-wrap items-center gap-3">
+          <Link
+            to="/world/quiet-room"
+            className={cn(
+              "inline-flex items-center gap-2",
+              "rounded-xl border border-amber-300/20",
+              "bg-amber-300/5 px-4 py-2",
+              "text-sm text-amber-200",
+              "hover:bg-amber-300/10",
+            )}
+          >
+            <FiFeather />
+            Write a story
+          </Link>
+        </div>
       </header>
 
       {lake.loading && lake.totalStories === 0 && (

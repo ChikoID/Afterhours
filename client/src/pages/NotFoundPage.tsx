@@ -24,7 +24,7 @@ export default function NotFoundPage() {
           404
         </p>
 
-        <h1 className="mt-4 font-pixel text-3xl text-warm-light">
+        <h1 className="page-title mt-4">
           Lost in the night?
         </h1>
 

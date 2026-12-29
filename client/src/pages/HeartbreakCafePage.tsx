@@ -1,8 +1,7 @@
 import { useRef, useState } from "react";
 import { Link } from "react-router";
 import { motion, useReducedMotion } from "motion/react";
-import { FiArrowLeft, FiCoffee } from "react-icons/fi";
-import { cn } from "@/utils/cn";
+import { FiArrowLeft } from "react-icons/fi";
 import { StoryCatalog } from "@/components/heartbreak-cafe/StoryCatalog";
 import { HeartbreakCafeScene } from "@/components/heartbreak-cafe/HeartbreakCafeScene";
 import { useInteractiveStories } from "@/hooks/useInteractiveStories";
@@ -129,18 +128,7 @@ function HeartbreakCafeContent() {
         Back to World
       </Link>
 
-      <header className="flex items-center gap-4">
-        <div
-          className={cn(
-            "flex size-14 shrink-0 items-center",
-            "justify-center rounded-2xl",
-            "border border-amber-300/20",
-            "bg-amber-300/10 text-amber-200",
-          )}
-        >
-          <FiCoffee className="size-7" aria-hidden="true" />
-        </div>
-
+      <header>
         <div>
           <h1 className="page-title">
             Heartbreak Café

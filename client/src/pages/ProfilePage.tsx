@@ -166,20 +166,16 @@ export default function ProfilePage() {
     >
       <Link
         to="/world"
-        className={cn(
-          "mb-8 inline-flex items-center gap-2",
-          "text-sm text-slate-400",
-          "hover:text-violet-300",
-        )}
+        className="page-back"
       >
         <FiArrowLeft />
         Back to the world
       </Link>
 
-      <header className="mb-8">
+      <header>
         <h1 className="page-title">Your little corner</h1>
 
-        <p className="mt-2 text-sm text-slate-400 sm:text-base">
+        <p className="page-description mt-3">
           Make this identity your own.
         </p>
       </header>

@@ -17,6 +17,7 @@
     "test:api": "npm --prefix server run test",
     "db:test": "npm --prefix server run db:test",
     "db:seed": "npm --prefix server run db:seed",
+    "db:migrate": "node scripts/migrate-database.cjs",
     "clean:code": "node scripts/cleanup-code.cjs",
     "validate": "npm run check && npm run test && npm run build",
     "test:smoke": "node scripts/smoke-production.cjs"
