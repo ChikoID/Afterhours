@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { motion } from "motion/react";
 import { FiLoader, FiSend } from "react-icons/fi";
 import { cn } from "@/utils/cn";
@@ -15,6 +16,7 @@ export default function ReleaseLanternButton({
   onRelease,
   className,
 }: ReleaseLanternButtonProps) {
+  const { t: tr } = useTranslation();
   const isDisabled = disabled || publishing;
 
   return (
@@ -36,7 +38,7 @@ export default function ReleaseLanternButton({
         <FiSend aria-hidden="true" />
       )}
 
-      {publishing ? "Releasing lantern..." : "Release Lantern"}
+      {publishing ? tr("Releasing lantern...") : tr("Release Lantern")}
     </motion.button>
   );
 }

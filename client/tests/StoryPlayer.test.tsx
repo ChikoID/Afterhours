@@ -24,7 +24,7 @@ describe("TypewriterText", () => {
 
     fireEvent.click(
       screen.getByRole("button", {
-        name: "Show full text",
+        name: "Tampilkan teks lengkap",
       }),
     );
 
@@ -36,7 +36,7 @@ describe("TypewriterText", () => {
 
     expect(
       screen.queryByRole("button", {
-        name: "Show full text",
+        name: "Tampilkan teks lengkap",
       }),
     ).toBeNull();
   });
@@ -91,7 +91,7 @@ describe("StoryChoiceList", () => {
     expect(screen.queryByRole("button")).toBeNull();
 
     expect(
-      screen.getByText("No choices are available for this scene."),
+      screen.getByText("Tidak ada pilihan untuk adegan ini."),
     ).toBeTruthy();
   });
 });

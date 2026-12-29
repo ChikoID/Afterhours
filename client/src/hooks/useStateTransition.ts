@@ -1,3 +1,4 @@
+import { feedbackKey } from "@/i18n/errors";
 import { useEffect, useRef, useState } from "react";
 import type { NarrativeState } from "@afterhours/matrix";
 import { stateTransitionService } from "@/services/state-transition.service";
@@ -69,7 +70,7 @@ export function useStateTransition(slug: string) {
           revision,
           error:
             error instanceof Error
-              ? error.message
+              ? feedbackKey(error)
               : "Unable to load state lab.",
         });
       });
@@ -126,7 +127,7 @@ export function useStateTransition(slug: string) {
         revision,
         message:
           error instanceof Error
-            ? error.message
+            ? feedbackKey(error)
             : "Unable to calculate transition.",
       });
     } finally {

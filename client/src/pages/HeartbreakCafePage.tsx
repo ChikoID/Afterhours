@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { useRef, useState } from "react";
 import { Link } from "react-router";
 import { motion, useReducedMotion } from "motion/react";
@@ -23,6 +24,7 @@ export default function HeartbreakCafePage() {
 }
 
 function HeartbreakCafeContent() {
+  const { t: tr } = useTranslation();
   const memoryShelfRef = useRef<HTMLElement>(null);
   const catalog = useInteractiveStories();
   const reduceMotion = useReducedMotion();
@@ -125,7 +127,7 @@ function HeartbreakCafeContent() {
         className="page-back"
       >
         <FiArrowLeft aria-hidden="true" />
-        Back to World
+        {tr("Back to World")}
       </Link>
 
       <header>
@@ -135,7 +137,7 @@ function HeartbreakCafeContent() {
           </h1>
 
           <p className="page-description mt-3">
-            Some stories are better shared over a warm cup of coffee.
+            {tr("Some stories are better shared over a warm cup of coffee.")}
           </p>
         </div>
       </header>

@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { cn } from "@/utils/cn";
 
 interface MatrixValueGridProps {
@@ -13,10 +14,11 @@ export function MatrixValueGrid({
   precision = 3,
   className,
 }: MatrixValueGridProps) {
+  const { label: localize } = useTranslation();
   return (
     <figure className={cn("flex flex-col items-center gap-3", className)}>
       <figcaption className="text-center text-xs text-slate-400">
-        {label}
+        {localize(label)}
       </figcaption>
 
       <div
@@ -25,7 +27,7 @@ export function MatrixValueGrid({
           "bg-slate-950/40 px-2 py-2",
         )}
       >
-        <table aria-label={label} className="border-separate border-spacing-1">
+        <table aria-label={localize(label)} className="border-separate border-spacing-1">
           <tbody>
             {values.map((row, rowIndex) => (
               <tr key={rowIndex}>

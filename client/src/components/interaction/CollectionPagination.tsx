@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import { cn } from "@/utils/cn";
 
@@ -18,6 +19,7 @@ export default function CollectionPagination({
   onPrevious,
   className,
 }: CollectionPaginationProps) {
+  const { t: tr } = useTranslation();
   if (page === 1 && !hasNext) return null;
 
   const buttonClass = cn(
@@ -30,7 +32,7 @@ export default function CollectionPagination({
     <div className={cn("flex items-center justify-between gap-3", className)}>
       <button
         type="button"
-        aria-label="Previous page"
+        aria-label={tr("Previous page")}
         disabled={!hasPrevious}
         onClick={onPrevious}
         className={buttonClass}
@@ -38,11 +40,11 @@ export default function CollectionPagination({
         <FiChevronLeft />
       </button>
 
-      <span className="text-xs text-slate-400">Page {page}</span>
+      <span className="text-xs text-slate-400">{tr("Page")} {page}</span>
 
       <button
         type="button"
-        aria-label="Next page"
+        aria-label={tr("Next page")}
         disabled={!hasNext}
         onClick={onNext}
         className={buttonClass}

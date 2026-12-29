@@ -1,3 +1,5 @@
+import { feedbackKey } from "@/i18n/errors";
+import { useTranslation } from "@/i18n/translation";
 import { useEffect, useState, type FormEvent } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { FiArrowLeft, FiCheck, FiLoader, FiSave } from "react-icons/fi";
@@ -17,6 +19,7 @@ function normalizeAvatar(value: string | null): AvatarId | null {
 }
 
 export default function ProfilePage() {
+  const { t: tr, label: localize } = useTranslation();
   const reduceMotion = useReducedMotion();
   const [user, setUser] = useState<AuthUser | null>(null);
   const [username, setUsername] = useState("");
@@ -106,7 +109,7 @@ export default function ProfilePage() {
       setSuccess("Your profile has been saved.");
     } catch (error) {
       setError(
-        error instanceof Error ? error.message : "Unable to save your profile.",
+        error instanceof Error ? feedbackKey(error) : "Unable to save your profile.",
       );
     } finally {
       setSaving(false);
@@ -123,7 +126,7 @@ export default function ProfilePage() {
       >
         <div role="status" className="flex items-center gap-3">
           <FiLoader className="motion-safe:animate-spin" />
-          Loading your profile...
+          {tr("Loading your profile...")}
         </div>
       </section>
     );
@@ -134,11 +137,11 @@ export default function ProfilePage() {
       <section className="mx-auto max-w-lg py-20">
         <div className="space-y-4 rounded-2xl border border-white/10 bg-white/5 p-6">
           <h1 className="text-xl font-semibold text-slate-100">
-            Profile unavailable
+            {tr("Profile unavailable")}
           </h1>
 
           <p role="alert" className="text-sm text-slate-400">
-            {error}
+            {localize(error)}
           </p>
 
           <button
@@ -150,7 +153,7 @@ export default function ProfilePage() {
               "transition-colors hover:bg-violet-200",
             )}
           >
-            Try again
+            {tr("Try again")}
           </button>
         </div>
       </section>
@@ -169,14 +172,14 @@ export default function ProfilePage() {
         className="page-back"
       >
         <FiArrowLeft />
-        Back to the world
+        {tr("Back to the world")}
       </Link>
 
       <header>
-        <h1 className="page-title">Your little corner</h1>
+        <h1 className="page-title">{tr("Your little corner")}</h1>
 
         <p className="page-description mt-3">
-          Make this identity your own.
+          {tr("Make this identity your own.")}
         </p>
       </header>
 
@@ -194,11 +197,11 @@ export default function ProfilePage() {
 
         <div className="min-w-0 flex-1">
           <h2 className="break-all text-xl font-semibold text-slate-100">
-            {username.trim() || "Your username"}
+            {username.trim() || tr("Your username")}
           </h2>
 
           <p className="mt-1 text-sm text-slate-400">
-            {getAvatar(avatar).description}
+            {localize(getAvatar(avatar).description)}
           </p>
         </div>
       </section>
@@ -208,13 +211,13 @@ export default function ProfilePage() {
         className="ui-panel space-y-6"
       >
         <section className="space-y-3">
-          <h2 className="font-semibold text-slate-100">Your identity</h2>
+          <h2 className="font-semibold text-slate-100">{tr("Your identity")}</h2>
 
           <label
             htmlFor="profile-username"
             className="block text-sm text-slate-300"
           >
-            Username
+            {tr("Username")}
           </label>
 
           <input
@@ -241,7 +244,7 @@ export default function ProfilePage() {
               isValidUsername ? "text-slate-400" : "text-rose-300",
             )}
           >
-            Use 3–40 letters, numbers, or underscores.
+            {tr("Use 3–40 letters, numbers, or underscores.")}
           </p>
         </section>
 
@@ -262,7 +265,7 @@ export default function ProfilePage() {
             role="alert"
             className="rounded-xl border border-rose-400/20 bg-rose-400/10 p-3 text-sm text-rose-300"
           >
-            {error}
+            {localize(error)}
           </div>
         )}
 
@@ -272,7 +275,7 @@ export default function ProfilePage() {
             className="flex items-center gap-2 rounded-xl border border-emerald-400/20 bg-emerald-400/10 p-3 text-sm text-emerald-300"
           >
             <FiCheck />
-            {success}
+            {localize(success)}
           </div>
         )}
 
@@ -287,7 +290,7 @@ export default function ProfilePage() {
             <FiSave />
           )}
 
-          {saving ? "Saving..." : "Save changes"}
+          {saving ? tr("Saving...") : tr("Save changes")}
         </button>
       </form>
     </motion.section>

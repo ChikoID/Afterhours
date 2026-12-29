@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { FiGrid } from "react-icons/fi";
 import { calculateRoomTransformation } from "@afterhours/matrix";
 import { cn } from "@/utils/cn";
@@ -14,6 +15,7 @@ export function RoomTransformationLens({
   scalePercent,
   className,
 }: RoomTransformationLensProps) {
+  const { t: tr } = useTranslation();
   const result = calculateRoomTransformation(rotationDegrees, scalePercent);
 
   return (
@@ -37,13 +39,13 @@ export function RoomTransformationLens({
 
       <div className="space-y-4 border-t border-white/10 p-3">
         <div className="space-y-1 text-xs text-slate-400">
-          <p>Rotation: {rotationDegrees}°</p>
-          <p>Scale: {scalePercent}%</p>
+          <p>{tr("Rotation:")} {rotationDegrees}°</p>
+          <p>{tr("Scale:")} {scalePercent}%</p>
         </div>
 
-        <MatrixDisplay label="S — Scaling matrix" matrix={result.scaling} />
+        <MatrixDisplay label={tr("S: Scaling matrix")} matrix={result.scaling} />
 
-        <MatrixDisplay label="R — Rotation matrix" matrix={result.rotation} />
+        <MatrixDisplay label={tr("R: Rotation matrix")} matrix={result.rotation} />
 
         <MatrixDisplay label="T = R x S" matrix={result.combined} />
 
@@ -54,7 +56,7 @@ export function RoomTransformationLens({
           )}
         >
           <div>
-            <p className="text-xs text-slate-400">Determinant</p>
+            <p className="text-xs text-slate-400">{tr("Determinant")}</p>
 
             <p className="mt-1 font-mono text-lg text-lavender">
               {result.determinant.toFixed(3)}
@@ -62,7 +64,7 @@ export function RoomTransformationLens({
           </div>
 
           <div>
-            <p className="text-xs text-slate-400">Area scale</p>
+            <p className="text-xs text-slate-400">{tr("Area scale")}</p>
 
             <p className="mt-1 font-mono text-warm-light">
               {(result.areaScale * 100).toFixed(1)}%
@@ -80,8 +82,7 @@ export function RoomTransformationLens({
         </code>
 
         <p className="text-xs leading-relaxed text-slate-400">
-          Transformations change the sprite appearance without changing its
-          resource production.
+          {tr("Transformations change the sprite appearance without changing its resource production.")}
         </p>
       </div>
     </details>

@@ -1,3 +1,5 @@
+import { feedbackKey } from "@/i18n/errors";
+import { useTranslation } from "@/i18n/translation";
 import { useState } from "react";
 import { FaWifi, FaBolt } from "react-icons/fa6";
 import { useSocket } from "@/hooks/useSocket";
@@ -17,6 +19,7 @@ const statusVariants: Record<SocketStatus, string> = {
 };
 
 export default function SocketTestPanel({ className }: SocketTestPanelProps) {
+  const { language, t: tr, label: localize } = useTranslation();
   const { status, isConnected, serverMessage, error, pingServer } = useSocket();
   const [response, setResponse] = useState<PingResponse | null>(null);
   const [loading, setLoading] = useState(false);
@@ -31,7 +34,7 @@ export default function SocketTestPanel({ className }: SocketTestPanelProps) {
       const result = await pingServer();
       setResponse(result);
     } catch (err) {
-      setPingError(err instanceof Error ? err.message : "Gagal mengirim ping.");
+      setPingError(err instanceof Error ? feedbackKey(err) : "Gagal mengirim ping.");
     } finally {
       setLoading(false);
     }
@@ -48,17 +51,17 @@ export default function SocketTestPanel({ className }: SocketTestPanelProps) {
       <div className="flex items-center justify-between gap-3">
         <h2 className="flex items-center gap-2 font-pixel text-xl text-starlight">
           <FaWifi size={16} />
-          Realtime Connection
+          {tr("Realtime Connection")}
         </h2>
 
         <ConnectionStatus status={status} />
       </div>
 
       {serverMessage && (
-        <p className="mt-3 text-sm text-sage">{serverMessage}</p>
+        <p className="mt-3 text-sm text-sage">{localize(serverMessage)}</p>
       )}
 
-      {error && <p className="mt-3 text-sm text-dusty-rose">{error}</p>}
+      {error && <p className="mt-3 text-sm text-dusty-rose">{localize(error)}</p>}
 
       <button
         type="button"
@@ -74,24 +77,24 @@ export default function SocketTestPanel({ className }: SocketTestPanelProps) {
       >
         <FaBolt size={12} />
 
-        {loading ? "Sending..." : "Test Realtime"}
+        {loading ? tr("Sending...") : tr("Test Realtime")}
       </button>
 
       {response && (
         <div role="status" className="mt-4 rounded-xl bg-midnight p-4">
           <p className="text-sm text-sage">
-            Balasan terakhir: {response.message}
+            {tr("Balasan terakhir:")} {localize(response.message)}
           </p>
 
           <p className="mt-2 text-xs text-starlight/50">
-            {new Date(response.serverTime).toLocaleTimeString("id-ID")}
+            {new Date(response.serverTime).toLocaleTimeString(language)}
           </p>
         </div>
       )}
 
       {pingError && (
         <p role="alert" className="mt-3 text-sm text-dusty-rose">
-          {pingError}
+          {localize(pingError)}
         </p>
       )}
     </section>

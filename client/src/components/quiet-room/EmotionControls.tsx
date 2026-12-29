@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { useId } from "react";
 import {
   FiCloudRain,
@@ -51,6 +52,7 @@ export function EmotionControls({
   disabled = false,
   className,
 }: EmotionControlsProps) {
+  const { t: tr, label: localize } = useTranslation();
   const id = useId();
 
   function updateEmotion(index: 0 | 1 | 2 | 3, intensity: number) {
@@ -72,10 +74,10 @@ export function EmotionControls({
     >
       <header className="flex items-start justify-between gap-3">
         <div>
-          <h3 className="font-medium text-violet-100">How are you feeling?</h3>
+          <h3 className="font-medium text-violet-100">{tr("How are you feeling?")}</h3>
 
           <p className="mt-1 text-xs leading-relaxed text-slate-400">
-            Choose the intensity that feels right for you.
+            {tr("Choose the intensity that feels right for you.")}
           </p>
         </div>
 
@@ -83,7 +85,7 @@ export function EmotionControls({
           type="button"
           disabled={disabled || value.every((emotion) => emotion === 0)}
           onClick={() => onChange([0, 0, 0, 0])}
-          aria-label="Reset emotions"
+          aria-label={tr("Reset emotions")}
           className={cn(
             "flex items-center gap-2",
             "text-xs text-slate-400",
@@ -92,7 +94,7 @@ export function EmotionControls({
           )}
         >
           <FiRotateCcw />
-          Reset
+          {tr("Reset")}
         </button>
       </header>
 
@@ -115,7 +117,7 @@ export function EmotionControls({
                   }}
                 />
 
-                {emotion.label}
+                {localize(emotion.label)}
               </label>
 
               <output

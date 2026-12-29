@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { motion, useReducedMotion } from "motion/react";
 import { cn } from "@/utils/cn";
 import type { CafeHotspotData } from "@/types/cafe-hotspot";
@@ -15,6 +16,7 @@ export function CafeHotspot({
   onClick,
   className,
 }: CafeHotspotProps) {
+  const { label: localize } = useTranslation();
   const Icon = hotspot.icon;
   const reduceMotion = useReducedMotion();
 
@@ -32,7 +34,7 @@ export function CafeHotspot({
     >
       <motion.button
         type="button"
-        aria-label={`${hotspot.title}: ${hotspot.description}`}
+        aria-label={`${hotspot.title}: ${localize(hotspot.description)}`}
         onClick={onClick}
         whileHover={reduceMotion ? undefined : { scale: 1.12 }}
         whileTap={reduceMotion ? undefined : { scale: 0.94 }}

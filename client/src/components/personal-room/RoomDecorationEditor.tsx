@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { useState } from "react";
 import {
   FiCheck,
@@ -61,9 +62,10 @@ function ResourceValues({
 }
 
 export function RoomResourceSummary({ room }: { room: PersonalRoom }) {
+  const { t: tr } = useTranslation();
   return (
     <section
-      aria-label="Stored room resources"
+      aria-label={tr("Stored room resources")}
       className="grid grid-cols-1 gap-2 sm:grid-cols-3"
     >
       {resources.map(({ name, icon: Icon, color }, index) => (
@@ -82,7 +84,7 @@ export function RoomResourceSummary({ room }: { room: PersonalRoom }) {
               {(room.balance[index] ?? 0).toLocaleString()}
             </p>
             <p className={cn("text-xs tabular-nums", color)}>
-              +{room.productionPerMinute[index]}/min
+              +{room.productionPerMinute[index]}{tr("/min")}
             </p>
           </div>
         </div>
@@ -117,6 +119,7 @@ export function RoomDecorationEditor({
   onCollect,
   onDraftChange,
 }: RoomDecorationEditorProps) {
+  const { t: tr } = useTranslation();
   const selected = room.inventory.find(
     (item) => item.decoration.id === selectedId,
   );
@@ -141,7 +144,7 @@ export function RoomDecorationEditor({
     return (
       !touched ||
       !dirty ||
-      window.confirm("Discard your unsaved decoration changes?")
+      window.confirm(tr("Discard your unsaved decoration changes?"))
     );
   }
 
@@ -214,8 +217,8 @@ export function RoomDecorationEditor({
           onSelect={select}
           onToggleGrid={() => setShowGrid((value) => !value)}
         />
-        <section className={panel} aria-label="Decoration editor">
-          <h2 className="section-title">Arrange decor</h2>
+        <section className={panel} aria-label={tr("Decoration editor")}>
+          <h2 className="section-title">{tr("Arrange decor")}</h2>
           {selected ? (
             <>
               <div className="mt-4 flex items-center gap-3">
@@ -236,32 +239,35 @@ export function RoomDecorationEditor({
               </div>
               {!active && (
                 <p className="mt-4 text-sm text-dusty-rose">
-                  This decoration is retired. You can return it to inventory,
-                  but cannot place it again.
+                  {tr(
+                    "This decoration is retired. You can return it to inventory, but cannot place it again.",
+                  )}
                 </p>
               )}
               {active && !draft && (
                 <p className="mt-4 text-sm text-dusty-rose">
-                  No free tiles. Return another decoration to inventory first.
+                  {tr(
+                    "No free tiles. Return another decoration to inventory first.",
+                  )}
                 </p>
               )}
               {active && draft && (
                 <div className="mt-5 space-y-4">
                   <div className="flex items-center justify-between rounded-lg bg-midnight/60 px-3 py-2 text-sm">
-                    <span className="text-slate-400">Position</span>
+                    <span className="text-slate-400">{tr("Position")}</span>
                     <span className="font-medium text-violet-100">
-                      Column {draft.gridX + 1} · Row {draft.gridY + 1}
+                      {tr("Column")} {draft.gridX + 1} {tr("· Row")} {draft.gridY + 1}
                     </span>
                   </div>
                   <label className="block text-sm">
                     <span className="flex justify-between text-slate-300">
-                      <span>Rotation</span>
+                      <span>{tr("Rotation")}</span>
                       <span className="tabular-nums text-warm-light">
                         {draft.rotationDegrees}°
                       </span>
                     </span>
                     <input
-                      aria-label="Rotation"
+                      aria-label={tr("Rotation")}
                       type="range"
                       min={-180}
                       max={180}
@@ -278,13 +284,13 @@ export function RoomDecorationEditor({
                   </label>
                   <label className="block text-sm">
                     <span className="flex justify-between text-slate-300">
-                      <span>Size</span>
+                      <span>{tr("Size")}</span>
                       <span className="tabular-nums text-warm-light">
                         {draft.scalePercent}%
                       </span>
                     </span>
                     <input
-                      aria-label="Size"
+                      aria-label={tr("Size")}
                       type="range"
                       min={50}
                       max={150}
@@ -301,8 +307,8 @@ export function RoomDecorationEditor({
                   </label>
                   <p className="text-xs leading-relaxed text-slate-400">
                     {dirty
-                      ? "Preview only. Save to update your room."
-                      : "Your layout is up to date."}
+                      ? tr("Preview only. Save to update your room.")
+                      : tr("Your layout is up to date.")}
                   </p>
                   <button
                     type="button"
@@ -312,7 +318,7 @@ export function RoomDecorationEditor({
                       if (draft) void onSave(draft);
                     }}
                   >
-                    <FiCheck /> Save placement
+                    <FiCheck /> {tr("Save placement")}
                   </button>
                   <button
                     type="button"
@@ -320,7 +326,7 @@ export function RoomDecorationEditor({
                     disabled={disabled || !dirty}
                     onClick={reset}
                   >
-                    <FiRotateCcw /> Reset preview
+                    <FiRotateCcw /> {tr("Reset preview")}
                   </button>
                 </div>
               )}
@@ -333,23 +339,24 @@ export function RoomDecorationEditor({
                     if (confirmDiscard()) void onRemove(saved.decorationId);
                   }}
                 >
-                  <FiPackage /> Return to inventory
+                  <FiPackage /> {tr("Return to inventory")}
                 </button>
               )}
             </>
           ) : (
             <p className="mt-4 text-sm leading-relaxed text-slate-400">
-              Choose an owned decoration from the inventory below.
+              {tr("Choose an owned decoration from the inventory below.")}
             </p>
           )}
         </section>
       </div>
-      <section className={panel} aria-label="Decoration collection">
+      <section className={panel} aria-label={tr("Decoration collection")}>
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="section-title">Decoration collection</h2>
+            <h2 className="section-title">{tr("Decoration collection")}</h2>
             <p className="section-description">
-              {room.placements.length} placed · {room.inventory.length} owned
+              {room.placements.length} {tr("placed ·")} {room.inventory.length}{" "}
+              {tr("owned")}
             </p>
           </div>
           <div className="inline-flex rounded-xl border border-white/10 bg-midnight/60 p-1">
@@ -367,7 +374,7 @@ export function RoomDecorationEditor({
                 )}
               >
                 {value === "owned" ? <FiPackage /> : <FiShoppingBag />}
-                {value === "owned" ? "Inventory" : "Catalog"}
+                {value === "owned" ? tr("Inventory") : tr("Catalog")}
               </button>
             ))}
           </div>
@@ -403,10 +410,10 @@ export function RoomDecorationEditor({
                       </p>
                       <p className="my-1 text-xs text-slate-400">
                         {!isActive
-                          ? "Retired"
+                          ? tr("Retired")
                           : placed
-                            ? "Placed"
-                            : "In inventory"}
+                            ? tr("Placed")
+                            : tr("In inventory")}
                       </p>
                       <ResourceValues value={decoration.production} rate />
                     </div>
@@ -416,14 +423,15 @@ export function RoomDecorationEditor({
             </div>
           ) : (
             <p className="text-sm text-slate-400">
-              No decorations owned yet. Open the catalog.
+              {tr("No decorations owned yet. Open the catalog.")}
             </p>
           )
         ) : (
           <>
             <p className="mb-3 text-xs leading-relaxed text-slate-400">
-              Unlock with virtual resources only. The server may credit
-              accumulated production during an unlock.
+              {tr(
+                "Unlock with virtual resources only. The server may credit accumulated production during an unlock.",
+              )}
             </p>
             {available.length ? (
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -447,10 +455,10 @@ export function RoomDecorationEditor({
                       </div>
                     </div>
                     <div className="mt-3 space-y-2">
-                      <p className="text-xs text-slate-400">Cost</p>
+                      <p className="text-xs text-slate-400">{tr("Cost")}</p>
                       <ResourceValues value={decoration.price} />
                       <p className="text-xs text-slate-400">
-                        Production when placed
+                        {tr("Production when placed")}
                       </p>
                       <ResourceValues value={decoration.production} rate />
                     </div>
@@ -460,14 +468,14 @@ export function RoomDecorationEditor({
                       onClick={() => void unlock(decoration)}
                       className={cn(button, secondary, "mt-4 w-full")}
                     >
-                      <FiLock /> Unlock
+                      <FiLock /> {tr("Unlock")}
                     </button>
                   </article>
                 ))}
               </div>
             ) : (
               <p className="text-sm text-sage">
-                You own every available decoration.
+                {tr("You own every available decoration.")}
               </p>
             )}
           </>

@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { cn } from "@/utils/cn";
 import type { WorldHotspotLocation } from "@/features/world/world-map.config";
 
@@ -17,10 +18,11 @@ export default function LocationSelector({
   onSelect,
   className,
 }: LocationSelectorProps) {
+  const { t: tr } = useTranslation();
   return (
     <div
       role="group"
-      aria-label="Pilih lokasi dunia virtual"
+      aria-label={tr("Pilih lokasi dunia virtual")}
       className={cn("grid grid-cols-2 gap-3", className)}
     >
       {locations.map((location) => {

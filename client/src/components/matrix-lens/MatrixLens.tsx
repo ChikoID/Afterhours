@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { useMemo, useState } from "react";
 import { motion } from "motion/react";
 import { FiGrid, FiSliders, FiRotateCcw } from "react-icons/fi";
@@ -20,6 +21,7 @@ export default function MatrixLens({
   referenceEmotions,
   className,
 }: MatrixLensProps) {
+  const { t: tr } = useTranslation();
   const [expanded, setExpanded] = useState(false);
   const [experiment, setExperiment] = useState<EmotionVector | null>(null);
   const isExperiment = experiment !== null;
@@ -61,12 +63,12 @@ export default function MatrixLens({
           <h3 className="font-medium text-violet-100">Matrix Lens</h3>
 
           <p className="mt-1 text-xs text-slate-400">
-            Explore the mathematics behind this lantern.
+            {tr("Explore the mathematics behind this lantern.")}
           </p>
         </div>
 
         <span className="text-xs text-violet-300">
-          {expanded ? "Hide" : "Explore"}
+          {expanded ? tr("Hide") : tr("Explore")}
         </span>
       </button>
 
@@ -87,7 +89,7 @@ export default function MatrixLens({
                   : "border-violet-300/20 text-violet-200",
               )}
             >
-              {isExperiment ? "Experiment mode" : "Original story"}
+              {isExperiment ? tr("Experiment mode") : tr("Original story")}
             </span>
 
             <button
@@ -102,7 +104,7 @@ export default function MatrixLens({
             >
               {isExperiment ? <FiRotateCcw /> : <FiSliders />}
 
-              {isExperiment ? "Reset to original" : "Try experiment"}
+              {isExperiment ? tr("Reset to original") : tr("Try experiment")}
             </button>
           </div>
 
@@ -127,8 +129,7 @@ export default function MatrixLens({
           {isExperiment && (
             <div className="space-y-3">
               <p className="text-xs leading-relaxed text-amber-200">
-                Changes are only a local simulation. The original story will not
-                be modified.
+                {tr("Changes are only a local simulation. The original story will not be modified.")}
               </p>
 
               <EmotionControls

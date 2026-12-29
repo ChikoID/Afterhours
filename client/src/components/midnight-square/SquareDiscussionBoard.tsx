@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import {
   FiMessageSquare,
   FiRefreshCw,
@@ -25,8 +26,8 @@ const navigationClass = cn(
   "disabled:cursor-not-allowed disabled:opacity-40",
 );
 
-function formatPostDate(value: string) {
-  return new Intl.DateTimeFormat("en", {
+function formatPostDate(value: string, language: string) {
+  return new Intl.DateTimeFormat(language, {
     dateStyle: "medium",
     timeStyle: "short",
   }).format(new Date(value));
@@ -36,11 +37,12 @@ export function SquareDiscussionBoard({
   topicId,
   className,
 }: SquareDiscussionBoardProps) {
+  const { language, t: tr, label: localize } = useTranslation();
   const discussion = useSquarePosts(topicId);
 
   return (
     <section
-      aria-label="Anonymous discussions"
+      aria-label={tr("Anonymous discussions")}
       aria-busy={discussion.loading}
       className={cn(
         "ui-panel space-y-5",
@@ -54,13 +56,13 @@ export function SquareDiscussionBoard({
           </h2>
 
           <p className="section-description">
-            Different voices, anonymous contributions.
+            {tr("Different voices, anonymous contributions.")}
           </p>
         </div>
 
         <button
           type="button"
-          aria-label="Refresh discussions"
+          aria-label={tr("Refresh discussions")}
           disabled={discussion.loading}
           onClick={discussion.reload}
           className={navigationClass}
@@ -71,20 +73,20 @@ export function SquareDiscussionBoard({
 
       {discussion.loading && (
         <p role="status" className="py-8 text-center text-sm text-slate-400">
-          Loading discussions...
+          {tr("Loading discussions...")}
         </p>
       )}
 
       {discussion.error && (
         <div role="alert" className="space-y-3">
-          <p className="text-sm text-rose-200">{discussion.error}</p>
+          <p className="text-sm text-rose-200">{localize(discussion.error)}</p>
 
           <button
             type="button"
             onClick={discussion.reload}
             className={navigationClass}
           >
-            Try again
+            {tr("Try again")}
           </button>
         </div>
       )}
@@ -106,7 +108,7 @@ export function SquareDiscussionBoard({
             />
 
             <p className="text-sm text-slate-400">
-              No discussions on this page yet.
+              {tr("No discussions on this page yet.")}
             </p>
           </div>
         )}
@@ -134,14 +136,14 @@ export function SquareDiscussionBoard({
 
                   <div>
                     <p className="text-sm font-medium text-slate-200">
-                      Anonymous
+                      {tr("Anonymous")}
                     </p>
 
                     <time
                       dateTime={post.createdAt}
                       className="text-xs text-slate-500"
                     >
-                      {formatPostDate(post.createdAt)}
+                      {formatPostDate(post.createdAt, language)}
                     </time>
                   </div>
                 </div>
@@ -196,7 +198,7 @@ export function SquareDiscussionBoard({
             className={navigationClass}
           >
             <FiChevronLeft aria-hidden="true" />
-            Back to latest
+            {tr("Back to latest")}
           </button>
         )}
 
@@ -207,7 +209,7 @@ export function SquareDiscussionBoard({
             onClick={discussion.loadOlder}
             className={navigationClass}
           >
-            Older discussions
+            {tr("Older discussions")}
             <FiChevronRight aria-hidden="true" />
           </button>
         )}

@@ -1,3 +1,5 @@
+import { feedbackKey } from "@/i18n/errors";
+import { useTranslation } from "@/i18n/translation";
 import { useState } from "react";
 import {
   calculateEmotionColor,
@@ -64,6 +66,7 @@ export default function TransformationPreview({
   emotion,
   className,
 }: TransformationPreviewProps) {
+  const { t: tr, label: localize } = useTranslation();
   const [mode, setMode] = useState<TransformationMode>("emotion");
   const [manualParams, setManualParams] = useState(DEFAULT_PARAMS);
   const [loading, setLoading] = useState(false);
@@ -107,7 +110,7 @@ export default function TransformationPreview({
         matches: determinantMatches && areaMatches && pointsMatch,
       });
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Verifikasi gagal");
+      setError(err instanceof Error ? feedbackKey(err) : "Verifikasi gagal");
     } finally {
       setLoading(false);
     }
@@ -139,7 +142,7 @@ export default function TransformationPreview({
                 : "bg-midnight text-starlight/60",
             )}
           >
-            {option === "emotion" ? "Emotion Mode" : "Manual Mode"}
+            {option === "emotion" ? tr("Emotion Mode") : tr("Manual Mode")}
           </button>
         ))}
       </div>
@@ -153,7 +156,7 @@ export default function TransformationPreview({
               className="block rounded-xl bg-midnight p-4"
             >
               <span className="flex justify-between text-sm">
-                <span>{control.label}</span>
+                <span>{localize(control.label)}</span>
 
                 <span className="text-warm-light">
                   {params[control.key].toFixed(2)}
@@ -198,7 +201,7 @@ export default function TransformationPreview({
               "text-sm text-lavender",
             )}
           >
-            Reset Transform
+            {tr("Reset Transform")}
           </button>
         </div>
 
@@ -211,7 +214,7 @@ export default function TransformationPreview({
 
       <div className="grid gap-3 sm:grid-cols-3">
         <div className="rounded-xl bg-midnight p-4">
-          <p className="text-sm text-starlight/60">Determinant</p>
+          <p className="text-sm text-starlight/60">{tr("Determinant")}</p>
 
           <p className="mt-2 font-pixel text-3xl text-warm-light">
             {result.determinant.toFixed(3)}
@@ -219,13 +222,13 @@ export default function TransformationPreview({
         </div>
 
         <div className="rounded-xl bg-midnight p-4">
-          <p className="text-sm text-starlight/60">Original Area</p>
+          <p className="text-sm text-starlight/60">{tr("Original Area")}</p>
 
           <p className="mt-2 font-pixel text-3xl">{result.originalArea}</p>
         </div>
 
         <div className="rounded-xl bg-midnight p-4">
-          <p className="text-sm text-starlight/60">Transformed Area</p>
+          <p className="text-sm text-starlight/60">{tr("Transformed Area")}</p>
 
           <p className="mt-2 font-pixel text-3xl text-sage">
             {result.transformedArea.toFixed(2)}
@@ -234,20 +237,20 @@ export default function TransformationPreview({
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <MatrixReadout title="Scaling (S)" matrix={result.matrices.scaling} />
-        <MatrixReadout title="Shear (H)" matrix={result.matrices.shear} />
-        <MatrixReadout title="Rotation (R)" matrix={result.matrices.rotation} />
-        <MatrixReadout title="Combined (T)" matrix={result.matrices.combined} />
+        <MatrixReadout title={tr("Scaling (S)")} matrix={result.matrices.scaling} />
+        <MatrixReadout title={tr("Shear (H)")} matrix={result.matrices.shear} />
+        <MatrixReadout title={tr("Rotation (R)")} matrix={result.matrices.rotation} />
+        <MatrixReadout title={tr("Combined (T)")} matrix={result.matrices.combined} />
       </div>
 
       <div className="grid gap-3 lg:grid-cols-2">
         <MatrixReadout
-          title="Original Coordinates"
+          title={tr("Original Coordinates")}
           matrix={result.originalPoints}
         />
 
         <MatrixReadout
-          title="Transformed Coordinates"
+          title={tr("Transformed Coordinates")}
           matrix={result.transformedPoints}
         />
       </div>
@@ -263,7 +266,7 @@ export default function TransformationPreview({
           "disabled:opacity-40",
         )}
       >
-        {loading ? "Verifying..." : "Verify Transformation"}
+        {loading ? tr("Verifying...") : tr("Verify Transformation")}
       </button>
 
       {verification && (
@@ -279,16 +282,16 @@ export default function TransformationPreview({
           )}
         >
           {!verificationIsCurrent
-            ? "Verifikasi berasal dari parameter sebelumnya."
+            ? tr("Verifikasi berasal dari parameter sebelumnya.")
             : verification.matches
-              ? "Koordinat, determinan, dan luas frontend cocok dengan backend."
-              : "Hasil frontend dan backend berbeda."}
+              ? tr("Koordinat, determinan, dan luas frontend cocok dengan backend.")
+              : tr("Hasil frontend dan backend berbeda.")}
         </p>
       )}
 
       {error && (
         <p role="alert" className="text-sm text-dusty-rose">
-          {error}
+          {localize(error)}
         </p>
       )}
     </section>

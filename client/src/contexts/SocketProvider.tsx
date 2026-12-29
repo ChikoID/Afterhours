@@ -1,3 +1,4 @@
+import { feedbackKey } from "@/i18n/errors";
 import {
   useEffect,
   useState,
@@ -33,7 +34,7 @@ export default function SocketProvider({ children }: SocketProviderProps) {
 
     function handleConnectError(err: Error) {
       setStatus("error");
-      setError(err.message);
+      setError(feedbackKey(err));
     }
 
     function handleReconnectAttempt() {

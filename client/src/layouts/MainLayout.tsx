@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { Suspense, useEffect, useRef } from "react";
 import { Outlet, useLocation } from "react-router";
 import { cn } from "@/utils/cn";
@@ -12,6 +13,7 @@ import PageLoading from "@/components/common/PageLoading";
 import { useSocket } from "@/hooks/useSocket";
 
 export default function MainLayout() {
+  const { t: tr } = useTranslation();
   const { status } = useSocket();
   const { pathname } = useLocation();
   const mainRef = useRef<HTMLElement>(null);
@@ -44,7 +46,7 @@ export default function MainLayout() {
           "bg-warm-light px-4 py-3 text-midnight",
         )}
       >
-        Skip to content
+        {tr("Skip to content")}
       </a>
 
       <GlobalNavigation key={pathname} />
@@ -82,7 +84,7 @@ export default function MainLayout() {
           )}
         >
           <p className="text-xs text-starlight/50">
-            AFTERHOURS — Chirha Production
+            AFTERHOURS | Chirha Production
           </p>
 
           <ConnectionStatus status={status} />

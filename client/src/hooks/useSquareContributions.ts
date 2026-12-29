@@ -1,3 +1,4 @@
+import { feedbackKey } from "@/i18n/errors";
 import { useEffect, useState } from "react";
 import { squareService } from "@/services/square.service";
 import { useSquareRealtime } from "@/hooks/useSquareRealtime";
@@ -46,7 +47,7 @@ export function useSquareContributions(kind: SquareContributionKind) {
 
           error:
             error instanceof Error
-              ? error.message
+              ? feedbackKey(error)
               : "Unable to load contributions.",
         });
       });

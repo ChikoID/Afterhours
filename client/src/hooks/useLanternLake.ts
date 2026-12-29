@@ -1,3 +1,4 @@
+import { feedbackKey } from "@/i18n/errors";
 import { useCallback, useEffect, useState } from "react";
 import { lanternService } from "@/services/lantern.service";
 import { createLanternSocket } from "@/lib/lanternSocket";
@@ -52,7 +53,7 @@ export function useLanternLake() {
           revision,
           error:
             error instanceof Error
-              ? error.message
+              ? feedbackKey(error)
               : "Unable to load Lantern Lake.",
         });
       }

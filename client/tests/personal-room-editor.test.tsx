@@ -51,23 +51,23 @@ describe("personal room editor", () => {
 
   it("prevents using a tile occupied by another decoration", () => {
     setup();
-    expect(screen.getByRole("button", { name: "Tile 7, 5: Sage Plant" })).toBeDisabled();
-    expect(screen.getByRole("button", { name: "Save placement" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Petak 7, 5: Sage Plant" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Simpan posisi" })).toBeDisabled();
   });
 
   it("previews tile and transform changes without saving until requested", () => {
     const { onSave } = setup();
-    fireEvent.click(screen.getByRole("button", { name: "Tile 4, 5" }));
-    fireEvent.change(screen.getByRole("slider", { name: "Rotation" }), { target: { value: "20" } });
-    fireEvent.change(screen.getByRole("slider", { name: "Size" }), { target: { value: "120" } });
+    fireEvent.click(screen.getByRole("button", { name: "Petak 4, 5" }));
+    fireEvent.change(screen.getByRole("slider", { name: "Rotasi" }), { target: { value: "20" } });
+    fireEvent.change(screen.getByRole("slider", { name: "Ukuran" }), { target: { value: "120" } });
     expect(onSave).not.toHaveBeenCalled();
-    fireEvent.click(screen.getByRole("button", { name: "Save placement" }));
+    fireEvent.click(screen.getByRole("button", { name: "Simpan posisi" }));
     expect(onSave).toHaveBeenCalledWith({ decorationId: 1, gridX: 3, gridY: 4, rotationDegrees: 20, scalePercent: 120 });
   });
 
   it("returns decoration to inventory rather than deleting ownership", () => {
     const { onRemove } = setup();
-    fireEvent.click(screen.getByRole("button", { name: "Return to inventory" }));
+    fireEvent.click(screen.getByRole("button", { name: "Kembalikan ke inventaris" }));
     expect(onRemove).toHaveBeenCalledWith(1);
   });
 });

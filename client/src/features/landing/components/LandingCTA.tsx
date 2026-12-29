@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { motion, useReducedMotion } from "motion/react";
 import { FaArrowRight, FaMoon } from "react-icons/fa6";
 import ButtonLink from "@/components/ui/ButtonLink";
@@ -6,6 +7,7 @@ import { useAuth } from "@/hooks/useAuth";
 const worldImage = `${import.meta.env.BASE_URL}assets/world/midnight-world.png`;
 
 export default function LandingCTA() {
+  const { t: tr } = useTranslation();
   const { status } = useAuth();
   const reducedMotion = useReducedMotion();
   const enterWorldPath = status === "authenticated" ? "/world" : "/login";
@@ -41,16 +43,15 @@ export default function LandingCTA() {
         />
 
         <h2 className="font-pixel text-5xl text-warm-light sm:text-6xl">
-          The night is yours.
+          {tr("The night is yours.")}
         </h2>
 
         <p className="mx-auto mt-5 max-w-lg leading-relaxed text-starlight/75">
-          Tidak perlu menjadi siapa pun selain dirimu sendiri. Di sini, selalu
-          ada ruang untuk cerita dan perasaanmu.
+          {tr("Tidak perlu menjadi siapa pun selain dirimu sendiri. Di sini, selalu ada ruang untuk cerita dan perasaanmu.")}
         </p>
 
         <ButtonLink to={enterWorldPath} className="mt-8 px-8 py-4">
-          Enter Afterhours
+          {tr("Enter Afterhours")}
           <FaArrowRight size={14} aria-hidden="true" />
         </ButtonLink>
       </motion.div>

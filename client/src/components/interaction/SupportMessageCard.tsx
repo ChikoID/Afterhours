@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { motion } from "motion/react";
 import { cn } from "@/utils/cn";
 import { getSupportResponse } from "@/config/supportResponses";
@@ -12,6 +13,7 @@ export default function SupportMessageCard({
   support,
   className,
 }: SupportMessageCardProps) {
+  const { label: localize, t: tr } = useTranslation();
   const response = getSupportResponse(support.kind);
   const Icon = response.icon;
 
@@ -36,14 +38,14 @@ export default function SupportMessageCard({
       </div>
 
       <div className="min-w-0 flex-1">
-        <h3 className="font-medium text-amber-100">{response.label}</h3>
+        <h3 className="font-medium text-amber-100">{localize(response.label)}</h3>
 
         <p className="mt-1 text-xs text-slate-400">
-          From an anonymous traveler
+          {tr("From an anonymous traveler")}
         </p>
 
         <p className="mt-2 wrap-break-word text-xs text-violet-200">
-          For: {support.storyTitle}
+          {tr("For:")} {support.storyTitle}
         </p>
       </div>
     </motion.article>

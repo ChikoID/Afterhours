@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { useRef } from "react";
 import { Link } from "react-router";
 import { motion, useReducedMotion } from "motion/react";
@@ -18,6 +19,7 @@ import QuietRoomCollections from "@/components/quiet-room/QuietRoomCollections";
 import { PERSONAL_ROOM_IMAGE } from "@/config/personalRoomAssets";
 
 export default function QuietRoomPage() {
+  const { t: tr, label: localize } = useTranslation();
   const room = useQuietRoom();
   useNavigationGuard({
     dirty: room.isDirty,
@@ -61,7 +63,7 @@ export default function QuietRoomPage() {
         className="page-back"
       >
         <FiArrowLeft />
-        Back to the world
+        {tr("Back to the world")}
       </Link>
 
       <header>
@@ -70,8 +72,7 @@ export default function QuietRoomPage() {
         </h1>
 
         <p className="page-description mt-3">
-          Take your time. Write down what's on your mind, or revisit something
-          you have saved.
+          {tr("Take your time. Write down what's on your mind, or revisit something you have saved.")}
         </p>
       </header>
 
@@ -98,13 +99,13 @@ export default function QuietRoomPage() {
         <div className="flex flex-1 items-center justify-between gap-4 p-5">
           <div>
             <span className="inline-flex items-center gap-2 text-xs text-warm-light">
-              <FiHome /> Personal room
+              <FiHome /> {tr("Personal room")}
             </span>
             <h2 className="mt-2 font-pixel text-2xl text-violet-100">
               My Sanctuary
             </h2>
             <p className="mt-1 text-sm text-slate-400">
-              Arrange your decorations and make a space of your own.
+              {tr("Arrange your decorations and make a space of your own.")}
             </p>
           </div>
           <FiArrowRight className="shrink-0 text-warm-light transition-transform group-hover:translate-x-1" />
@@ -123,7 +124,7 @@ export default function QuietRoomPage() {
         >
           <FiCheckCircle className="shrink-0" />
 
-          {room.success}
+          {localize(room.success)}
         </div>
       )}
 
@@ -136,7 +137,7 @@ export default function QuietRoomPage() {
         <div
           ref={editorRef}
           tabIndex={-1}
-          aria-label="Story editor"
+          aria-label={tr("Story editor")}
           className="min-w-0 scroll-mt-24 outline-none"
         >
           <StoryEditor
@@ -159,10 +160,10 @@ export default function QuietRoomPage() {
             )}
           >
             <div>
-              <h3 className="section-title">Ready to let go?</h3>
+              <h3 className="section-title">{tr("Ready to let go?")}</h3>
 
               <p className="section-description">
-                Release your saved story anonymously into Lantern Lake.
+                {tr("Release your saved story anonymously into Lantern Lake.")}
               </p>
             </div>
 
@@ -175,7 +176,7 @@ export default function QuietRoomPage() {
 
             {!room.canRelease && !room.publishing && (
               <p className="text-xs text-slate-400">
-                Save your story before releasing your lantern.
+                {tr("Save your story before releasing your lantern.")}
               </p>
             )}
           </div>
@@ -184,7 +185,7 @@ export default function QuietRoomPage() {
         <div
           ref={journalRef}
           tabIndex={-1}
-          aria-label="Saved stories"
+          aria-label={tr("Saved stories")}
           className="min-w-0 scroll-mt-24 outline-none"
         >
           <StoryJournal

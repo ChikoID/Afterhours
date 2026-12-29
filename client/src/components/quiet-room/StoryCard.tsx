@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { motion, useReducedMotion } from "motion/react";
 import { FiEdit3, FiLock, FiTrash2 } from "react-icons/fi";
 import { cn } from "@/utils/cn";
@@ -16,14 +17,14 @@ interface StoryCardProps {
   className?: string;
 }
 
-function formatStoryDate(value: string): string {
+function formatStoryDate(value: string, language: string): string {
   const date = new Date(value);
 
   if (Number.isNaN(date.getTime())) {
     return "Unknown date";
   }
 
-  return new Intl.DateTimeFormat("en-US", {
+  return new Intl.DateTimeFormat(language, {
     day: "numeric",
     month: "short",
     year: "numeric",
@@ -38,6 +39,7 @@ export function StoryCard({
   onDelete,
   className,
 }: StoryCardProps) {
+  const { t: tr, language, label: localize } = useTranslation();
   const reduceMotion = useReducedMotion();
 
   return (
@@ -56,11 +58,11 @@ export function StoryCard({
       <div className="flex items-center justify-between gap-2">
         <span className="flex items-center gap-1.5 text-xs text-emerald-300">
           <FiLock size={12} />
-          Private
+          {tr("Private")}
         </span>
 
         <time dateTime={story.createdAt} className="text-xs text-slate-500">
-          {formatStoryDate(story.createdAt)}
+          {localize(formatStoryDate(story.createdAt, language))}
         </time>
       </div>
 
@@ -96,13 +98,13 @@ export function StoryCard({
           )}
         >
           <FiEdit3 />
-          Edit
+          {tr("Edit")}
         </button>
 
         <button
           type="button"
           disabled={disabled}
-          aria-label={`Delete ${story.title}`}
+          aria-label={tr("Delete {title}", { title: story.title })}
           onClick={onDelete}
           className={cn(
             "rounded-lg p-2",

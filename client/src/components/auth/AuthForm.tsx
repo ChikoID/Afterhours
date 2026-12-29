@@ -1,3 +1,5 @@
+import { feedbackKey } from "@/i18n/errors";
+import { useTranslation } from "@/i18n/translation";
 import { useState, type FormEvent } from "react";
 import {
   Link,
@@ -39,6 +41,7 @@ export function AuthForm({
   mode,
   className,
 }: AuthFormProps) {
+  const { t: tr, label: localize } = useTranslation();
   const { login, register } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
@@ -134,7 +137,7 @@ export function AuthForm({
 } catch (error) {
       setError(
         error instanceof Error
-          ? error.message
+          ? feedbackKey(error)
           : "Something went wrong. Please try again.",
       );
     } finally {
@@ -172,7 +175,7 @@ export function AuthForm({
         )}
       >
         <FiArrowLeft />
-        Back to home
+        {tr("Back to home")}
       </Link>
 
       <header className="mb-8 text-center">
@@ -189,14 +192,14 @@ export function AuthForm({
 
         <h1 className="font-pixel text-3xl text-warm-light sm:text-4xl">
           {isRegister
-            ? "Find your place."
-            : "Welcome back."}
+            ? tr("Find your place.")
+            : tr("Welcome back.")}
         </h1>
 
         <p className="mt-2 text-sm text-slate-400">
           {isRegister
-            ? "Create a little space for yourself."
-            : "The night is still yours."}
+            ? tr("Create a little space for yourself.")
+            : tr("The night is still yours.")}
         </p>
       </header>
 
@@ -207,8 +210,7 @@ export function AuthForm({
         >
           <FiCheckCircle className="mt-0.5 shrink-0" />
 
-          Account created successfully.
-          You can now sign in.
+          {tr("Account created successfully. You can now sign in.")}
         </div>
       )}
 
@@ -221,7 +223,7 @@ export function AuthForm({
             htmlFor="auth-username"
             className="block text-sm font-medium text-slate-300"
           >
-            Username
+            {tr("Username")}
           </label>
 
           <div className="relative">
@@ -253,7 +255,7 @@ export function AuthForm({
             htmlFor="auth-password"
             className="block text-sm font-medium text-slate-300"
           >
-            Password
+            {tr("Password")}
           </label>
 
           <div className="relative">
@@ -278,7 +280,7 @@ export function AuthForm({
                   ? "new-password"
                   : "current-password"
               }
-              placeholder="Enter your password"
+              placeholder={tr("Enter your password")}
               minLength={isRegister ? 15 : 1}
               maxLength={128}
               required
@@ -293,8 +295,8 @@ export function AuthForm({
               type="button"
               aria-label={
                 showPassword
-                  ? "Hide password"
-                  : "Show password"
+                  ? tr("Hide password")
+                  : tr("Show password")
               }
               onClick={() =>
                 setShowPassword(
@@ -317,7 +319,7 @@ export function AuthForm({
 
           {isRegister && (
             <p className="text-xs text-slate-400">
-              Use at least 15 characters.
+              {tr("Use at least 15 characters.")}
             </p>
           )}
         </div>
@@ -328,7 +330,7 @@ export function AuthForm({
               htmlFor="auth-confirm-password"
               className="block text-sm font-medium text-slate-300"
             >
-              Confirm password
+              {tr("Confirm password")}
             </label>
 
             <div className="relative">
@@ -351,7 +353,7 @@ export function AuthForm({
                   )
                 }
                 autoComplete="new-password"
-                placeholder="Repeat your password"
+                placeholder={tr("Repeat your password")}
                 minLength={15}
                 maxLength={128}
                 required
@@ -367,7 +369,7 @@ export function AuthForm({
             role="alert"
             className="ui-feedback ui-feedback-error"
           >
-            {error}
+            {localize(error)}
           </div>
         )}
 
@@ -388,17 +390,17 @@ export function AuthForm({
           )}
 
           {loading
-            ? "Please wait..."
+            ? tr("Please wait...")
             : isRegister
-              ? "Create my account"
-              : "Enter the night"}
+              ? tr("Create my account")
+              : tr("Enter the night")}
         </motion.button>
       </form>
 
       <p className="mt-6 text-center text-sm text-slate-400">
         {isRegister
-          ? "Already have an account? "
-          : "New here? "}
+          ? tr("Already have an account?") + " "
+          : tr("New here?") + " "}
 
         <Link
           to={
@@ -414,8 +416,8 @@ export function AuthForm({
           )}
         >
           {isRegister
-            ? "Sign in"
-            : "Create an account"}
+            ? tr("Sign in")
+            : tr("Create an account")}
         </Link>
       </p>
     </motion.section>

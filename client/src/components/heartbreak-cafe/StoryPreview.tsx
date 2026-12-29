@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import { FiX, FiCoffee } from "react-icons/fi";
@@ -21,6 +22,7 @@ export default function StoryPreview({
   onClose,
   className,
 }: StoryPreviewProps) {
+  const { t: tr } = useTranslation();
   const [showStateLab, setShowStateLab] = useState(false);
   const openingRef = useRef<HTMLDivElement>(null);
   const stateLabRef = useRef<HTMLDivElement>(null);
@@ -75,7 +77,7 @@ export default function StoryPreview({
 
         <button
           type="button"
-          aria-label="Close story preview"
+          aria-label={tr("Close story preview")}
           onClick={onClose}
           className={cn(
             "rounded-xl p-2 text-slate-400",
@@ -103,7 +105,7 @@ export default function StoryPreview({
       </div>
 
       <div className="space-y-3">
-        <h3 className="text-sm font-medium text-slate-300">Possible paths</h3>
+        <h3 className="text-sm font-medium text-slate-300">{tr("Possible paths")}</h3>
 
         <ul className="space-y-2">
           {story.opening.choices.map((choice) => (
@@ -140,8 +142,8 @@ export default function StoryPreview({
             )}
           >
             {showStateLab
-              ? "Hide State Transition Lab"
-              : "Explore State Transition Lab"}
+              ? tr("Hide State Transition Lab")
+              : tr("Explore State Transition Lab")}
           </button>
 
           {showStateLab && (

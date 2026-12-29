@@ -1,3 +1,5 @@
+import { feedbackKey } from "@/i18n/errors";
+import { useTranslation } from "@/i18n/translation";
 import { useState } from "react";
 import { FaServer, FaArrowsRotate } from "react-icons/fa6";
 import { cn } from "@/utils/cn";
@@ -23,6 +25,7 @@ const statusLabels: Record<TestStatus, string> = {
 };
 
 export default function HealthTestPanel({ className }: HealthTestPanelProps) {
+  const { language, t: tr, label: localize } = useTranslation();
   const [status, setStatus] = useState<TestStatus>("idle");
   const [health, setHealth] = useState<HealthStatus | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -40,7 +43,7 @@ export default function HealthTestPanel({ className }: HealthTestPanelProps) {
     } catch (err) {
       setStatus("error");
 
-      setError(err instanceof Error ? err.message : "Terjadi kesalahan");
+      setError(err instanceof Error ? feedbackKey(err) : "Terjadi kesalahan");
     }
   }
 
@@ -55,7 +58,7 @@ export default function HealthTestPanel({ className }: HealthTestPanelProps) {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="flex items-center gap-2 font-pixel text-xl text-starlight">
           <FaServer size={16} />
-          API Health Check
+          {tr("API Health Check")}
         </h2>
 
         <span
@@ -68,25 +71,25 @@ export default function HealthTestPanel({ className }: HealthTestPanelProps) {
             status === "error" && "text-dusty-rose",
           )}
         >
-          {statusLabels[status]}
+          {localize(statusLabels[status])}
         </span>
       </div>
 
       {health && (
         <div className="mt-4 space-y-2 text-sm text-sage">
           <p>Server: {health.server}</p>
-          <p>Database: {health.database}</p>
+          <p>{tr("Database:")} {health.database}</p>
 
           <p className="text-xs text-starlight/50">
-            Last checked:{" "}
-            {new Date(health.timestamp).toLocaleTimeString("id-ID")}
+            {tr("Last checked:")}{" "}
+            {new Date(health.timestamp).toLocaleTimeString(language)}
           </p>
         </div>
       )}
 
       {error && (
         <p role="alert" className="mt-4 text-sm text-dusty-rose">
-          {error}
+          {localize(error)}
         </p>
       )}
 
@@ -107,7 +110,7 @@ export default function HealthTestPanel({ className }: HealthTestPanelProps) {
           className={cn(status === "loading" && "animate-spin")}
         />
 
-        {status === "loading" ? "Checking..." : "Check API Health"}
+        {status === "loading" ? tr("Checking...") : tr("Check API Health")}
       </button>
     </section>
   );

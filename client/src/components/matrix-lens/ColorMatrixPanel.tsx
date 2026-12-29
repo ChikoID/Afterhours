@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { EMOTION_COLOR_MATRIX, calculateLantern } from "@afterhours/matrix";
 import { FiX, FiArrowRight } from "react-icons/fi";
 import { cn } from "@/utils/cn";
@@ -18,6 +19,7 @@ export default function ColorMatrixPanel({
   result,
   className,
 }: ColorMatrixPanelProps) {
+  const { t: tr } = useTranslation();
   const { color } = result;
 
   return (
@@ -33,23 +35,22 @@ export default function ColorMatrixPanel({
         <h4 className="font-medium text-violet-100">Color Matrix</h4>
 
         <p className="mt-1 text-xs text-slate-400">
-          Emotion vector to RGB color.
+          {tr("Emotion vector to RGB color.")}
         </p>
       </header>
 
       <div className="flex flex-wrap items-start gap-5">
-        <MatrixDisplay label="Input vector" matrix={toColumn(result.emotion)} />
+        <MatrixDisplay label={tr("Input vector")} matrix={toColumn(result.emotion)} />
 
         <MatrixDisplay
-          label="Normalized vector"
+          label={tr("Normalized vector")}
           matrix={toColumn(color.normalized)}
         />
       </div>
 
       {color.isNeutral ? (
         <p className="text-xs leading-relaxed text-slate-400">
-          All emotion intensities are zero. The engine uses its neutral color
-          instead of dividing by zero.
+          {tr("All emotion intensities are zero. The engine uses its neutral color instead of dividing by zero.")}
         </p>
       ) : (
         <div
@@ -59,12 +60,12 @@ export default function ColorMatrixPanel({
             "bg-slate-900/50",
           )}
         >
-          <MatrixDisplay label="Color matrix" matrix={EMOTION_COLOR_MATRIX} />
+          <MatrixDisplay label={tr("Color matrix")} matrix={EMOTION_COLOR_MATRIX} />
 
           <FiX className="text-slate-500" aria-hidden="true" />
 
           <MatrixDisplay
-            label="Normalized"
+            label={tr("Normalized")}
             matrix={toColumn(color.normalized)}
           />
 
@@ -73,7 +74,7 @@ export default function ColorMatrixPanel({
               <FiArrowRight className="text-slate-500" aria-hidden="true" />
 
               <MatrixDisplay
-                label="Raw RGB"
+                label={tr("Raw RGB")}
                 matrix={toColumn(color.rawRgb)}
               />
             </>
@@ -90,11 +91,11 @@ export default function ColorMatrixPanel({
           style={{
             backgroundColor: color.hex,
           }}
-          aria-label={`Color ${color.hex}`}
+          aria-label={tr("Color {hex}", { hex: color.hex })}
         />
 
         <div>
-          <p className="text-xs text-slate-400">Final lantern color</p>
+          <p className="text-xs text-slate-400">{tr("Final lantern color")}</p>
 
           <p className="font-mono text-sm text-slate-100">
             {color.hex.toUpperCase()}

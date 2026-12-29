@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import type { FocusEvent } from "react";
@@ -49,6 +50,7 @@ function getPinSnapshot() {
 }
 
 export default function LandingPlaces() {
+  const { t: tr } = useTranslation();
   const sectionRef = useRef<HTMLElement>(null);
   const pinRef = useRef<HTMLDivElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
@@ -160,18 +162,17 @@ function handleCardFocus(event: FocusEvent<HTMLAnchorElement>) {
                 id="places-heading"
                 className="font-pixel text-4xl text-warm-light sm:text-5xl"
               >
-                Find your own space.
+                {tr("Find your own space.")}
               </h2>
 
               <p className="mt-3 leading-relaxed text-starlight/65">
-                Setiap tempat memiliki cerita. Temukan ruang yang paling dekat
-                dengan perasaanmu.
+                {tr("Setiap tempat memiliki cerita. Temukan ruang yang paling dekat dengan perasaanmu.")}
               </p>
             </div>
 
             {pinned && (
               <div className="flex items-center gap-3 text-sm text-starlight/50">
-                Scroll to explore
+                {tr("Scroll to explore")}
                 <FaArrowRightLong size={16} aria-hidden="true" />
               </div>
             )}

@@ -1,3 +1,4 @@
+import { feedbackKey } from "@/i18n/errors";
 import {
   useCallback,
   useEffect,
@@ -17,7 +18,7 @@ import type {
 type RoomData = { room: PersonalRoom; catalog: RoomDecoration[] };
 
 function message(error: unknown) {
-  return error instanceof Error ? error.message : "Something went wrong. Please try again.";
+  return error instanceof Error ? feedbackKey(error) : "Something went wrong. Please try again.";
 }
 
 export function usePersonalRoom() {

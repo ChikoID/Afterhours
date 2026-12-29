@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { motion, useReducedMotion } from "motion/react";
 import { FiArrowUpRight } from "react-icons/fi";
 import { CAFE_HOTSPOTS } from "@/constants/cafe-hotspots";
@@ -19,6 +20,7 @@ export function HeartbreakCafeScene({
   onHotspotSelect,
   className,
 }: HeartbreakCafeSceneProps) {
+  const { t: tr, label: localize } = useTranslation();
   const reduceMotion = useReducedMotion();
 
   return (
@@ -27,7 +29,7 @@ export function HeartbreakCafeScene({
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: reduceMotion ? 0 : 0.5 }}
       className={cn("space-y-4", className)}
-      aria-label="Heartbreak Café environment"
+      aria-label={tr("Heartbreak Café environment")}
     >
       <div
         className={cn(
@@ -38,7 +40,7 @@ export function HeartbreakCafeScene({
       >
         <img
           src={cafeImage}
-          alt="A warm pixel art café with a story notebook, rainy window seat, letter desk, and memory shelf."
+          alt={tr("A warm pixel art café with a story notebook, rainy window seat, letter desk, and memory shelf.")}
           width={1672}
           height={941}
           decoding="async"
@@ -69,7 +71,7 @@ export function HeartbreakCafeScene({
       </div>
 
       <p className="text-center text-sm text-slate-400">
-        Explore the café by interacting with the glowing objects.
+        {tr("Explore the café by interacting with the glowing objects.")}
       </p>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
@@ -109,7 +111,7 @@ export function HeartbreakCafeScene({
                 </h3>
 
                 <p className="mt-1 text-xs leading-relaxed text-slate-400">
-                  {hotspot.description}
+                  {localize(hotspot.description)}
                 </p>
               </div>
 

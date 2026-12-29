@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import type { Matrix } from "@afterhours/matrix";
 import { cn } from "@/utils/cn";
 
@@ -27,12 +28,13 @@ export default function ObjectVisualizer({
   color,
   className,
 }: ObjectVisualizerProps) {
+  const { t: tr } = useTranslation();
   return (
     <div className={cn("overflow-hidden rounded-2xl bg-midnight", className)}>
       <svg
         viewBox="0 0 360 280"
         role="img"
-        aria-label="Visualisasi koordinat objek awal dan hasil transformasi"
+        aria-label={tr("Visualisasi koordinat objek awal dan hasil transformasi")}
         className="w-full"
       >
 
@@ -114,9 +116,9 @@ export default function ObjectVisualizer({
       </svg>
 
       <div className="flex flex-wrap gap-4 px-4 pb-4 text-xs">
-        <span className="text-warm-light">┄ Objek awal</span>
+        <span className="text-warm-light">┄ {tr("Original object")}</span>
 
-        <span style={{ color }}>■ Hasil transformasi</span>
+        <span style={{ color }}>■ {tr("Transformation result")}</span>
       </div>
     </div>
   );

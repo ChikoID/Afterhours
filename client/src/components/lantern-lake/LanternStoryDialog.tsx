@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { useEffect, useId, useRef } from "react";
 import { FiFeather, FiX, FiSearch } from "react-icons/fi";
 import { cn } from "@/utils/cn";
@@ -26,6 +27,7 @@ export function LanternStoryDialog({
   className,
   onInteractionChanged,
 }: LanternStoryDialogProps) {
+  const { t: tr } = useTranslation();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const headingId = useId();
 
@@ -65,13 +67,13 @@ export function LanternStoryDialog({
       <header className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2 text-sm text-slate-400">
           <FiFeather className="text-violet-300" />
-          Anonymous
+          {tr("Anonymous")}
         </div>
 
         <button
           type="button"
           onClick={onClose}
-          aria-label="Close story"
+          aria-label={tr("Close story")}
           className={cn(
             "flex size-9 items-center justify-center",
             "rounded-xl text-slate-400",
@@ -111,7 +113,7 @@ export function LanternStoryDialog({
             "hover:bg-violet-400/20",
           )}
         >
-          Return to the lake
+          {tr("Return to the lake")}
         </button>
       </footer>
 
@@ -138,7 +140,7 @@ export function LanternStoryDialog({
           )}
         >
           <FiSearch aria-hidden="true" />
-          Find Similar Lanterns
+          {tr("Find Similar Lanterns")}
         </button>
       )}
 

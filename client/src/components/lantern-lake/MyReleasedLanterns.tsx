@@ -1,3 +1,5 @@
+import { feedbackKey } from "@/i18n/errors";
+import { useTranslation } from "@/i18n/translation";
 import { useEffect, useState } from "react";
 import { FiArrowLeft, FiArrowRight, FiLock } from "react-icons/fi";
 import { cn } from "@/utils/cn";
@@ -15,6 +17,7 @@ export default function MyReleasedLanterns({
   onChanged,
   className,
 }: MyReleasedLanternsProps) {
+  const { t: tr, label: localize } = useTranslation();
   const [page, setPage] = useState(1);
   const [data, setData] = useState<LanternPage<OwnedLantern>>({
     stories: [],
@@ -54,7 +57,7 @@ export default function MyReleasedLanterns({
           refreshKey,
           error:
             error instanceof Error
-              ? error.message
+              ? feedbackKey(error)
               : "Unable to load your lanterns.",
         });
       });
@@ -68,7 +71,7 @@ export default function MyReleasedLanterns({
     if (withdrawing !== null) return;
 
     const confirmed = window.confirm(
-      "Return this lantern to your private journal?",
+      tr("Return this lantern to your private journal?"),
     );
 
     if (!confirmed) return;
@@ -82,7 +85,7 @@ export default function MyReleasedLanterns({
       onChanged();
     } catch (error) {
       setActionError(
-        error instanceof Error ? error.message : "Failed to withdraw lantern.",
+        error instanceof Error ? feedbackKey(error) : "Failed to withdraw lantern.",
       );
     } finally {
       setWithdrawing(null);
@@ -102,21 +105,21 @@ export default function MyReleasedLanterns({
         </h2>
 
         <p className="section-description">
-          Manage the stories you have shared.
+          {tr("Manage the stories you have shared.")}
         </p>
       </div>
 
       {error && (
         <p role="alert" className="text-sm text-rose-300">
-          {error}
+          {localize(error)}
         </p>
       )}
 
       {loading && data.total === 0 ? (
-        <p className="text-sm text-slate-400">Loading...</p>
+        <p className="text-sm text-slate-400">{tr("Loading...")}</p>
       ) : !error && data.total === 0 ? (
         <p className="text-sm text-slate-400">
-          You haven't released any lanterns yet.
+          {tr("You haven't released any lanterns yet.")}
         </p>
       ) : null}
 
@@ -141,8 +144,8 @@ export default function MyReleasedLanterns({
               )}
             >
               {story.moderationStatus === "visible"
-                ? "Floating on the lake"
-                : "Hidden — awaiting review"}
+                ? tr("Floating on the lake")
+                : tr("Hidden: awaiting review")}
             </span>
           </div>
 
@@ -160,7 +163,7 @@ export default function MyReleasedLanterns({
           >
             <FiLock aria-hidden="true" />
 
-            {withdrawing === story.id ? "Withdrawing..." : "Make private"}
+            {withdrawing === story.id ? tr("Withdrawing...") : tr("Make private")}
           </button>
         </div>
       ))}
@@ -169,7 +172,7 @@ export default function MyReleasedLanterns({
         <div className="flex items-center justify-between">
           <button
             type="button"
-            aria-label="Previous page"
+            aria-label={tr("Previous page")}
             disabled={loading || data.page <= 1}
             onClick={() => setPage(data.page - 1)}
             className="p-2 text-slate-300 disabled:opacity-30"
@@ -183,7 +186,7 @@ export default function MyReleasedLanterns({
 
           <button
             type="button"
-            aria-label="Next page"
+            aria-label={tr("Next page")}
             disabled={loading || data.page >= data.pageCount}
             onClick={() => setPage(data.page + 1)}
             className="p-2 text-slate-300 disabled:opacity-30"

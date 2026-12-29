@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { motion, useReducedMotion } from "motion/react";
 import { FiCheck, FiRotateCcw } from "react-icons/fi";
 import { cn } from "@/utils/cn";
@@ -17,6 +18,7 @@ export function AvatarSelector({
   disabled = false,
   className,
 }: AvatarSelectorProps) {
+  const { t: tr } = useTranslation();
   const reduceMotion = useReducedMotion();
 
   return (
@@ -24,11 +26,11 @@ export function AvatarSelector({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h3 className="font-semibold text-slate-100">
-            Choose your companion
+            {tr("Choose your companion")}
           </h3>
 
           <p className="mt-1 text-sm text-slate-400">
-            Pick an avatar that feels like you.
+            {tr("Pick an avatar that feels like you.")}
           </p>
         </div>
 
@@ -44,7 +46,7 @@ export function AvatarSelector({
           )}
         >
           <FiRotateCcw />
-          Reset
+          {tr("Reset")}
         </button>
       </div>
 

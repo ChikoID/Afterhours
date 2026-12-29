@@ -1,3 +1,5 @@
+import { feedbackKey } from "@/i18n/errors";
+import { useTranslation } from "@/i18n/translation";
 import { useState, useEffect } from "react";
 import { FiCompass, FiSearch, FiLoader, FiRefreshCw } from "react-icons/fi";
 import {
@@ -35,6 +37,7 @@ export function PerspectiveFountain({
   topics,
   className,
 }: PerspectiveFountainProps) {
+  const { t: tr, label: localize } = useTranslation();
   const { postsRevision } = useSquareRealtime();
   const [perspective, setPerspective] = useState<PerspectiveVector>([
     0.8, 0.6, 0.3, 0.4,
@@ -81,7 +84,7 @@ export function PerspectiveFountain({
 
           error:
             error instanceof Error
-              ? error.message
+              ? feedbackKey(error)
               : "Unable to discover similar perspectives.",
         });
       });
@@ -150,7 +153,7 @@ export function PerspectiveFountain({
           </h2>
 
           <p className="mt-1 text-sm text-slate-400">
-            Discover anonymous thoughts that share a similar perspective.
+            {tr("Discover anonymous thoughts that share a similar perspective.")}
           </p>
         </div>
       </header>
@@ -164,7 +167,7 @@ export function PerspectiveFountain({
           />
 
           <label className="block space-y-2">
-            <span className="text-sm text-slate-300">Discussion Topic</span>
+            <span className="text-sm text-slate-300">{tr("Discussion Topic")}</span>
 
             <select
               disabled={searching}
@@ -185,7 +188,7 @@ export function PerspectiveFountain({
                 "disabled:opacity-50",
               )}
             >
-              <option value="">All topics</option>
+              <option value="">{tr("All topics")}</option>
 
               {topics.map((topic) => (
                 <option key={topic.id} value={topic.id}>
@@ -215,12 +218,12 @@ export function PerspectiveFountain({
                   aria-hidden="true"
                   className="motion-safe:animate-spin"
                 />
-                Discovering...
+                {tr("Discovering...")}
               </>
             ) : (
               <>
                 <FiSearch aria-hidden="true" />
-                Discover similar perspectives
+                {tr("Discover similar perspectives")}
               </>
             )}
           </button>
@@ -238,17 +241,16 @@ export function PerspectiveFountain({
             )}
           >
             <FiRefreshCw aria-hidden="true" />
-            Reset Perspective
+            {tr("Reset Perspective")}
           </button>
 
           <p className="text-xs leading-relaxed text-slate-400">
-            Your selected preferences are not published as a discussion or stored as a
-            personal profile.
+            {tr("Your selected preferences are not published as a discussion or stored as a personal profile.")}
           </p>
 
           {error && (
             <p role="alert" className="text-sm text-rose-200">
-              {error}
+              {localize(error)}
             </p>
           )}
         </div>
@@ -259,16 +261,15 @@ export function PerspectiveFountain({
         <section className="space-y-4">
           <div>
             <h3 className="text-lg font-semibold text-emerald-100">
-              Similar Perspectives
+              {tr("Similar Perspectives")}
             </h3>
 
             <p role="status" className="mt-1 text-xs text-slate-400">
-              Showing {result.items.length} of {result.matchCount} matching
-              discussions from {result.candidateCount} candidates.
+              {tr("Showing")} {result.items.length} {tr("of")} {result.matchCount} {tr("matching discussions from")} {result.candidateCount} {tr("candidates.")}
             </p>
 
             <p className="mt-1 text-xs text-slate-500">
-              How closely perspectives match: {(result.minimumSimilarity * 100).toFixed(0)}%
+              {tr("How closely perspectives match:")} {(result.minimumSimilarity * 100).toFixed(0)}%
             </p>
           </div>
 
@@ -285,11 +286,11 @@ export function PerspectiveFountain({
               />
 
               <p className="text-sm text-slate-300">
-                No similar discussions found.
+                {tr("No similar discussions found.")}
               </p>
 
               <p className="mt-2 text-xs text-slate-500">
-                Try a different perspective or topic.
+                {tr("Try a different perspective or topic.")}
               </p>
             </div>
           ) : (

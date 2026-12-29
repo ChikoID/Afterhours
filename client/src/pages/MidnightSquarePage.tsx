@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { Link } from "react-router";
 import { motion, useReducedMotion } from "motion/react";
 import {
@@ -33,6 +34,7 @@ export default function MidnightSquarePage() {
 }
 
 function MidnightSquareContent() {
+  const { t: tr, label: localize } = useTranslation();
   const reduceMotion = useReducedMotion();
   const topicsRef = useRef<HTMLElement>(null);
   const panelRef = useRef<HTMLElement>(null);
@@ -95,14 +97,14 @@ function MidnightSquareContent() {
         className="page-back"
       >
         <FiArrowLeft aria-hidden="true" />
-        Back to World
+        {tr("Back to World")}
       </Link>
 
       <header>
         <h1 className="page-title">Midnight Square</h1>
 
         <p className="page-description mt-3">
-          Different thoughts, shared under the same sky.
+          {tr("Different thoughts, shared under the same sky.")}
         </p>
       </header>
 
@@ -161,7 +163,7 @@ function MidnightSquareContent() {
           </h2>
 
           <p className="section-description">
-            Explore different topics and perspectives.
+            {tr("Explore different topics and perspectives.")}
           </p>
         </div>
 
@@ -179,7 +181,7 @@ function MidnightSquareContent() {
               aria-hidden="true"
               className="size-5 motion-safe:animate-spin"
             />
-            Loading discussion topics...
+            {tr("Loading discussion topics...")}
           </div>
         )}
 
@@ -195,7 +197,7 @@ function MidnightSquareContent() {
             <div className="flex items-center gap-3 text-rose-200">
               <FiAlertCircle aria-hidden="true" className="size-5 shrink-0" />
 
-              <p className="text-sm">{error}</p>
+              <p className="text-sm">{localize(error)}</p>
             </div>
 
             <button
@@ -209,14 +211,14 @@ function MidnightSquareContent() {
               )}
             >
               <FiRefreshCw aria-hidden="true" />
-              Try again
+              {tr("Try again")}
             </button>
           </div>
         )}
 
         {!loading && !error && topics.length === 0 && (
           <p role="status" className="py-8 text-center text-sm text-slate-400">
-            No discussion topics are available right now.
+            {tr("No discussion topics are available right now.")}
           </p>
         )}
 
@@ -236,7 +238,7 @@ function MidnightSquareContent() {
                 : "border-white/10 text-slate-400 hover:bg-white/5",
             )}
           >
-            All topics
+            {tr("All topics")}
           </button>
         )}
 
@@ -270,7 +272,7 @@ function MidnightSquareContent() {
             "text-sm text-emerald-200",
           )}
         >
-          {publishNotice}
+          {localize(publishNotice)}
         </p>
       )}
 

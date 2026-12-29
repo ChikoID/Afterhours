@@ -22,7 +22,7 @@ describe("Perspective Vector Editor", () => {
     );
 
     const empathy = screen.getByRole("slider", {
-      name: "Empathy",
+      name: "Empati",
     });
 
     fireEvent.change(empathy, {
@@ -38,7 +38,7 @@ describe("Perspective Vector Editor", () => {
     render(<PerspectiveVectorEditor value={[0, 0, 0, 0]} onChange={vi.fn()} />);
 
     expect(screen.getByRole("alert")).toHaveTextContent(
-      "Choose at least one way of approaching this thought.",
+      "Pilih setidaknya satu cara menyikapi pemikiran ini.",
     );
   });
 
@@ -69,19 +69,19 @@ describe("Perspective Matrix Lens", () => {
 
     expect(
       screen.getByRole("table", {
-        name: "Input Matrix P",
+        name: "Matriks masukan P",
       }),
     ).toBeInTheDocument();
 
     expect(
       screen.getByRole("table", {
-        name: "Normalized Matrix U",
+        name: "Matriks ternormalisasi U",
       }),
     ).toBeInTheDocument();
 
     expect(
       screen.getByRole("table", {
-        name: "Transposed Matrix Uᵀ",
+        name: "Matriks transpos Uᵀ",
       }),
     ).toBeInTheDocument();
 
@@ -133,15 +133,15 @@ describe("Square Thread", () => {
     );
 
     for (const button of screen.getAllByRole("button", {
-      name: "Open discussion",
+      name: "Buka diskusi",
     })) {
       fireEvent.click(button);
     }
 
-    await screen.findAllByText("Be the first to share a thoughtful response.");
+    await screen.findAllByText("Jadilah yang pertama memberi tanggapan yang penuh perhatian.");
 
     const inputs = screen.getAllByRole("textbox", {
-      name: "Your response",
+      name: "Tanggapanmu",
     });
 
     expect(inputs).toHaveLength(2);

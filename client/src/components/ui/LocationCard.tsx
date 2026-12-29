@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { Link } from "react-router";
 import { FaArrowRight } from "react-icons/fa6";
 import type { WorldLocation } from "@/config/locations";
@@ -7,6 +8,7 @@ type LocationCardProps = {
 };
 
 export default function LocationCard({ location }: LocationCardProps) {
+  const { label: localize, t: tr } = useTranslation();
   const Icon = location.icon;
 
   return (
@@ -20,10 +22,10 @@ export default function LocationCard({ location }: LocationCardProps) {
         {location.name}
       </h2>
 
-      <p className="mt-2 text-sm text-starlight/60">{location.description}</p>
+      <p className="mt-2 text-sm text-starlight/60">{localize(location.description)}</p>
 
       <div className="mt-6 flex items-center gap-2 text-sm text-warm-light">
-        Explore
+        {tr("Explore")}
         <FaArrowRight
           size={12}
           className="transition-transform group-hover:translate-x-1"

@@ -1,3 +1,5 @@
+import { feedbackKey } from "@/i18n/errors";
+import { useTranslation } from "@/i18n/translation";
 import { useEffect, useState } from "react";
 import { storyService } from "@/services/story.service";
 import { ApiRequestError } from "@/services/api";
@@ -27,11 +29,12 @@ function getErrorMessage(error: unknown): string {
   }
 
   return error instanceof Error
-    ? error.message
+    ? feedbackKey(error)
     : "Something went wrong. Please try again.";
 }
 
 export function useQuietRoom() {
+  const { t: tr, label: localize } = useTranslation();
   const [draft, setDraft] = useState<StoryDraft>(() => createDraft());
   const [savedDraft, setSavedDraft] = useState<StoryDraft>(() => createDraft());
   const [stories, setStories] = useState<Story[]>([]);
@@ -100,7 +103,7 @@ export function useQuietRoom() {
       return true;
     }
 
-    return window.confirm("You have unsaved writing. Discard your changes?");
+    return window.confirm(tr("You have unsaved writing. Discard your changes?"));
   }
 
   function startNew(): boolean {
@@ -196,7 +199,7 @@ export function useQuietRoom() {
         ? "Delete this story and discard your unsaved changes?"
         : "Delete this story permanently?";
 
-    if (!window.confirm(message)) {
+    if (!window.confirm(localize(message))) {
       return;
     }
 
@@ -262,12 +265,12 @@ export function useQuietRoom() {
     if (!canRelease || draft.id === null) return;
 
     const confirmed = window.confirm(
-      "Release your lantern anonymously?\n\n" +
-        "Your story and emotions will be visible " +
-        "to signed-in AFTERHOURS users.\n\n" +
-        "Your username and avatar will not be shown. " +
-        "Please remove personal or identifying details " +
-        "from your story before publishing.",
+      tr("Release your lantern anonymously?") + "\n\n" +
+        tr("Your story and emotions will be visible") + " " +
+        tr("to signed-in AFTERHOURS users.") + "\n\n" +
+        tr("Your username and avatar will not be shown.") + " " +
+        tr("Please remove personal or identifying details") + " " +
+        tr("from your story before publishing."),
     );
 
     if (!confirmed) return;
@@ -295,7 +298,7 @@ export function useQuietRoom() {
     } catch (error) {
       setError(
         error instanceof Error
-          ? error.message
+          ? feedbackKey(error)
           : "Failed to release your lantern.",
       );
     } finally {

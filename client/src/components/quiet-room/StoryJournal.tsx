@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { FiBook, FiLoader, FiPlus, FiRefreshCw } from "react-icons/fi";
 import { cn } from "@/utils/cn";
 import { StoryCard } from "@/components/quiet-room/StoryCard";
@@ -39,6 +40,7 @@ export function StoryJournal({
   onNew,
   className,
 }: StoryJournalProps) {
+  const { t: tr, label: localize } = useTranslation();
   return (
     <aside
       className={cn(
@@ -49,18 +51,18 @@ export function StoryJournal({
       <header className="mb-5">
         <h2 className="section-title flex items-center gap-2">
           <FiBook className="text-amber-200" />
-          Personal journal
+          {tr("Personal journal")}
         </h2>
 
         <p className="section-description">
-          Your saved private stories.
+          {tr("Your saved private stories.")}
         </p>
       </header>
 
       {error && (
         <div className="mb-4 space-y-3">
           <p role="alert" className="text-sm text-rose-300">
-            {error}
+            {localize(error)}
           </p>
 
           <button
@@ -75,7 +77,7 @@ export function StoryJournal({
             )}
           >
             <FiRefreshCw />
-            Try again
+            {tr("Try again")}
           </button>
         </div>
       )}
@@ -86,14 +88,14 @@ export function StoryJournal({
           className="flex items-center justify-center gap-2 py-10 text-sm text-slate-400"
         >
           <FiLoader className="motion-safe:animate-spin" />
-          Loading stories...
+          {tr("Loading stories...")}
         </div>
       ) : stories.length === 0 && !error ? (
         <div className="space-y-4 rounded-2xl border border-dashed border-white/10 p-6 text-center">
           <FiBook size={32} className="mx-auto text-violet-300/60" />
 
           <p className="text-sm font-medium text-slate-300">
-            Your journal is empty.
+            {tr("Your journal is empty.")}
           </p>
 
           <button
@@ -108,7 +110,7 @@ export function StoryJournal({
             )}
           >
             <FiPlus />
-            Write your first story
+            {tr("Write your first story")}
           </button>
         </div>
       ) : (
@@ -142,7 +144,7 @@ export function StoryJournal({
         >
           {loadingMore && <FiLoader className="motion-safe:animate-spin" />}
 
-          {loadingMore ? "Loading..." : "Load more stories"}
+          {loadingMore ? tr("Loading...") : tr("Load more stories")}
         </button>
       )}
     </aside>

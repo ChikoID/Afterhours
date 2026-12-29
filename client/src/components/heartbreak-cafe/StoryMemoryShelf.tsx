@@ -1,3 +1,5 @@
+import { feedbackKey } from "@/i18n/errors";
+import { useTranslation } from "@/i18n/translation";
 import { useEffect, useState } from "react";
 import {
   FiArchive,
@@ -28,6 +30,7 @@ export function StoryMemoryShelf({
   onResume,
   className,
 }: StoryMemoryShelfProps) {
+  const { t: tr, label: localize } = useTranslation();
   const collection = useStoryCollection();
   const [activeTab, setActiveTab] = useState<"active" | "completed">(
     "completed",
@@ -62,7 +65,7 @@ export function StoryMemoryShelf({
           journey: null,
 
           error:
-            error instanceof Error ? error.message : "Unable to load journey.",
+            error instanceof Error ? feedbackKey(error) : "Unable to load journey.",
         });
       });
 
@@ -107,7 +110,7 @@ export function StoryMemoryShelf({
             </h2>
 
             <p className="section-description">
-              Revisit the journeys you have collected.
+              {tr("Revisit the journeys you have collected.")}
             </p>
           </div>
         </div>
@@ -128,12 +131,12 @@ export function StoryMemoryShelf({
               )}
             />
 
-            {collection.realtime ? "Live sync" : "Periodic sync"}
+            {collection.realtime ? tr("Live sync") : tr("Periodic sync")}
           </span>
 
           <button
             type="button"
-            aria-label="Refresh story collection"
+            aria-label={tr("Refresh story collection")}
             disabled={collection.loading || collection.refreshing}
             onClick={collection.refresh}
             className={cn(
@@ -150,8 +153,8 @@ export function StoryMemoryShelf({
       <div className="grid grid-cols-2 gap-2">
         {(
           [
-            ["active", "In Progress"],
-            ["completed", "Completed"],
+            ["active", tr("In Progress")],
+            ["completed", tr("Completed")],
           ] as const
         ).map(([tab, label]) => (
           <button
@@ -170,20 +173,20 @@ export function StoryMemoryShelf({
                 : "border-white/10 bg-white/5 text-slate-400",
             )}
           >
-            {label}
+            {localize(label)}
           </button>
         ))}
       </div>
 
       {collection.loading && (
         <p role="status" className="py-5 text-center text-sm text-slate-400">
-          Loading your journeys...
+          {tr("Loading your journeys...")}
         </p>
       )}
 
       {collection.error && (
         <p role="alert" className="text-sm text-rose-200">
-          {collection.error}
+          {localize(collection.error)}
         </p>
       )}
 
@@ -202,9 +205,9 @@ export function StoryMemoryShelf({
               <p className="text-sm text-slate-300">{item.currentNodeTitle}</p>
 
               <p className="text-xs text-slate-400">
-                Journey #{item.runNumber}
+                {tr("Journey #")}{item.runNumber}
                 {" · "}
-                {item.stepCount} choices made
+                {item.stepCount} {tr("choices made")}
               </p>
 
               <button
@@ -218,7 +221,7 @@ export function StoryMemoryShelf({
                   "hover:bg-rose-300/20",
                 )}
               >
-                Continue Journey
+                {tr("Continue Journey")}
                 <FiChevronRight aria-hidden="true" />
               </button>
             </article>
@@ -226,7 +229,7 @@ export function StoryMemoryShelf({
 
           {collection.activeJourneys.length === 0 && (
             <p className="text-sm text-slate-400">
-              You have no active journeys. Begin a story from the notebook.
+              {tr("You have no active journeys. Begin a story from the notebook.")}
             </p>
           )}
         </div>
@@ -265,9 +268,9 @@ export function StoryMemoryShelf({
                     </h3>
 
                     <p className="text-xs text-slate-400">
-                      Journey #{item.runNumber}
+                      {tr("Journey #")}{item.runNumber}
                       {" · "}
-                      {item.stepCount} choices
+                      {item.stepCount} {tr("choices")}
                     </p>
                   </div>
 
@@ -282,8 +285,8 @@ export function StoryMemoryShelf({
             {collection.completedJourneys.length === 0 && (
               <p className="text-sm text-slate-400">
                 {collection.isLatestPage
-                  ? "Complete an interactive story to collect your first ending."
-                  : "No more completed journeys."}
+                  ? tr("Complete an interactive story to collect your first ending.")
+                  : tr("No more completed journeys.")}
               </p>
             )}
 
@@ -297,7 +300,7 @@ export function StoryMemoryShelf({
                   }}
                   className="rounded-lg border border-white/10 px-3 py-2 text-xs text-slate-300"
                 >
-                  Back to latest
+                  {tr("Back to latest")}
                 </button>
               )}
 
@@ -315,7 +318,7 @@ export function StoryMemoryShelf({
                     "disabled:opacity-50",
                   )}
                 >
-                  Show older journeys
+                  {tr("Show older journeys")}
                 </button>
               )}
             </div>
@@ -331,11 +334,11 @@ export function StoryMemoryShelf({
           )}
         >
           <div className="flex items-center justify-between gap-2">
-            <h3 className="font-medium text-amber-100">Journey Details</h3>
+            <h3 className="font-medium text-amber-100">{tr("Journey Details")}</h3>
 
             <button
               type="button"
-              aria-label="Close journey details"
+              aria-label={tr("Close journey details")}
               onClick={closeDetail}
               className="rounded-lg p-2 text-slate-400 hover:bg-white/5"
             >
@@ -345,14 +348,14 @@ export function StoryMemoryShelf({
 
           {!currentDetail && (
             <p role="status" className="text-sm text-slate-400">
-              Loading journey details...
+              {tr("Loading journey details...")}
             </p>
           )}
 
           {currentDetail?.error && (
             <div className="space-y-2">
               <p role="alert" className="text-sm text-rose-200">
-                {currentDetail.error}
+                {localize(currentDetail.error)}
               </p>
 
               <button
@@ -360,7 +363,7 @@ export function StoryMemoryShelf({
                 onClick={() => setDetailRevision((previous) => previous + 1)}
                 className="text-xs text-slate-300 underline"
               >
-                Retry
+                {tr("Retry")}
               </button>
             </div>
           )}
@@ -371,7 +374,7 @@ export function StoryMemoryShelf({
                 <p className="text-xs text-slate-400">
                   {journey.story.title}
                   {" · "}
-                  Journey #{journey.runNumber}
+                  {tr("Journey #")}{journey.runNumber}
                 </p>
 
                 <h4 className="mt-2 text-xl font-semibold text-amber-100">
@@ -381,7 +384,7 @@ export function StoryMemoryShelf({
 
               <div className="space-y-3">
                 <h5 className="text-sm text-slate-300">
-                  Final Narrative State
+                  {tr("Final Narrative State")}
                 </h5>
 
                 {STATE_LABELS.map((label, index) => {
@@ -390,13 +393,13 @@ export function StoryMemoryShelf({
                   return (
                     <div key={label} className="space-y-2">
                       <div className="flex justify-between text-xs text-slate-300">
-                        <span>{label}</span>
+                        <span>{localize(label)}</span>
                         <span>{value.toFixed(1)}%</span>
                       </div>
 
                       <div
                         role="meter"
-                        aria-label={label}
+                        aria-label={localize(label)}
                         aria-valuemin={0}
                         aria-valuemax={100}
                         aria-valuenow={value}
@@ -421,7 +424,7 @@ export function StoryMemoryShelf({
 
               <details className="rounded-xl border border-white/10 p-4">
                 <summary className="cursor-pointer text-sm text-slate-200">
-                  Choice History
+                  {tr("Choice History")}
                 </summary>
 
                 <ol className="mt-4 space-y-3">
@@ -431,7 +434,7 @@ export function StoryMemoryShelf({
                       className="border-l border-violet-300/20 pl-4"
                     >
                       <p className="text-xs text-slate-400">
-                        Step {step.stepNumber}
+                        {tr("Step")} {step.stepNumber}
                       </p>
 
                       <p className="mt-1 text-sm text-slate-200">
@@ -453,12 +456,12 @@ export function StoryMemoryShelf({
 
                 <div className="mt-4 space-y-3">
                   <p className="text-xs text-slate-400">
-                    Composed transition matrix
+                    {tr("Composed transition matrix")}
                   </p>
 
                   <div className="max-w-full overflow-x-auto">
                     <table
-                      aria-label="Composed transition matrix"
+                      aria-label={tr("Composed transition matrix")}
                       className="mx-auto border-x-2 border-violet-300/40 font-mono text-xs text-violet-100"
                     >
                       <tbody>
@@ -489,8 +492,8 @@ export function StoryMemoryShelf({
                     )}
                   >
                     {journey.matrixSummary.consistent
-                      ? "Matrix calculation matches the saved journey."
-                      : "A matrix inconsistency was detected."}
+                      ? tr("Matrix calculation matches the saved journey.")
+                      : tr("A matrix inconsistency was detected.")}
                   </p>
                 </div>
               </details>

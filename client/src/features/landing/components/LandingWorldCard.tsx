@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import type { FocusEventHandler } from "react";
 import { Link } from "react-router";
 import { FaArrowRight } from "react-icons/fa6";
@@ -19,6 +20,7 @@ export default function LandingWorldCard({
   onFocus,
   className,
 }: LandingWorldCardProps) {
+  const { label: localize } = useTranslation();
   const Icon = location.icon;
   const image = `${import.meta.env.BASE_URL}assets/world/${location.id}.png`;
 
@@ -70,7 +72,7 @@ export default function LandingWorldCard({
           </h3>
 
           <p className="mt-3 max-w-md text-sm leading-relaxed text-starlight/70">
-            {description}
+            {localize(description)}
           </p>
         </div>
 

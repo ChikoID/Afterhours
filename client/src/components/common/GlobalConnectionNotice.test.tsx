@@ -29,7 +29,7 @@ describe("GlobalConnectionNotice", () => {
     render(<GlobalConnectionNotice status="disconnected" />);
 
     expect(screen.getByRole("status").textContent).toContain(
-      "Realtime connection interrupted",
+      "Koneksi waktu nyata terputus",
     );
   });
 
@@ -39,7 +39,7 @@ describe("GlobalConnectionNotice", () => {
     render(<GlobalConnectionNotice status="connected" />);
 
     expect(screen.getByRole("status").textContent).toContain(
-      "You are currently offline",
+      "Kamu sedang luring",
     );
   });
 });

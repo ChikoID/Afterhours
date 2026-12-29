@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { FiWifi, FiWifiOff } from "react-icons/fi";
 import { cn } from "@/utils/cn";
 
@@ -10,6 +11,7 @@ export default function RealtimeStatus({
   connected,
   className,
 }: RealtimeStatusProps) {
+  const { t: tr } = useTranslation();
   const Icon = connected ? FiWifi : FiWifiOff;
 
   return (
@@ -47,7 +49,7 @@ export default function RealtimeStatus({
 
       <Icon aria-hidden="true" />
 
-      {connected ? "Live connection" : "Periodic updates"}
+      {connected ? tr("Live connection") : tr("Periodic updates")}
     </div>
   );
 }

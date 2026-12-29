@@ -1,3 +1,5 @@
+import { feedbackKey } from "@/i18n/errors";
+import { useTranslation } from "@/i18n/translation";
 import { useRef, useState } from "react";
 import { FiFlag, FiCheck } from "react-icons/fi";
 import { cn } from "@/utils/cn";
@@ -40,6 +42,7 @@ export function SquareReportForm({
   replyId,
   className,
 }: SquareReportFormProps) {
+  const { t: tr, label: localize } = useTranslation();
   const [expanded, setExpanded] = useState(false);
   const [reason, setReason] = useState<SquareReportReason | "">("");
   const [submitting, setSubmitting] = useState(false);
@@ -74,7 +77,7 @@ export function SquareReportForm({
       } else {
         setError(
           error instanceof Error
-            ? error.message
+            ? feedbackKey(error)
             : "Unable to submit your report.",
         );
       }
@@ -95,7 +98,7 @@ export function SquareReportForm({
         )}
       >
         <FiCheck aria-hidden="true" />
-        Report submitted for review
+        {tr("Report submitted for review")}
       </div>
     );
   }
@@ -118,7 +121,7 @@ export function SquareReportForm({
       >
         <FiFlag aria-hidden="true" />
 
-        {replyId !== undefined ? "Report reply" : "Report discussion"}
+        {replyId !== undefined ? tr("Report reply") : tr("Report discussion")}
       </button>
 
       {expanded && (
@@ -130,7 +133,7 @@ export function SquareReportForm({
           )}
         >
           <label className="block text-sm text-slate-300">
-            Reason for reporting
+            {tr("Reason for reporting")}
             <select
               value={reason}
               disabled={submitting}
@@ -145,24 +148,23 @@ export function SquareReportForm({
                 "focus:ring-rose-300/20",
               )}
             >
-              <option value="">Choose a reason</option>
+              <option value="">{tr("Choose a reason")}</option>
 
               {REASONS.map((item) => (
                 <option key={item.value} value={item.value}>
-                  {item.label}
+                  {localize(item.label)}
                 </option>
               ))}
             </select>
           </label>
 
           <p className="text-xs leading-relaxed text-slate-400">
-            Your report will be reviewed privately. Your identity will not be
-            shown to the author.
+            {tr("Your report will be reviewed privately. Your identity will not be shown to the author.")}
           </p>
 
           {error && (
             <p role="alert" className="text-xs text-rose-200">
-              {error}
+              {localize(error)}
             </p>
           )}
 
@@ -179,7 +181,7 @@ export function SquareReportForm({
               "disabled:opacity-40",
             )}
           >
-            {submitting ? "Submitting..." : "Submit report"}
+            {submitting ? tr("Submitting...") : tr("Submit report")}
           </button>
         </div>
       )}

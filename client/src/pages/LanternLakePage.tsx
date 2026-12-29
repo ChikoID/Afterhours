@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { Link } from "react-router";
 import { motion, useReducedMotion } from "motion/react";
 import { useState } from "react";
@@ -29,6 +30,7 @@ const paginationButtonClassName = cn(
 );
 
 export default function LanternLakePage() {
+  const { t: tr, label: localize } = useTranslation();
   const lake = useLanternLake();
   const [discoverySource, setDiscoverySource] = useState<{
     version: number;
@@ -68,7 +70,7 @@ export default function LanternLakePage() {
         className="page-back"
       >
         <FiArrowLeft />
-        Back to the world
+        {tr("Back to the world")}
       </Link>
 
       <header className="space-y-4">
@@ -77,8 +79,7 @@ export default function LanternLakePage() {
         </div>
 
         <p className="page-description mt-3">
-          Every lantern carries a story. Choose one to discover a moment someone
-          has shared.
+          {tr("Every lantern carries a story. Choose one to discover a moment someone has shared.")}
         </p>
 
         <div className="flex flex-wrap items-center gap-3">
@@ -93,14 +94,14 @@ export default function LanternLakePage() {
             )}
           >
             <FiFeather />
-            Write a story
+            {tr("Write a story")}
           </Link>
         </div>
       </header>
 
       {lake.loading && lake.totalStories === 0 && (
         <p role="status" className="text-sm text-slate-400">
-          Loading lanterns...
+          {tr("Loading lanterns...")}
         </p>
       )}
 
@@ -113,14 +114,14 @@ export default function LanternLakePage() {
             "bg-rose-400/10 p-4 text-sm text-rose-200",
           )}
         >
-          <span>{lake.error}</span>
+          <span>{localize(lake.error)}</span>
 
           <button
             type="button"
             onClick={lake.refresh}
             className="shrink-0 underline"
           >
-            Retry
+            {tr("Retry")}
           </button>
         </div>
       )}
@@ -132,20 +133,20 @@ export default function LanternLakePage() {
 
       {!lake.loading && !lake.error && lake.totalStories === 0 && (
         <EmptyState
-          title="A quiet night."
-          description="No lanterns are floating yet."
+          title={tr("A quiet night.")}
+          description={tr("No lanterns are floating yet.")}
         />
       )}
 
       {lake.visibleStories.length > 0 && (
-        <section aria-label="Choose a lantern" className="space-y-4">
+        <section aria-label={tr("Choose a lantern")} className="space-y-4">
           <div>
             <h2 className="section-title">
-              Stories on the lake
+              {tr("Stories on the lake")}
             </h2>
 
             <p className="section-description">
-              Every light holds a different story.
+              {tr("Every light holds a different story.")}
             </p>
           </div>
 
@@ -175,10 +176,10 @@ export default function LanternLakePage() {
                 />
 
                 <span className="text-sm font-medium text-starlight/80">
-                  Lantern {index + 1}
+                  {tr("Lantern")} {index + 1}
                 </span>
 
-                <span className="text-xs text-starlight/40">Read story</span>
+                <span className="text-xs text-starlight/40">{tr("Read story")}</span>
               </button>
             ))}
           </div>
@@ -200,7 +201,7 @@ export default function LanternLakePage() {
           className={paginationButtonClassName}
         >
           <FiChevronLeft />
-          Previous
+          {tr("Previous")}
         </button>
 
         <div className="text-center">
@@ -211,10 +212,7 @@ export default function LanternLakePage() {
           </p>
 
           <p role="status" className="mt-1 text-xs text-slate-500">
-            {lake.visibleStories.length}
-            {" of "}
-            {lake.totalStories}
-            {" lanterns"}
+            {tr("{count} of {total} lanterns", { count: lake.visibleStories.length, total: lake.totalStories })}
           </p>
         </div>
 
@@ -224,7 +222,7 @@ export default function LanternLakePage() {
           onClick={lake.nextPage}
           className={paginationButtonClassName}
         >
-          Next
+          {tr("Next")}
           <FiChevronRight />
         </button>
       </div>

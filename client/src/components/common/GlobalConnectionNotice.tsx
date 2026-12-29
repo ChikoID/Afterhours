@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { FiWifiOff, FiRefreshCw } from "react-icons/fi";
 import { cn } from "@/utils/cn";
 import { useNetworkStatus } from "@/hooks/useNetworkStatus";
@@ -13,6 +14,7 @@ export default function GlobalConnectionNotice({
   status,
   className,
 }: GlobalConnectionNoticeProps) {
+  const { t: tr } = useTranslation();
   const online = useNetworkStatus();
 
   if (online && (status === "connected" || status === "connecting")) {
@@ -35,14 +37,14 @@ export default function GlobalConnectionNotice({
       <div className="min-w-0 flex-1">
         <p className="text-sm font-medium">
           {online
-            ? "Realtime connection interrupted"
-            : "You are currently offline"}
+            ? tr("Realtime connection interrupted")
+            : tr("You are currently offline")}
         </p>
 
         <p className="mt-1 text-xs text-starlight/60">
           {online
-            ? "Some live updates may be delayed."
-            : "Reconnect to the internet before submitting changes."}
+            ? tr("Some live updates may be delayed.")
+            : tr("Reconnect to the internet before submitting changes.")}
         </p>
       </div>
 
@@ -57,7 +59,7 @@ export default function GlobalConnectionNotice({
           )}
         >
           <FiRefreshCw aria-hidden />
-          Reconnect
+          {tr("Reconnect")}
         </button>
       )}
     </div>

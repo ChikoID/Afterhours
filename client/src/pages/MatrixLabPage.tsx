@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { useState } from "react";
 import type { EmotionVector } from "@afterhours/matrix";
 import EmotionPreview from "@/features/matrix/EmotionPreview";
@@ -7,6 +8,7 @@ import MatrixLabNav from "@/features/matrix/MatrixLabNav";
 import { DEFAULT_EMOTION } from "@/features/matrix/defaults";
 
 export default function MatrixLabPage() {
+  const { t: tr } = useTranslation();
   const [emotion, setEmotion] = useState<EmotionVector>(DEFAULT_EMOTION);
 
   return (
@@ -17,7 +19,7 @@ export default function MatrixLabPage() {
         </h1>
 
         <p className="page-description mt-3">
-          Emotional visualization powered by linear algebra.
+          {tr("Emotional visualization powered by linear algebra.")}
         </p>
       </div>
 

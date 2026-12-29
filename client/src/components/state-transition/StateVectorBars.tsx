@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { motion, useReducedMotion } from "motion/react";
 import {
   NARRATIVE_STATE_LABELS,
@@ -23,6 +24,7 @@ export default function StateVectorBars({
   previousState,
   className,
 }: StateVectorBarsProps) {
+  const { label: localize, t: tr } = useTranslation();
   const reduceMotion = useReducedMotion();
 
   return (
@@ -46,7 +48,7 @@ export default function StateVectorBars({
               <span
                 className={cn("text-sm font-medium", STATE_TEXT_COLORS[index])}
               >
-                {label}
+                {localize(label)}
               </span>
 
               <div className="flex items-center gap-2">
@@ -65,7 +67,7 @@ export default function StateVectorBars({
 
             <div
               role="meter"
-              aria-label={label}
+              aria-label={localize(label)}
               aria-valuemin={0}
               aria-valuemax={100}
               aria-valuenow={percentage}
@@ -90,7 +92,7 @@ export default function StateVectorBars({
       })}
 
       <p className="text-xs text-slate-500">
-        Total state: {state.reduce((sum, value) => sum + value, 0).toFixed(4)}
+        {tr("Total state:")} {state.reduce((sum, value) => sum + value, 0).toFixed(4)}
       </p>
     </div>
   );

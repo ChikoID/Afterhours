@@ -89,7 +89,7 @@ describe("Authentication Routing", () => {
 
     expect(
       await screen.findByRole("heading", {
-        name: "Welcome back.",
+        name: "Selamat datang kembali.",
       }),
     ).toBeInTheDocument();
   });
@@ -131,10 +131,10 @@ describe("Authentication Routing", () => {
 
     renderRoutes("/profile");
 
-    await user.type(await screen.findByLabelText("Username"), "midnight_soul");
+    await user.type(await screen.findByLabelText("Nama pengguna"), "midnight_soul");
 
     await user.type(
-      screen.getByLabelText("Password", {
+      screen.getByLabelText("Kata sandi", {
         exact: true,
       }),
       "testing-only-password",
@@ -142,7 +142,7 @@ describe("Authentication Routing", () => {
 
     await user.click(
       screen.getByRole("button", {
-        name: "Enter the night",
+        name: "Masuki malam",
       }),
     );
 
@@ -164,7 +164,7 @@ describe("Authentication Routing", () => {
 
     expect(
       await screen.findByRole("heading", {
-        name: "Connection unavailable",
+        name: "Koneksi tidak tersedia",
       }),
     ).toBeInTheDocument();
 
@@ -174,7 +174,7 @@ describe("Authentication Routing", () => {
 
     await user.click(
       screen.getByRole("button", {
-        name: "Try again",
+        name: "Coba lagi",
       }),
     );
 
@@ -206,7 +206,7 @@ describe("Authentication Routing", () => {
 
     expect(
       screen.getByRole("img", {
-        name: "Maple avatar",
+        name: "Avatar Maple",
       }),
     ).toBeInTheDocument();
   });
@@ -224,13 +224,13 @@ describe("Authentication Routing", () => {
 
     await user.click(
       await screen.findByRole("button", {
-        name: "Sign out",
+        name: "Keluar",
       }),
     );
 
     expect(
       await screen.findByRole("heading", {
-        name: "Welcome back.",
+        name: "Selamat datang kembali.",
       }),
     ).toBeInTheDocument();
 

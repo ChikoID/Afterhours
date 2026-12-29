@@ -1,3 +1,5 @@
+import { feedbackKey } from "@/i18n/errors";
+import { useTranslation } from "@/i18n/translation";
 import { useRef, useState } from "react";
 import {
   FiBookOpen,
@@ -29,6 +31,7 @@ const actionClass = cn(
 );
 
 function ContributionPanel({ kind }: { kind: SquareContributionKind }) {
+  const { language, t: tr, label: localize } = useTranslation();
   const journal = useSquareContributions(kind);
   const [confirmId, setConfirmId] = useState<number | null>(null);
   const [withdrawing, setWithdrawing] = useState(false);
@@ -58,7 +61,7 @@ function ContributionPanel({ kind }: { kind: SquareContributionKind }) {
     } catch (error: unknown) {
       setError(
         error instanceof Error
-          ? error.message
+          ? feedbackKey(error)
           : "Unable to withdraw contribution.",
       );
 
@@ -72,18 +75,18 @@ function ContributionPanel({ kind }: { kind: SquareContributionKind }) {
 
   return (
     <section
-      aria-label="Personal contributions"
+      aria-label={tr("Personal contributions")}
       aria-busy={journal.loading}
       className="space-y-4"
     >
       <div className="flex items-center justify-between">
         <h3 className="text-sm font-medium text-rose-100">
-          {kind === "posts" ? "My Discussions" : "My Replies"}
+          {kind === "posts" ? tr("My Discussions") : tr("My Replies")}
         </h3>
 
         <button
           type="button"
-          aria-label="Refresh journal"
+          aria-label={tr("Refresh journal")}
           disabled={journal.loading || withdrawing}
           onClick={journal.reload}
           className={actionClass}
@@ -94,19 +97,19 @@ function ContributionPanel({ kind }: { kind: SquareContributionKind }) {
 
       {notice && (
         <p role="status" className="text-xs text-emerald-200">
-          {notice}
+          {localize(notice)}
         </p>
       )}
 
       {(error || journal.error) && (
         <p role="alert" className="text-sm text-rose-200">
-          {error || journal.error}
+          {localize(error || journal.error || "")}
         </p>
       )}
 
       {journal.loading && (
         <p role="status" className="py-8 text-center text-sm text-slate-400">
-          Retrieving your reflections...
+          {tr("Retrieving your reflections...")}
         </p>
       )}
 
@@ -124,7 +127,7 @@ function ContributionPanel({ kind }: { kind: SquareContributionKind }) {
           />
 
           <p className="text-sm text-slate-400">
-            No contributions on this page yet.
+            {tr("No contributions on this page yet.")}
           </p>
         </div>
       )}
@@ -140,7 +143,7 @@ function ContributionPanel({ kind }: { kind: SquareContributionKind }) {
         >
           <header className="flex flex-wrap items-center justify-between gap-3">
             <time dateTime={item.createdAt} className="text-xs text-slate-500">
-              {new Intl.DateTimeFormat("en", {
+              {new Intl.DateTimeFormat(language, {
                 dateStyle: "medium",
                 timeStyle: "short",
               }).format(new Date(item.createdAt))}
@@ -156,10 +159,10 @@ function ContributionPanel({ kind }: { kind: SquareContributionKind }) {
               )}
             >
               {item.publiclyVisible
-                ? "Published"
+                ? tr("Published")
                 : item.moderationStatus === "hidden"
-                  ? "Hidden"
-                  : "Discussion unavailable"}
+                  ? tr("Hidden")
+                  : tr("Discussion unavailable")}
             </span>
           </header>
 
@@ -167,8 +170,8 @@ function ContributionPanel({ kind }: { kind: SquareContributionKind }) {
             {kind === "posts"
               ? item.title
               : item.title
-                ? `In response to: ${item.title}`
-                : "Previous discussion unavailable"}
+                ? tr("In response to: {title}", { title: item.title })
+                : tr("Previous discussion unavailable")}
           </h4>
 
           <p
@@ -195,13 +198,13 @@ function ContributionPanel({ kind }: { kind: SquareContributionKind }) {
               )}
             >
               <p className="text-sm text-rose-100">
-                Withdraw this contribution?
+                {tr("Withdraw this contribution?")}
               </p>
 
               <p className="text-xs leading-relaxed text-slate-400">
-                This will remove it from public discussions and your journal.
+                {tr("This will remove it from public discussions and your journal.")}
                 {kind === "posts" &&
-                  " Its discussion thread will also become unavailable."}
+                  " " + tr("Its discussion thread will also become unavailable.")}
               </p>
 
               <div className="flex flex-wrap gap-2">
@@ -213,7 +216,7 @@ function ContributionPanel({ kind }: { kind: SquareContributionKind }) {
                   }}
                   className={actionClass}
                 >
-                  Cancel
+                  {tr("Cancel")}
                 </button>
 
                 <button
@@ -230,7 +233,7 @@ function ContributionPanel({ kind }: { kind: SquareContributionKind }) {
                     "disabled:opacity-40",
                   )}
                 >
-                  {withdrawing ? "Withdrawing..." : "Confirm withdrawal"}
+                  {withdrawing ? tr("Withdrawing...") : tr("Confirm withdrawal")}
                 </button>
               </div>
             </div>
@@ -252,7 +255,7 @@ function ContributionPanel({ kind }: { kind: SquareContributionKind }) {
               )}
             >
               <FiArchive aria-hidden="true" />
-              Withdraw contribution
+              {tr("Withdraw contribution")}
             </button>
           )}
         </article>
@@ -266,7 +269,7 @@ function ContributionPanel({ kind }: { kind: SquareContributionKind }) {
             onClick={journal.backToLatest}
             className={actionClass}
           >
-            Back to latest
+            {tr("Back to latest")}
           </button>
         )}
 
@@ -277,7 +280,7 @@ function ContributionPanel({ kind }: { kind: SquareContributionKind }) {
             onClick={journal.loadOlder}
             className={actionClass}
           >
-            Older contributions
+            {tr("Older contributions")}
           </button>
         )}
       </div>
@@ -286,6 +289,7 @@ function ContributionPanel({ kind }: { kind: SquareContributionKind }) {
 }
 
 export function ReflectionJournal({ className }: ReflectionJournalProps) {
+  const { t: tr } = useTranslation();
   const [kind, setKind] = useState<SquareContributionKind>("posts");
 
   return (
@@ -315,7 +319,7 @@ export function ReflectionJournal({ className }: ReflectionJournalProps) {
           </h2>
 
           <p className="mt-1 text-sm text-slate-400">
-            A quiet space for the thoughts you've shared.
+            {tr("A quiet space for the thoughts you've shared.")}
           </p>
         </div>
       </header>
@@ -336,7 +340,7 @@ export function ReflectionJournal({ className }: ReflectionJournalProps) {
           )}
         >
           <FiMessageSquare aria-hidden="true" />
-          My Discussions
+          {tr("My Discussions")}
         </button>
 
         <button
@@ -354,7 +358,7 @@ export function ReflectionJournal({ className }: ReflectionJournalProps) {
           )}
         >
           <FiMessageCircle aria-hidden="true" />
-          My Replies
+          {tr("My Replies")}
         </button>
       </div>
 

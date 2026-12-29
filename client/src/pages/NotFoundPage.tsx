@@ -1,9 +1,11 @@
+import { useTranslation } from "@/i18n/translation";
 import { FiArrowLeft, FiMap, FiMoon } from "react-icons/fi";
 import { cn } from "@/utils/cn";
 import NightSky from "@/components/common/NightSky";
 import ButtonLink from "@/components/ui/ButtonLink";
 
 export default function NotFoundPage() {
+  const { t: tr } = useTranslation();
   return (
     <main
       className={cn(
@@ -25,23 +27,22 @@ export default function NotFoundPage() {
         </p>
 
         <h1 className="page-title mt-4">
-          Lost in the night?
+          {tr("Lost in the night?")}
         </h1>
 
         <p className="mt-4 text-sm leading-relaxed text-starlight/70">
-          The place you're looking for isn't here.
-          Let's find our way back.
+          {tr("The place you're looking for isn't here. Let's find our way back.")}
         </p>
 
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <ButtonLink to="/">
             <FiArrowLeft aria-hidden />
-            Return Home
+            {tr("Return Home")}
           </ButtonLink>
 
           <ButtonLink to="/world" variant="secondary">
             <FiMap aria-hidden />
-            Explore World
+            {tr("Explore World")}
           </ButtonLink>
         </div>
       </section>

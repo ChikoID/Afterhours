@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { motion, useReducedMotion } from "motion/react";
 import { FiChevronRight, FiGitBranch } from "react-icons/fi";
 import { cn } from "@/utils/cn";
@@ -18,26 +19,27 @@ export function StoryChoiceList({
   onChoose,
   className,
 }: StoryChoiceListProps) {
+  const { t: tr } = useTranslation();
   const reduceMotion = useReducedMotion();
 
   if (choices.length === 0) {
     return (
       <p className="text-sm text-slate-400">
-        No choices are available for this scene.
+        {tr("No choices are available for this scene.")}
       </p>
     );
   }
 
   return (
     <section
-      aria-label="Available story choices"
+      aria-label={tr("Available story choices")}
       className={cn("space-y-3", className)}
     >
       <div className="flex items-center gap-2">
         <FiGitBranch aria-hidden="true" className="text-violet-300" />
 
         <h4 className="section-title">
-          What will you do?
+          {tr("What will you do?")}
         </h4>
       </div>
 

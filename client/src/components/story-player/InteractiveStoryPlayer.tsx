@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { motion, useReducedMotion } from "motion/react";
 import { FiCloudRain, FiCoffee } from "react-icons/fi";
 
@@ -25,6 +26,7 @@ export function InteractiveStoryPlayer({
   onChoose,
   className,
 }: InteractiveStoryPlayerProps) {
+  const { t: tr } = useTranslation();
   const reduceMotion = useReducedMotion();
   const isCompleted = session.status === "completed";
   const latestStep = session.history[session.history.length - 1];
@@ -42,7 +44,7 @@ export function InteractiveStoryPlayer({
 
   return (
     <section
-      aria-label="Interactive story player"
+      aria-label={tr("Interactive story player")}
       className={cn(
         "ui-panel overflow-hidden",
         className,
@@ -77,7 +79,7 @@ export function InteractiveStoryPlayer({
 
           <div className="mt-2 flex items-center gap-2 text-xs text-slate-300">
             <FiCloudRain aria-hidden="true" />
-            Rainy night
+            {tr("Rainy night")}
           </div>
         </div>
       </div>
@@ -117,11 +119,11 @@ export function InteractiveStoryPlayer({
         >
           <div>
             <h3 className="text-sm font-medium text-violet-200">
-              Your Journey
+              {tr("Your Journey")}
             </h3>
 
             <p className="mt-1 text-xs leading-relaxed text-slate-400">
-              Your choices shape the direction of this journey.
+              {tr("Your choices shape the direction of this journey.")}
             </p>
           </div>
 
@@ -132,13 +134,13 @@ export function InteractiveStoryPlayer({
 
           <div className="space-y-2 border-t border-white/10 pt-4">
             <div className="flex justify-between text-xs">
-              <span className="text-slate-400">Journey</span>
+              <span className="text-slate-400">{tr("Journey")}</span>
 
               <span className="text-slate-200">#{session.runNumber}</span>
             </div>
 
             <div className="flex justify-between text-xs">
-              <span className="text-slate-400">Choices made</span>
+              <span className="text-slate-400">{tr("Choices made")}</span>
 
               <span className="text-slate-200">{session.stepCount}</span>
             </div>
@@ -156,10 +158,10 @@ export function InteractiveStoryPlayer({
             )}
           >
             {blocked
-              ? "Reload progress before continuing."
+              ? tr("Reload progress before continuing.")
               : busy
-                ? "Updating your journey..."
-                : "Last confirmed progress saved"}
+                ? tr("Updating your journey...")
+                : tr("Last confirmed progress saved")}
           </p>
         </aside>
       </div>

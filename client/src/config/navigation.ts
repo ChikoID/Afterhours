@@ -26,15 +26,14 @@ export const navigationItems: NavigationItem[] = [
     icon: location.icon,
     end: true,
   })),
-
-  {
-    id: "sanctuary",
-    label: "My Sanctuary",
-    path: "/world/quiet-room/sanctuary",
-    icon: FiHome,
-    end: true,
-  },
 ];
+export const sanctuaryNavigation: NavigationItem = {
+  id: "sanctuary",
+  label: "My Sanctuary",
+  path: "/world/quiet-room/sanctuary",
+  icon: FiHome,
+  end: true,
+};
 export const matrixNavigation: NavigationItem = {
   id: "matrix",
   label: "Matrix Studio",

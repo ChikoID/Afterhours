@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { motion, useReducedMotion } from "motion/react";
 import type { IconType } from "react-icons";
 import { cn } from "@/utils/cn";
@@ -55,14 +56,15 @@ export function RoomHotspot({
   debug = false,
   className,
 }: RoomHotspotProps) {
+  const { label: localize } = useTranslation();
   const reduceMotion = useReducedMotion();
   const variant = variants[hotspot.variant];
 
   return (
     <button
       type="button"
-      aria-label={hotspot.label}
-      title={hotspot.label}
+      aria-label={localize(hotspot.label)}
+      title={localize(hotspot.label)}
       disabled={disabled}
       onClick={onClick}
       style={{
@@ -116,7 +118,7 @@ export function RoomHotspot({
         >
           <Icon size={17} aria-hidden="true" />
 
-          <span className="hidden sm:inline">{hotspot.label}</span>
+          <span className="hidden sm:inline">{localize(hotspot.label)}</span>
         </motion.span>
       </span>
     </button>

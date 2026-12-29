@@ -1,3 +1,4 @@
+import { feedbackKey } from "@/i18n/errors";
 import { useEffect, useRef, useState } from "react";
 import { useStoryRealtime } from "@/contexts/story-realtime-context";
 import { ApiRequestError } from "@/services/api";
@@ -24,7 +25,7 @@ interface SessionController {
 }
 
 function getErrorMessage(error: unknown, fallback: string) {
-  return error instanceof Error ? error.message : fallback;
+  return error instanceof Error ? feedbackKey(error) : fallback;
 }
 
 export function useStorySession(slug: string) {

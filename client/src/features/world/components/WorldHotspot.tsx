@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { cn } from "@/utils/cn";
 import type { WorldHotspotLocation } from "@/features/world/world-map.config";
 
@@ -17,12 +18,13 @@ export default function WorldHotspot({
   onSelect,
   className,
 }: WorldHotspotProps) {
+  const { t: tr } = useTranslation();
   const Icon = location.icon;
 
   return (
     <button
       type="button"
-      aria-label={`Pilih ${location.name}`}
+      aria-label={tr("Choose {name}", { name: location.name })}
       aria-pressed={selected}
       onClick={() => onSelect(location.id)}
       style={{

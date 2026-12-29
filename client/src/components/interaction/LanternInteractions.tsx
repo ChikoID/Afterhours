@@ -1,3 +1,5 @@
+import { feedbackKey } from "@/i18n/errors";
+import { useTranslation } from "@/i18n/translation";
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import { FiBookmark, FiCheck, FiSend, FiLoader } from "react-icons/fi";
@@ -20,6 +22,7 @@ export default function LanternInteractions({
   onChanged,
   className,
 }: LanternInteractionsProps) {
+  const { label: localize, t: tr } = useTranslation();
   const [statusResult, setStatusResult] = useState<{
     storyId: number;
     status: InteractionStatus | null;
@@ -58,7 +61,7 @@ export default function LanternInteractions({
           status: null,
           error:
             error instanceof Error
-              ? error.message
+              ? feedbackKey(error)
               : "Unable to load interactions.",
         });
       });
@@ -96,7 +99,7 @@ export default function LanternInteractions({
       setActionError({
         storyId,
         message:
-          error instanceof Error ? error.message : "Unable to update memory.",
+          error instanceof Error ? feedbackKey(error) : "Unable to update memory.",
       });
     } finally {
       setBusy(false);
@@ -131,7 +134,7 @@ export default function LanternInteractions({
       setActionError({
         storyId,
         message:
-          error instanceof Error ? error.message : "Unable to send support.",
+          error instanceof Error ? feedbackKey(error) : "Unable to send support.",
       });
     } finally {
       setBusy(false);
@@ -144,7 +147,7 @@ export default function LanternInteractions({
         role={loadError ? "alert" : "status"}
         className="text-xs text-slate-400"
       >
-        {loadError || "Loading interactions..."}
+        {localize(loadError) || tr("Loading interactions...")}
       </p>
     );
   }
@@ -180,11 +183,11 @@ export default function LanternInteractions({
           <FiBookmark aria-hidden="true" />
         )}
 
-        {status.saved ? "Saved to Memories" : "Save to Memories"}
+        {status.saved ? tr("Saved to Memories") : tr("Save to Memories")}
       </button>
 
       <div className="space-y-3">
-        <h3 className="font-medium text-violet-100">Send a little warmth</h3>
+        <h3 className="font-medium text-violet-100">{tr("Send a little warmth")}</h3>
 
         {status.supportKind ? (
           <div
@@ -198,11 +201,11 @@ export default function LanternInteractions({
             <p className="text-sm text-emerald-200">
               <FiCheck className="mr-2 inline" />
 
-              {getSupportResponse(status.supportKind).label}
+              {localize(getSupportResponse(status.supportKind).label)}
             </p>
 
             <p className="mt-1 text-xs text-slate-400">
-              Your warmth has been sent anonymously.
+              {tr("Your warmth has been sent anonymously.")}
             </p>
           </div>
         ) : (
@@ -226,7 +229,7 @@ export default function LanternInteractions({
                   )}
                 >
                   <Icon aria-hidden="true" />
-                  {label}
+                  {localize(label)}
                 </motion.button>
               ))}
             </div>
@@ -244,7 +247,7 @@ export default function LanternInteractions({
               )}
             >
               {busy ? <FiLoader className="animate-spin" /> : <FiSend />}
-              Send supportive response
+              {tr("Send supportive response")}
             </button>
           </>
         )}
@@ -252,7 +255,7 @@ export default function LanternInteractions({
 
       {error && (
         <p role="alert" className="text-xs text-rose-300">
-          {error}
+          {localize(error)}
         </p>
       )}
     </section>

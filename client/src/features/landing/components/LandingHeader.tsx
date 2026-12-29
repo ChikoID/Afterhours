@@ -1,9 +1,12 @@
+import { LanguageSwitcher } from "@/i18n/LanguageSwitcher";
+import { useTranslation } from "@/i18n/translation";
 import { useEffect, useState } from "react";
 import BrandLogo from "@/components/common/BrandLogo";
 import { NavbarAuth } from "@/components/layout/NavbarAuth";
 import { cn } from "@/utils/cn";
 
 export default function LandingHeader() {
+  const { t: tr } = useTranslation();
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
@@ -25,20 +28,21 @@ export default function LandingHeader() {
           : "py-6",
       )}
     >
-      <div className="page-container flex items-center justify-between gap-4">
-        <BrandLogo />
+      <div className="page-container flex items-center justify-between gap-2 sm:gap-4">
+        <BrandLogo className="min-w-0 [&>span]:truncate" />
 
         <nav
-          aria-label="Landing navigation"
-          className="flex items-center gap-5 sm:gap-8"
+          aria-label={tr("Landing navigation")}
+          className="flex items-center gap-2 sm:gap-5"
         >
           <a
             href="#places"
             className="hidden text-sm text-starlight/80 transition-colors hover:text-warm-light sm:inline-flex"
           >
-            The World
+            {tr("The World")}
           </a>
 
+          <LanguageSwitcher />
           <NavbarAuth className="" />
         </nav>
       </div>

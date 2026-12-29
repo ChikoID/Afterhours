@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { useEffect, useCallback } from "react";
 import { useBlocker } from "react-router";
 
@@ -22,6 +23,7 @@ export function useNavigationGuard({
   busy = false,
   message = "You have unsaved changes. Leave without saving?",
 }: NavigationGuardOptions) {
+  const { t: tr, label: localize } = useTranslation();
   const blocker = useBlocker(
     ({ currentLocation, nextLocation }) =>
       (dirty || busy) &&
@@ -30,13 +32,13 @@ export function useNavigationGuard({
   );
   const confirmLeave = useCallback(() => {
     if (busy) {
-      window.alert("Please wait until the current operation is complete.");
+      window.alert(tr("Please wait until the current operation is complete."));
 
       return false;
     }
 
-    return !dirty || window.confirm(message);
-  }, [dirty, busy, message]);
+    return !dirty || window.confirm(localize(message));
+  }, [dirty, busy, message, localize, tr]);
 
   useEffect(() => {
     if (blocker.state !== "blocked") return;

@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { cn } from "@/utils/cn";
 
 type MatrixLabNavProps = {
@@ -20,9 +21,10 @@ const sections = [
 ];
 
 export default function MatrixLabNav({ className }: MatrixLabNavProps) {
+  const { t: tr, label: localize } = useTranslation();
   return (
     <nav
-      aria-label="Navigasi Matrix Laboratory"
+      aria-label={tr("Navigasi Matrix Laboratory")}
       className={cn(
         "flex flex-wrap gap-2 rounded-2xl",
         "border border-white/10",
@@ -42,7 +44,7 @@ export default function MatrixLabNav({ className }: MatrixLabNavProps) {
             "hover:text-warm-light",
           )}
         >
-          {section.label}
+          {localize(section.label)}
         </a>
       ))}
     </nav>

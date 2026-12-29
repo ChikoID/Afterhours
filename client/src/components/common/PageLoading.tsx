@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { FiMoon } from "react-icons/fi";
 import { cn } from "@/utils/cn";
 
@@ -6,6 +7,7 @@ interface PageLoadingProps {
 }
 
 export default function PageLoading({ className }: PageLoadingProps) {
+  const { t: tr } = useTranslation();
   return (
     <div
       role="status"
@@ -23,11 +25,11 @@ export default function PageLoading({ className }: PageLoadingProps) {
         />
 
         <p className="mt-5 font-pixel text-2xl text-warm-light">
-          Entering the night...
+          {tr("Entering the night...")}
         </p>
 
         <p className="mt-2 text-sm text-starlight/60">
-          Preparing your next destination.
+          {tr("Preparing your next destination.")}
         </p>
       </div>
     </div>

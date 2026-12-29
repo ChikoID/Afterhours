@@ -1,8 +1,10 @@
+import { useTranslation } from "@/i18n/translation";
 import { FiLoader, FiRefreshCw, FiWifiOff } from "react-icons/fi";
 import { cn } from "@/utils/cn";
 import { useAuth } from "@/hooks/useAuth";
 
 export function AuthStatus() {
+  const { t: tr } = useTranslation();
   const { status, refreshSession } = useAuth();
   const unavailable = status === "unavailable";
 
@@ -31,14 +33,14 @@ export function AuthStatus() {
 
         <h1 className="text-xl font-semibold text-violet-100">
           {unavailable
-            ? "Connection unavailable"
-            : "Finding your little corner..."}
+            ? tr("Connection unavailable")
+            : tr("Finding your little corner...")}
         </h1>
 
         <p role="status" className="text-sm text-slate-400">
           {unavailable
-            ? "We couldn't verify your session. Please try again."
-            : "Please wait while we check your session."}
+            ? tr("We couldn't verify your session. Please try again.")
+            : tr("Please wait while we check your session.")}
         </p>
 
         {unavailable && (
@@ -53,7 +55,7 @@ export function AuthStatus() {
             )}
           >
             <FiRefreshCw />
-            Try again
+            {tr("Try again")}
           </button>
         )}
       </div>

@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { useState } from "react";
 import { FiCheckCircle, FiAlertCircle, FiGrid } from "react-icons/fi";
 import { applyStateTransition } from "@afterhours/matrix";
@@ -17,6 +18,7 @@ function toColumnVector(state: readonly number[]): number[][] {
 }
 
 export function StateMatrixLens({ session, className }: StateMatrixLensProps) {
+  const { t: tr, label: localize } = useTranslation();
   const [selectedStep, setSelectedStep] = useState<number | null>(null);
   const [activeTab, setActiveTab] = useState<"step" | "journey">("step");
   const latestStep = session.history[session.history.length - 1];
@@ -32,7 +34,7 @@ export function StateMatrixLens({ session, className }: StateMatrixLensProps) {
   if (!summary) {
     return (
       <p className="text-sm text-slate-400">
-        Matrix summary is unavailable. Reload your story progress.
+        {tr("Matrix summary is unavailable. Reload your story progress.")}
       </p>
     );
   }
@@ -55,7 +57,7 @@ export function StateMatrixLens({ session, className }: StateMatrixLensProps) {
           <h3 className="font-medium text-violet-100">State Matrix Lens</h3>
 
           <p className="mt-1 text-xs text-slate-400">
-            Explore the mathematics behind your journey.
+            {tr("Explore the mathematics behind your journey.")}
           </p>
         </div>
       </header>
@@ -63,8 +65,8 @@ export function StateMatrixLens({ session, className }: StateMatrixLensProps) {
       <div className="grid grid-cols-2 gap-2">
         {(
           [
-            ["step", "Selected Choice"],
-            ["journey", "Journey Composition"],
+            ["step", tr("Selected Choice")],
+            ["journey", tr("Journey Composition")],
           ] as const
         ).map(([tab, label]) => (
           <button
@@ -80,7 +82,7 @@ export function StateMatrixLens({ session, className }: StateMatrixLensProps) {
                 : "border-white/10 bg-white/5 text-slate-400 hover:text-slate-200",
             )}
           >
-            {label}
+            {localize(label)}
           </button>
         ))}
       </div>
@@ -90,7 +92,7 @@ export function StateMatrixLens({ session, className }: StateMatrixLensProps) {
           {step && calculation ? (
             <div className="space-y-5">
               <label className="block space-y-2">
-                <span className="text-xs text-slate-400">Story choice</span>
+                <span className="text-xs text-slate-400">{tr("Story choice")}</span>
 
                 <select
                   value={
@@ -110,11 +112,11 @@ export function StateMatrixLens({ session, className }: StateMatrixLensProps) {
                     "focus:border-violet-300/40 focus:outline-none",
                   )}
                 >
-                  <option value="latest">Latest choice</option>
+                  <option value="latest">{tr("Latest choice")}</option>
 
                   {session.history.map((item) => (
                     <option key={item.stepNumber} value={item.stepNumber}>
-                      Step {item.stepNumber} — {item.choiceLabel}
+                      {tr("Step")} {item.stepNumber} | {item.choiceLabel}
                     </option>
                   ))}
                 </select>
@@ -126,7 +128,7 @@ export function StateMatrixLens({ session, className }: StateMatrixLensProps) {
                 </p>
 
                 <p className="mt-1 text-xs text-slate-400">
-                  Leads to: {step.toNodeTitle}
+                  {tr("Leads to:")} {step.toNodeTitle}
                 </p>
               </div>
 
@@ -138,28 +140,28 @@ export function StateMatrixLens({ session, className }: StateMatrixLensProps) {
                 )}
               >
                 <MatrixValueGrid
-                  label="Transition Matrix"
+                  label={tr("Transition Matrix")}
                   values={step.matrix}
                 />
 
                 <span className="text-violet-200">x</span>
 
                 <MatrixValueGrid
-                  label="Previous State"
+                  label={tr("Previous State")}
                   values={toColumnVector(step.stateBefore)}
                 />
 
                 <span className="text-violet-200">=</span>
 
                 <MatrixValueGrid
-                  label="Calculated State"
+                  label={tr("Calculated State")}
                   values={toColumnVector(calculation.nextState)}
                 />
               </div>
 
               <div className="space-y-3">
                 <h4 className="text-sm text-slate-200">
-                  Calculation Breakdown
+                  {tr("Calculation Breakdown")}
                 </h4>
 
                 {step.matrix.map((row, index) => {
@@ -176,7 +178,7 @@ export function StateMatrixLens({ session, className }: StateMatrixLensProps) {
                       )}
                     >
                       <p className="text-xs text-slate-400">
-                        {STATE_LABELS[index]}
+                        {localize(STATE_LABELS[index])}
                       </p>
 
                       <p className="wrap-break-word font-mono text-xs leading-relaxed text-violet-200">
@@ -191,13 +193,13 @@ export function StateMatrixLens({ session, className }: StateMatrixLensProps) {
               </div>
 
               <MatrixValueGrid
-                label="Saved State After Choice"
+                label={tr("Saved State After Choice")}
                 values={toColumnVector(step.stateAfter)}
               />
             </div>
           ) : (
             <p className="rounded-xl border border-white/10 p-5 text-center text-sm text-slate-400">
-              Make your first choice to inspect a state transition.
+              {tr("Make your first choice to inspect a state transition.")}
             </p>
           )}
         </>
@@ -206,7 +208,7 @@ export function StateMatrixLens({ session, className }: StateMatrixLensProps) {
       {activeTab === "journey" && (
         <div className="space-y-5">
           <p className="text-sm leading-relaxed text-slate-400">
-            All transition matrices are composed in the order of your journey.
+            {tr("All transition matrices are composed in the order of your journey.")}
           </p>
 
           <div
@@ -220,37 +222,37 @@ export function StateMatrixLens({ session, className }: StateMatrixLensProps) {
           </div>
 
           <MatrixValueGrid
-            label="Composed Matrix"
+            label={tr("Composed Matrix")}
             values={summary.composedMatrix}
             precision={4}
           />
 
           <div className="flex flex-wrap items-center justify-center gap-5">
             <MatrixValueGrid
-              label="Initial State"
+              label={tr("Initial State")}
               values={toColumnVector(summary.initialState)}
             />
 
             <MatrixValueGrid
-              label="Calculated Final State"
+              label={tr("Calculated Final State")}
               values={toColumnVector(summary.calculatedFinalState)}
             />
 
             <MatrixValueGrid
-              label="Saved Final State"
+              label={tr("Saved Final State")}
               values={toColumnVector(summary.finalState)}
             />
           </div>
 
           <div className="space-y-3 rounded-xl bg-slate-950/30 p-4 text-xs">
             <div className="flex justify-between gap-3">
-              <span className="text-slate-400">Total transitions</span>
+              <span className="text-slate-400">{tr("Total transitions")}</span>
 
               <span className="text-slate-200">{summary.stepCount}</span>
             </div>
 
             <div className="flex justify-between gap-3">
-              <span className="text-slate-400">Maximum difference</span>
+              <span className="text-slate-400">{tr("Maximum difference")}</span>
 
               <span className="font-mono text-slate-200">
                 {summary.maxDifference.toExponential(2)}
@@ -258,10 +260,10 @@ export function StateMatrixLens({ session, className }: StateMatrixLensProps) {
             </div>
 
             <div className="flex justify-between gap-3">
-              <span className="text-slate-400">History validation</span>
+              <span className="text-slate-400">{tr("History validation")}</span>
 
               <span className="text-slate-200">
-                {summary.historyMatches ? "Consistent" : "Mismatch"}
+                {summary.historyMatches ? tr("Consistent") : tr("Mismatch")}
               </span>
             </div>
           </div>
@@ -285,8 +287,8 @@ export function StateMatrixLens({ session, className }: StateMatrixLensProps) {
 
         <p className="text-xs leading-relaxed">
           {summary.consistent
-            ? "The matrix calculation matches your saved narrative state."
-            : "A difference was detected between the matrix calculation and saved progress."}
+            ? tr("The matrix calculation matches your saved narrative state.")
+            : tr("A difference was detected between the matrix calculation and saved progress.")}
         </p>
       </div>
     </section>

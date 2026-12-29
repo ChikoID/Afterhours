@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { FiSearch, FiLoader, FiRotateCcw } from "react-icons/fi";
 import type { EmotionVector } from "@afterhours/matrix";
 import { cn } from "@/utils/cn";
@@ -24,6 +25,7 @@ export default function EmotionalDiscoveryPanel({
   onDiscoverSimilar,
   className,
 }: EmotionalDiscoveryPanelProps) {
+  const { t: tr, label: localize } = useTranslation();
   const discovery = useEmotionalDiscovery(
     refreshKey,
     initialEmotions,
@@ -48,7 +50,7 @@ export default function EmotionalDiscoveryPanel({
         </div>
 
         <p className="section-description">
-          Find anonymous stories with emotional patterns similar to yours.
+          {tr("Find anonymous stories with emotional patterns similar to yours.")}
         </p>
       </header>
 
@@ -84,13 +86,13 @@ export default function EmotionalDiscoveryPanel({
               ) : (
                 <FiSearch />
               )}
-              Find Similar Lanterns
+              {tr("Find Similar Lanterns")}
             </button>
 
             <button
               type="button"
               onClick={discovery.reset}
-              aria-label="Reset emotions"
+              aria-label={tr("Reset emotions")}
               className={cn(
                 "rounded-xl border border-white/10",
                 "px-4 text-slate-300",
@@ -102,34 +104,34 @@ export default function EmotionalDiscoveryPanel({
           </div>
 
           <p className="text-xs leading-relaxed text-slate-500">
-            Discover stories with feelings similar to yours.
+            {tr("Discover stories with feelings similar to yours.")}
           </p>
         </div>
 
         <div className="min-w-0 space-y-3" aria-busy={discovery.loading}>
           {discovery.error ? (
             <p role="alert" className="text-sm text-rose-300">
-              {discovery.error}
+              {localize(discovery.error)}
             </p>
           ) : discovery.loading ? (
             <p
               role="status"
               className="py-8 text-center text-sm text-slate-400"
             >
-              Searching the lake...
+              {tr("Searching the lake...")}
             </p>
           ) : !discovery.searched ? (
             <p className="py-8 text-center text-sm text-slate-400">
-              Select your emotions to discover similar lanterns.
+              {tr("Select your emotions to discover similar lanterns.")}
             </p>
           ) : discovery.matches.length === 0 ? (
             <p className="py-8 text-center text-sm text-slate-400">
-              No similar lanterns found yet.
+              {tr("No similar lanterns found yet.")}
             </p>
           ) : (
             <>
               <h3 className="text-sm font-medium text-slate-300">
-                Similar emotional patterns
+                {tr("Similar emotional patterns")}
               </h3>
 
               {discovery.matches.map((story) => (

@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import type { CSSProperties } from "react";
 import { calculateLantern } from "@afterhours/matrix";
 import { cn } from "@/utils/cn";
@@ -19,6 +20,7 @@ export function FloatingLantern({
   onSelect,
   className,
 }: FloatingLanternProps) {
+  const { t: tr } = useTranslation();
   const lantern = calculateLantern(story.emotions);
   const { hex } = lantern.color;
   const depthProgress = Math.max(0, Math.min(1, (slot.y - 35) / 45));
@@ -28,7 +30,7 @@ export function FloatingLantern({
   return (
     <button
       type="button"
-      aria-label={`Read lantern ${index + 1}`}
+      aria-label={tr("Read lantern {number}", { number: index + 1 })}
       onClick={() => onSelect(story)}
       style={
         {
@@ -86,7 +88,7 @@ export function FloatingLantern({
           "motion-reduce:transition-none",
         )}
       >
-        Read story
+        {tr("Read story")}
       </span>
     </button>
   );

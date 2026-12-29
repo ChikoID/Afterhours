@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import type { IconType } from "react-icons";
 import { FiMoon } from "react-icons/fi";
 
@@ -16,6 +17,7 @@ export default function EmptyState({
   icon: Icon = FiMoon,
   className,
 }: EmptyStateProps) {
+  const { label: localize } = useTranslation();
   return (
     <div
       className={cn(
@@ -41,7 +43,7 @@ export default function EmptyState({
 
       {description && (
         <p className="max-w-sm text-sm leading-relaxed text-muted">
-          {description}
+          {localize(description)}
         </p>
       )}
     </div>

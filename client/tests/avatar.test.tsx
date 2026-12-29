@@ -56,7 +56,7 @@ describe("PixelAvatar Component", () => {
 
     expect(
       screen.getByRole("img", {
-        name: "Mochi avatar",
+        name: "Avatar Mochi",
       }),
     ).toBeInTheDocument();
   });
@@ -65,7 +65,7 @@ describe("PixelAvatar Component", () => {
     render(<PixelAvatar avatarId="fox" size="lg" className="ring-4" />);
 
     const avatar = screen.getByRole("img", {
-      name: "Maple avatar",
+      name: "Avatar Maple",
     });
 
     expect(avatar).toHaveClass("size-20");
@@ -101,7 +101,7 @@ describe("AvatarSelector Component", () => {
 
     await user.click(
       screen.getByRole("button", {
-        name: "Reset",
+        name: "Atur ulang",
       }),
     );
 

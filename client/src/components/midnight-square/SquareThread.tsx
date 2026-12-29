@@ -1,3 +1,5 @@
+import { feedbackKey } from "@/i18n/errors";
+import { useTranslation } from "@/i18n/translation";
 import { useId, useRef, useState, type FormEvent } from "react";
 import {
   FiMessageCircle,
@@ -26,14 +28,15 @@ const actionClass = cn(
   "disabled:opacity-40",
 );
 
-function formatReplyDate(value: string) {
-  return new Intl.DateTimeFormat("en", {
+function formatReplyDate(value: string, language: string) {
+  return new Intl.DateTimeFormat(language, {
     dateStyle: "medium",
     timeStyle: "short",
   }).format(new Date(value));
 }
 
 function SquareThreadPanel({ postId }: { postId: number }) {
+  const { language, t: tr, label: localize } = useTranslation();
   const replyInputId = useId();
   const thread = useSquareReplies(postId);
   const [content, setContent] = useState("");
@@ -67,13 +70,13 @@ function SquareThreadPanel({ postId }: { postId: number }) {
       thread.backToLatest();
     } catch (error: unknown) {
       const message =
-        error instanceof Error ? error.message : "Unable to send reply.";
+        error instanceof Error ? feedbackKey(error) : "Unable to send reply.";
 
       if (
         error instanceof ApiRequestError &&
         (error.status === 0 || error.status >= 500)
       ) {
-        setError(`${message}. Refresh the thread before trying again.`);
+        setError(`${message}\nRefresh the thread before trying again.`);
       } else {
         setError(message);
       }
@@ -89,18 +92,18 @@ function SquareThreadPanel({ postId }: { postId: number }) {
 
   return (
     <section
-      aria-label="Discussion replies"
+      aria-label={tr("Discussion replies")}
       aria-busy={thread.loading}
       className={cn("space-y-5 border-t border-white/10", "pt-5")}
     >
       <header className="flex items-center justify-between">
         <h4 className="section-title">
-          Discussion Thread
+          {tr("Discussion Thread")}
         </h4>
 
         <button
           type="button"
-          aria-label="Refresh replies"
+          aria-label={tr("Refresh replies")}
           disabled={thread.loading || submitting}
           onClick={thread.reload}
           className={actionClass}
@@ -111,23 +114,23 @@ function SquareThreadPanel({ postId }: { postId: number }) {
 
       {thread.loading && (
         <p role="status" className="py-5 text-sm text-slate-400">
-          Loading replies...
+          {tr("Loading replies...")}
         </p>
       )}
 
       {thread.error && (
         <div role="alert" className="space-y-3">
-          <p className="text-xs text-rose-200">{thread.error}</p>
+          <p className="text-xs text-rose-200">{localize(thread.error)}</p>
 
           <button type="button" onClick={thread.reload} className={actionClass}>
-            Try again
+            {tr("Try again")}
           </button>
         </div>
       )}
 
       {!thread.loading && !thread.error && thread.replies.length === 0 && (
         <p className="text-sm text-slate-400">
-          Be the first to share a thoughtful response.
+          {tr("Be the first to share a thoughtful response.")}
         </p>
       )}
 
@@ -161,14 +164,14 @@ function SquareThreadPanel({ postId }: { postId: number }) {
 
                 <div>
                   <p className="text-xs font-medium text-slate-200">
-                    Anonymous
+                    {tr("Anonymous")}
                   </p>
 
                   <time
                     dateTime={reply.createdAt}
                     className="text-xs text-slate-500"
                   >
-                    {formatReplyDate(reply.createdAt)}
+                    {formatReplyDate(reply.createdAt, language)}
                   </time>
                 </div>
               </header>
@@ -196,7 +199,7 @@ function SquareThreadPanel({ postId }: { postId: number }) {
             onClick={thread.backToLatest}
             className={actionClass}
           >
-            Back to latest
+            {tr("Back to latest")}
           </button>
         )}
 
@@ -207,7 +210,7 @@ function SquareThreadPanel({ postId }: { postId: number }) {
             onClick={thread.loadOlder}
             className={actionClass}
           >
-            Older replies
+            {tr("Older replies")}
           </button>
         )}
       </div>
@@ -215,7 +218,7 @@ function SquareThreadPanel({ postId }: { postId: number }) {
       <form onSubmit={handleSubmit} className="space-y-3">
         <div className="flex items-center justify-between">
           <label htmlFor={replyInputId} className="text-sm text-slate-300">
-            Your response
+            {tr("Your response")}
           </label>
 
           <span className="text-xs text-slate-500">{content.length}/1000</span>
@@ -232,7 +235,7 @@ function SquareThreadPanel({ postId }: { postId: number }) {
           onChange={(event) => {
             setContent(event.target.value);
           }}
-          placeholder="Share a supportive response..."
+          placeholder={tr("Share a supportive response...")}
           className={cn(
             "w-full resize-y rounded-xl",
             "border border-white/10",
@@ -246,12 +249,12 @@ function SquareThreadPanel({ postId }: { postId: number }) {
         />
 
         <p className="text-xs text-slate-400">
-          Respond with kindness and respect different perspectives.
+          {tr("Respond with kindness and respect different perspectives.")}
         </p>
 
         {error && (
           <p role="alert" className="text-xs text-rose-200">
-            {error}
+            {localize(error)}
           </p>
         )}
 
@@ -274,12 +277,12 @@ function SquareThreadPanel({ postId }: { postId: number }) {
                 aria-hidden="true"
                 className="motion-safe:animate-spin"
               />
-              Sending...
+              {tr("Sending...")}
             </>
           ) : (
             <>
               <FiSend aria-hidden="true" />
-              Reply anonymously
+              {tr("Reply anonymously")}
             </>
           )}
         </button>
@@ -289,6 +292,7 @@ function SquareThreadPanel({ postId }: { postId: number }) {
 }
 
 export function SquareThread({ postId, className }: SquareThreadProps) {
+  const { t: tr } = useTranslation();
   const [expanded, setExpanded] = useState(false);
 
   return (
@@ -311,7 +315,7 @@ export function SquareThread({ postId, className }: SquareThreadProps) {
       >
         <FiMessageCircle aria-hidden="true" />
 
-        {expanded ? "Close discussion" : "Open discussion"}
+        {expanded ? tr("Close discussion") : tr("Open discussion")}
       </button>
 
       {expanded && <SquareThreadPanel postId={postId} />}

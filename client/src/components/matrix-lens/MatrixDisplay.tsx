@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { cn } from "@/utils/cn";
 
 interface MatrixDisplayProps {
@@ -13,10 +14,11 @@ export default function MatrixDisplay({
   precision = 3,
   className,
 }: MatrixDisplayProps) {
+  const { label: localize } = useTranslation();
   return (
     <div className={cn("space-y-2", className)}>
       <div className="flex items-center gap-2">
-        <span className="text-xs font-medium text-slate-300">{label}</span>
+        <span className="text-xs font-medium text-slate-300">{localize(label)}</span>
 
         <span className="text-xs text-slate-500">
           {matrix.length} x {matrix[0]?.length ?? 0}

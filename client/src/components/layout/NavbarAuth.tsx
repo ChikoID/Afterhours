@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { useState } from "react";
 import { Link } from "react-router";
 import { FiLoader, FiLogOut, FiUser } from "react-icons/fi";
@@ -10,6 +11,7 @@ interface NavbarAuthProps {
 }
 
 export function NavbarAuth({ className }: NavbarAuthProps) {
+  const { t: tr, label: localize } = useTranslation();
   const { user, status, logout, refreshSession } = useAuth();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -31,7 +33,7 @@ export function NavbarAuth({ className }: NavbarAuthProps) {
   if (status === "checking") {
     return (
       <FiLoader
-        aria-label="Checking session"
+        aria-label={tr("Checking session")}
         className="motion-safe:animate-spin text-violet-300"
       />
     );
@@ -44,7 +46,7 @@ export function NavbarAuth({ className }: NavbarAuthProps) {
         onClick={() => void refreshSession()}
         className="text-sm text-violet-300"
       >
-        Retry connection
+        {tr("Retry connection")}
       </button>
     );
   }
@@ -62,7 +64,7 @@ export function NavbarAuth({ className }: NavbarAuthProps) {
           )}
         >
           <FiUser />
-          Sign in
+          {tr("Sign in")}
         </Link>
 
         <Link
@@ -74,7 +76,7 @@ export function NavbarAuth({ className }: NavbarAuthProps) {
             "hover:bg-violet-200",
           )}
         >
-          Join
+          {tr("Join")}
         </Link>
       </div>
     );
@@ -101,8 +103,8 @@ export function NavbarAuth({ className }: NavbarAuthProps) {
 
         <button
           type="button"
-          aria-label="Sign out"
-          title="Sign out"
+          aria-label={tr("Sign out")}
+          title={tr("Sign out")}
           disabled={loading}
           onClick={() => void handleLogout()}
           className={cn(
@@ -125,7 +127,7 @@ export function NavbarAuth({ className }: NavbarAuthProps) {
 
       {error && (
         <p role="alert" className="text-xs text-rose-300">
-          {error}
+          {localize(error)}
         </p>
       )}
     </div>

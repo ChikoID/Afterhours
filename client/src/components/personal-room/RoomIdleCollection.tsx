@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { useEffect, useState } from "react";
 import { FiClock, FiDownload, FiHeart, FiMoon, FiStar } from "react-icons/fi";
 import { ROOM_MAX_IDLE_MINUTES } from "@afterhours/matrix";
@@ -38,6 +39,7 @@ export function RoomIdleCollection({
   className,
   onCollect,
 }: RoomIdleCollectionProps) {
+  const { t: tr, label: localize } = useTranslation();
   const [status, setStatus] = useState<RoomIdleStatus | null>(null);
   const [error, setError] = useState("");
 
@@ -90,7 +92,7 @@ export function RoomIdleCollection({
 
   return (
     <section
-      aria-label="Idle resource production"
+      aria-label={tr("Idle resource production")}
       className={cn(
         "overflow-hidden rounded-2xl",
         "border border-lavender/20 bg-panel/65",
@@ -111,11 +113,11 @@ export function RoomIdleCollection({
 
           <div>
             <h2 className="font-pixel text-xl text-warm-light">
-              Idle production
+              {tr("Idle production")}
             </h2>
 
             <p className="mt-1 text-xs text-slate-400">
-              Your sanctuary keeps producing while you rest.
+              {tr("Your sanctuary keeps producing while you rest.")}
             </p>
           </div>
         </div>
@@ -123,13 +125,13 @@ export function RoomIdleCollection({
         <span className="text-xs tabular-nums text-slate-400">
           {settlement
             ? settlement.effectiveMinutes + " / 480 min"
-            : "Checking production..."}
+            : tr("Checking production...")}
         </span>
       </div>
 
       <div
         role="progressbar"
-        aria-label="Idle production duration"
+        aria-label={tr("Idle production duration")}
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={Math.round(progress)}
@@ -165,7 +167,7 @@ export function RoomIdleCollection({
               <p className={cn("text-xl font-semibold tabular-nums", color)}>
                 {settlement
                   ? "+" + (settlement.credited[index] ?? 0).toLocaleString()
-                  : "—"}
+                  : "-"}
               </p>
             </div>
           </div>
@@ -174,30 +176,30 @@ export function RoomIdleCollection({
 
       {settlement?.limitedByIdleCap && (
         <p className="text-xs text-warm-light">
-          The maximum idle production duration has been reached.
+          {tr("The maximum idle production duration has been reached.")}
         </p>
       )}
 
       {hasOverflow && (
         <p className="text-xs text-dusty-rose">
-          Some resources cannot be collected because storage is full.
+          {tr("Some resources cannot be collected because storage is full.")}
         </p>
       )}
 
       {error && (
         <p role="status" className="text-xs text-dusty-rose">
-          {error}
+          {localize(error)}
         </p>
       )}
 
       {stale && (
         <p role="status" className="text-xs text-dusty-rose">
-          Your room changed elsewhere. Collect to refresh its state.
+          {tr("Your room changed elsewhere. Collect to refresh its state.")}
         </p>
       )}
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-xs text-slate-400">Maximum idle duration: 8 hours</p>
+        <p className="text-xs text-slate-400">{tr("Maximum idle duration: 8 hours")}</p>
 
         <button
           type="button"
@@ -212,7 +214,7 @@ export function RoomIdleCollection({
           )}
         >
           <FiDownload />
-          Collect resources
+          {tr("Collect resources")}
         </button>
       </div>
 

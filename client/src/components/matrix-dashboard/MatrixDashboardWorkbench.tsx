@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { useState } from "react";
 import { Link } from "react-router";
 import {
@@ -74,6 +75,7 @@ interface MatrixDashboardWorkbenchProps {
 export default function MatrixDashboardWorkbench({
   activeModule,
 }: MatrixDashboardWorkbenchProps) {
+  const { t: tr, label: localize } = useTranslation();
   const [emotion, setEmotion] = useState<EmotionVector>(DEFAULT_EMOTION);
   const active = workbenchModules.find((module) => module.id === activeModule)!;
 
@@ -85,14 +87,14 @@ export default function MatrixDashboardWorkbench({
           className="inline-flex items-center gap-2 text-sm text-starlight/60 hover:text-warm-light"
         >
           <FiArrowLeft />
-          Back to Matrix Studio
+          {tr("Back to Matrix Studio")}
         </Link>
 
         <Link
           to={active.path}
           className="inline-flex items-center gap-2 text-sm text-sage hover:text-starlight"
         >
-          Explore in World
+          {tr("Explore in World")}
           <FiArrowUpRight />
         </Link>
       </div>
@@ -105,17 +107,16 @@ export default function MatrixDashboardWorkbench({
         )}
       >
         <h1 className="page-title">
-          {active.label}
+          {localize(active.label)}
         </h1>
 
         <p className="mt-3 max-w-xl text-sm leading-relaxed text-starlight/60">
-          Experiment with mathematical inputs and observe their visual results
-          in real time.
+          {tr("Experiment with mathematical inputs and observe their visual results in real time.")}
         </p>
       </header>
 
       <nav
-        aria-label="Matrix workbench"
+        aria-label={tr("Matrix workbench")}
         className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-6"
       >
         {workbenchModules.map((module) => {
@@ -138,7 +139,7 @@ export default function MatrixDashboardWorkbench({
             >
               <Icon size={17} className="shrink-0" aria-hidden />
               <span className="min-w-0 wrap-break-word">
-                {module.label}
+                {localize(module.label)}
               </span>
             </Link>
           );
@@ -152,7 +153,7 @@ export default function MatrixDashboardWorkbench({
       ) && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-panel/60 p-4">
           <div>
-            <p className="text-xs text-starlight/50">Shared emotion vector</p>
+            <p className="text-xs text-starlight/50">{tr("Shared emotion vector")}</p>
 
             <p className="mt-1 font-mono text-sm text-lavender">
               [{emotion.map((value) => value.toFixed(2)).join(", ")}]
@@ -164,7 +165,7 @@ export default function MatrixDashboardWorkbench({
             onClick={() => setEmotion(DEFAULT_EMOTION)}
             className="rounded-lg border border-white/10 px-3 py-2 text-xs text-starlight/70 hover:bg-white/5"
           >
-            Reset vector
+            {tr("Reset vector")}
           </button>
         </div>
       )}

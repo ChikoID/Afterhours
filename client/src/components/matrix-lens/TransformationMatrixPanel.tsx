@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { calculateLantern } from "@afterhours/matrix";
 import { cn } from "@/utils/cn";
 import MatrixDisplay from "@/components/matrix-lens/MatrixDisplay";
@@ -13,6 +14,7 @@ export default function TransformationMatrixPanel({
   result,
   className,
 }: TransformationMatrixPanelProps) {
+  const { t: tr, label: localize } = useTranslation();
   const {
     params,
     matrices,
@@ -54,14 +56,14 @@ export default function TransformationMatrixPanel({
         <h4 className="font-medium text-violet-100">Linear Transformation</h4>
 
         <p className="mt-1 text-xs text-slate-400">
-          Shape, orientation and area.
+          {tr("Shape, orientation and area.")}
         </p>
       </header>
 
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         {parameters.map((parameter) => (
           <div key={parameter.label} className="rounded-lg bg-white/5 p-3">
-            <p className="text-xs text-slate-400">{parameter.label}</p>
+            <p className="text-xs text-slate-400">{localize(parameter.label)}</p>
 
             <p className="mt-1 font-mono text-sm text-violet-200">
               {parameter.value}
@@ -71,13 +73,13 @@ export default function TransformationMatrixPanel({
       </div>
 
       <div className="grid grid-cols-2 gap-4">
-        <MatrixDisplay label="Scaling (S)" matrix={matrices.scaling} />
+        <MatrixDisplay label={tr("Scaling (S)")} matrix={matrices.scaling} />
 
-        <MatrixDisplay label="Rotation (R)" matrix={matrices.rotation} />
+        <MatrixDisplay label={tr("Rotation (R)")} matrix={matrices.rotation} />
 
-        <MatrixDisplay label="Shear (H)" matrix={matrices.shear} />
+        <MatrixDisplay label={tr("Shear (H)")} matrix={matrices.shear} />
 
-        <MatrixDisplay label="Combined (A)" matrix={matrices.combined} />
+        <MatrixDisplay label={tr("Combined (A)")} matrix={matrices.combined} />
       </div>
 
       <div
@@ -87,7 +89,7 @@ export default function TransformationMatrixPanel({
           "bg-violet-400/5",
         )}
       >
-        <h5 className="text-sm font-medium text-violet-200">Determinant</h5>
+        <h5 className="text-sm font-medium text-violet-200">{tr("Determinant")}</h5>
 
         <p className="font-mono text-xs text-slate-400">
           det(A) = (a x d) − (b x c)
@@ -104,7 +106,7 @@ export default function TransformationMatrixPanel({
 
         <div className="grid grid-cols-2 gap-2">
           <div>
-            <p className="text-xs text-slate-400">Base area</p>
+            <p className="text-xs text-slate-400">{tr("Base area")}</p>
 
             <p className="font-mono text-sm text-slate-100">
               {baseArea.toFixed(2)}
@@ -112,7 +114,7 @@ export default function TransformationMatrixPanel({
           </div>
 
           <div>
-            <p className="text-xs text-slate-400">Transformed area</p>
+            <p className="text-xs text-slate-400">{tr("Transformed area")}</p>
 
             <p className="font-mono text-sm text-slate-100">
               {transformedArea.toFixed(2)}
@@ -121,7 +123,7 @@ export default function TransformationMatrixPanel({
         </div>
 
         <p className="text-xs text-slate-400">
-          Area scale: {areaScale.toFixed(4)}x
+          {tr("Area scale:")} {areaScale.toFixed(4)}x
         </p>
 
         <p className="font-mono text-xs text-slate-300">

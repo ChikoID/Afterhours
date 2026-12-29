@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { FiBookmark, FiTrash2, FiBookOpen } from "react-icons/fi";
 import { cn } from "@/utils/cn";
 import { EmotionalLantern } from "@/components/lantern/EmotionalLantern";
@@ -19,6 +20,7 @@ export default function MemoryCard({
   onRemove,
   className,
 }: MemoryCardProps) {
+  const { t: tr } = useTranslation();
   const story = memory.story;
 
   return (
@@ -44,11 +46,11 @@ export default function MemoryCard({
 
         <div className="min-w-0 flex-1">
           <h3 className="truncate font-medium text-slate-200">
-            {story?.title ?? "Unavailable lantern"}
+            {story?.title ?? tr("Unavailable lantern")}
           </h3>
 
           <p className="mt-1 text-xs text-slate-400">
-            {story ? "Anonymous traveler" : "This story is no longer public."}
+            {story ? tr("Anonymous traveler") : tr("This story is no longer public.")}
           </p>
         </div>
       </div>
@@ -73,7 +75,7 @@ export default function MemoryCard({
             )}
           >
             <FiBookOpen />
-            Read memory
+            {tr("Read memory")}
           </button>
         )}
 
@@ -90,7 +92,7 @@ export default function MemoryCard({
           )}
         >
           <FiTrash2 />
-          Remove
+          {tr("Remove")}
         </button>
       </div>
     </article>

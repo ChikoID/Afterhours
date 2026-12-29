@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import {
   ROOM_GRID_HEIGHT,
   ROOM_GRID_WIDTH,
@@ -37,6 +38,7 @@ export function PersonalRoomScene({
   onSelect,
   onToggleGrid,
 }: PersonalRoomSceneProps) {
+  const { t: tr } = useTranslation();
   const preview = [
     ...room.placements.filter(
       (item) => !draft || item.decorationId !== draft.decorationId,
@@ -48,14 +50,14 @@ export function PersonalRoomScene({
 
   return (
     <section
-      aria-label="Personal room decoration scene"
+      aria-label={tr("Personal room decoration scene")}
       className="min-w-0 rounded-2xl border border-white/10 bg-panel/70"
     >
       <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3">
         <div>
-          <h2 className="font-pixel text-xl text-warm-light">Your sanctuary</h2>
+          <h2 className="font-pixel text-xl text-warm-light">{tr("Your sanctuary")}</h2>
           <p className="text-xs text-slate-400">
-            Select a decoration, then a floor tile.
+            {tr("Select a decoration, then a floor tile.")}
           </p>
         </div>
         <button
@@ -69,14 +71,14 @@ export function PersonalRoomScene({
               : "border-white/10 text-slate-300 hover:bg-white/5",
           )}
         >
-          <FiGrid /> Grid
+          <FiGrid /> {tr("Grid")}
         </button>
       </div>
       <div className="overflow-x-auto">
         <div className="relative isolate min-w-135 overflow-hidden bg-[#191827]">
           <img
             src={PERSONAL_ROOM_IMAGE}
-            alt="A warm wooden sanctuary at night, with a rain-lit window and open floor."
+            alt={tr("A warm wooden sanctuary at night, with a rain-lit window and open floor.")}
             width={1672}
             height={941}
             decoding="async"
@@ -163,7 +165,7 @@ export function PersonalRoomScene({
                     type="button"
                     key={gridX + ":" + gridY}
                     aria-label={
-                      "Tile " +
+                      tr("Tile") + " " +
                       (gridX + 1) +
                       ", " +
                       (gridY + 1) +
@@ -197,10 +199,10 @@ export function PersonalRoomScene({
         </div>
       </div>
       <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-xs text-slate-400">
-        <span>8 x 6 floor tiles · One decoration per tile</span>
+        <span>{tr("8 x 6 floor tiles · One decoration per tile")}</span>
         <span className="flex items-center gap-2">
           <span className="h-2 w-2 rounded-sm border border-warm-light bg-warm-light/20" />{" "}
-          Selected tile
+          {tr("Selected tile")}
         </span>
       </div>
     </section>

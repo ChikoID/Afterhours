@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import {
   EMOTION_COLOR_MATRIX,
   calculateEmotionColor,
@@ -13,6 +14,7 @@ interface EmotionMatrixReadoutProps {
 export default function EmotionMatrixReadout({
   emotion,
 }: EmotionMatrixReadoutProps) {
+  const { t: tr, label: localize } = useTranslation();
   const result = calculateEmotionColor(emotion);
 
   return (
@@ -24,12 +26,11 @@ export default function EmotionMatrixReadout({
     >
       <header>
         <h2 className="font-pixel text-2xl text-warm-light">
-          Inside the Emotion Matrix
+          {tr("Inside the Emotion Matrix")}
         </h2>
 
         <p className="mt-2 text-sm leading-relaxed text-starlight/60">
-          A 3 × 4 color matrix multiplies the normalized emotion vector to
-          produce three RGB channels.
+          {tr("A 3 × 4 color matrix multiplies the normalized emotion vector to produce three RGB channels.")}
         </p>
       </header>
 
@@ -39,29 +40,28 @@ export default function EmotionMatrixReadout({
 
       <div className="grid min-w-0 items-start gap-3 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]">
         <MatrixReadout
-          title="Color Matrix (3 × 4)"
+          title={tr("Color Matrix (3 × 4)")}
           matrix={EMOTION_COLOR_MATRIX.map((row) => [...row])}
         />
 
         <MatrixReadout
-          title="Normalized Emotion"
+          title={tr("Normalized Emotion")}
           matrix={result.normalized.map((value) => [value])}
         />
 
         {result.rawRgb !== null ? (
           <MatrixReadout
-            title="Raw RGB"
+            title={tr("Raw RGB")}
             matrix={result.rawRgb.map((value) => [value])}
           />
         ) : (
           <div className="rounded-xl bg-midnight p-4">
             <p className="font-pixel text-lg text-warm-light">
-              Neutral fallback
+              {tr("Neutral fallback")}
             </p>
 
             <p className="mt-3 text-sm leading-relaxed text-starlight/60">
-              All emotion intensities are zero. The engine uses its default
-              neutral color.
+              {tr("All emotion intensities are zero. The engine uses its default neutral color.")}
             </p>
           </div>
         )}
@@ -77,7 +77,7 @@ export default function EmotionMatrixReadout({
           return (
             <div key={label} className="rounded-xl bg-midnight p-4">
               <div className="flex items-center justify-between">
-                <span className="text-sm text-starlight/60">{label}</span>
+                <span className="text-sm text-starlight/60">{localize(label)}</span>
 
                 <span className={cn("font-pixel text-xl", color)}>{value}</span>
               </div>
@@ -109,7 +109,7 @@ export default function EmotionMatrixReadout({
         />
 
         <div>
-          <p className="text-xs text-starlight/50">Final lantern color</p>
+          <p className="text-xs text-starlight/50">{tr("Final lantern color")}</p>
 
           <p className="mt-1 font-mono text-xl text-starlight">{result.hex}</p>
 

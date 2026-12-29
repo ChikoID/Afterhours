@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { useState } from "react";
 import { Link } from "react-router";
 import { FiHome, FiArrowRight } from "react-icons/fi";
@@ -9,6 +10,7 @@ import { cn } from "@/utils/cn";
 import { PERSONAL_ROOM_IMAGE } from "@/config/personalRoomAssets";
 
 export default function WorldPage() {
+  const { t: tr } = useTranslation();
   const [selectedId, setSelectedId] = useState<string>(
     worldHotspots[0]?.id ?? "",
   );
@@ -17,16 +19,16 @@ export default function WorldPage() {
     worldHotspots[0];
 
   if (!selectedLocation) {
-    return <p className="text-starlight/60">Belum ada lokasi yang tersedia.</p>;
+    return <p className="text-starlight/60">{tr("Belum ada lokasi yang tersedia.")}</p>;
   }
 
   return (
     <section className="page-stack">
       <div>
-        <h1 className="page-title">Explore the Night</h1>
+        <h1 className="page-title">{tr("Explore the Night")}</h1>
 
         <p className="page-description mt-3">
-          Pilih sebuah tempat untuk memulai perjalananmu.
+          {tr("Pilih sebuah tempat untuk memulai perjalananmu.")}
         </p>
       </div>
 
@@ -77,7 +79,7 @@ export default function WorldPage() {
             </h2>
 
             <p className="mt-2 text-sm leading-relaxed text-starlight/65">
-              Return to your own little corner of the night.
+              {tr("Return to your own little corner of the night.")}
             </p>
           </div>
 

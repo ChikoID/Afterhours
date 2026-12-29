@@ -1,3 +1,4 @@
+import { TranslationContext } from "@/i18n/translation";
 import { Component, type ReactNode } from "react";
 import { Link } from "react-router";
 import { FiAlertCircle, FiRefreshCw, FiArrowLeft } from "react-icons/fi";
@@ -12,6 +13,8 @@ interface State {
 }
 
 export default class RouteErrorBoundary extends Component<Props, State> {
+  static contextType = TranslationContext;
+  declare context: React.ContextType<typeof TranslationContext>;
   state: State = {
     hasError: false,
   };
@@ -21,6 +24,7 @@ export default class RouteErrorBoundary extends Component<Props, State> {
   }
 
   render() {
+    const { t: tr } = this.context;
     if (!this.state.hasError) {
       return this.props.children;
     }
@@ -42,12 +46,11 @@ export default class RouteErrorBoundary extends Component<Props, State> {
           />
 
           <h2 className="mt-5 font-pixel text-3xl text-warm-light">
-            A quiet little interruption.
+            {tr("A quiet little interruption.")}
           </h2>
 
           <p className="mt-3 text-sm leading-relaxed text-starlight/60">
-            Something went wrong while opening this page. You can try again or
-            return to the world.
+            {tr("Something went wrong while opening this page. You can try again or return to the world.")}
           </p>
 
           <div className="mt-6 flex flex-wrap justify-center gap-3">
@@ -56,14 +59,14 @@ export default class RouteErrorBoundary extends Component<Props, State> {
               onClick={() => this.setState({ hasError: false })}
               className="inline-flex items-center gap-2 rounded-xl bg-lavender px-4 py-3 text-sm text-midnight"
             >
-              <FiRefreshCw /> Try again
+              <FiRefreshCw /> {tr("Try again")}
             </button>
 
             <Link
               to="/world"
               className="inline-flex items-center gap-2 rounded-xl border border-white/10 px-4 py-3 text-sm"
             >
-              <FiArrowLeft /> Back to World
+              <FiArrowLeft /> {tr("Back to World")}
             </Link>
           </div>
         </div>

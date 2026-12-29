@@ -1,3 +1,4 @@
+import { feedbackKey } from "@/i18n/errors";
 import { useEffect, useState } from "react";
 import { squareService } from "@/services/square.service";
 import type { SquareTopic } from "@/types/square";
@@ -34,7 +35,7 @@ export function useSquareTopics() {
           topics: [],
           error:
             error instanceof Error
-              ? error.message
+              ? feedbackKey(error)
               : "Unable to load discussion topics.",
         });
       });

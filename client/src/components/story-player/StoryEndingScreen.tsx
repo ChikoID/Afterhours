@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { motion, useReducedMotion } from "motion/react";
 import { FiSunrise, FiCheckCircle } from "react-icons/fi";
 import { cn } from "@/utils/cn";
@@ -30,6 +31,7 @@ export function StoryEndingScreen({
   session,
   className,
 }: StoryEndingScreenProps) {
+  const { t: tr, label: localize } = useTranslation();
   const reduceMotion = useReducedMotion();
 
   if (session.status !== "completed") {
@@ -63,17 +65,17 @@ export function StoryEndingScreen({
         </div>
 
         <h3 className="section-title">
-          Journey Completed
+          {tr("Journey Completed")}
         </h3>
 
         <p className="text-sm text-slate-400">
-          Every choice became part of your story.
+          {tr("Every choice became part of your story.")}
         </p>
       </header>
 
       <div className="grid grid-cols-2 gap-3">
         <div className="rounded-xl border border-white/10 bg-white/5 p-4">
-          <p className="text-xs text-slate-400">Choices made</p>
+          <p className="text-xs text-slate-400">{tr("Choices made")}</p>
 
           <p className="mt-2 text-2xl font-semibold text-amber-100">
             {session.stepCount}
@@ -81,7 +83,7 @@ export function StoryEndingScreen({
         </div>
 
         <div className="rounded-xl border border-white/10 bg-white/5 p-4">
-          <p className="text-xs text-slate-400">Journey</p>
+          <p className="text-xs text-slate-400">{tr("Journey")}</p>
 
           <p className="mt-2 text-2xl font-semibold text-amber-100">
             #{session.runNumber}
@@ -92,7 +94,7 @@ export function StoryEndingScreen({
       {summary ? (
         <div className="space-y-4">
           <h4 className="text-sm font-medium text-slate-200">
-            Your Narrative Journey
+            {tr("Your Narrative Journey")}
           </h4>
 
           {STATE_CONFIG.map((item) => {
@@ -103,7 +105,7 @@ export function StoryEndingScreen({
             return (
               <div key={item.label} className="space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                  <span className="text-slate-300">{item.label}</span>
+                  <span className="text-slate-300">{localize(item.label)}</span>
 
                   <span className="font-mono text-slate-300">
                     {initial.toFixed(1)}%{" → "}
@@ -113,7 +115,7 @@ export function StoryEndingScreen({
 
                 <div
                   role="meter"
-                  aria-label={`Final ${item.label} state`}
+                  aria-label={tr("Final {label} state", { label: localize(item.label) })}
                   aria-valuemin={0}
                   aria-valuemax={100}
                   aria-valuenow={final}
@@ -135,7 +137,7 @@ export function StoryEndingScreen({
 
                 <p className="text-right text-xs text-slate-400">
                   {difference >= 0 ? "+" : ""}
-                  {difference.toFixed(1)} percentage points
+                  {difference.toFixed(1)} {tr("percentage points")}
                 </p>
               </div>
             );
@@ -143,7 +145,7 @@ export function StoryEndingScreen({
         </div>
       ) : (
         <p className="text-sm text-slate-400">
-          Reload to view your journey summary.
+          {tr("Reload to view your journey summary.")}
         </p>
       )}
 
@@ -156,12 +158,12 @@ export function StoryEndingScreen({
         )}
       >
         <FiCheckCircle aria-hidden="true" />
-        Your story journey has been saved.
+        {tr("Your story journey has been saved.")}
       </div>
 
       {summary && !summary.consistent && (
         <p className="text-xs text-amber-200">
-          Your saved progress could not be verified. Please reload your journey.
+          {tr("Your saved progress could not be verified. Please reload your journey.")}
         </p>
       )}
     </motion.section>

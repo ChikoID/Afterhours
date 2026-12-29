@@ -1,3 +1,4 @@
+import { feedbackKey } from "@/i18n/errors";
 import { useEffect, useState } from "react";
 import type { CollectionPage } from "@/types/interaction";
 
@@ -48,7 +49,7 @@ export function useCollectionPage<T>(
           fetchPage,
           error:
             error instanceof Error
-              ? error.message
+              ? feedbackKey(error)
               : "Unable to load collection.",
         });
       });

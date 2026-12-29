@@ -1,5 +1,7 @@
+import { LanguageSwitcher } from "@/i18n/LanguageSwitcher";
+import { useTranslation } from "@/i18n/translation";
 import { useEffect, useRef, useState } from "react";
-import { Link, NavLink, useLocation } from "react-router";
+import { Link, NavLink } from "react-router";
 import { FaMoon } from "react-icons/fa6";
 import { FiMenu, FiX, FiLogOut, FiUser } from "react-icons/fi";
 import { cn } from "@/utils/cn";
@@ -7,6 +9,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { canRequestSignOut } from "@/hooks/useNavigationGuard";
 import {
   navigationItems,
+  sanctuaryNavigation,
   matrixNavigation,
   type NavigationItem,
 } from "@/config/navigation";
@@ -19,6 +22,7 @@ interface NavigationLinkProps {
 }
 
 function NavigationLink({ item, onClick, className }: NavigationLinkProps) {
+  const { label: localize } = useTranslation();
   const Icon = item.icon;
 
   return (
@@ -40,24 +44,20 @@ function NavigationLink({ item, onClick, className }: NavigationLinkProps) {
     >
       <Icon aria-hidden="true" className="shrink-0" />
 
-      <span>{item.label}</span>
+      <span className="whitespace-nowrap">{localize(item.label)}</span>
     </NavLink>
   );
 }
 
 export default function GlobalNavigation() {
+  const { t: tr, label: localize } = useTranslation();
   const { user, logout } = useAuth();
-  const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
   const [error, setError] = useState("");
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const headerRef = useRef<HTMLElement>(null);
   const logoutPending = useRef(false);
-  const currentLocation =
-    [...navigationItems, matrixNavigation].find(
-      (item) => item.path === pathname,
-    )?.label ?? (pathname === "/profile" ? "My Profile" : "Afterhours");
 
   async function handleLogout() {
     if (logoutPending.current) return;
@@ -137,8 +137,8 @@ export default function GlobalNavigation() {
           </Link>
 
           <nav
-            aria-label="World locations"
-            className="hidden flex-wrap items-center gap-1 xl:flex"
+            aria-label={tr("World locations")}
+            className="hidden flex-nowrap items-center gap-1 2xl:flex"
           >
             {navigationItems.map((item) => (
               <NavigationLink key={item.id} item={item} />
@@ -146,10 +146,11 @@ export default function GlobalNavigation() {
           </nav>
 
           <div className="flex shrink-0 items-center gap-2">
+            <LanguageSwitcher />
             <Link
               to="/profile"
               onClick={closeMenu}
-              aria-label="Your profile"
+              aria-label={tr("Your profile")}
               className={cn(
                 "flex size-11 items-center justify-center",
                 "rounded-xl border border-white/10",
@@ -162,14 +163,11 @@ export default function GlobalNavigation() {
             <button
               ref={menuButtonRef}
               type="button"
-              aria-label={open ? "Close menu" : "Open menu"}
+              aria-label={open ? tr("Close menu") : tr("Open menu")}
               aria-expanded={open}
               aria-controls="global-navigation-menu"
               onClick={() => setOpen((value) => !value)}
-              className={cn(
-                "ui-button ui-button-secondary",
-                "shrink-0 px-3",
-              )}
+              className={cn("ui-button ui-button-secondary", "shrink-0 px-3")}
             >
               {open ? <FiX size={18} /> : <FiMenu size={18} />}
 
@@ -178,14 +176,10 @@ export default function GlobalNavigation() {
           </div>
         </div>
 
-        <div className="pb-2 text-xs text-starlight/60 xl:hidden">
-          {currentLocation}
-        </div>
-
         {open && (
           <nav
             id="global-navigation-menu"
-            aria-label="Navigation menu"
+            aria-label={tr("Navigation menu")}
             className={cn(
               "absolute right-4 top-full",
               "w-[calc(100%-2rem)] max-w-sm",
@@ -194,9 +188,9 @@ export default function GlobalNavigation() {
               "bg-panel",
             )}
           >
-            <div className="space-y-1 xl:hidden">
+            <div className="space-y-1 2xl:hidden">
               <p className="px-3 py-2 text-xs text-starlight/50">
-                Explore the world
+                {tr("Explore the world")}
               </p>
 
               {navigationItems.map((item) => (
@@ -204,7 +198,7 @@ export default function GlobalNavigation() {
               ))}
             </div>
 
-            <div className="my-2 border-t border-white/10 xl:hidden" />
+            <div className="my-2 border-t border-white/10 2xl:hidden" />
 
             <div className="space-y-1">
               <Link
@@ -217,8 +211,10 @@ export default function GlobalNavigation() {
                 )}
               >
                 <FiUser />
-                My Profile
+                {tr("My Profile")}
               </Link>
+
+              <NavigationLink item={sanctuaryNavigation} onClick={closeMenu} />
 
               <NavigationLink item={matrixNavigation} onClick={closeMenu} />
 
@@ -237,13 +233,13 @@ export default function GlobalNavigation() {
               >
                 <FiLogOut />
 
-                {loggingOut ? "Signing out..." : "Sign out"}
+                {loggingOut ? tr("Signing out...") : tr("Sign out")}
               </button>
             </div>
 
             {error && (
               <p role="alert" className="p-3 text-xs text-dusty-rose">
-                {error}
+                {localize(error)}
               </p>
             )}
           </nav>

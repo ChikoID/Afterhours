@@ -45,7 +45,7 @@ describe("ProductionMatrixWorkbench", () => {
     render(<ProductionMatrixWorkbench />);
 
     const region = await screen.findByRole("region", {
-      name: "Production per Minute values",
+      name: "Nilai Produksi per menit",
     });
     const values = within(region)
       .getAllByRole("cell")
@@ -64,11 +64,11 @@ describe("ProductionMatrixWorkbench", () => {
     });
 
     expect(
-      screen.getByText("Production is limited to 480 minutes."),
+      screen.getByText("Produksi dibatasi hingga 480 menit."),
     ).toBeTruthy();
 
     const region = screen.getByRole("region", {
-      name: "Accumulated Resources values",
+      name: "Nilai Akumulasi sumber daya",
     });
     const values = within(region)
       .getAllByRole("cell")
@@ -81,13 +81,13 @@ describe("ProductionMatrixWorkbench", () => {
     render(<ProductionMatrixWorkbench />);
 
     const clearButton = await screen.findByRole("button", {
-      name: "Clear selection",
+      name: "Hapus pilihan",
     });
 
     fireEvent.click(clearButton);
 
     const region = screen.getByRole("region", {
-      name: "Production per Minute values",
+      name: "Nilai Produksi per menit",
     });
     const values = within(region)
       .getAllByRole("cell")

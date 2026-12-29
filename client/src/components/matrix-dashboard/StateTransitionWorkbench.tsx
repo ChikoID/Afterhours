@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { useState } from "react";
 import { FiRotateCcw, FiArrowRight } from "react-icons/fi";
 import {
@@ -44,6 +45,7 @@ const CHOICES: {
 const COLORS = ["bg-lavender", "bg-dusty-rose", "bg-sage"];
 
 function StateBars({ title, state }: { title: string; state: NarrativeState }) {
+  const { label: localize } = useTranslation();
   return (
     <div className="space-y-4 rounded-xl bg-midnight p-5">
       <h3 className="font-pixel text-xl text-warm-light">{title}</h3>
@@ -51,7 +53,7 @@ function StateBars({ title, state }: { title: string; state: NarrativeState }) {
       {NARRATIVE_STATE_LABELS.map((label, index) => (
         <div key={label}>
           <div className="mb-2 flex justify-between text-sm">
-            <span>{label}</span>
+            <span>{localize(label)}</span>
             <span>{(state[index] * 100).toFixed(1)}%</span>
           </div>
 
@@ -72,6 +74,7 @@ function StateBars({ title, state }: { title: string; state: NarrativeState }) {
 }
 
 export default function StateTransitionWorkbench() {
+  const { label: localize, t: tr } = useTranslation();
   const [state, setState] = useState<NarrativeState>(INITIAL_STATE);
   const [selected, setSelected] = useState(0);
   const matrix = CHOICES[selected].matrix;
@@ -105,14 +108,14 @@ export default function StateTransitionWorkbench() {
                 : "border-white/10 bg-midnight hover:bg-white/5",
             )}
           >
-            {choice.label}
+            {localize(choice.label)}
           </button>
         ))}
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <StateBars title="Current State" state={state} />
-        <StateBars title="Next State" state={result.nextState} />
+        <StateBars title={tr("Current State")} state={state} />
+        <StateBars title={tr("Next State")} state={result.nextState} />
       </div>
 
       <div className="rounded-xl bg-midnight p-4 text-center font-mono text-lavender">
@@ -120,22 +123,22 @@ export default function StateTransitionWorkbench() {
       </div>
 
       <div className="grid min-w-0 gap-3 lg:grid-cols-3">
-        <MatrixReadout title="Transition Matrix" matrix={matrix} />
+        <MatrixReadout title={tr("Transition Matrix")} matrix={matrix} />
 
         <MatrixReadout
-          title="Current Vector"
+          title={tr("Current Vector")}
           matrix={state.map((value) => [value])}
         />
 
         <MatrixReadout
-          title="Result Vector"
+          title={tr("Result Vector")}
           matrix={result.nextState.map((value) => [value])}
         />
       </div>
 
       <div className="rounded-xl bg-sage/10 p-4 text-sm text-sage">
-        Column sums: [{result.columnSums.map((v) => v.toFixed(2)).join(", ")}]
-        <p>Total probability: {result.nextSum.toFixed(3)}</p>
+        {tr("Column sums: [")}{result.columnSums.map((v) => v.toFixed(2)).join(", ")}]
+        <p>{tr("Total probability:")} {result.nextSum.toFixed(3)}</p>
       </div>
 
       <div className="flex flex-wrap gap-3">
@@ -144,7 +147,7 @@ export default function StateTransitionWorkbench() {
           onClick={() => setState(result.nextState)}
           className="inline-flex items-center gap-2 rounded-xl bg-lavender px-4 py-3 text-sm font-medium text-midnight"
         >
-          Apply transition <FiArrowRight />
+          {tr("Apply transition")} <FiArrowRight />
         </button>
 
         <button
@@ -155,7 +158,7 @@ export default function StateTransitionWorkbench() {
           }}
           className="inline-flex items-center gap-2 rounded-xl border border-white/10 px-4 py-3 text-sm"
         >
-          <FiRotateCcw /> Reset
+          <FiRotateCcw /> {tr("Reset")}
         </button>
       </div>
 

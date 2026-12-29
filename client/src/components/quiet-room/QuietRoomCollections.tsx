@@ -1,3 +1,5 @@
+import { feedbackKey } from "@/i18n/errors";
+import { useTranslation } from "@/i18n/translation";
 import { useCallback, useEffect, useState } from "react";
 import { FiBookmark, FiHeart } from "react-icons/fi";
 import { cn } from "@/utils/cn";
@@ -16,6 +18,7 @@ interface QuietRoomCollectionsProps {
 export default function QuietRoomCollections({
   className,
 }: QuietRoomCollectionsProps) {
+  const { t: tr, label: localize } = useTranslation();
   const [revision, setRevision] = useState(0);
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [removing, setRemoving] = useState<number | null>(null);
@@ -73,7 +76,7 @@ export default function QuietRoomCollections({
       refresh();
     } catch (error) {
       setError(
-        error instanceof Error ? error.message : "Unable to remove memory.",
+        error instanceof Error ? feedbackKey(error) : "Unable to remove memory.",
       );
     } finally {
       setRemoving(null);
@@ -97,25 +100,25 @@ export default function QuietRoomCollections({
           </h2>
 
           <p className="section-description">
-            A collection of lanterns you wanted to keep.
+            {tr("A collection of lanterns you wanted to keep.")}
           </p>
         </header>
 
         {memories.error || error ? (
           <p role="alert" className="text-xs text-rose-300">
-            {memories.error || error}
+            {localize(memories.error || error)}
           </p>
         ) : null}
 
         {memories.loading ? (
           <p role="status" className="text-sm text-slate-400">
-            Loading memories...
+            {tr("Loading memories...")}
           </p>
         ) : (
           <>
             {!memories.error && memories.items.length === 0 && (
               <p className="py-6 text-center text-sm text-slate-400">
-                No memories on this page yet.
+                {tr("No memories on this page yet.")}
               </p>
             )}
 
@@ -151,25 +154,25 @@ export default function QuietRoomCollections({
           </h2>
 
           <p className="section-description">
-            Gentle messages from anonymous travelers.
+            {tr("Gentle messages from anonymous travelers.")}
           </p>
         </header>
 
         {inbox.error && (
           <p role="alert" className="text-xs text-rose-300">
-            {inbox.error}
+            {localize(inbox.error)}
           </p>
         )}
 
         {inbox.loading ? (
           <p role="status" className="text-sm text-slate-400">
-            Loading messages...
+            {tr("Loading messages...")}
           </p>
         ) : (
           <>
             {!inbox.error && inbox.items.length === 0 && (
               <p className="py-6 text-center text-sm text-slate-400">
-                No supportive messages on this page yet.
+                {tr("No supportive messages on this page yet.")}
               </p>
             )}
 

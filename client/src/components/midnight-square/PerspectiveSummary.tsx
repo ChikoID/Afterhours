@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import {
   PERSPECTIVE_DIMENSIONS,
   type PerspectiveVector,
@@ -21,6 +22,7 @@ export function PerspectiveSummary({
   perspective,
   className,
 }: PerspectiveSummaryProps) {
+  const { t: tr, label: localize } = useTranslation();
   return (
     <section
       className={cn(
@@ -30,7 +32,7 @@ export function PerspectiveSummary({
         className,
       )}
     >
-      <h4 className="text-xs font-medium text-slate-300">Shared Perspective</h4>
+      <h4 className="text-xs font-medium text-slate-300">{tr("Shared Perspective")}</h4>
 
       <div className="grid grid-cols-2 gap-4">
         {indices.map((index) => {
@@ -40,7 +42,7 @@ export function PerspectiveSummary({
             <div key={index} className="space-y-2">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs text-slate-400">
-                  {PERSPECTIVE_DIMENSIONS[index]}
+                  {localize(PERSPECTIVE_DIMENSIONS[index])}
                 </span>
 
                 <span className="text-xs text-slate-300">{percentage}%</span>

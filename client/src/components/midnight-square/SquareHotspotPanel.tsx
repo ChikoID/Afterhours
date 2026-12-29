@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { motion, useReducedMotion } from "motion/react";
 import { FiArrowDown } from "react-icons/fi";
 import { cn } from "@/utils/cn";
@@ -16,6 +17,7 @@ export function SquareHotspotPanel({
   onBrowseTopics,
   className,
 }: SquareHotspotPanelProps) {
+  const { label: localize, t: tr } = useTranslation();
   const Icon = hotspot.icon;
   const reduceMotion = useReducedMotion();
 
@@ -55,14 +57,13 @@ export function SquareHotspotPanel({
           </h2>
 
           <p className="text-sm leading-relaxed text-slate-400">
-            {hotspot.description}
+            {localize(hotspot.description)}
           </p>
         </div>
       </div>
 
       <p className="text-sm text-slate-400">
-        This feature is still being prepared. You can explore the Discussion
-        Board in the meantime.
+        {tr("This feature is still being prepared. You can explore the Discussion Board in the meantime.")}
       </p>
 
       <button
@@ -79,7 +80,7 @@ export function SquareHotspotPanel({
           "focus-visible:ring-violet-200",
         )}
       >
-        Browse discussion topics
+        {tr("Browse discussion topics")}
         <FiArrowDown aria-hidden="true" />
       </button>
     </motion.div>

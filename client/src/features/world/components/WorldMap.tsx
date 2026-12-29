@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { cn } from "@/utils/cn";
 import {
   WORLD_MAP_IMAGE,
@@ -22,6 +23,7 @@ export default function WorldMap({
   onSelect,
   className,
 }: WorldMapProps) {
+  const { t: tr } = useTranslation();
   return (
     <div
       className={cn(
@@ -34,7 +36,7 @@ export default function WorldMap({
 
       <img
         src={WORLD_MAP_IMAGE}
-        alt="Peta desa AFTERHOURS dengan kamar pribadi, danau lentera, kafe, dan alun-alun"
+        alt={tr("Peta desa AFTERHOURS dengan kamar pribadi, danau lentera, kafe, dan alun-alun")}
         decoding="async"
         loading="eager"
         fetchPriority="high"

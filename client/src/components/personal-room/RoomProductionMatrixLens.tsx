@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { FiGrid } from "react-icons/fi";
 import { ROOM_RESOURCE_DIMENSIONS } from "@afterhours/matrix";
 import { cn } from "@/utils/cn";
@@ -15,6 +16,7 @@ export function RoomProductionMatrixLens({
   inventory,
   className,
 }: RoomProductionMatrixLensProps) {
+  const { t: tr, label: localize } = useTranslation();
   const { production, settlement } = status;
   const hasDecorations = production.decorationIds.length > 0;
 
@@ -39,7 +41,7 @@ export function RoomProductionMatrixLens({
 
       <div className="space-y-5 border-t border-white/10 p-4">
         <p className="text-xs text-slate-400">
-          Calculations use your saved room configuration.
+          {tr("Calculations use your saved room configuration.")}
         </p>
 
         {hasDecorations ? (
@@ -61,17 +63,16 @@ export function RoomProductionMatrixLens({
                         : "border-white/10 text-slate-400",
                     )}
                   >
-                    {index + 1}. {item?.decoration.name ?? "Decoration " + id}
+                    {index + 1}. {item?.decoration.name ?? tr("Decoration") + " " + id}
                     {" · "}
-                    {active ? "Installed" : "Stored"}
+                    {active ? tr("Installed") : tr("Stored")}
                   </span>
                 );
               })}
             </div>
 
             <p className="text-xs text-slate-400">
-              Row order: Stardust, Moonlight, Warmth. Column order follows the
-              decorations above.
+              {tr("Row order: Stardust, Moonlight, Warmth. Column order follows the decorations above.")}
             </p>
 
             <div
@@ -81,13 +82,13 @@ export function RoomProductionMatrixLens({
               )}
             >
               <MatrixDisplay
-                label="A — Production matrix"
+                label={tr("A: Production matrix")}
                 matrix={production.productionMatrix}
                 precision={0}
               />
 
               <MatrixDisplay
-                label="x — Activation vector"
+                label={tr("x: Activation vector")}
                 matrix={production.activeMatrix}
                 precision={0}
               />
@@ -95,7 +96,7 @@ export function RoomProductionMatrixLens({
           </>
         ) : (
           <p className="rounded-xl bg-midnight/60 p-3 text-sm text-slate-400">
-            No eligible decorations. Production is zero.
+            {tr("No eligible decorations. Production is zero.")}
           </p>
         )}
 
@@ -118,18 +119,18 @@ export function RoomProductionMatrixLens({
             <thead className="bg-midnight/60 text-slate-400">
               <tr>
                 {[
-                  "Resource",
-                  "Produced",
-                  "Credited",
-                  "Overflow",
-                  "Next balance",
+                  tr("Resource"),
+                  tr("Produced"),
+                  tr("Credited"),
+                  tr("Overflow"),
+                  tr("Next balance"),
                 ].map((label) => (
                   <th
                     key={label}
                     scope="col"
                     className="whitespace-nowrap p-3 font-medium"
                   >
-                    {label}
+                    {localize(label)}
                   </th>
                 ))}
               </tr>
@@ -167,7 +168,7 @@ export function RoomProductionMatrixLens({
         </div>
 
         <p className="text-xs text-slate-400">
-          Next balance becomes effective only after collection.
+          {tr("Next balance becomes effective only after collection.")}
         </p>
       </div>
     </details>

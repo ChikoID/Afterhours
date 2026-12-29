@@ -1,3 +1,4 @@
+import { feedbackKey } from "@/i18n/errors";
 import { useEffect, useState } from "react";
 import { interactiveStoryService } from "@/services/interactive-story.service";
 import type {
@@ -53,7 +54,7 @@ export function useInteractiveStories() {
           revision,
           error:
             error instanceof Error
-              ? error.message
+              ? feedbackKey(error)
               : "Unable to load stories.",
         });
       });
@@ -86,7 +87,7 @@ export function useInteractiveStories() {
           slug,
           revision: previewRevision,
           error:
-            error instanceof Error ? error.message : "Unable to open story.",
+            error instanceof Error ? feedbackKey(error) : "Unable to open story.",
         });
       });
 

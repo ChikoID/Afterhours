@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { cn } from "@/utils/cn";
 import type { SocketStatus } from "@/types/socket";
 
@@ -36,6 +37,7 @@ export default function ConnectionStatus({
   status,
   className,
 }: ConnectionStatusProps) {
+  const { label: localize } = useTranslation();
   const variant = variants[status];
 
   return (
@@ -54,7 +56,7 @@ export default function ConnectionStatus({
         className={cn("h-2 w-2 shrink-0 rounded-full", variant.dot)}
       />
 
-      {variant.label}
+      {localize(variant.label)}
     </div>
   );
 }

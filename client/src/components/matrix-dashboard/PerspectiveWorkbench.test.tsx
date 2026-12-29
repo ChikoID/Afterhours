@@ -12,7 +12,7 @@ describe("PerspectiveWorkbench", () => {
   it("renders the interactive perspective dashboard", () => {
     render(<PerspectiveWorkbench />);
 
-    expect(screen.getByText("Perspective Comparison")).toBeTruthy();
+    expect(screen.getByText("Perbandingan perspektif")).toBeTruthy();
 
     expect(screen.getAllByRole("slider")).toHaveLength(8);
 
@@ -35,7 +35,7 @@ describe("PerspectiveWorkbench", () => {
     });
 
     expect(screen.getByRole("alert").textContent).toContain(
-      "A zero vector has no defined cosine similarity.",
+      "Cosine Similarity tidak terdefinisi untuk vektor nol.",
     );
 
     expect(screen.queryByText("Cosine Similarity")).toBeNull();

@@ -1,3 +1,4 @@
+import { feedbackKey } from "@/i18n/errors";
 import { useCallback, useEffect, useState } from "react";
 import { storySessionService } from "@/services/story-session.service";
 import { useStoryRealtime } from "@/contexts/story-realtime-context";
@@ -48,7 +49,7 @@ export function useStoryCollection() {
 
           error:
             error instanceof Error
-              ? error.message
+              ? feedbackKey(error)
               : "Unable to load story collection.",
         });
       });

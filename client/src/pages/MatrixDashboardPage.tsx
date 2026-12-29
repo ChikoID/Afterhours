@@ -1,3 +1,5 @@
+import { feedbackKey } from "@/i18n/errors";
+import { useTranslation } from "@/i18n/translation";
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { motion, useReducedMotion } from "motion/react";
@@ -76,6 +78,7 @@ const moduleStyles: Record<
 };
 
 function MatrixModuleCard({ module }: { module: MatrixModule }) {
+  const { label: localize } = useTranslation();
   const style = moduleStyles[module.id];
   const Icon = style.icon;
   const destination = isCoreModule(module.id)
@@ -119,7 +122,7 @@ function MatrixModuleCard({ module }: { module: MatrixModule }) {
       <p className={cn("mt-2 text-xs", style.color)}>{module.concept}</p>
 
       <p className="mt-3 flex-1 text-sm leading-relaxed text-starlight/65">
-        {module.description}
+        {localize(module.description)}
       </p>
 
       <div
@@ -137,6 +140,7 @@ function MatrixModuleCard({ module }: { module: MatrixModule }) {
 }
 
 export default function MatrixDashboardPage() {
+  const { t: tr, label: localize } = useTranslation();
   const reduceMotion = useReducedMotion();
   const [searchParams] = useSearchParams();
   const activeModule = searchParams.get("module");
@@ -162,7 +166,7 @@ export default function MatrixDashboardPage() {
 
         setError(
           reason instanceof Error
-            ? reason.message
+            ? feedbackKey(reason)
             : "Unable to load matrix modules.",
         );
       })
@@ -203,7 +207,7 @@ export default function MatrixDashboardPage() {
         className="page-back"
       >
         <FiArrowLeft />
-        Back to World
+        {tr("Back to World")}
       </Link>
 
       <header
@@ -220,8 +224,7 @@ export default function MatrixDashboardPage() {
           </h1>
 
           <p className="page-description mt-3">
-            Explore how linear algebra shapes emotions, stories, perspectives,
-            and the world of AFTERHOURS.
+            {tr("Explore how linear algebra shapes emotions, stories, perspectives, and the world of AFTERHOURS.")}
           </p>
 
         </div>
@@ -232,14 +235,14 @@ export default function MatrixDashboardPage() {
           role="status"
           className="rounded-2xl border border-white/10 bg-panel/70 p-6 text-sm text-starlight/60"
         >
-          Preparing Matrix Studio…
+          {tr("Preparing Matrix Studio…")}
         </div>
       ) : error ? (
         <div
           role="alert"
           className="space-y-4 rounded-2xl border border-dusty-rose/20 bg-dusty-rose/5 p-6"
         >
-          <p className="text-sm text-dusty-rose">{error}</p>
+          <p className="text-sm text-dusty-rose">{localize(error)}</p>
 
           <button
             type="button"
@@ -251,12 +254,12 @@ export default function MatrixDashboardPage() {
             )}
           >
             <FiRefreshCw />
-            Try again
+            {tr("Try again")}
           </button>
         </div>
       ) : modules.length === 0 ? (
         <p className="text-sm text-starlight/60">
-          No matrix modules are available.
+          {tr("No matrix modules are available.")}
         </p>
       ) : (
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { useState } from "react";
 import {
   PERSPECTIVE_DIMENSIONS,
@@ -21,6 +22,7 @@ function VectorEditor({
   onChange: (vector: PerspectiveVector) => void;
   className?: string;
 }) {
+  const { label: localize } = useTranslation();
   return (
     <div className={cn("space-y-4 rounded-xl bg-midnight p-5", className)}>
       <h3 className="font-pixel text-xl">{title}</h3>
@@ -28,7 +30,7 @@ function VectorEditor({
       {PERSPECTIVE_DIMENSIONS.map((label, index) => (
         <label key={label} className="block space-y-2">
           <span className="flex justify-between text-sm">
-            {label}
+            {localize(label)}
             <span>{vector[index].toFixed(2)}</span>
           </span>
 
@@ -52,6 +54,7 @@ function VectorEditor({
 }
 
 export default function PerspectiveWorkbench() {
+  const { t: tr } = useTranslation();
   const [reference, setReference] = useState<PerspectiveVector>([
     0.8, 0.4, 0.7, 0.3,
   ]);
@@ -66,19 +69,19 @@ export default function PerspectiveWorkbench() {
   return (
     <section className="min-w-0 space-y-5 rounded-2xl border border-white/10 bg-panel/80 p-5 sm:p-6">
       <h2 className="font-pixel text-2xl text-warm-light">
-        Perspective Comparison
+        {tr("Perspective Comparison")}
       </h2>
 
       <div className="grid gap-4 sm:grid-cols-2">
         <VectorEditor
-          title="Perspective A"
+          title={tr("Perspective A")}
           vector={reference}
           onChange={setReference}
           className="text-lavender"
         />
 
         <VectorEditor
-          title="Perspective B"
+          title={tr("Perspective B")}
           vector={candidate}
           onChange={setCandidate}
           className="text-dusty-rose"
@@ -112,10 +115,10 @@ export default function PerspectiveWorkbench() {
           </div>
 
           <div className="grid min-w-0 gap-3 md:grid-cols-2">
-            <MatrixReadout title="Input Matrix" matrix={result.inputMatrix} />
+            <MatrixReadout title={tr("Input Matrix")} matrix={result.inputMatrix} />
 
             <MatrixReadout
-              title="Normalized Matrix (U)"
+              title={tr("Normalized Matrix (U)")}
               matrix={result.normalizedMatrix}
             />
 
@@ -147,7 +150,7 @@ export default function PerspectiveWorkbench() {
           role="alert"
           className="rounded-xl bg-dusty-rose/10 p-4 text-sm text-dusty-rose"
         >
-          A zero vector has no defined cosine similarity.
+          {tr("A zero vector has no defined cosine similarity.")}
         </p>
       )}
     </section>

@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { useState } from "react";
 import { FiPlay, FiRotateCcw, FiBookOpen } from "react-icons/fi";
 import { cn } from "@/utils/cn";
@@ -11,6 +12,7 @@ interface StorySessionPanelProps {
 }
 
 export function StorySessionPanel({ slug, className }: StorySessionPanelProps) {
+  const { t: tr, label: localize } = useTranslation();
   const progress = useStorySession(slug);
   const [expanded, setExpanded] = useState(false);
   const session = progress.session;
@@ -27,8 +29,8 @@ export function StorySessionPanel({ slug, className }: StorySessionPanelProps) {
     if (!session || progress.busy) return;
 
     const confirmed = window.confirm(
-      "Restart this story from the beginning? " +
-        "Your previous journey will remain in the history.",
+      tr("Restart this story from the beginning?") + " " +
+        tr("Your previous journey will remain in the history."),
     );
 
     if (!confirmed) return;
@@ -52,7 +54,7 @@ export function StorySessionPanel({ slug, className }: StorySessionPanelProps) {
       <header className="flex flex-wrap items-center justify-between gap-3">
         <h3 className="flex items-center gap-2 font-medium text-rose-100">
           <FiBookOpen aria-hidden="true" />
-          Your Story
+          {tr("Your Story")}
         </h3>
 
         {!progress.loading && (session || !progress.error) && (
@@ -62,13 +64,13 @@ export function StorySessionPanel({ slug, className }: StorySessionPanelProps) {
 
       {progress.loading && (
         <p role="status" className="text-sm text-slate-400">
-          Loading story progress...
+          {tr("Loading story progress...")}
         </p>
       )}
 
       {progress.error && (
         <div role="alert" className="space-y-2 text-sm text-rose-200">
-          <p>{progress.error}</p>
+          <p>{localize(progress.error)}</p>
 
           <button
             type="button"
@@ -76,7 +78,7 @@ export function StorySessionPanel({ slug, className }: StorySessionPanelProps) {
             onClick={progress.reload}
             className="underline disabled:opacity-50"
           >
-            Reload progress
+            {tr("Reload progress")}
           </button>
         </div>
       )}
@@ -97,7 +99,7 @@ export function StorySessionPanel({ slug, className }: StorySessionPanelProps) {
         >
           <FiPlay aria-hidden="true" />
 
-          {progress.busy ? "Starting story..." : "Start Story"}
+          {progress.busy ? tr("Starting story...") : tr("Start Story")}
         </button>
       )}
 
@@ -105,9 +107,9 @@ export function StorySessionPanel({ slug, className }: StorySessionPanelProps) {
         <>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span className="text-xs text-slate-400">
-              Journey {session.runNumber}
+              {tr("Journey")} {session.runNumber}
               {" · "}
-              {session.stepCount} choices made
+              {session.stepCount} {tr("choices made")}
             </span>
 
             <button
@@ -123,7 +125,7 @@ export function StorySessionPanel({ slug, className }: StorySessionPanelProps) {
               )}
             >
               <FiRotateCcw />
-              Restart
+              {tr("Restart")}
             </button>
           </div>
 
@@ -143,7 +145,7 @@ export function StorySessionPanel({ slug, className }: StorySessionPanelProps) {
             >
               <FiPlay aria-hidden="true" />
 
-              {progress.isCompleted ? "View Ending" : "Resume Story"}
+              {progress.isCompleted ? tr("View Ending") : tr("Resume Story")}
             </button>
           ) : (
             <InteractiveStoryPlayer

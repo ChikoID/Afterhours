@@ -10,12 +10,12 @@ describe("MatrixVerification", () => {
 
     fireEvent.click(
       screen.getByRole("button", {
-        name: "Verify with Server",
+        name: "Verifikasi dengan server",
       }),
     );
 
     expect(
-      await screen.findByText("Frontend and backend calculations match."),
+      await screen.findByText("Perhitungan frontend dan backend sesuai."),
     ).toBeTruthy();
 
     expect(verify).toHaveBeenCalledTimes(1);
@@ -31,12 +31,12 @@ describe("MatrixVerification", () => {
 
     fireEvent.click(
       screen.getByRole("button", {
-        name: "Verify with Server",
+        name: "Verifikasi dengan server",
       }),
     );
 
     expect(
-      await screen.findByText("Calculation results do not match."),
+      await screen.findByText("Hasil perhitungan berbeda."),
     ).toBeTruthy();
   });
 
@@ -50,12 +50,12 @@ describe("MatrixVerification", () => {
 
     fireEvent.click(
       screen.getByRole("button", {
-        name: "Verify with Server",
+        name: "Verifikasi dengan server",
       }),
     );
 
     expect(
-      await screen.findByText("Unable to verify with the server."),
+      await screen.findByText("Gagal memverifikasi dengan server."),
     ).toBeTruthy();
   });
 
@@ -67,16 +67,16 @@ describe("MatrixVerification", () => {
 
     fireEvent.click(
       screen.getByRole("button", {
-        name: "Verify with Server",
+        name: "Verifikasi dengan server",
       }),
     );
 
-    await screen.findByText("Frontend and backend calculations match.");
+    await screen.findByText("Perhitungan frontend dan backend sesuai.");
 
     rerender(<MatrixVerification inputKey="second" verify={verify} />);
 
     expect(
-      screen.queryByText("Frontend and backend calculations match."),
+      screen.queryByText("Perhitungan frontend dan backend sesuai."),
     ).toBeNull();
   });
 });

@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { motion, useReducedMotion } from "motion/react";
 import { FiArrowUpRight } from "react-icons/fi";
 import { cn } from "@/utils/cn";
@@ -21,6 +22,7 @@ export function MidnightSquareScene({
   onHotspotSelect,
   className,
 }: MidnightSquareSceneProps) {
+  const { t: tr, label: localize } = useTranslation();
   const reduceMotion = useReducedMotion();
 
   return (
@@ -34,7 +36,7 @@ export function MidnightSquareScene({
         duration: reduceMotion ? 0 : 0.5,
       }}
       className={cn("space-y-4", className)}
-      aria-label="Midnight Square environment"
+      aria-label={tr("Midnight Square environment")}
     >
 
       <div
@@ -47,7 +49,7 @@ export function MidnightSquareScene({
       >
         <img
           src={squareImage}
-          alt="A moonlit pixel art town square with a wooden discussion board, microphone stage, stone fountain, and journal beside a bench."
+          alt={tr("A moonlit pixel art town square with a wooden discussion board, microphone stage, stone fountain, and journal beside a bench.")}
           width={1672}
           height={941}
           decoding="async"
@@ -81,7 +83,7 @@ export function MidnightSquareScene({
       </div>
 
       <p className="text-center text-sm text-slate-400">
-        Explore the square by interacting with the glowing objects.
+        {tr("Explore the square by interacting with the glowing objects.")}
       </p>
 
       <div
@@ -133,7 +135,7 @@ export function MidnightSquareScene({
                 </h3>
 
                 <p className="mt-1 text-xs leading-relaxed text-slate-400">
-                  {hotspot.description}
+                  {localize(hotspot.description)}
                 </p>
               </div>
 

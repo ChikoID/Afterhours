@@ -23,7 +23,7 @@ describe("MatrixLens", () => {
 
     expect(screen.getByText("Linear Transformation")).toBeTruthy();
 
-    expect(screen.getByText("Determinant")).toBeTruthy();
+    expect(screen.getByText("Determinan")).toBeTruthy();
 
     fireEvent.click(
       screen.getByRole("button", {
@@ -59,21 +59,21 @@ describe("MatrixLens", () => {
 
     fireEvent.click(
       screen.getByRole("button", {
-        name: /try experiment/i,
+        name: /Coba eksperimen/i,
       }),
     );
 
-    expect(screen.getByText("Experiment mode")).toBeTruthy();
+    expect(screen.getByText("Mode eksperimen")).toBeTruthy();
 
     expect(screen.getAllByRole("slider")).toHaveLength(4);
 
     fireEvent.click(
       screen.getByRole("button", {
-        name: /reset to original/i,
+        name: /Kembali ke awal/i,
       }),
     );
 
-    expect(screen.getByText("Original story")).toBeTruthy();
+    expect(screen.getByText("Cerita asli")).toBeTruthy();
 
     expect(screen.queryAllByRole("slider")).toHaveLength(0);
 

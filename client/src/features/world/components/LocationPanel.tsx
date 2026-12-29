@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { motion } from "motion/react";
 import { FaArrowRight } from "react-icons/fa6";
 import { cn } from "@/utils/cn";
@@ -14,6 +15,7 @@ export default function LocationPanel({
   location,
   className,
 }: LocationPanelProps) {
+  const { label: localize, t: tr } = useTranslation();
   const Icon = location.icon;
 
   return (
@@ -42,13 +44,13 @@ export default function LocationPanel({
         </h2>
 
         <p className="mt-4 text-sm leading-relaxed text-starlight/65">
-          {location.description}
+          {localize(location.description)}
         </p>
       </div>
 
       <div className="mt-auto">
         <ButtonLink to={location.path} className="w-full">
-          Enter Location
+          {tr("Enter Location")}
           <FaArrowRight size={13} aria-hidden="true" />
         </ButtonLink>
       </div>

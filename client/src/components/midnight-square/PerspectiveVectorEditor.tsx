@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { useId } from "react";
 import { FiCompass } from "react-icons/fi";
 import {
@@ -34,6 +35,7 @@ export function PerspectiveVectorEditor({
   disabled = false,
   className,
 }: PerspectiveVectorEditorProps) {
+  const { t: tr, label: localize } = useTranslation();
   const editorId = useId();
   const valid = isPerspectiveVector(value);
 
@@ -53,16 +55,16 @@ export function PerspectiveVectorEditor({
         />
 
         <div>
-          <h3 className="font-medium text-emerald-100">Your Perspective</h3>
+          <h3 className="font-medium text-emerald-100">{tr("Your Perspective")}</h3>
 
           <p className="mt-1 text-xs text-slate-400">
-            Choose how you approach this thought.
+            {tr("Choose how you approach this thought.")}
           </p>
         </div>
       </header>
 
       <fieldset disabled={disabled} className="space-y-5">
-        <legend className="sr-only">Perspective dimensions</legend>
+        <legend className="sr-only">{tr("Perspective dimensions")}</legend>
 
         {indices.map((index) => {
           const id = `${editorId}-${index}`;
@@ -75,7 +77,7 @@ export function PerspectiveVectorEditor({
                   htmlFor={id}
                   className={cn("text-sm font-medium", colors[index])}
                 >
-                  {PERSPECTIVE_DIMENSIONS[index]}
+                  {localize(PERSPECTIVE_DIMENSIONS[index])}
                 </label>
 
                 <span className={cn("text-xs tabular-nums", colors[index])}>
@@ -84,7 +86,7 @@ export function PerspectiveVectorEditor({
               </div>
 
               <p id={`${id}-description`} className="text-xs text-slate-400">
-                {descriptions[index]}
+                {localize(descriptions[index])}
               </p>
 
               <input
@@ -116,7 +118,7 @@ export function PerspectiveVectorEditor({
 
       {!valid && (
         <p role="alert" className="text-xs text-rose-200">
-          Choose at least one way of approaching this thought.
+          {tr("Choose at least one way of approaching this thought.")}
         </p>
       )}
     </section>

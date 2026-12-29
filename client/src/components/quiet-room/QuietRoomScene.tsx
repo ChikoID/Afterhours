@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { motion, useReducedMotion } from "motion/react";
 import { FiBookOpen, FiEdit3, FiLock } from "react-icons/fi";
 import { cn } from "@/utils/cn";
@@ -25,6 +26,7 @@ export function QuietRoomScene({
   disabled = false,
   className,
 }: QuietRoomSceneProps) {
+  const { t: tr } = useTranslation();
   const reduceMotion = useReducedMotion();
   const actions = {
     journal: onOpenJournal,
@@ -39,12 +41,12 @@ export function QuietRoomScene({
         "bg-[#151426]",
         className,
       )}
-      aria-label="The Quiet Room environment"
+      aria-label={tr("The Quiet Room environment")}
     >
 
       <img
         src={quietRoomImage}
-        alt="A cozy wooden bedroom at night with a bookshelf, rainy window, bed and writing desk."
+        alt={tr("A cozy wooden bedroom at night with a bookshelf, rainy window, bed and writing desk.")}
         width={1672}
         height={941}
         decoding="async"
@@ -97,7 +99,7 @@ export function QuietRoomScene({
         )}
       >
         <FiLock />
-        Personal space
+        {tr("Personal space")}
       </div>
     </section>
   );

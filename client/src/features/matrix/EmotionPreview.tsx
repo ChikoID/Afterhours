@@ -1,3 +1,5 @@
+import { feedbackKey } from "@/i18n/errors";
+import { useTranslation } from "@/i18n/translation";
 import { useState } from "react";
 import {
   calculateEmotionColor,
@@ -48,6 +50,7 @@ export default function EmotionPreview({
   onEmotionChange,
   className,
 }: EmotionPreviewProps) {
+  const { label: localize, t: tr } = useTranslation();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [verification, setVerification] = useState<Verification | null>(null);
@@ -82,7 +85,7 @@ export default function EmotionPreview({
         serverHex: response.hex,
       });
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Verifikasi gagal");
+      setError(err instanceof Error ? feedbackKey(err) : "Verifikasi gagal");
     } finally {
       setLoading(false);
     }
@@ -105,7 +108,7 @@ export default function EmotionPreview({
         {emotionControls.map((control) => (
           <EmotionSlider
             key={control.variant}
-            label={control.label}
+            label={localize(control.label)}
             variant={control.variant}
             value={Math.round(emotion[control.index] * 100)}
             onChange={(value) => updateEmotion(control.index, value)}
@@ -125,7 +128,7 @@ export default function EmotionPreview({
             "transition-colors hover:bg-lavender/10",
           )}
         >
-          Reset Emotion
+          {tr("Reset Emotion")}
         </button>
       </div>
 
@@ -135,7 +138,7 @@ export default function EmotionPreview({
 
           <div
             role="img"
-            aria-label={`Lentera berwarna ${result.hex}`}
+            aria-label={tr("Emotional lantern with color {hex}", { hex: result.hex })}
             className="flex flex-col items-center"
           >
             <div className="h-2 w-5 bg-lavender" />
@@ -159,9 +162,9 @@ export default function EmotionPreview({
         </div>
 
         <div className="rounded-xl bg-midnight p-4">
-          <h3 className="font-pixel text-xl text-warm-light">Matrix Output</h3>
+          <h3 className="font-pixel text-xl text-warm-light">{tr("Matrix Output")}</h3>
 
-          <p className="mt-3 text-sm text-starlight">Normalized Emotion:</p>
+          <p className="mt-3 text-sm text-starlight">{tr("Normalized Emotion:")}</p>
 
           <p className="mt-1 wrap-break-word font-mono text-xs text-lavender">
             [{result.normalized.map((value) => value.toFixed(3)).join(", ")}]
@@ -186,7 +189,7 @@ export default function EmotionPreview({
 
           {result.isNeutral && (
             <p className="mt-3 text-xs text-sage">
-              Neutral color — seluruh intensitas emosi bernilai nol.
+              {tr("Neutral color: seluruh intensitas emosi bernilai nol.")}
             </p>
           )}
         </div>
@@ -202,7 +205,7 @@ export default function EmotionPreview({
             "disabled:cursor-not-allowed disabled:opacity-40",
           )}
         >
-          {loading ? "Verifying..." : "Verify with Backend"}
+          {loading ? tr("Verifying...") : tr("Verify with Backend")}
         </button>
 
         {verification && (
@@ -218,16 +221,16 @@ export default function EmotionPreview({
             )}
           >
             {!verificationIsCurrent
-              ? "Hasil verifikasi untuk input sebelumnya."
+              ? tr("Hasil verifikasi untuk input sebelumnya.")
               : verification.matches
-                ? `Frontend dan backend cocok: ${verification.serverHex}`
-                : "Hasil frontend dan backend berbeda."}
+                ? tr("Frontend and backend match: {hex}", { hex: verification.serverHex })
+                : tr("Hasil frontend dan backend berbeda.")}
           </p>
         )}
 
         {error && (
           <p role="alert" className="text-sm text-dusty-rose">
-            {error}
+            {localize(error)}
           </p>
         )}
       </div>

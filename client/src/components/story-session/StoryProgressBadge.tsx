@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { FiBookOpen, FiCheckCircle, FiClock } from "react-icons/fi";
 import { cn } from "@/utils/cn";
 import type { StorySessionStatus } from "@/types/story-session";
@@ -31,6 +32,7 @@ export default function StoryProgressBadge({
   status,
   className,
 }: StoryProgressBadgeProps) {
+  const { label: localize } = useTranslation();
   const config = variants[status];
   const Icon = config.icon;
 
@@ -45,7 +47,7 @@ export default function StoryProgressBadge({
       )}
     >
       <Icon aria-hidden="true" />
-      {config.label}
+      {localize(config.label)}
     </span>
   );
 }

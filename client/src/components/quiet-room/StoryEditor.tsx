@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import type { FormEvent } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { FiBookOpen, FiLoader, FiLock, FiPlus, FiSave } from "react-icons/fi";
@@ -39,6 +40,7 @@ export function StoryEditor({
   onNew,
   className,
 }: StoryEditorProps) {
+  const { t: tr, label: localize } = useTranslation();
   const reduceMotion = useReducedMotion();
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -66,11 +68,11 @@ export function StoryEditor({
           <h2 className="section-title flex items-center gap-2">
             <FiBookOpen className="text-amber-200" />
 
-            {editing ? "Edit your story" : "Your journal"}
+            {editing ? tr("Edit your story") : tr("Your journal")}
           </h2>
 
           <p className="section-description">
-            Write whatever feels right for you.
+            {tr("Write whatever feels right for you.")}
           </p>
         </div>
 
@@ -87,7 +89,7 @@ export function StoryEditor({
           )}
         >
           <FiPlus />
-          New story
+          {tr("New story")}
         </button>
       </header>
 
@@ -98,7 +100,7 @@ export function StoryEditor({
               htmlFor="story-title"
               className="text-sm font-medium text-slate-300"
             >
-              Title
+              {tr("Title")}
             </label>
 
             <span className="text-xs text-slate-400">
@@ -113,7 +115,7 @@ export function StoryEditor({
             maxLength={120}
             required
             disabled={disabled}
-            placeholder="Give this moment a name"
+            placeholder={tr("Give this moment a name")}
             className={fieldClassName}
             onChange={(event) =>
               onChange({
@@ -130,7 +132,7 @@ export function StoryEditor({
               htmlFor="story-content"
               className="text-sm font-medium text-slate-300"
             >
-              What's on your mind?
+              {tr("What's on your mind?")}
             </label>
 
             <span
@@ -152,7 +154,7 @@ export function StoryEditor({
             required
             rows={10}
             disabled={disabled}
-            placeholder="Start writing whenever you're ready..."
+            placeholder={tr("Start writing whenever you're ready...")}
             className={cn(fieldClassName, "min-h-60 resize-y leading-relaxed")}
             onChange={(event) =>
               onChange({
@@ -189,11 +191,11 @@ export function StoryEditor({
 
           <div>
             <p className="text-sm font-medium text-emerald-200">
-              Private story
+              {tr("Private story")}
             </p>
 
             <p className="mt-1 text-xs leading-relaxed text-slate-400">
-              Your story will not be published to Lantern Lake.
+              {tr("Your story will not be published to Lantern Lake.")}
             </p>
           </div>
         </div>
@@ -207,7 +209,7 @@ export function StoryEditor({
               "text-sm text-rose-300",
             )}
           >
-            {error}
+            {localize(error)}
           </p>
         )}
 
@@ -220,10 +222,10 @@ export function StoryEditor({
             )}
           >
             {dirty
-              ? "Unsaved changes"
+              ? tr("Unsaved changes")
               : editing
-                ? "All changes saved"
-                : "Ready when you are"}
+                ? tr("All changes saved")
+                : tr("Ready when you are")}
           </p>
 
           <motion.button
@@ -241,7 +243,7 @@ export function StoryEditor({
               <FiSave />
             )}
 
-            {saving ? "Saving..." : "Save privately"}
+            {saving ? tr("Saving...") : tr("Save privately")}
           </motion.button>
         </footer>
       </form>

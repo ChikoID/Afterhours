@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { cn } from "@/utils/cn";
 import { getAvatar } from "@/constants/avatars";
 
@@ -19,12 +20,13 @@ export function PixelAvatar({
   size = "md",
   className,
 }: PixelAvatarProps) {
+  const { t: tr } = useTranslation();
   const avatar = getAvatar(avatarId);
 
   return (
     <div
       role="img"
-      aria-label={`${avatar.name} avatar`}
+      aria-label={tr("{name} avatar", { name: avatar.name })}
       className={cn(
         "grid shrink-0 grid-cols-8 grid-rows-8",
         "overflow-hidden rounded-xl",

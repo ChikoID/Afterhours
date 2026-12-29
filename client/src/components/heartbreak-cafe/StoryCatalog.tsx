@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { FiBookOpen, FiRefreshCw } from "react-icons/fi";
 import { cn } from "@/utils/cn";
 import { useInteractiveStories } from "@/hooks/useInteractiveStories";
@@ -19,6 +20,7 @@ export function StoryCatalog({
   onClearFocus,
   className,
 }: StoryCatalogProps) {
+  const { t: tr, label: localize } = useTranslation();
   return (
     <section className={cn("ui-panel space-y-6", className)}>
       <header>
@@ -27,12 +29,12 @@ export function StoryCatalog({
           Story Notebook
         </h2>
 
-        <p className="section-description">Find a story to explore.</p>
+        <p className="section-description">{tr("Find a story to explore.")}</p>
       </header>
 
       {catalog.loading && (
         <p role="status" className="text-sm text-slate-400">
-          Loading stories...
+          {tr("Loading stories...")}
         </p>
       )}
 
@@ -46,7 +48,7 @@ export function StoryCatalog({
             "bg-rose-400/5 text-sm text-rose-200",
           )}
         >
-          <span>{catalog.error}</span>
+          <span>{localize(catalog.error)}</span>
 
           <button
             type="button"
@@ -54,7 +56,7 @@ export function StoryCatalog({
             className="inline-flex items-center gap-2 underline"
           >
             <FiRefreshCw aria-hidden="true" />
-            Retry
+            {tr("Retry")}
           </button>
         </div>
       )}
@@ -62,8 +64,8 @@ export function StoryCatalog({
       {!catalog.loading && !catalog.error && catalog.stories.length === 0 && (
         <EmptyState
           icon={FiBookOpen}
-          title="No stories available."
-          description="New stories will appear here."
+          title={tr("No stories available.")}
+          description={tr("New stories will appear here.")}
         />
       )}
 
@@ -86,18 +88,18 @@ export function StoryCatalog({
           <div aria-busy={catalog.loadingPreview} className="min-w-0">
             {catalog.loadingPreview ? (
               <p role="status" className="text-sm text-slate-400">
-                Opening story...
+                {tr("Opening story...")}
               </p>
             ) : catalog.previewError ? (
               <div role="alert" className="space-y-3">
-                <p className="text-sm text-rose-200">{catalog.previewError}</p>
+                <p className="text-sm text-rose-200">{localize(catalog.previewError)}</p>
 
                 <button
                   type="button"
                   onClick={catalog.reloadPreview}
                   className="text-sm text-slate-300 underline"
                 >
-                  Retry
+                  {tr("Retry")}
                 </button>
               </div>
             ) : catalog.preview ? (

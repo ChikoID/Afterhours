@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { cn } from "@/utils/cn";
 
 type EmotionVariant = "sadness" | "anxiety" | "hope" | "calmness";
@@ -24,10 +25,11 @@ export default function EmotionSlider({
   variant,
   className,
 }: EmotionSliderProps) {
+  const { label: localize } = useTranslation();
   return (
     <label className={cn("block rounded-xl bg-panel/60 p-4", className)}>
       <span className="flex items-center justify-between">
-        <span className="text-sm text-starlight">{label}</span>
+        <span className="text-sm text-starlight">{localize(label)}</span>
 
         <span className="font-pixel text-warm-light">{value}%</span>
       </span>

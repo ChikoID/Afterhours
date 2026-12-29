@@ -1,3 +1,5 @@
+import { feedbackKey } from "@/i18n/errors";
+import { useTranslation } from "@/i18n/translation";
 import { useRef, useState, type FormEvent } from "react";
 import { FiMic, FiSend, FiShield, FiLoader } from "react-icons/fi";
 import { cn } from "@/utils/cn";
@@ -28,6 +30,7 @@ export function SquareComposer({
   onPublished,
   className,
 }: SquareComposerProps) {
+  const { t: tr, label: localize } = useTranslation();
   const [topicId, setTopicId] = useState(
     defaultTopicId ? String(defaultTopicId) : "",
   );
@@ -78,14 +81,14 @@ setTitle("");
     } catch (error: unknown) {
       const message =
         error instanceof Error
-          ? error.message
+          ? feedbackKey(error)
           : "Unable to publish your thought.";
 
       if (
         error instanceof ApiRequestError &&
         (error.status === 0 || error.status >= 500)
       ) {
-        setError(`${message}. Check the Discussion Board before trying again.`);
+        setError(`${message}\nCheck the Discussion Board before trying again.`);
       } else {
         setError(message);
       }
@@ -118,7 +121,7 @@ setTitle("");
           <h2 className="section-title">Open Mic</h2>
 
           <p className="section-description">
-            Share a thought under the midnight sky.
+            {tr("Share a thought under the midnight sky.")}
           </p>
         </div>
       </header>
@@ -130,7 +133,7 @@ setTitle("");
             htmlFor="square-post-topic"
             className="text-sm font-medium text-slate-200"
           >
-            Topic
+            {tr("Topic")}
           </label>
 
           <select
@@ -143,7 +146,7 @@ setTitle("");
             }}
             className={fieldClass}
           >
-            <option value="">Choose a discussion topic</option>
+            <option value="">{tr("Choose a discussion topic")}</option>
 
             {topics.map((topic) => (
               <option key={topic.id} value={topic.id}>
@@ -154,7 +157,7 @@ setTitle("");
 
           {topics.length === 0 && (
             <p className="text-xs text-slate-400">
-              No discussion topics are available.
+              {tr("No discussion topics are available.")}
             </p>
           )}
         </div>
@@ -165,7 +168,7 @@ setTitle("");
               htmlFor="square-post-title"
               className="text-sm font-medium text-slate-200"
             >
-              Title
+              {tr("Title")}
             </label>
 
             <span className="text-xs text-slate-500">{title.length}/120</span>
@@ -182,7 +185,7 @@ setTitle("");
             onChange={(event) => {
               setTitle(event.target.value);
             }}
-            placeholder="What is on your mind?"
+            placeholder={tr("What is on your mind?")}
             className={fieldClass}
           />
         </div>
@@ -193,7 +196,7 @@ setTitle("");
               htmlFor="square-post-content"
               className="text-sm font-medium text-slate-200"
             >
-              Your perspective
+              {tr("Your perspective")}
             </label>
 
             <span className="text-xs text-slate-500">
@@ -212,7 +215,7 @@ setTitle("");
             onChange={(event) => {
               setContent(event.target.value);
             }}
-            placeholder="Everyone sees life differently. Tell us how you see it..."
+            placeholder={tr("Everyone sees life differently. Tell us how you see it...")}
             className={cn(fieldClass, "min-h-40 resize-y")}
           />
         </div>
@@ -239,13 +242,11 @@ setTitle("");
 
             <div>
               <p className="text-sm font-medium text-violet-200">
-                Share your perspective
+                {tr("Share your perspective")}
               </p>
 
               <p className="mt-1 text-xs leading-relaxed text-slate-400">
-                Optionally include your perspective with this post. These values
-                will be visible anonymously and may later be used to find
-                related discussions.
+                {tr("Optionally include your perspective with this post. These values will be visible anonymously and may later be used to find related discussions.")}
               </p>
             </div>
           </label>
@@ -273,19 +274,18 @@ setTitle("");
 
           <div>
             <p className="text-sm font-medium text-emerald-200">
-              Anonymous contribution
+              {tr("Anonymous contribution")}
             </p>
 
             <p className="mt-1 text-xs leading-relaxed text-slate-400">
-              Your username and avatar will not appear on your post. Avoid
-              including personal information and respect other perspectives.
+              {tr("Your username and avatar will not appear on your post. Avoid including personal information and respect other perspectives.")}
             </p>
           </div>
         </div>
 
         {error && (
           <p role="alert" className="text-sm text-rose-200">
-            {error}
+            {localize(error)}
           </p>
         )}
 
@@ -303,12 +303,12 @@ setTitle("");
                 aria-hidden="true"
                 className="motion-safe:animate-spin"
               />
-              Publishing...
+              {tr("Publishing...")}
             </>
           ) : (
             <>
               <FiSend aria-hidden="true" />
-              Share anonymously
+              {tr("Share anonymously")}
             </>
           )}
         </button>

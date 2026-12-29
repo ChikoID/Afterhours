@@ -1,3 +1,4 @@
+import { feedbackKey } from "@/i18n/errors";
 import { useEffect, useState } from "react";
 import type { EmotionVector } from "@afterhours/matrix";
 import { lanternService } from "@/services/lantern.service";
@@ -61,7 +62,7 @@ export function useEmotionalDiscovery(
           refreshKey,
           error:
             error instanceof Error
-              ? error.message
+              ? feedbackKey(error)
               : "Unable to find similar lanterns.",
         });
       }

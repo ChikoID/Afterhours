@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { FiX, FiArrowRight } from "react-icons/fi";
 import { NARRATIVE_STATE_LABELS } from "@afterhours/matrix";
 import { cn } from "@/utils/cn";
@@ -17,6 +18,7 @@ export default function TransitionCalculation({
   result,
   className,
 }: TransitionCalculationProps) {
+  const { t: tr, label: localize } = useTranslation();
   return (
     <section
       className={cn(
@@ -27,7 +29,7 @@ export default function TransitionCalculation({
       )}
     >
       <header>
-        <h3 className="font-medium text-violet-100">Transition Calculation</h3>
+        <h3 className="font-medium text-violet-100">{tr("Transition Calculation")}</h3>
 
         <p className="mt-1 text-xs text-slate-400">{result.choiceLabel}</p>
       </header>
@@ -41,7 +43,7 @@ export default function TransitionCalculation({
         )}
       >
         <MatrixDisplay
-          label="Transition matrix (A)"
+          label={tr("Transition matrix (A)")}
           matrix={result.matrix}
           precision={3}
         />
@@ -49,27 +51,27 @@ export default function TransitionCalculation({
         <FiX className="text-slate-400" aria-hidden="true" />
 
         <MatrixDisplay
-          label="Previous state"
+          label={tr("Previous state")}
           matrix={toColumn(result.previousState)}
         />
 
         <FiArrowRight className="text-slate-400" aria-hidden="true" />
 
         <MatrixDisplay
-          label="Raw next state"
+          label={tr("Raw next state")}
           matrix={toColumn(result.rawNextState)}
         />
       </div>
 
       <div className="space-y-3">
         <h4 className="text-sm font-medium text-slate-200">
-          Row-by-row calculation
+          {tr("Row-by-row calculation")}
         </h4>
 
         {result.contributions.map((row, index) => (
           <div key={index} className="rounded-xl bg-white/5 p-3">
             <p className="text-xs text-violet-200">
-              {NARRATIVE_STATE_LABELS[index]}
+              {localize(NARRATIVE_STATE_LABELS[index])}
             </p>
 
             <p className="mt-1 wrap-break-word font-mono text-xs leading-relaxed text-slate-300">
@@ -92,7 +94,7 @@ export default function TransitionCalculation({
         ))}
       </div>
 
-      <MatrixDisplay label="Column sums" matrix={[result.columnSums]} />
+      <MatrixDisplay label={tr("Column sums")} matrix={[result.columnSums]} />
 
       <div
         className={cn(
@@ -102,17 +104,17 @@ export default function TransitionCalculation({
         )}
       >
         <MatrixDisplay
-          label="Final normalized state"
+          label={tr("Final normalized state")}
           matrix={toColumn(result.nextState)}
           precision={4}
         />
 
         <p className="text-xs text-emerald-200">
-          State sum: {result.nextSum.toFixed(6)}
+          {tr("State sum:")} {result.nextSum.toFixed(6)}
         </p>
 
         <p className="text-xs text-slate-400">
-          Numerical correction only. Matrix values remain unchanged.
+          {tr("Numerical correction only. Matrix values remain unchanged.")}
         </p>
       </div>
     </section>

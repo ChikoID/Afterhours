@@ -1,3 +1,5 @@
+import { feedbackKey } from "@/i18n/errors";
+import { useTranslation } from "@/i18n/translation";
 import { useState } from "react";
 import { FiFlag } from "react-icons/fi";
 import { cn } from "@/utils/cn";
@@ -37,6 +39,7 @@ export default function ReportLanternForm({
   onReported,
   className,
 }: ReportLanternFormProps) {
+  const { t: tr, label: localize } = useTranslation();
   const [expanded, setExpanded] = useState(false);
   const [reason, setReason] = useState<ReportReason>("privacy");
   const [submitting, setSubmitting] = useState(false);
@@ -54,7 +57,7 @@ export default function ReportLanternForm({
       onReported();
     } catch (error) {
       setError(
-        error instanceof Error ? error.message : "Unable to submit report.",
+        error instanceof Error ? feedbackKey(error) : "Unable to submit report.",
       );
     } finally {
       setSubmitting(false);
@@ -74,7 +77,7 @@ export default function ReportLanternForm({
         )}
       >
         <FiFlag aria-hidden="true" />
-        Report this lantern
+        {tr("Report this lantern")}
       </button>
 
       {expanded && (
@@ -85,7 +88,7 @@ export default function ReportLanternForm({
           )}
         >
           <label className="block text-sm text-slate-300">
-            Reason for reporting
+            {tr("Reason for reporting")}
             <select
               value={reason}
               onChange={(event) =>
@@ -100,7 +103,7 @@ export default function ReportLanternForm({
             >
               {REASONS.map((item) => (
                 <option key={item.value} value={item.value}>
-                  {item.label}
+                  {localize(item.label)}
                 </option>
               ))}
             </select>
@@ -108,7 +111,7 @@ export default function ReportLanternForm({
 
           {error && (
             <p role="alert" className="text-xs text-rose-300">
-              {error}
+              {localize(error)}
             </p>
           )}
 
@@ -123,7 +126,7 @@ export default function ReportLanternForm({
               "disabled:opacity-50",
             )}
           >
-            {submitting ? "Submitting..." : "Submit report"}
+            {submitting ? tr("Submitting...") : tr("Submit report")}
           </button>
         </div>
       )}

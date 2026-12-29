@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { FiLink } from "react-icons/fi";
 import { cn } from "@/utils/cn";
 
@@ -10,11 +11,12 @@ export default function SimilarityBadge({
   similarity,
   className,
 }: SimilarityBadgeProps) {
+  const { t: tr } = useTranslation();
   const percentage = similarity * 100;
 
   return (
     <div
-      title="Based on shared emotional characteristics"
+      title={tr("Based on shared emotional characteristics")}
       className={cn(
         "inline-flex items-center gap-1.5",
         "rounded-full border px-3 py-1",
@@ -26,10 +28,10 @@ export default function SimilarityBadge({
     >
       <FiLink aria-hidden="true" />
       {percentage >= 90
-        ? "Deeply resonates"
+        ? tr("Deeply resonates")
         : percentage >= 70
-          ? "Similar feelings"
-          : "Some shared feelings"}
+          ? tr("Similar feelings")
+          : tr("Some shared feelings")}
     </div>
   );
 }

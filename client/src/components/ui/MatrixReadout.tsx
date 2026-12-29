@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import type { Matrix } from "@afterhours/matrix";
 import { cn } from "@/utils/cn";
 
@@ -12,6 +13,7 @@ export default function MatrixReadout({
   matrix,
   className,
 }: MatrixReadoutProps) {
+  const { t: tr } = useTranslation();
   return (
     <div
       className={cn(
@@ -32,12 +34,12 @@ export default function MatrixReadout({
       <div
         tabIndex={0}
         role="region"
-        aria-label={`${title} values`}
+        aria-label={tr("{title} values", { title: title })}
         className="max-w-full overflow-x-auto"
       >
         {matrix.length === 0 || !matrix[0]?.length ? (
           <p className="py-3 text-sm text-starlight/50">
-            Empty matrix
+            {tr("Empty matrix")}
           </p>
         ) : (
           <table className="w-full border-collapse text-center font-mono text-xs tabular-nums sm:text-sm">

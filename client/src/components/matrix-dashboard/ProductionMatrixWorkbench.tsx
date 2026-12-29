@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { useEffect, useState } from "react";
 import { FiCheck, FiMoon, FiStar, FiSun, FiRefreshCw } from "react-icons/fi";
 import {
@@ -17,6 +18,7 @@ const RESOURCE_ICONS = [FiStar, FiMoon, FiSun];
 const RESOURCE_COLORS = ["text-lavender", "text-sky-300", "text-warm-light"];
 
 export default function ProductionMatrixWorkbench() {
+  const { t: tr, label: localize } = useTranslation();
   const [catalog, setCatalog] = useState<RoomDecoration[]>([]);
   const [activeIds, setActiveIds] = useState<number[]>([]);
   const [minutes, setMinutes] = useState(60);
@@ -80,7 +82,7 @@ export default function ProductionMatrixWorkbench() {
         role="status"
         className="rounded-xl bg-panel p-6 text-sm text-starlight/60"
       >
-        Preparing production simulator...
+        {tr("Preparing production simulator...")}
       </p>
     );
   }
@@ -88,14 +90,14 @@ export default function ProductionMatrixWorkbench() {
   if (error) {
     return (
       <div role="alert" className="space-y-4 rounded-xl bg-panel p-6">
-        <p className="text-sm text-dusty-rose">{error}</p>
+        <p className="text-sm text-dusty-rose">{localize(error)}</p>
 
         <button
           type="button"
           onClick={retry}
           className="inline-flex items-center gap-2 rounded-xl border border-white/10 px-4 py-2"
         >
-          <FiRefreshCw /> Try again
+          <FiRefreshCw /> {tr("Try again")}
         </button>
       </div>
     );
@@ -104,7 +106,7 @@ export default function ProductionMatrixWorkbench() {
   if (catalog.length === 0) {
     return (
       <p className="rounded-xl bg-panel p-6 text-sm text-starlight/60">
-        No decorations available in the catalog.
+        {tr("No decorations available in the catalog.")}
       </p>
     );
   }
@@ -137,13 +139,13 @@ export default function ProductionMatrixWorkbench() {
         </h2>
 
         <p className="mt-2 text-sm text-starlight/60">
-          Simulate decoration combinations without modifying your room.
+          {tr("Simulate decoration combinations without modifying your room.")}
         </p>
       </header>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h3 className="text-sm text-starlight/70">
-          Decorations ({activeIds.length}/{ROOM_MAX_PLACEMENTS})
+          {tr("Decorations (")}{activeIds.length}/{ROOM_MAX_PLACEMENTS})
         </h3>
 
         <button
@@ -151,7 +153,7 @@ export default function ProductionMatrixWorkbench() {
           onClick={() => setActiveIds([])}
           className="rounded-lg border border-white/10 px-3 py-2 text-xs"
         >
-          Clear selection
+          {tr("Clear selection")}
         </button>
       </div>
 
@@ -215,8 +217,8 @@ export default function ProductionMatrixWorkbench() {
       <div className="space-y-3 rounded-xl bg-midnight p-5">
         <label className="block space-y-3">
           <span className="flex justify-between text-sm">
-            Idle duration
-            <span className="text-lavender">{minutes} minutes</span>
+            {tr("Idle duration")}
+            <span className="text-lavender">{minutes} {tr("minutes")}</span>
           </span>
 
           <input
@@ -232,12 +234,12 @@ export default function ProductionMatrixWorkbench() {
 
         {idle.limitedByIdleCap && (
           <p className="text-xs text-warm-light">
-            Production is limited to {ROOM_MAX_IDLE_MINUTES} minutes.
+            {tr("Production is limited to")} {ROOM_MAX_IDLE_MINUTES} {tr("minutes.")}
           </p>
         )}
 
         <p className="text-xs text-starlight/50">
-          Effective duration: {idle.effectiveMinutes} minutes
+          {tr("Effective duration:")} {idle.effectiveMinutes} {tr("minutes")}
         </p>
       </div>
 
@@ -261,10 +263,10 @@ export default function ProductionMatrixWorkbench() {
                 {idle.produced[index].toLocaleString()}
               </p>
 
-              <p className="text-sm text-starlight/70">{label}</p>
+              <p className="text-sm text-starlight/70">{localize(label)}</p>
 
               <p className="mt-2 text-xs text-starlight/50">
-                +{production.productionPerMinute[index]} per minute
+                +{production.productionPerMinute[index]} {tr("per minute")}
               </p>
             </div>
           );
@@ -283,18 +285,18 @@ export default function ProductionMatrixWorkbench() {
         />
 
         <MatrixReadout
-          title="Activation Vector"
+          title={tr("Activation Vector")}
           matrix={production.activeMatrix}
           className="min-w-0 max-h-80 overflow-y-auto"
         />
 
         <MatrixReadout
-          title="Production per Minute"
+          title={tr("Production per Minute")}
           matrix={production.productionPerMinute.map((value) => [value])}
         />
 
         <MatrixReadout
-          title="Accumulated Resources"
+          title={tr("Accumulated Resources")}
           matrix={idle.produced.map((value) => [value])}
         />
       </div>

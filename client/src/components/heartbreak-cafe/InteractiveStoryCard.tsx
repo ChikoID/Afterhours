@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { motion, useReducedMotion } from "motion/react";
 import { FiBookOpen, FiArrowUpRight } from "react-icons/fi";
 import { cn } from "@/utils/cn";
@@ -17,6 +18,7 @@ export default function InteractiveStoryCard({
   onSelect,
   className,
 }: InteractiveStoryCardProps) {
+  const { t: tr } = useTranslation();
   const reduceMotion = useReducedMotion();
 
   return (
@@ -58,7 +60,7 @@ export default function InteractiveStoryCard({
       </div>
 
       <div className="flex items-center gap-2 text-sm text-rose-200">
-        Read preview
+        {tr("Read preview")}
         <FiArrowUpRight aria-hidden="true" />
       </div>
     </motion.button>

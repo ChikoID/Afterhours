@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { useState } from "react";
 import { FiCheckCircle, FiRefreshCw, FiAlertCircle } from "react-icons/fi";
 import { cn } from "@/utils/cn";
@@ -11,6 +12,7 @@ export default function MatrixVerification({
   inputKey,
   verify,
 }: MatrixVerificationProps) {
+  const { t: tr, label: localize } = useTranslation();
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<{
     key: string;
@@ -59,7 +61,7 @@ export default function MatrixVerification({
         <FiRefreshCw
           className={cn(loading && "animate-spin motion-reduce:animate-none")}
         />
-        {loading ? "Verifying..." : "Verify with Server"}
+        {loading ? tr("Verifying...") : tr("Verify with Server")}
       </button>
 
       <div aria-live="polite">
@@ -71,7 +73,7 @@ export default function MatrixVerification({
             )}
           >
             {current.success ? <FiCheckCircle /> : <FiAlertCircle />}
-            {current.message}
+            {localize(current.message)}
           </p>
         )}
       </div>

@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { FiGrid } from "react-icons/fi";
 import {
   PERSPECTIVE_DIMENSIONS,
@@ -35,6 +36,7 @@ function MatrixTable({
   columnLabels,
   highlightOffDiagonal = false,
 }: MatrixTableProps) {
+  const { label: localize } = useTranslation();
   return (
     <div
       className={cn(
@@ -66,7 +68,7 @@ function MatrixTable({
                   scope="col"
                   className="px-2 py-1 text-xs font-normal text-slate-400"
                 >
-                  {label}
+                  {localize(label)}
                 </th>
               ))}
             </tr>
@@ -79,7 +81,7 @@ function MatrixTable({
                   scope="row"
                   className="px-2 text-left text-xs font-normal text-slate-400"
                 >
-                  {rowLabels[rowIndex]}
+                  {localize(rowLabels[rowIndex])}
                 </th>
 
                 {row.map((element, columnIndex) => (
@@ -114,6 +116,7 @@ export function PerspectiveMatrixLens({
   candidateTitle,
   className,
 }: PerspectiveMatrixLensProps) {
+  const { t: tr } = useTranslation();
   const lens = createPerspectiveMatrixLens(reference, candidate);
   const percentage = lens.similarity * 100;
 
@@ -138,13 +141,13 @@ export function PerspectiveMatrixLens({
           </h3>
 
           <p className="mt-1 wrap-break-word text-xs text-slate-400">
-            Comparing with: {candidateTitle}
+            {tr("Comparing with:")} {candidateTitle}
           </p>
         </div>
       </header>
 
       <MatrixTable
-        title="Input Matrix P"
+        title={tr("Input Matrix P")}
         matrix={lens.inputMatrix}
         rowLabels={PERSPECTIVE_DIMENSIONS}
         columnLabels={VECTOR_LABELS}
@@ -154,7 +157,7 @@ export function PerspectiveMatrixLens({
         <div
           className={cn("rounded-xl border border-white/10", "bg-white/5 p-3")}
         >
-          <p className="text-xs text-slate-400">Query Magnitude</p>
+          <p className="text-xs text-slate-400">{tr("Query Magnitude")}</p>
 
           <p className="mt-2 font-mono text-sm text-violet-200">
             {lens.referenceMagnitude.toFixed(4)}
@@ -164,7 +167,7 @@ export function PerspectiveMatrixLens({
         <div
           className={cn("rounded-xl border border-white/10", "bg-white/5 p-3")}
         >
-          <p className="text-xs text-slate-400">Post Magnitude</p>
+          <p className="text-xs text-slate-400">{tr("Post Magnitude")}</p>
 
           <p className="mt-2 font-mono text-sm text-violet-200">
             {lens.candidateMagnitude.toFixed(4)}
@@ -174,11 +177,11 @@ export function PerspectiveMatrixLens({
 
       <div>
         <p className="mb-2 text-xs text-slate-400">
-          Normalize each column: u = p / ||p||
+          {tr("Normalize each column: u = p / ||p||")}
         </p>
 
         <MatrixTable
-          title="Normalized Matrix U"
+          title={tr("Normalized Matrix U")}
           matrix={lens.normalizedMatrix}
           rowLabels={PERSPECTIVE_DIMENSIONS}
           columnLabels={VECTOR_LABELS}
@@ -186,7 +189,7 @@ export function PerspectiveMatrixLens({
       </div>
 
       <MatrixTable
-        title="Transposed Matrix Uᵀ"
+        title={tr("Transposed Matrix Uᵀ")}
         matrix={lens.transposedMatrix}
         rowLabels={VECTOR_LABELS}
         columnLabels={PERSPECTIVE_DIMENSIONS}
@@ -217,7 +220,7 @@ export function PerspectiveMatrixLens({
           "bg-emerald-300/10 p-5",
         )}
       >
-        <p className="text-xs text-slate-400">Cosine Similarity — G[0][1]</p>
+        <p className="text-xs text-slate-400">Cosine Similarity: G[0][1]</p>
 
         <p className="text-3xl font-semibold text-emerald-200">
           {percentage.toFixed(2)}%
@@ -237,8 +240,7 @@ export function PerspectiveMatrixLens({
         </div>
 
         <p className="text-xs leading-relaxed text-slate-400">
-          The off-diagonal cells show the cosine similarity between these two
-          perspective vectors, not the quality of either opinion.
+          {tr("The off-diagonal cells show the cosine similarity between these two perspective vectors, not the quality of either opinion.")}
         </p>
       </div>
     </section>

@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { useState } from "react";
 import { Link } from "react-router";
 import { motion, useReducedMotion } from "motion/react";
@@ -8,6 +9,7 @@ import { useNavigationGuard } from "@/hooks/useNavigationGuard";
 import { RoomDecorationEditor } from "@/components/personal-room/RoomDecorationEditor";
 
 export default function PersonalRoomPage() {
+  const { t: tr, label: localize } = useTranslation();
   const state = usePersonalRoom();
   useNavigationGuard({
     dirty: state.isDraftDirty,
@@ -26,22 +28,22 @@ export default function PersonalRoomPage() {
     <motion.section initial={reduceMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }}
       transition={{ duration: 0.35 }} className="page-stack">
       <Link to="/world/quiet-room" className="page-back">
-        <FiArrowLeft /> Back to The Quiet Room
+        <FiArrowLeft /> {tr("Back to The Quiet Room")}
       </Link>
       <header>
         <h1 className="page-title">My Sanctuary</h1>
-        <p className="page-description mt-3">A little corner of the night that belongs only to you. Make it feel like home.</p>
+        <p className="page-description mt-3">{tr("A little corner of the night that belongs only to you. Make it feel like home.")}</p>
       </header>
-      {state.loading && <p role="status" className="rounded-xl border border-white/10 bg-panel/70 p-4 text-sm text-slate-300">Preparing your sanctuary…</p>}
+      {state.loading && <p role="status" className="rounded-xl border border-white/10 bg-panel/70 p-4 text-sm text-slate-300">{tr("Preparing your sanctuary…")}</p>}
       {state.error && (
         <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-dusty-rose/30 bg-dusty-rose/10 p-4 text-sm text-rose-100">
-          <span className="flex items-center gap-2"><FiAlertCircle className="shrink-0" /> {state.error}</span>
+          <span className="flex items-center gap-2"><FiAlertCircle className="shrink-0" /> {localize(state.error)}</span>
           {(state.blocked || !state.data) && <button type="button" disabled={state.loading || state.busy}
-            onClick={state.reload} className="inline-flex items-center gap-2 rounded-lg border border-white/20 px-3 py-2 text-sm hover:bg-white/10 disabled:opacity-50"><FiRefreshCw /> Reload room</button>}
+            onClick={state.reload} className="inline-flex items-center gap-2 rounded-lg border border-white/20 px-3 py-2 text-sm hover:bg-white/10 disabled:opacity-50"><FiRefreshCw /> {tr("Reload room")}</button>}
         </div>
       )}
-      {state.notice && <p role="status" className="flex items-center gap-2 rounded-xl border border-sage/30 bg-sage/10 p-4 text-sm text-sage"><FiCheckCircle /> {state.notice}</p>}
-      {state.busy && <p role="status" className="text-sm text-warm-light">Saving room changes…</p>}
+      {state.notice && <p role="status" className="flex items-center gap-2 rounded-xl border border-sage/30 bg-sage/10 p-4 text-sm text-sage"><FiCheckCircle /> {localize(state.notice)}</p>}
+      {state.busy && <p role="status" className="text-sm text-warm-light">{tr("Saving room changes…")}</p>}
       <div className="space-y-3">
         {state.hasRemoteChange && (
           <div
@@ -54,17 +56,16 @@ export default function PersonalRoomPage() {
             )}
           >
             <div>
-              <p className="text-sm font-medium text-amber-200">Your room has changed</p>
+              <p className="text-sm font-medium text-amber-200">{tr("Your room has changed")}</p>
               <p className="mt-1 text-xs leading-relaxed text-slate-300">
-                Changes were detected from another tab.
-                Synchronize your room before saving again.
+                {tr("Changes were detected from another tab. Synchronize your room before saving again.")}
               </p>
             </div>
             <button
               type="button"
               disabled={state.busy || state.loading || state.blocked}
               onClick={() => {
-                if (window.confirm("Discard unsaved changes and synchronize?")) {
+                if (window.confirm(tr("Discard unsaved changes and synchronize?"))) {
                   void state.syncNow();
                 }
               }}
@@ -77,7 +78,7 @@ export default function PersonalRoomPage() {
               )}
             >
               <FiRefreshCw size={14} />
-              Synchronize
+              {tr("Synchronize")}
             </button>
           </div>
         )}
@@ -98,7 +99,7 @@ export default function PersonalRoomPage() {
           onDraftChange={state.markDraft}
         />
       ) : (
-        <Link to="/world/quiet-room" className="inline-flex items-center gap-2 text-sm text-slate-300 hover:text-warm-light"><FiArrowLeft /> Back to The Quiet Room</Link>
+        <Link to="/world/quiet-room" className="inline-flex items-center gap-2 text-sm text-slate-300 hover:text-warm-light"><FiArrowLeft /> {tr("Back to The Quiet Room")}</Link>
       )}
     </motion.section>
   );

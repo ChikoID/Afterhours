@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { FiUser } from "react-icons/fi";
 import { cn } from "@/utils/cn";
 import { PerspectiveSummary } from "@/components/midnight-square/PerspectiveSummary";
@@ -15,6 +16,7 @@ export function PerspectiveDiscoveryCard({
   item,
   className,
 }: PerspectiveDiscoveryCardProps) {
+  const { t: tr } = useTranslation();
   const { post, similarity } = item;
   const percentage = similarity * 100;
 
@@ -41,7 +43,7 @@ export function PerspectiveDiscoveryCard({
           </div>
 
           <div>
-            <p className="text-sm font-medium text-slate-200">Anonymous</p>
+            <p className="text-sm font-medium text-slate-200">{tr("Anonymous")}</p>
 
             <p className="text-xs text-slate-500">{post.topic.name}</p>
           </div>
@@ -50,10 +52,10 @@ export function PerspectiveDiscoveryCard({
         <div className="text-right">
           <p className="text-sm font-semibold text-emerald-200">
             {percentage >= 90
-              ? "Closely aligned"
+              ? tr("Closely aligned")
               : percentage >= 70
-                ? "Similar perspectives"
-                : "Shared viewpoints"}
+                ? tr("Similar perspectives")
+                : tr("Shared viewpoints")}
           </p>
         </div>
       </header>

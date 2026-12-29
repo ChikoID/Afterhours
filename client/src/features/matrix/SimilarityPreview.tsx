@@ -1,3 +1,5 @@
+import { feedbackKey } from "@/i18n/errors";
+import { useTranslation } from "@/i18n/translation";
 import { useState } from "react";
 import {
   calculateVectorSimilarity,
@@ -55,6 +57,7 @@ export default function SimilarityPreview({
   className,
   showDiscovery = true,
 }: SimilarityPreviewProps) {
+  const { t: tr, label: localize } = useTranslation();
   const [candidate, setCandidate] = useState<EmotionVector>(DEFAULT_CANDIDATE);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -99,7 +102,7 @@ export default function SimilarityPreview({
         result: response,
       });
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Gagal menemukan cerita");
+      setError(err instanceof Error ? feedbackKey(err) : "Gagal menemukan cerita");
     } finally {
       setLoading(false);
     }
@@ -142,7 +145,7 @@ export default function SimilarityPreview({
         matches: similarityMatches && dotMatches && magnitudeMatches,
       });
     } catch (err) {
-      setVerifyError(err instanceof Error ? err.message : "Verifikasi gagal");
+      setVerifyError(err instanceof Error ? feedbackKey(err) : "Verifikasi gagal");
     } finally {
       setVerifying(false);
     }
@@ -165,7 +168,7 @@ export default function SimilarityPreview({
         <div className="space-y-4">
           <div className="rounded-xl bg-midnight p-4">
             <h3 className="font-pixel text-xl text-lavender">
-              Reference Vector
+              {tr("Reference Vector")}
             </h3>
 
             <p className="mt-2 font-mono text-sm text-starlight">
@@ -174,13 +177,13 @@ export default function SimilarityPreview({
           </div>
 
           <h3 className="font-pixel text-xl text-warm-light">
-            Candidate Vector
+            {tr("Candidate Vector")}
           </h3>
 
           {controls.map((control) => (
             <EmotionSlider
               key={control.variant}
-              label={control.label}
+              label={localize(control.label)}
               variant={control.variant}
               value={Math.round(candidate[control.index] * 100)}
               onChange={(value) => updateCandidate(control.index, value)}
@@ -209,7 +212,7 @@ export default function SimilarityPreview({
 
             {result.similarity === null && (
               <p className="mt-3 text-xs text-dusty-rose">
-                Salah satu vektor bernilai nol. Similarity tidak terdefinisi.
+                {tr("Salah satu vektor bernilai nol. Similarity tidak terdefinisi.")}
               </p>
             )}
           </div>
@@ -224,7 +227,7 @@ export default function SimilarityPreview({
             </div>
 
             <div className="rounded-xl bg-midnight p-4">
-              <p className="text-xs text-starlight/60">Magnitude A</p>
+              <p className="text-xs text-starlight/60">{tr("Magnitude A")}</p>
 
               <p className="mt-2 font-pixel text-2xl">
                 {result.magnitudeA.toFixed(4)}
@@ -232,7 +235,7 @@ export default function SimilarityPreview({
             </div>
 
             <div className="rounded-xl bg-midnight p-4">
-              <p className="text-xs text-starlight/60">Magnitude B</p>
+              <p className="text-xs text-starlight/60">{tr("Magnitude B")}</p>
 
               <p className="mt-2 font-pixel text-2xl">
                 {result.magnitudeB.toFixed(4)}
@@ -240,7 +243,7 @@ export default function SimilarityPreview({
             </div>
 
             <div className="rounded-xl bg-midnight p-4">
-              <p className="text-xs text-starlight/60">Cosine Value</p>
+              <p className="text-xs text-starlight/60">{tr("Cosine Value")}</p>
 
               <p className="mt-2 font-pixel text-2xl text-sage">
                 {result.similarity?.toFixed(4) ?? "N/A"}
@@ -261,7 +264,7 @@ export default function SimilarityPreview({
               "disabled:opacity-40",
             )}
           >
-            {verifying ? "Verifying..." : "Verify Similarity"}
+            {verifying ? tr("Verifying...") : tr("Verify Similarity")}
           </button>
 
           {verification && (
@@ -277,16 +280,16 @@ export default function SimilarityPreview({
               )}
             >
               {!verificationIsCurrent
-                ? "Verifikasi berasal dari vektor sebelumnya."
+                ? tr("Verifikasi berasal dari vektor sebelumnya.")
                 : verification.matches
-                  ? "Similarity frontend dan backend cocok."
-                  : "Hasil frontend dan backend berbeda."}
+                  ? tr("Similarity frontend dan backend cocok.")
+                  : tr("Hasil frontend dan backend berbeda.")}
             </p>
           )}
 
           {verifyError && (
             <p role="alert" className="text-sm text-dusty-rose">
-              {verifyError}
+              {localize(verifyError)}
             </p>
           )}
 
@@ -302,7 +305,7 @@ export default function SimilarityPreview({
                 "disabled:opacity-40",
               )}
             >
-              {loading ? "Discovering..." : "Discover Public Stories"}
+              {loading ? tr("Discovering...") : tr("Discover Public Stories")}
             </button>
           )}
         </div>
@@ -310,7 +313,7 @@ export default function SimilarityPreview({
 
       {showDiscovery && error && (
         <p role="alert" className="text-dusty-rose">
-          {error}
+          {localize(error)}
         </p>
       )}
 
@@ -318,23 +321,23 @@ export default function SimilarityPreview({
         <div className="space-y-3">
           {!discoveryIsCurrent ? (
             <p className="text-sm text-lavender">
-              Vektor emosi telah berubah. Jalankan discovery kembali.
+              {tr("Vektor emosi telah berubah. Jalankan discovery kembali.")}
             </p>
           ) : (
             <>
               <h3 className="font-pixel text-2xl text-warm-light">
-                Discovered Stories
+                {tr("Discovered Stories")}
               </h3>
 
               <p className="text-xs text-starlight/50">
-                Kandidat diperiksa: {discovery.result.candidateCount}
+                {tr("Kandidat diperiksa:")} {discovery.result.candidateCount}
               </p>
 
               {discovery.result.items.length === 0 && (
                 <p className="rounded-xl bg-midnight p-4 text-sm text-starlight/60">
                   {discovery.result.reason === "ZERO_VECTOR"
-                    ? "Tentukan minimal satu intensitas emosi terlebih dahulu."
-                    : "Belum tersedia cerita publik yang dapat dibandingkan."}
+                    ? tr("Tentukan minimal satu intensitas emosi terlebih dahulu.")
+                    : tr("Belum tersedia cerita publik yang dapat dibandingkan.")}
                 </p>
               )}
 
@@ -345,7 +348,7 @@ export default function SimilarityPreview({
                 >
                   <div className="flex items-center justify-between gap-3">
                     <h4 className="font-semibold">
-                      {story.title || "Untitled Story"}
+                      {story.title || tr("Untitled Story")}
                     </h4>
 
                     <span className="text-sm text-sage">
@@ -364,8 +367,7 @@ export default function SimilarityPreview({
       )}
 
       <p className="text-xs text-starlight/40">
-        Similarity menunjukkan kesamaan komposisi emosi, bukan penilaian
-        psikologis atau kecocokan pribadi pengguna.
+        {tr("Similarity menunjukkan kesamaan komposisi emosi, bukan penilaian psikologis atau kecocokan pribadi pengguna.")}
       </p>
     </section>
   );

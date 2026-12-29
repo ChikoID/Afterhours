@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { cn } from "@/utils/cn";
 import { LANTERN_LAKE_SLOTS } from "@/config/lanternLakeSlots";
 import { FloatingLantern } from "@/components/lantern-lake/FloatingLantern";
@@ -18,9 +19,10 @@ export function LanternLakeScene({
   onSelectStory,
   className,
 }: LanternLakeSceneProps) {
+  const { t: tr } = useTranslation();
   return (
     <section
-      aria-label="Lantern Lake environment"
+      aria-label={tr("Lantern Lake environment")}
       className={cn(
         "lantern-lake-scene ui-environment",
         className,
@@ -28,7 +30,7 @@ export function LanternLakeScene({
     >
       <img
         src={lanternLakeImage}
-        alt="A peaceful midnight lake surrounded by cherry blossom trees, a wooden cabin and a small dock."
+        alt={tr("A peaceful midnight lake surrounded by cherry blossom trees, a wooden cabin and a small dock.")}
         width={1672}
         height={941}
         decoding="async"
@@ -61,7 +63,7 @@ export function LanternLakeScene({
       {stories.length === 0 && (
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
           <p className="rounded-xl bg-[#111426]/80 px-4 py-3 text-sm text-slate-300 backdrop-blur-sm">
-            The lake is quiet tonight.
+            {tr("The lake is quiet tonight.")}
           </p>
         </div>
       )}

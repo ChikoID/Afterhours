@@ -1,3 +1,4 @@
+import { LanguageSwitcher } from "@/i18n/LanguageSwitcher";
 import { AuthForm } from "@/components/auth/AuthForm";
 import { cn } from "@/utils/cn";
 
@@ -21,6 +22,7 @@ export default function RegisterPage() {
         )}
       />
 
+      <div className="absolute right-4 top-2 z-20"><LanguageSwitcher /></div>
       <AuthForm
         mode="register"
         className="relative z-10"

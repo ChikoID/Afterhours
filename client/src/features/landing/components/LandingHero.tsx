@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { useRef } from "react";
 import {
   motion,
@@ -12,6 +13,7 @@ import { useAuth } from "@/hooks/useAuth";
 const backgroundImage = `${import.meta.env.BASE_URL}assets/landing/afterhours-night.png`;
 
 export default function LandingHero() {
+  const { t: tr } = useTranslation();
   const heroRef = useRef<HTMLElement>(null);
   const reducedMotion = useReducedMotion();
   const { status } = useAuth();
@@ -76,17 +78,16 @@ export default function LandingHero() {
           </h1>
 
           <p className="mt-6 text-lg font-semibold text-dusty-rose sm:text-xl">
-            Everyone deserves a place to be heard.
+            {tr("Everyone deserves a place to be heard.")}
           </p>
 
           <p className="mt-4 max-w-lg leading-relaxed text-starlight/75">
-            Sebuah dunia malam untuk bercerita, mengekspresikan perasaan, dan
-            menemukan cahaya kecil dari pengalaman orang lain.
+            {tr("Sebuah dunia malam untuk bercerita, mengekspresikan perasaan, dan menemukan cahaya kecil dari pengalaman orang lain.")}
           </p>
 
           <div className="mt-9 flex flex-wrap gap-4">
             <ButtonLink to={enterWorldPath} className="px-7 py-4">
-              Enter Afterhours
+              {tr("Enter Afterhours")}
               <FaArrowRight size={14} aria-hidden="true" />
             </ButtonLink>
 
@@ -94,7 +95,7 @@ export default function LandingHero() {
               href="#places"
               className="inline-flex items-center gap-3 rounded-xl border border-white/20 bg-midnight/30 px-6 py-4 text-sm font-semibold backdrop-blur-sm transition-colors hover:bg-white/10"
             >
-              Explore the world
+              {tr("Explore the world")}
               <FaChevronDown size={12} aria-hidden="true" />
             </a>
           </div>
@@ -103,7 +104,7 @@ export default function LandingHero() {
 
       <motion.a
         href="#places"
-        aria-label="Jelajahi dunia Afterhours"
+        aria-label={tr("Jelajahi dunia Afterhours")}
         animate={reducedMotion ? { y: 0 } : { y: [0, 8, 0] }}
         transition={{
           duration: 2,

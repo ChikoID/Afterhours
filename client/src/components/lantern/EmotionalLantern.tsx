@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import type { CSSProperties } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { calculateLantern, type EmotionVector } from "@afterhours/matrix";
@@ -92,6 +93,7 @@ export function EmotionalLantern({
   phase = 0,
   className,
 }: EmotionalLanternProps) {
+  const { t: tr } = useTranslation();
   const reduceMotion = useReducedMotion();
   const lantern = calculateLantern(emotions);
   const [[a, b], [c, d]] = lantern.matrices.combined;
@@ -102,7 +104,7 @@ export function EmotionalLantern({
   return (
     <div
       role="img"
-      aria-label={`Emotional lantern with color ${hex}`}
+      aria-label={tr("Emotional lantern with color {hex}", { hex: hex })}
       style={
         {
           "--lantern-color": hex,

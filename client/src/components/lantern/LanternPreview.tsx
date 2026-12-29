@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { FiFeather } from "react-icons/fi";
 import type { EmotionVector } from "@afterhours/matrix";
 import { cn } from "@/utils/cn";
@@ -9,6 +10,7 @@ interface LanternPreviewProps {
 }
 
 export function LanternPreview({ emotions, className }: LanternPreviewProps) {
+  const { t: tr } = useTranslation();
   return (
     <section
       className={cn(
@@ -18,10 +20,10 @@ export function LanternPreview({ emotions, className }: LanternPreviewProps) {
       )}
     >
       <header className="p-5">
-        <h3 className="font-pixel text-xl text-warm-light">Your lantern</h3>
+        <h3 className="font-pixel text-xl text-warm-light">{tr("Your lantern")}</h3>
 
         <p className="mt-2 text-xs leading-relaxed text-slate-400">
-          A little light carrying the feelings you have shared.
+          {tr("A little light carrying the feelings you have shared.")}
         </p>
       </header>
 
@@ -41,8 +43,7 @@ export function LanternPreview({ emotions, className }: LanternPreviewProps) {
         <FiFeather className="mt-1 shrink-0 text-lavender" />
 
         <p className="text-xs leading-relaxed text-slate-300">
-          There is no right or wrong way to feel. Let your lantern reflect
-          whatever is on your mind tonight.
+          {tr("There is no right or wrong way to feel. Let your lantern reflect whatever is on your mind tonight.")}
         </p>
       </footer>
     </section>

@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { cn } from "@/utils/cn";
 import { STORY_THEMES } from "@/config/storyThemes";
 import type { StoryTheme } from "@/types/interactive-story";
@@ -11,6 +12,7 @@ export default function StoryThemeBadge({
   theme,
   className,
 }: StoryThemeBadgeProps) {
+  const { label: localize } = useTranslation();
   const config = STORY_THEMES[theme];
   const Icon = config.icon;
 
@@ -25,7 +27,7 @@ export default function StoryThemeBadge({
       )}
     >
       <Icon aria-hidden="true" />
-      {config.label}
+      {localize(config.label)}
     </span>
   );
 }

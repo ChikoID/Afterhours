@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { useEffect, useRef } from "react";
 import { FiBookOpen, FiSunrise } from "react-icons/fi";
 import { TypewriterText } from "@/components/story-player/TypewriterText";
@@ -11,6 +12,7 @@ interface StorySceneProps {
 }
 
 export function StoryScene({ scene, stepCount, className }: StorySceneProps) {
+  const { t: tr } = useTranslation();
   const headingRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
@@ -47,8 +49,8 @@ export function StoryScene({ scene, stepCount, className }: StorySceneProps) {
           )}
         >
           {scene.isEnding
-            ? "Ending"
-            : `Scene ${String(stepCount + 1).padStart(2, "0")}`}
+            ? tr("Ending")
+            : tr("Scene {number}", { number: String(stepCount + 1).padStart(2, "0") })}
         </span>
       </div>
 

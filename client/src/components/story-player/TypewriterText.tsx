@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { useEffect, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import { FiFastForward } from "react-icons/fi";
@@ -14,6 +15,7 @@ function TypewriterContent({
   speed = 22,
   className,
 }: TypewriterTextProps) {
+  const { t: tr } = useTranslation();
   const reduceMotion = useReducedMotion();
   const [visibleCount, setVisibleCount] = useState(0);
   const characters = Array.from(text);
@@ -61,7 +63,7 @@ function TypewriterContent({
           )}
         >
           <FiFastForward aria-hidden="true" />
-          Show full text
+          {tr("Show full text")}
         </button>
       )}
     </div>

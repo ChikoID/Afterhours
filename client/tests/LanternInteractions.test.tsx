@@ -40,12 +40,12 @@ describe("LanternInteractions", () => {
     render(<LanternInteractions storyId={1} />);
 
     const button = await screen.findByRole("button", {
-      name: /save to memories/i,
+      name: /Simpan ke Kenangan/i,
     });
 
     fireEvent.click(button);
 
-    await screen.findByRole("button", { name: /saved to memories/i });
+    await screen.findByRole("button", { name: /Disimpan di Kenangan/i });
 
     expect(interactionService.saveMemory).toHaveBeenCalledWith(1);
   });
@@ -65,12 +65,12 @@ describe("LanternInteractions", () => {
 
     fireEvent.click(
       await screen.findByRole("button", {
-        name: /saved to memories/i,
+        name: /Disimpan di Kenangan/i,
       }),
     );
 
     await screen.findByRole("button", {
-      name: /save to memories/i,
+      name: /Simpan ke Kenangan/i,
     });
 
     expect(interactionService.removeMemory).toHaveBeenCalledWith(1);
@@ -80,7 +80,7 @@ describe("LanternInteractions", () => {
     render(<LanternInteractions storyId={1} />);
 
     const button = (await screen.findByRole("button", {
-      name: /send supportive response/i,
+      name: /Kirim dukungan/i,
     })) as HTMLButtonElement;
 
     expect(button.disabled).toBe(true);
@@ -95,17 +95,17 @@ describe("LanternInteractions", () => {
 
     fireEvent.click(
       await screen.findByRole("button", {
-        name: /sending warmth/i,
+        name: /Kukirim kehangatan/i,
       }),
     );
 
     fireEvent.click(
       screen.getByRole("button", {
-        name: /send supportive response/i,
+        name: /Kirim dukungan/i,
       }),
     );
 
-    await screen.findByText(/your warmth has been sent anonymously/i);
+    await screen.findByText(/Kehangatanmu telah dikirim secara anonim/i);
 
     expect(interactionService.sendSupport).toHaveBeenCalledWith(1, "warmth");
   });
@@ -120,18 +120,18 @@ describe("LanternInteractions", () => {
     render(<LanternInteractions storyId={1} />);
 
     await waitFor(() => {
-      expect(screen.queryByText(/loading interactions/i)).toBeNull();
+      expect(screen.queryByText(/Memuat interaksi/i)).toBeNull();
     });
 
     expect(
       screen.queryByRole("button", {
-        name: /save to memories/i,
+        name: /Simpan ke Kenangan/i,
       }),
     ).toBeNull();
 
     expect(
       screen.queryByRole("button", {
-        name: /send supportive response/i,
+        name: /Kirim dukungan/i,
       }),
     ).toBeNull();
   });
@@ -145,12 +145,12 @@ describe("LanternInteractions", () => {
 
     fireEvent.click(
       await screen.findByRole("button", {
-        name: /save to memories/i,
+        name: /Simpan ke Kenangan/i,
       }),
     );
 
     const alert = await screen.findByRole("alert");
 
-    expect(alert.textContent).toContain("This lantern is unavailable.");
+    expect(alert.textContent).toContain("Terjadi kesalahan. Silakan coba lagi.");
   });
 });

@@ -1,3 +1,4 @@
+import { useTranslation } from "@/i18n/translation";
 import { FiGrid, FiRotateCcw, FiArrowRight } from "react-icons/fi";
 import { cn } from "@/utils/cn";
 import { useStateTransition } from "@/hooks/useStateTransition";
@@ -14,6 +15,7 @@ export default function StateTransitionLab({
   slug,
   className,
 }: StateTransitionLabProps) {
+  const { t: tr, label: localize } = useTranslation();
   const transition = useStateTransition(slug);
 
   return (
@@ -32,19 +34,19 @@ export default function StateTransitionLab({
         </h2>
 
         <p className="mt-2 text-xs leading-relaxed text-slate-400">
-          Experiment with narrative states without changing your story progress.
+          {tr("Experiment with narrative states without changing your story progress.")}
         </p>
       </header>
 
       {transition.loading && (
         <p role="status" className="text-sm text-slate-400">
-          Loading transition matrices...
+          {tr("Loading transition matrices...")}
         </p>
       )}
 
       {transition.error && (
         <div role="alert" className="space-y-2 text-sm text-rose-200">
-          <p>{transition.error}</p>
+          <p>{localize(transition.error)}</p>
 
           {!transition.lab && (
             <button
@@ -52,7 +54,7 @@ export default function StateTransitionLab({
               onClick={transition.reload}
               className="underline"
             >
-              Retry
+              {tr("Retry")}
             </button>
           )}
         </div>
@@ -62,7 +64,7 @@ export default function StateTransitionLab({
         <>
           <div className="flex items-center justify-between gap-3">
             <h3 className="text-sm font-medium text-slate-300">
-              Current narrative state
+              {tr("Current narrative state")}
             </h3>
 
             <button
@@ -78,7 +80,7 @@ export default function StateTransitionLab({
               )}
             >
               <FiRotateCcw />
-              Reset
+              {tr("Reset")}
             </button>
           </div>
 
@@ -89,7 +91,7 @@ export default function StateTransitionLab({
 
           <div className="space-y-3">
             <h3 className="text-sm font-medium text-slate-300">
-              Apply a transition
+              {tr("Apply a transition")}
             </h3>
 
             {transition.lab.choices.map((choice) => (
@@ -117,13 +119,13 @@ export default function StateTransitionLab({
 
             {transition.calculating && (
               <p role="status" className="text-xs text-slate-400">
-                Calculating next state...
+                {tr("Calculating next state...")}
               </p>
             )}
 
             {transition.limitReached && (
               <p className="text-xs text-slate-400">
-                Reset the lab to continue experimenting.
+                {tr("Reset the lab to continue experimenting.")}
               </p>
             )}
           </div>
@@ -132,7 +134,7 @@ export default function StateTransitionLab({
             <TransitionCalculation result={transition.lastTransition} />
           ) : (
             <MatrixDisplay
-              label="Initial state"
+              label={tr("Initial state")}
               matrix={transition.lab.initialState.map((value) => [value])}
             />
           )}
@@ -140,7 +142,7 @@ export default function StateTransitionLab({
           {transition.history.length > 0 && (
             <div className="space-y-3">
               <h3 className="text-sm font-medium text-slate-300">
-                Transition history
+                {tr("Transition history")}
               </h3>
 
               {transition.history.slice(-5).map((result, index) => (
