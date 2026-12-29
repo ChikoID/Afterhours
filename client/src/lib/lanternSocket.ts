@@ -1,7 +1,8 @@
 import { io } from "socket.io-client";
+import { env } from "@/config/env";
 
 export function createLanternSocket() {
-  const socketUrl = (import.meta.env.VITE_SOCKET_URL as string).replace(
+  const socketUrl = (import.meta.env.VITE_SOCKET_URL || env.API_URL).replace(
     /\/+$/,
     "",
   );
