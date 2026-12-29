@@ -54,6 +54,14 @@ export default function WorldPage() {
         />
       </div>
 
+      <Link to="/world/commons" className="ui-card flex items-center justify-between gap-3 p-5 hover:border-lavender/50">
+        <div>
+          <h2 className="font-pixel text-2xl text-warm-light">Moonlit Commons</h2>
+          <p className="text-sm text-starlight/75">{tr("Meet other travelers, chat and dress your character.")}</p>
+        </div>
+        <FiArrowRight aria-hidden="true" className="shrink-0" />
+      </Link>
+
       <Link
         to="/world/quiet-room/sanctuary"
         className={cn(

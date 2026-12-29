@@ -15,6 +15,7 @@ import RegisterPage from "@/pages/RegisterPage";
 import { ProtectedRoute } from "@/components/auth/ProtectedRoute";
 import { GuestRoute } from "@/components/auth/GuestRoute";
 
+const CommonsPage = lazy(() => import("@/pages/CommonsPage"));
 const WorldPage = lazy(() => import("@/pages/WorldPage"));
 const LocationPage = lazy(() => import("@/pages/LocationPage"));
 const ProfilePage = lazy(() => import("@/pages/ProfilePage"));
@@ -39,6 +40,7 @@ const router = createBrowserRouter(
       <Route element={<ProtectedRoute />}>
         <Route element={<MainLayout />}>
           <Route path="/world" element={<WorldPage />} />
+          <Route path="/world/commons" element={<CommonsPage />} />
 
           <Route path="/profile" element={<ProfilePage />} />
 

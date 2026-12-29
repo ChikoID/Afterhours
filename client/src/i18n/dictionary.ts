@@ -1,7 +1,46 @@
 export const id = {
+  "Tap to walk. Hold to run, or use Shift with WASD or arrows.": "Ketuk untuk berjalan. Tahan untuk berlari, atau tekan Shift bersama WASD atau tombol panah.",
+  "Character loading failed. Retrying shortly.":
+    "Karakter gagal dimuat. Koneksi akan dicoba lagi sebentar lagi.",
+  "Meet other travelers, chat and dress your character.":
+    "Temui pengelana lain, mengobrol, dan pilih busana karaktermu.",
+  "Players online: {count}": "Pemain aktif: {count}",
+  "Move with WASD, arrow keys or the controls.":
+    "Bergerak dengan WASD, tombol panah, atau kontrol layar.",
+  "Waiting for other travelers.": "Menunggu pengelana lain.",
+  up: "Atas",
+  down: "Bawah",
+  left: "Kiri",
+  right: "Kanan",
+  Chat: "Obrolan",
+  "Shop & outfits": "Toko & busana",
+  "Please wait a second.": "Tunggu sebentar.",
+  "Action rejected. Check your balance or message.":
+    "Tindakan ditolak. Periksa saldo atau pesanmu.",
+  "Nearby reaches {radius} tiles. World reaches everyone. Your username is visible.":
+    "Sekitar menjangkau {radius} petak. Dunia menjangkau semua pemain. Nama penggunamu terlihat.",
+  "No messages yet.": "Belum ada pesan.",
+  Nearby: "Sekitar",
+  Audience: "Penerima",
+  Message: "Pesan",
+  Send: "Kirim",
+  "Each exchange spends the amount shown from My Sanctuary for 1 Luna. Exchanges are final.":
+    "Setiap penukaran memotong jumlah yang tertera dari My Sanctuary untuk 1 Luna. Penukaran tidak dapat dibatalkan.",
+  Exchange: "Tukar",
+  "Skin tone": "Warna kulit",
+  Iris: "Iris",
+  Mint: "Mint",
+  Rose: "Mawar",
+  "No hat": "Tanpa topi",
+  Beanie: "Kupluk",
+  Crown: "Mahkota",
+  Equipped: "Dipakai",
+  Equip: "Pakai",
+  Buy: "Beli",
   "Unable to calculate transition.": "Gagal menghitung transisi.",
   "{count} of {total} lanterns": "{count} dari {total} lentera",
-  "AFTERHOURS realtime server connected.": "Terhubung ke server waktu nyata AFTERHOURS.",
+  "AFTERHOURS realtime server connected.":
+    "Terhubung ke server waktu nyata AFTERHOURS.",
   "Pong from AFTERHOURS server!": "Balasan pong dari server AFTERHOURS!",
   "Decoration unavailable.": "Dekorasi tidak tersedia.",
   "You already own this decoration.": "Kamu sudah memiliki dekorasi ini.",
@@ -14,24 +53,34 @@ export const id = {
   "Publishing is unavailable.": "Penerbitan tidak tersedia.",
   "Please shorten your submission.": "Persingkat isianmu.",
   "Your journey could not be found.": "Perjalananmu tidak ditemukan.",
-  "Empathy": "Empati",
-  "Logic": "Logika",
-  "Action": "Tindakan",
-  "Transform emotional intensity into lantern colors.": "Ubah intensitas emosi menjadi warna lentera.",
-  "Explore how matrices transform visual objects.": "Jelajahi cara matriks mengubah objek visual.",
-  "Discover emotional connections using cosine similarity.": "Temukan hubungan emosi menggunakan Cosine Similarity.",
-  "Understand how choices influence character development.": "Pahami bagaimana pilihan memengaruhi perkembangan karakter.",
-  "Explore relationships between different perspectives.": "Jelajahi hubungan berbagai perspektif.",
-  "Calculate virtual resource production from active decorations.": "Hitung produksi sumber daya virtual dari dekorasi aktif.",
+  Empathy: "Empati",
+  Logic: "Logika",
+  Action: "Tindakan",
+  "Transform emotional intensity into lantern colors.":
+    "Ubah intensitas emosi menjadi warna lentera.",
+  "Explore how matrices transform visual objects.":
+    "Jelajahi cara matriks mengubah objek visual.",
+  "Discover emotional connections using cosine similarity.":
+    "Temukan hubungan emosi menggunakan Cosine Similarity.",
+  "Understand how choices influence character development.":
+    "Pahami bagaimana pilihan memengaruhi perkembangan karakter.",
+  "Explore relationships between different perspectives.":
+    "Jelajahi hubungan berbagai perspektif.",
+  "Calculate virtual resource production from active decorations.":
+    "Hitung produksi sumber daya virtual dari dekorasi aktif.",
   "Composed transition matrix": "Matriks transisi gabungan",
   "Apply transition": "Terapkan transisi",
   "Dot product =": "Hasil kali titik =",
-  "Normalize each column: u = p / ||p||": "Normalkan setiap kolom: u = p / ||p||",
-  "8 x 6 floor tiles · One decoration per tile": "8 x 6 petak lantai · Satu dekorasi per petak",
+  "Normalize each column: u = p / ||p||":
+    "Normalkan setiap kolom: u = p / ||p||",
+  "8 x 6 floor tiles · One decoration per tile":
+    "8 x 6 petak lantai · Satu dekorasi per petak",
   "/min": "/menit",
   "· Row": "· Baris",
-  "Make your first choice to inspect a state transition.": "Buat pilihan pertama untuk melihat transisi keadaan.",
-  "All transition matrices are composed in the order of your journey.": "Semua matriks transisi digabungkan sesuai urutan perjalananmu.",
+  "Make your first choice to inspect a state transition.":
+    "Buat pilihan pertama untuk melihat transisi keadaan.",
+  "All transition matrices are composed in the order of your journey.":
+    "Semua matriks transisi digabungkan sesuai urutan perjalananmu.",
   "Total transitions": "Jumlah transisi",
   "Loading transition matrices...": "Memuat matriks transisi...",
   "Apply a transition": "Terapkan transisi",

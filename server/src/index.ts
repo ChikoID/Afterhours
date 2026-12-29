@@ -1,3 +1,4 @@
+import { setupCommons } from "./sockets/commons.socket.js";
 import { createServer } from "node:http";
 import app from "./app.js";
 import { env } from "./config/env.js";
@@ -20,6 +21,7 @@ async function startServer(): Promise<void> {
     setupStorySessionSocket(io);
     setupMidnightSquareSocket(io);
     setupPersonalRoomSocket(io);
+    setupCommons(io);
 
     server.listen(env.PORT, env.HOST, () => {
       console.log("----------------------------------------");

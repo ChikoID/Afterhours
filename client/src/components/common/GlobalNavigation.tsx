@@ -214,6 +214,9 @@ export default function GlobalNavigation() {
                 {tr("My Profile")}
               </Link>
 
+              <Link to="/world/commons" onClick={closeMenu} className="ui-button ui-button-secondary w-full text-warm-light">
+                Moonlit Commons
+              </Link>
               <NavigationLink item={sanctuaryNavigation} onClick={closeMenu} />
 
               <NavigationLink item={matrixNavigation} onClick={closeMenu} />
