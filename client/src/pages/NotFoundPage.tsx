@@ -13,7 +13,7 @@ export default function NotFoundPage() {
     >
       <NightSky />
 
-      <section className="w-full max-w-lg text-center">
+      <section className="ui-panel w-full max-w-lg text-center">
         <FiMoon
           size={48}
           className="mx-auto text-warm-light"

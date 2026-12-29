@@ -10,10 +10,10 @@ export default function LocationPage({ location }: LocationPageProps) {
   const Icon = location.icon;
 
   return (
-    <section className="flex min-h-[55vh] flex-col items-center justify-center text-center">
+    <section className="ui-panel flex min-h-[55vh] flex-col items-center justify-center text-center">
       <Icon size={64} style={{ color: location.color }} aria-hidden="true" />
 
-      <h1 className="mt-8 font-pixel text-4xl text-warm-light sm:text-6xl">
+      <h1 className="page-title mt-8">
         {location.name}
       </h1>
 

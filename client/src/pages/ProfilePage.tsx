@@ -162,7 +162,7 @@ export default function ProfilePage() {
       initial={reduceMotion ? false : { opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35 }}
-      className="mx-auto min-w-0 max-w-full space-y-6"
+      className="page-stack mx-auto max-w-4xl"
     >
       <Link
         to="/world"
@@ -186,9 +186,8 @@ export default function ProfilePage() {
 
       <section
         className={cn(
-          "mb-6 flex flex-wrap items-center gap-5",
-          "rounded-3xl border border-violet-400/15",
-          "bg-[#1B1E32] p-6",
+          "ui-panel flex flex-wrap",
+          "items-center gap-5",
         )}
       >
         <PixelAvatar
@@ -210,11 +209,7 @@ export default function ProfilePage() {
 
       <form
         onSubmit={handleSubmit}
-        className={cn(
-          "space-y-6 rounded-3xl",
-          "border border-white/10",
-          "bg-[#1B1E32] p-5 sm:p-8",
-        )}
+        className="ui-panel space-y-6"
       >
         <section className="space-y-3">
           <h2 className="font-semibold text-slate-100">Your identity</h2>
@@ -240,15 +235,7 @@ export default function ProfilePage() {
               setSuccess("");
               setError("");
             }}
-            className={cn(
-              "w-full rounded-xl border",
-              "bg-[#111426] px-4 py-3",
-              "text-slate-100 outline-none",
-              "transition-colors",
-              "focus:border-violet-400",
-              "disabled:opacity-50",
-              isValidUsername ? "border-white/10" : "border-rose-400/60",
-            )}
+            className="ui-field"
           />
 
           <p
@@ -296,14 +283,7 @@ export default function ProfilePage() {
         <button
           type="submit"
           disabled={!canSave}
-          className={cn(
-            "flex w-full items-center justify-center gap-2",
-            "rounded-xl px-4 py-3",
-            "font-semibold transition-colors",
-            canSave
-              ? "bg-violet-300 text-slate-950 hover:bg-violet-200"
-              : "cursor-not-allowed bg-white/5 text-slate-500",
-          )}
+          className="ui-button ui-button-primary w-full sm:w-auto"
         >
           {saving ? (
             <FiLoader className="motion-safe:animate-spin" />
