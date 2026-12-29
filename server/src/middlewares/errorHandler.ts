@@ -57,11 +57,7 @@ export const errorHandler: ErrorRequestHandler = (error, _req, res, next) => {
     return;
   }
 
-<<<<<<< HEAD
   console.error("[Server Error] Unexpected request failure.", error);
-=======
-  console.error("[Server Error] Unexpected request failure.");
->>>>>>> 40f03448e9eeeafc36d0442879e8f3e7afdf6b31
 
   sendError(
     res,
