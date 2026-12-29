@@ -33,7 +33,7 @@ export default function MatrixReadout({
         tabIndex={0}
         role="region"
         aria-label={`${title} values`}
-        className="max-w-full overflow-x-auto rounded-md"
+        className="max-w-full overflow-x-auto"
       >
         {matrix.length === 0 || !matrix[0]?.length ? (
           <p className="py-3 text-sm text-starlight/50">

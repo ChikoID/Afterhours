@@ -456,7 +456,7 @@ export function StoryMemoryShelf({
                     Composed transition matrix
                   </p>
 
-                  <div className="overflow-x-auto">
+                  <div className="max-w-full overflow-x-auto">
                     <table
                       aria-label="Composed transition matrix"
                       className="mx-auto border-x-2 border-violet-300/40 font-mono text-xs text-violet-100"

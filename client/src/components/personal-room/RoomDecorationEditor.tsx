@@ -384,7 +384,7 @@ export function RoomDecorationEditor({
         </div>
         {tab === "owned" ? (
           room.inventory.length ? (
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
               {room.inventory.map(({ decoration, isActive }) => {
                 const placed = room.placements.some(
                   (item) => item.decorationId === decoration.id,
@@ -436,7 +436,7 @@ export function RoomDecorationEditor({
               accumulated production during an unlock.
             </p>
             {available.length ? (
-              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
                 {available.map((decoration) => (
                   <article
                     key={decoration.id}

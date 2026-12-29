@@ -5,6 +5,7 @@ import {
   createRoutesFromElements,
 } from "react-router";
 import { lazy } from "react";
+import { MotionConfig } from "motion/react";
 import MainLayout from "@/layouts/MainLayout";
 import LandingPage from "@/pages/LandingPage";
 import NotFoundPage from "@/pages/NotFoundPage";
@@ -80,5 +81,9 @@ const router = createBrowserRouter(
 );
 
 export default function App() {
-  return <RouterProvider router={router} />;
+  return (
+    <MotionConfig reducedMotion="user">
+      <RouterProvider router={router} />
+    </MotionConfig>
+  );
 }
