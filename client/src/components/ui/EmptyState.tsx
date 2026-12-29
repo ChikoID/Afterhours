@@ -1,5 +1,6 @@
 import type { IconType } from "react-icons";
 import { FiMoon } from "react-icons/fi";
+
 import { cn } from "@/utils/cn";
 
 interface EmptyStateProps {
@@ -18,27 +19,28 @@ export default function EmptyState({
   return (
     <div
       className={cn(
-        "flex flex-col items-center",
-        "justify-center gap-3 px-6 py-10",
+        "flex flex-col items-center justify-center",
+        "gap-3 rounded-2xl border border-dashed",
+        "border-white/15 bg-panel/30 px-6 py-12",
         "text-center",
         className,
       )}
     >
       <div
         className={cn(
-          "flex h-14 w-14 items-center",
-          "justify-center rounded-2xl",
-          "border border-violet-300/10",
-          "bg-violet-400/5 text-violet-300",
+          "grid size-14 place-items-center",
+          "rounded-2xl bg-lavender/10",
+          "border border-lavender/20",
+          "text-lavender-soft",
         )}
       >
         <Icon size={24} aria-hidden="true" />
       </div>
 
-      <h3 className="font-medium text-slate-200">{title}</h3>
+      <h3 className="font-pixel text-2xl text-starlight">{title}</h3>
 
       {description && (
-        <p className="max-w-xs text-sm leading-relaxed text-slate-400">
+        <p className="max-w-sm text-sm leading-relaxed text-muted">
           {description}
         </p>
       )}
