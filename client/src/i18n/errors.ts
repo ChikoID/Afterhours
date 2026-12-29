@@ -2,6 +2,7 @@ import { ApiRequestError } from "@/services/api";
 import type { Key } from "@/i18n/dictionary";
 
 const codes: Partial<Record<string, Key>> = {
+  INVALID_ORIGIN: "The server does not allow requests from this address.",
   ROOM_DECORATION_UNAVAILABLE: "Decoration unavailable.",
   ROOM_DECORATION_ALREADY_OWNED: "You already own this decoration.",
   ROOM_DECORATION_NOT_OWNED: "Unlock this decoration first.",

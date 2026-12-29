@@ -9,7 +9,7 @@
 3. Periksa karakter, jumlah pemain aktif, tombol arah, tab obrolan dan toko. **Nama pengguna terlihat oleh pemain lain** di lokasi ini.
 4. Ketuk tombol panah atau WASD untuk berjalan. Tahan arah untuk berlari setelah sekitar 450 ms. Gunakan Shift bersama arah untuk langsung berlari. Pada layar sentuh, tahan tombol arah dan geser untuk membelok.
 
-Server memvalidasi satu langkah per petak dan menolak gerak menembus pohon, lampu, kolam atau batas peta. Client memprediksi langkah lokal dan menghaluskan gerakan pemain lain dengan `requestAnimationFrame`. Mode gerakan terbatas mengurangi ayunan dan pantulan. Perangkat dengan sedikit inti CPU atau banyak pemain memakai frekuensi gambar yang lebih rendah.
+Server memvalidasi satu langkah per petak dan menolak gerak menembus pohon, lampu, kolam atau batas peta. Client menginterpolasi posisi yang dikonfirmasi server dengan `requestAnimationFrame` untuk karakter sendiri dan pemain lain. Mode gerakan terbatas mengurangi ayunan dan pantulan. Perangkat dengan sedikit inti CPU atau banyak pemain memakai frekuensi gambar yang lebih rendah.
 
 ## Uji dua pemain
 

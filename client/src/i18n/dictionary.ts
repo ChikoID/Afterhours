@@ -1,4 +1,5 @@
 export const id = {
+  "The server does not allow requests from this address.": "Server tidak mengizinkan permintaan dari alamat ini.",
   "Tap to walk. Hold to run, or use Shift with WASD or arrows.": "Ketuk untuk berjalan. Tahan untuk berlari, atau tekan Shift bersama WASD atau tombol panah.",
   "Character loading failed. Retrying shortly.":
     "Karakter gagal dimuat. Koneksi akan dicoba lagi sebentar lagi.",

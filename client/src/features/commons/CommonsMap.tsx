@@ -8,12 +8,21 @@ function bindSprite(root: SVGGElement, walker: Walker) {
   const feet = [part("leftFoot"), part("rightFoot")];
   const arms = [part("leftArm"), part("rightArm")];
   let resting = false;
+  let previousReduced: boolean | undefined;
   return (now: number, dt: number, reduced: boolean, lite: boolean) => {
     walker.advance(now, dt);
     const {x,y,speed,phase,turn,back} = walker;
     const idle = speed < 0.035;
     const settled = idle && Math.abs(turn - Math.round(turn)) < 0.01 && Math.abs(back - Math.round(back)) < 0.01;
-    if (resting && settled && (reduced || lite)) return;
+    const sameMotionPreference = previousReduced === reduced;
+    previousReduced = reduced;
+    if (resting && settled && sameMotionPreference) {
+      if (!reduced && !lite) {
+        const breath = Math.sin(now / 570 + Number(root.dataset.player)) * 0.32;
+        body.style.transform = `translateY(${breath}px)`;
+      }
+      return;
+    }
     resting = settled;
     root.style.transform = `translate(${(x*16).toFixed(3)}px,${(y*16).toFixed(3)}px)`;
     const walk = Math.min(speed / 3, 1);
@@ -94,7 +103,7 @@ export function CommonsMap({players, self, walkers}: MapProps) {
     let frame = 0, previous = performance.now();
     function animate(now: number) {
       const dt = now - previous;
-      if (dt >= (lite ? 31 : 7)) {
+      if (dt >= (lite ? 31 : 15)) {
         for (const draw of sprites) draw(now, dt, media.matches, lite);
         previous = now;
       }

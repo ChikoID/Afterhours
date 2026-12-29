@@ -1,4 +1,5 @@
 import { feedbackKey } from "@/i18n/errors";
+import { maskProfanity } from "@afterhours/matrix";
 import { useTranslation } from "@/i18n/translation";
 import { useEffect, useState, type FormEvent } from "react";
 import { motion, useReducedMotion } from "motion/react";
@@ -197,7 +198,7 @@ export default function ProfilePage() {
 
         <div className="min-w-0 flex-1">
           <h2 className="break-all text-xl font-semibold text-slate-100">
-            {username.trim() || tr("Your username")}
+            {maskProfanity(username.trim()) || tr("Your username")}
           </h2>
 
           <p className="mt-1 text-sm text-slate-400">

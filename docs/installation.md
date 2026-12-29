@@ -61,6 +61,26 @@ Untuk MySQL remote, jangan mengandalkan perubahan `DB_HOST` saja. Jalankan migra
 
 ## Diagnosis aplikasi
 
+### Backend gagal menemukan @afterhours/matrix
+
+Deploy folder `shared` sejajar dengan `server` dan `client`. Paket backend memasang `@afterhours/matrix` dari `file:../shared`. Jalankan perintah berikut dari root deployment dalam environment Node.js yang dipakai aplikasi hosting.
+
+```sh
+npm --prefix shared ci --include=dev
+npm run build:shared
+npm --prefix server ci
+cd server
+node --input-type=module -e "await import('@afterhours/matrix'); console.log('Matrix OK')"
+```
+
+Setelah muncul `Matrix OK`, restart aplikasi. Jika hosting menautkan `server/node_modules` ke virtualenv, periksa target `node_modules/@afterhours/matrix` dengan `readlink -f node_modules/@afterhours/matrix` dari folder `server`. Target harus mengarah ke folder `shared` deployment yang berisi `package.json` dan `dist/index.js`. Jika hosting tidak dapat mempertahankan tautan paket lokal, jalankan `npm install --omit=dev --install-links --no-save --package-lock=false` dari folder `server` setelah shared dibangun, lalu ulangi tes import. Perintah ini memasang salinan paket lokal untuk runtime.
+
+Jika build berhenti dengan `tsc: command not found`, ulangi pemasangan dependensi shared dengan `--include=dev`. Opsi ini memasang TypeScript meskipun environment hosting mengabaikan dependensi development secara default. Pastikan build menghasilkan `shared/dist/index.js` sebelum memasang paket server atau merestart aplikasi.
+
+Backend membaca `server/.env` relatif terhadap file aplikasi, sehingga startup dari direktori lain tetap memakai file yang sama. Variabel yang sudah disetel di panel hosting atau process manager lebih diprioritaskan. Jika panel dan file memuat `CLIENT_ORIGIN` yang berbeda, samakan nilainya di panel lalu restart proses backend.
+
+Jika registrasi atau login di deployment publik mengembalikan `403 INVALID_ORIGIN`, atur `CLIENT_ORIGIN` pada environment proses backend ke origin HTTPS yang dibuka pengguna. Untuk `https://afterhours.chikoid.my.id`, gunakan `CLIENT_ORIGIN=https://afterhours.chikoid.my.id` tanpa slash akhir. Mulai ulang backend, lalu coba lagi. Pastikan reverse proxy meneruskan header `Origin` browser. Di DevTools, `GET /api/auth/me` bisa mengembalikan 401 sebelum login.
+
 | Gejala | Pemeriksaan berurutan |
 | --- | --- |
 | `Cannot find module @afterhours/matrix` | Periksa instalasi paket shared, jalankan `npm run build:shared`, lalu mulai ulang proses. |

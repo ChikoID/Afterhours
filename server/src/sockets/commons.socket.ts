@@ -1,4 +1,5 @@
 import type { Server } from "socket.io";
+import { maskProfanity } from "@afterhours/matrix";
 import { chatRadius, directions, stepMs, tile, type Direction, type Player } from "@afterhours/matrix";
 import { env } from "../config/env.js";
 import { SESSION_COOKIE_NAME, hashSessionToken } from "../utils/session.js";
@@ -37,7 +38,8 @@ export function setupCommons(io: Server) {
   });
 
   world.on("connection", socket => {
-    const { id, username } = socket.data.user;
+    const { id, username: accountName } = socket.data.user;
+    const username = maskProfanity(accountName);
     const { wallet, x, y } = socket.data.initial;
     const previous = players.get(id);
     const player: Player = { id, username, x: previous?.x ?? x, y: previous?.y ?? y,
@@ -101,8 +103,9 @@ export function setupCommons(io: Server) {
 
     socket.on("step", (dir: unknown) => {
       const now = performance.now();
-      if (now < nextMove || typeof dir !== "string" || !Object.hasOwn(directions, dir)) return;
-      nextMove = now + stepMs;
+      // Absorb minor arrival jitter while keeping the original sustained rate.
+      if (now + 35 < nextMove || typeof dir !== "string" || !Object.hasOwn(directions, dir)) return;
+      nextMove = Math.max(nextMove, now) + stepMs;
       const [dx, dy] = directions[dir as Direction];
       const x = player.x + dx, y = player.y + dy;
       if (!["grass","path"].includes(tile(x,y))) return;
@@ -121,10 +124,11 @@ export function setupCommons(io: Server) {
       if (!text || text.length > 180 || /[\p{Cc}\p{Cf}]/u.test(text) ||
           (scope !== "world" && scope !== "near")) return socket.emit("problem", "invalid");
       if (!await valid()) return;
+      const filteredText = maskProfanity(text);
       for (const peer of world.sockets.values()) {
         const target = players.get(peer.data.user.id);
         if (target && (scope === "world" || Math.hypot(target.x-player.x,target.y-player.y) <= chatRadius)) {
-          peer.emit("line", { username, text, scope });
+          peer.emit("line", { username, text: filteredText, scope });
         }
       }
     });

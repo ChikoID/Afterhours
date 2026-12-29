@@ -1,4 +1,5 @@
 export * from "./commons.js";
+export * from "./profanity.js";
 export * from "./types/matrix.js";
 export * from "./matrix/operations.js";
 export * from "./matrix/transformation.js";

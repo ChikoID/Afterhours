@@ -1,3 +1,4 @@
+import { maskProfanity } from "@afterhours/matrix";
 import { useTranslation } from "@/i18n/translation";
 import { useState } from "react";
 import { Link } from "react-router";
@@ -97,7 +98,7 @@ export function NavbarAuth({ className }: NavbarAuthProps) {
           <PixelAvatar avatarId={user.avatar} size="sm" />
 
           <span className="hidden max-w-32 truncate text-sm text-slate-200 sm:block">
-            {user.username}
+            {maskProfanity(user.username)}
           </span>
         </Link>
 

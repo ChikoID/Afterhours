@@ -1,4 +1,8 @@
-import "dotenv/config";
+import { config } from "dotenv";
+import { fileURLToPath } from "node:url";
+
+// Both src/config and dist/config are two levels below server/.env.
+config({ path: fileURLToPath(new URL("../../.env", import.meta.url)) });
 
 function parsePort(value: string, name: string): number {
   const port = Number(value);
