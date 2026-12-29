@@ -165,6 +165,29 @@ describe("Authentication API", () => {
     expect(response.body.data.user).not.toHaveProperty("password");
   });
 
+  it("menerima login tanpa Origin jika Referer berasal dari origin terpercaya", async () => {
+    const response = await request(app)
+      .post("/api/auth/login")
+      .set("Referer", `${ORIGIN}/register`)
+      .send({
+        username: "midnight_soul",
+        password: PASSWORD,
+      });
+
+    expect(response.status).toBe(200);
+  });
+
+  it("menolak login tanpa Origin jika Referer berasal dari origin tidak terpercaya", async () => {
+    await request(app)
+      .post("/api/auth/login")
+      .set("Referer", "https://untrusted.example/register")
+      .send({
+        username: "midnight_soul",
+        password: PASSWORD,
+      })
+      .expect(403);
+  });
+
   it("menolak password login yang salah", async () => {
     const response = await request(app)
       .post("/api/auth/login")

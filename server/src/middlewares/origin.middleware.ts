@@ -12,7 +12,22 @@ export const requireTrustedOrigin: RequestHandler = (req, res, next) => {
 
   const origin = req.get("Origin");
 
-  if (origin !== env.CLIENT_ORIGIN) {
+  let refererOrigin: string | undefined;
+  const referer = req.get("Referer");
+
+  if (referer) {
+    try {
+      refererOrigin = new URL(referer).origin;
+    } catch {
+      refererOrigin = undefined;
+    }
+  }
+
+  const trustedOrigin =
+    origin === env.CLIENT_ORIGIN ||
+    (origin === undefined && refererOrigin === env.CLIENT_ORIGIN);
+
+  if (!trustedOrigin) {
     sendError(res, 403, "INVALID_ORIGIN", "Request origin is not allowed.");
 
     return;
