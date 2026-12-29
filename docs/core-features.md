@@ -43,14 +43,9 @@ isi cerita, identitas pengirim, atau token session.
 
 ## Pengujian Integrasi
 
-Coverage integrasi berada di
-`server/tests/lantern-interactions.integration.test.ts` dan dijalankan terhadap
-database khusus `afterhours_test`, bukan database aplikasi.
+Migrasi 001 sampai 005 menyiapkan tabel akun, cerita dan interaksi. Ikuti [langkah database](../README.md#database) untuk instalasi aplikasi.
 
-```bash
-npm test
-npm --prefix server run test:integration
-```
+Tes di `server/tests/lantern-interactions.integration.test.ts` dijalankan melalui suite **Lantern interactions**. Wrapper menghapus dan membuat ulang `afterhours_test`. Periksa [prosedur integrasi](regression-testing.md#3-database-integration-testing) sebelum menjalankannya.
 
 ## Batasan
 

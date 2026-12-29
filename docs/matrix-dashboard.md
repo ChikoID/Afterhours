@@ -73,8 +73,7 @@ Jalankan dari root repository:
 npm run validate
 ```
 
-Untuk pengujian MySQL, gunakan database afterhours_test
-dan ikuti petunjuk integration testing pada README.
+Untuk katalog dekorasi pada simulasi produksi, periksa migrasi 011 dan ketersediaan data katalog. Ikuti [instalasi database](../README.md#database) atau [pengujian integrasi](regression-testing.md#3-database-integration-testing) sesuai kebutuhan.
 
 ## Contributors
 

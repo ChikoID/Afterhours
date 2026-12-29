@@ -2,7 +2,9 @@
 
 ## Base URL
 
-http://localhost:3001/api
+`http://localhost:3001/api` mengikuti [contoh konfigurasi](../../README.md#konfigurasi-environment). Jika `PORT=3000`, gunakan `http://localhost:3000/api` saat menguji endpoint. Client menambahkan path `/api` sendiri.
+
+Selesaikan [migrasi](../../README.md#database) sebelum registrasi. Setelah login, periksa `GET /api/auth/me` di browser yang sama. [Moonlit Commons](../commons.md) memeriksa cookie sesi dan origin saat membuka namespace `/commons`.
 
 ## Authentication Method
 
@@ -28,17 +30,19 @@ http://localhost:3001/api
 
 - Username: 3–40 ASCII letters, numbers or underscores
 - Username is normalized to lowercase
-- Password: 15–128 characters
+- Password: 8–128 characters
 - Username must be unique
 
 ## Profile Update
 
-Request body:
+Contoh permintaan
 
+```json
 {
-"username": "midnight_soul",
-"avatar": "cat"
+  "username": "midnight_soul",
+  "avatar": "cat"
 }
+```
 
 Available avatars:
 

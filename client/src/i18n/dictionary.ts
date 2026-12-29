@@ -93,8 +93,8 @@ export const id = {
   "{name} avatar": "Avatar {name}",
   "Username must contain 3–40 letters, numbers, or underscores.":
     "Nama pengguna harus terdiri dari 3–40 huruf, angka, atau garis bawah.",
-  "Password must contain 15–128 characters.":
-    "Kata sandi harus terdiri dari 15–128 karakter.",
+  "Password must contain 8–128 characters.":
+    "Kata sandi harus terdiri dari 8–128 karakter.",
   "Please enter a valid password.": "Masukkan kata sandi yang valid.",
   "Passwords do not match.": "Kata sandi tidak cocok.",
   "Something went wrong. Please try again.":
@@ -111,7 +111,7 @@ export const id = {
   "Enter your password": "Masukkan kata sandi",
   "Hide password": "Sembunyikan kata sandi",
   "Show password": "Tampilkan kata sandi",
-  "Use at least 15 characters.": "Gunakan setidaknya 15 karakter.",
+  "Use at least 8 characters.": "Gunakan setidaknya 8 karakter.",
   "Confirm password": "Konfirmasi kata sandi",
   "Repeat your password": "Ulangi kata sandi",
   "Please wait...": "Mohon tunggu...",

@@ -2,6 +2,12 @@
 
 Personal Room merupakan ruang pribadi pengguna yang dapat didekorasi dan menghasilkan resource virtual secara pasif.
 
+## Persiapan dan saldo
+
+1. Ikuti [instalasi database](../README.md#database). Migrasi 011 menyediakan tabel ruangan, inventaris, dekorasi dan penempatan. Seed 011 berisi katalog dekorasi untuk instalasi demo.
+2. Buka `/world/quiet-room/sanctuary` setelah login. Kumpulkan hasil produksi untuk menambah saldo Stardust, Moonlight dan Warmth.
+3. Setelah migrasi 012, saldo yang sudah dikumpulkan dapat ditukar melalui [toko Moonlit Commons](commons.md#toko-dan-luna). Setiap penukaran mengurangi saldo ruangan dan memperbarui revisinya. Sinkronkan ruangan jika ada perubahan dari tab lain.
+
 ## Fitur
 
 - Personal Room Environment

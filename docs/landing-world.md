@@ -23,7 +23,9 @@
 ## Fitur
 
 - Landing page responsif
-- Virtual world dengan empat lokasi
+- Empat hotspot di peta utama, dengan akses tambahan ke [My Sanctuary](personal-room.md) dan [Moonlit Commons](commons.md) dari World
+- Pilihan bahasa ID/EN tersimpan di browser
+- [Panduan instalasi](../README.md#instalasi) dan [diagnosis koneksi](installation.md#diagnosis-aplikasi)
 - Registrasi dan login berbasis username
 - Logout dan session persisten
 - Pengaturan profil pengguna

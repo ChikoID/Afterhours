@@ -149,24 +149,9 @@ Seed:
 
 ## Testing
 
-Gunakan database khusus afterhours_test.
+Untuk instalasi aplikasi, ikuti [langkah database](../README.md#database). Migrasi 008 sampai 010 menyiapkan struktur diskusi. Seed 008 menyediakan topik, sedangkan seed 009 dan 010 menyediakan contoh kontribusi.
 
-Jangan menjalankan integration test terhadap
-database aplikasi.
-
-Dari root repository:
-
-```powershell
-npm run build:shared
-
-$env:DB_NAME = "afterhours_test"
-$env:RUN_PHASE06_INTEGRATION = "1"
-
-npm --prefix server run test:midnight-square
-
-Remove-Item Env:RUN_PHASE06_INTEGRATION
-Remove-Item Env:DB_NAME
-```
+Untuk tes integrasi, pilih **Midnight Square** di [panduan pengujian](regression-testing.md#3-database-integration-testing). Wrapper menghapus dan membuat ulang `afterhours_test`. Gunakan instance tes terpisah.
 
 Frontend testing:
 

@@ -100,6 +100,8 @@ rancangan pengembang, bukan model psikologis.
 
 ## 8. Testing
 
+Jalankan dari root setelah [pemasangan dependensi](../README.md#2-pasang-dependensi). Jika menjalankan suite API secara terpisah setelah mengubah shared, jalankan `npm run build:shared` dahulu agar server membaca hasil terbaru.
+
 ```bash
 npm test
 npm run test:matrix

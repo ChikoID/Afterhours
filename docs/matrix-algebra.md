@@ -64,6 +64,8 @@ Elemen matriks G menunjukkan kesamaan antarvektor.
 
 ## 7. Matriks Produksi
 
+Lihat [My Sanctuary](personal-room.md) untuk penggunaan hasil produksi. Penukaran saldo menjadi Luna di [Moonlit Commons](commons.md#toko-dan-luna) memakai tarif tetap dan tidak mengubah rumus produksi.
+
 Lokasi: My Sanctuary
 
 Katalog dekorasi direpresentasikan sebagai matriks

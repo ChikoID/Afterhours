@@ -3,6 +3,8 @@
 Dokumentasi ini menjelaskan urutan pengujian yang digunakan untuk memvalidasi
 perubahan aplikasi dari development build hingga production smoke testing.
 
+Ikuti [instalasi](../README.md#instalasi) terlebih dahulu. Seluruh contoh dimulai di root repository. Gunakan terminal baru tanpa flag integrasi untuk validasi biasa.
+
 ## 1. Automated Validation
 
 ```bash
@@ -29,34 +31,42 @@ konfigurasi server sudah benar.
 
 ## 3. Database Integration Testing
 
-Wrapper npm menyiapkan database khusus `afterhours_test` secara otomatis:
-database di-reset, schema/migration/seed dijalankan, lalu suite dipilih.
-Konfigurasi MySQL dibaca dari `server/.env`; akun database memerlukan hak
-CREATE/DROP database dan akses TCP.
+**Setiap perintah wrapper di bawah menghapus lalu membuat ulang database `afterhours_test`.** Gunakan instance MySQL pengujian yang boleh direset, periksa `DB_HOST` dan `DB_PORT` sebelum menjalankan perintah. Jangan jalankan beberapa suite secara paralel. Akun pengujian memerlukan izin membuat dan menghapus database tersebut.
 
-### Lantern interactions
+Jalankan `npm run build:shared` dari root. Pilih satu perintah sesuai fitur yang diuji.
 
-```bash
-npm --prefix server run test:integration
+| Suite | Perintah |
+| --- | --- |
+| Lantern interactions | `npm --prefix server run test:integration` |
+| Story sessions | `npm --prefix server run test:story-sessions` |
+| Midnight Square | `npm --prefix server run test:midnight-square` |
+| Personal Room | `npm --prefix server run test:personal-room` |
+
+[Skrip persiapan](../scripts/run-server-integration.cjs) membaca `server/.env`, memuat skema dasar, migrasi 006 sampai 011, dan seed pengujian. Skrip mengatur nama database beserta flag suite secara otomatis. Skema hasil reset tidak memiliki `migration_history` dan belum mencakup Commons.
+
+### Commons
+
+1. Pastikan `afterhours_test` terpisah dari database aplikasi. Jika perlu membuat ulang database tes yang boleh dihapus, jalankan wrapper Personal Room di atas. Lakukan tahap ini sebelum tes Commons.
+2. Untuk database **hasil wrapper**, buka koneksi MySQL khusus tes. Pilih dan verifikasi database berikut sebelum melanjutkan.
+
+```sql
+USE afterhours_test;
+SELECT DATABASE();
 ```
 
-### Story sessions
+3. Jika hasilnya tepat `afterhours_test`, jalankan isi [012_commons.sql](../database/migrations/012_commons.sql) pada koneksi yang sama. File ini tidak mengganti database. Ulangi setelah setiap reset wrapper. Jika database tes sudah disiapkan terpisah hingga 012, cukup pastikan tabel `commons_characters` dan `commons_items` ada. Jangan menjalankan `db:seed` untuk database ini.
+4. Di terminal PowerShell baru dari root, jalankan tes terarah. Tutup terminal setelah selesai agar pengaturan tidak terbawa ke server aplikasi.
 
-```bash
-npm --prefix server run test:story-sessions
+```powershell
+npm run build:shared
+$env:DB_NAME = "afterhours_test"
+$env:RUN_COMMONS = "1"
+Set-Location server
+npx --no-install vitest run tests/commons.integration.test.ts
+Set-Location ..
 ```
 
-### Midnight Square
-
-```bash
-npm --prefix server run test:midnight-square
-```
-
-### Personal Room
-
-```bash
-npm --prefix server run test:personal-room
-```
+Tes membuat akun sementara dan memeriksa autentikasi, sinkronisasi gerak, jarak chat, transaksi bersamaan, equipment serta pemulihan karakter. Pastikan hasil tes lulus dan tidak berstatus `skipped`. Lengkapi dengan [uji dua pemain](commons.md#uji-dua-pemain).
 
 ## 4. Production Build
 
@@ -77,7 +87,7 @@ npm start
 
 ## 5. Production Smoke Testing
 
-Dengan production server aktif:
+Biarkan server demo aktif dan gunakan terminal kedua di root proyek.
 
 ```bash
 npm run test:smoke
@@ -90,6 +100,8 @@ smoke test, misalnya:
 $env:SMOKE_BASE_URL="http://localhost:3001"
 npm run test:smoke
 ```
+
+Samakan SMOKE_BASE_URL dengan CLIENT_ORIGIN agar origin handshake Socket.IO cocok.
 
 Smoke test memvalidasi health/API, frontend shell dan routing fallback,
 asset production, response 404, autentikasi anonim, security headers,
@@ -106,6 +118,7 @@ serta handshake Socket.IO.
 - Ownership dan privacy data diverifikasi.
 - Semua Matrix Lens menampilkan hasil yang valid.
 - Environment scene dan decoration sprite termuat.
+- Karakter Commons dapat bergerak dan chat Sekitar diuji dengan dua akun.
 
 ## Known Environment-dependent Tests
 

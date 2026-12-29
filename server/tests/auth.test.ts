@@ -125,13 +125,21 @@ describe("Authentication API", () => {
     expect(response.status).toBe(409);
   });
 
-  it("menolak password terlalu pendek", async () => {
+  it("menerima password tepat 8 karakter", async () => {
+    await request(app)
+      .post("/api/auth/register")
+      .set("Origin", ORIGIN)
+      .send({ username: "new_lantern", password: "abcd1234" })
+      .expect(201);
+  });
+
+  it("menolak password 7 karakter", async () => {
     const response = await request(app)
       .post("/api/auth/register")
       .set("Origin", ORIGIN)
       .send({
         username: "new_lantern",
-        password: "short",
+        password: "abcd123",
       });
 
     expect(response.status).toBe(400);

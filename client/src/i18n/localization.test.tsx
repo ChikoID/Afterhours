@@ -3,6 +3,7 @@ import { afterEach, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import LoginPage from "@/pages/LoginPage";
+import RegisterPage from "@/pages/RegisterPage";
 import { LanguageProvider } from "@/i18n/LanguageProvider";
 import { readLanguage, storageKey, translations } from "@/i18n/translation";
 import { ApiRequestError } from "@/services/api";
@@ -37,6 +38,23 @@ afterEach(() => {
 function loginPage() {
   return render(<LanguageProvider><MemoryRouter><LoginPage /></MemoryRouter></LanguageProvider>);
 }
+
+it("uses an eight-character minimum for registration in both languages", () => {
+  render(<LanguageProvider><MemoryRouter><RegisterPage /></MemoryRouter></LanguageProvider>);
+  const password = screen.getByPlaceholderText("Masukkan kata sandi") as HTMLInputElement;
+  expect(password.minLength).toBe(8);
+  const confirmation = screen.getByPlaceholderText<HTMLInputElement>("Ulangi kata sandi");
+  expect(confirmation.minLength).toBe(8);
+  fireEvent.change(screen.getByRole("textbox"), {target: {value: "traveler"}});
+  fireEvent.change(password, {target: {value: "abcd123"}});
+  fireEvent.submit(password.form!);
+  expect(screen.getByRole("alert").textContent).toContain("8–128 karakter");
+  fireEvent.click(screen.getByRole("button", {name: "English"}));
+  expect(screen.getByRole("alert").textContent).toContain("8–128 characters");
+  fireEvent.change(password, {target: {value: "abcd1234"}});
+  fireEvent.submit(password.form!);
+  expect(screen.getByRole("alert").textContent).toBe("Passwords do not match.");
+});
 
 it("defaults to Indonesian, persists English and preserves form state and validation", () => {
   const view = loginPage();

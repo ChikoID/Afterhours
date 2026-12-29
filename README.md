@@ -24,6 +24,8 @@ kompetisi sosial.
 
 ---
 
+**Baru memasang proyek?** Mulai dari [instalasi](#instalasi). Jika aplikasi sudah ada di komputer, ikuti [pembaruan database](docs/installation.md#pembaruan-instalasi-lama) sebelum membuka Moonlit Commons.
+
 ## Daftar Isi
 
 - [Tentang Proyek](#tentang-proyek)
@@ -87,6 +89,7 @@ AFTERHOURS terdiri dari beberapa lokasi dengan pengalaman yang berbeda.
 | Heartbreak Café | Interactive storytelling dengan pilihan dan berbagai akhir cerita. |
 | Midnight Square | Ruang diskusi anonim untuk berbagi perspektif.                     |
 | My Sanctuary    | Kamar pribadi yang dapat didekorasi dan dikelola.                  |
+| Moonlit Commons | Dunia multiplayer dengan gerakan realtime, obrolan dan toko busana. |
 
 Selain dunia virtual, aplikasi menyediakan Matrix Dashboard
 sebagai pusat visualisasi dan pembelajaran matematika.
@@ -138,6 +141,10 @@ sebagai pusat visualisasi dan pembelajaran matematika.
 - Resource production
 - Idle resource collection
 - Realtime room synchronization
+
+### Moonlit Commons
+
+Masuk dari World atau menu navigasi untuk bertemu pemain lain di `/world/commons`. Gunakan WASD, panah atau kontrol sentuh untuk bergerak. Pilih chat Dunia atau Sekitar, lalu tukar sumber daya My Sanctuary menjadi Luna untuk membeli busana. [Panduan pemain dan pengujian](docs/commons.md) menjelaskan harga, jarak obrolan, serta penyimpanan karakter.
 
 ## Fitur Utama
 
@@ -213,7 +220,7 @@ interaktif tanpa mengganggu pengalaman utama dunia virtual.
 | Animation       | Motion                  |
 | Icons           | React Icons             |
 | Backend         | Express.js, TypeScript  |
-| Database        | MySQL / MariaDB         |
+| Database        | MySQL                   |
 | Database Driver | MySQL2                  |
 | Realtime        | Socket.IO               |
 | Environment     | dotenv                  |
@@ -284,159 +291,161 @@ Afterhours/
 
 ## Instalasi
 
-### Prasyarat
+Pilih jalur sesuai kondisi proyek. Semua perintah dijalankan dari root repository yang berisi `package.json`, `client`, `server` dan `shared`. Contoh memakai PowerShell.
 
-- Node.js dan npm yang kompatibel dengan dependencies proyek
-- Git
-- MySQL atau MariaDB
-- Laragon untuk development lokal di Windows
+| Kondisi | Mulai di sini |
+| --- | --- |
+| Komputer baru atau database kosong | Ikuti langkah 1 sampai 7 secara berurutan. |
+| Sudah pernah menjalankan AFTERHOURS | Ikuti [pembaruan instalasi lama](docs/installation.md#pembaruan-instalasi-lama). |
+| Database dibuat dengan impor `schema.sql` | Baca [database tanpa riwayat](docs/installation.md#database-tanpa-riwayat) sebelum menjalankan migrasi. |
+| Hanya ingin menjalankan ulang aplikasi yang sudah mutakhir | Nyalakan MySQL lalu lanjut ke [langkah 6](#menjalankan-aplikasi). |
 
-Clone repository:
+### 1. Siapkan perangkat
 
-```bash
+Gunakan Git, Node.js 24.15+ pada seri 24 atau Node.js 26, npm dan MySQL 8.0.16+ dengan InnoDB. Laragon opsional untuk menjalankan MySQL lokal. Pastikan layanan MySQL aktif. Periksa versi alat di terminal.
+
+```powershell
+git --version
+node --version
+npm --version
+```
+
+Jika repository belum tersedia, jalankan dua perintah berikut. Jika sudah ada, buka terminal di folder proyek yang sudah ada.
+
+```powershell
 git clone https://github.com/ChikoID/Afterhours.git
-
 cd Afterhours
 ```
 
-Install dependencies:
+### 2. Pasang dependensi
 
-```bash
+Ada empat paket npm dengan lockfile masing-masing. Bangun `shared` sebelum memakai client atau server karena keduanya mengimpor `@afterhours/matrix` dari folder lokal.
+
+```powershell
 npm ci
-
 npm --prefix shared ci
 npm run build:shared
-
 npm --prefix client ci
 npm --prefix server ci
 ```
 
+Hentikan proses jika salah satu perintah gagal. Pastikan `shared/dist/index.js` sudah terbentuk.
+
 ## Konfigurasi Environment
 
-Salin `.env.example` pada client dan server menjadi `.env`.
+### 3. Buat konfigurasi lokal
 
-Melalui PowerShell:
+Perintah berikut mempertahankan file `.env` yang sudah ada.
 
 ```powershell
-Copy-Item client/.env.example client/.env
-Copy-Item server/.env.example server/.env
+if (!(Test-Path client/.env)) { Copy-Item client/.env.example client/.env }
+if (!(Test-Path server/.env)) { Copy-Item server/.env.example server/.env }
 ```
 
-Pastikan tidak menimpa konfigurasi lokal yang sudah digunakan.
+Isi `server/.env` sesuai akun MySQL lokal. Akun MySQL harus sudah tersedia dan memiliki izin membuat database serta mengubah tabel pada database tujuan.
 
-### Client
-
-```env
-VITE_API_URL=http://localhost:3001
-```
-
-### Server
-
-```env
+```dotenv
 NODE_ENV=development
-PORT=3001
 HOST=127.0.0.1
-
+PORT=3001
 CLIENT_ORIGIN=http://localhost:5173
 SERVE_CLIENT=false
-
 DB_HOST=127.0.0.1
 DB_PORT=3306
 DB_USER=afterhours_app
-DB_PASSWORD=
+DB_PASSWORD=ganti_dengan_password_mysql
 DB_NAME=afterhours
 ```
 
-Sesuaikan kredensial dengan akun MySQL lokal.
+Isi `client/.env` sesuai port backend.
 
-Jangan menggunakan konfigurasi contoh sebagai kredensial production.
+```dotenv
+VITE_API_URL=http://localhost:3001
+```
 
-File `.env` tidak boleh dimasukkan ke repository.
+`VITE_SOCKET_URL` opsional. Kosongkan jika Socket.IO memakai server API yang sama. Jika backend sudah berjalan di port `3000`, pertahankan `PORT=3000` dan gunakan `http://localhost:3000` pada `VITE_API_URL` serta `VITE_SOCKET_URL` jika diisi. Jangan tambahkan `/api`. `CLIENT_ORIGIN` harus sama persis dengan alamat frontend di browser, termasuk protokol dan port, tanpa garis miring akhir.
+
+Jangan commit `.env` atau menyimpan kredensial MySQL di variabel `VITE_*`. Buka terminal baru jika sebelumnya memakai variabel demo atau tes yang dapat menimpa pengaturan file.
 
 ## Database
 
-Aktifkan MySQL melalui Laragon.
+### 4. Jalankan migrasi dan periksa hasilnya
 
-Untuk instalasi baru, import `database/schema.sql`.
+Pastikan `DB_NAME=afterhours` dan targetnya MySQL lokal. Skrip migrasi saat ini terhubung ke `localhost` meskipun `DB_HOST` berbeda. Lihat [panduan database](docs/installation.md) jika MySQL berada di host lain.
 
-Lanjutkan dengan migration berikut secara berurutan:
-
-```text
-006_interactive_stories.sql
-007_story_sessions.sql
-008_midnight_square.sql
-009_square_perspectives.sql
-010_square_threads.sql
-011_personal_rooms.sql
-```
-
-Migration 001–005 sudah tercakup dalam base schema
-untuk instalasi baru.
-
-Untuk database yang sudah ada, jalankan hanya migration
-yang belum diterapkan.
-
-Jalankan seed:
-
-```bash
-npm run db:seed
-```
-
-Periksa koneksi database:
-
-```bash
+```powershell
+npm run db:migrate
 npm run db:test
 ```
 
+Runner membuat database jika belum ada, menjalankan file [migrations](database/migrations/) berurutan dari 001 sampai 012 dan mencatat setiap keberhasilan di `migration_history`. **Jangan impor `database/schema.sql` terlebih dahulu.** File tersebut dipakai oleh skrip pengujian lama.
+
+Pastikan daftar tabel memuat `users`, `sessions`, `personal_rooms`, `commons_characters`, `commons_items` dan `migration_history`. `db:test` hanya memeriksa koneksi dan menampilkan tabel. Untuk memastikan versi, jalankan kueri ini di klien MySQL pada database tujuan.
+
+```sql
+SELECT DATABASE();
+SELECT migration_name, applied_at
+FROM migration_history
+ORDER BY migration_name DESC
+LIMIT 3;
+```
+
+Versi terakhir saat ini adalah `012_commons.sql`. Jika proses berhenti, ikuti [diagnosis migrasi](docs/installation.md#jika-migrasi-gagal) sebelum melanjutkan.
+
+### 5. Isi data demo jika diperlukan
+
+Untuk instalasi lokal **baru** bernama `afterhours`, jalankan sekali agar cerita interaktif, topik diskusi, dan katalog dekorasi tersedia.
+
+```powershell
+npm run db:seed
+```
+
+Seed 001 sampai 011 juga membuat contoh akun, sesi dan konten. Beberapa file memuat `USE afterhours;` dan dapat mengubah data di sana meskipun `DB_NAME` berbeda. **Lewati seed pada database lama, database pengujian, database bernama lain dan produksi.** Commons tidak membutuhkan seed 012. Karakter dibuat saat pemain pertama kali masuk.
+
 ## Menjalankan Aplikasi
 
-Dari root repository:
+### 6. Nyalakan frontend dan backend
 
-```bash
+```powershell
 npm run dev
 ```
 
-| Service        | Address                          |
-| -------------- | -------------------------------- |
-| React Client   | http://localhost:5173            |
-| Express Server | http://localhost:3001            |
-| API Health     | http://localhost:3001/api/health |
+Biarkan terminal berjalan. `predev` membangun ulang shared dan `dev` menyalakan Vite serta Express. Perintah ini tidak menjalankan migrasi atau seed.
 
-Frontend dan backend dijalankan bersamaan menggunakan Concurrently.
+| Pemeriksaan | Hasil yang diharapkan |
+| --- | --- |
+| [API health](http://localhost:3001/api/health) | Respons JSON berisi `success: true`. Sesuaikan port jika diubah. |
+| [Frontend](http://localhost:5173) | Halaman pembuka dan pilihan ID/EN terlihat. |
+| [World](http://localhost:5173/world) | Setelah registrasi dan login, peta dapat dibuka. |
+| [Moonlit Commons](http://localhost:5173/world/commons) | Karakter, jumlah pemain aktif, kontrol gerak, obrolan dan toko muncul. |
+
+Gunakan `Ctrl+C` untuk menghentikan mode development. Setelah mengubah `.env`, mulai ulang proses. Jika Vite memilih port lain, perbarui `CLIENT_ORIGIN` sebelum mencoba login.
+
+### 7. Verifikasi instalasi
+
+Di terminal kedua, jalankan `npm run validate` untuk pemeriksaan kode, tes otomatis dan build. Untuk memeriksa sinkronisasi dua pemain, gunakan [skenario Commons](docs/commons.md#uji-dua-pemain). Lihat [pemecahan masalah](docs/installation.md#diagnosis-aplikasi) jika koneksi gagal.
 
 ## Production Build
 
-Jalankan:
+### Demo lokal dari hasil build
 
-```bash
-npm run build
-```
-
-Hasil build tersedia pada `client/dist`, `server/dist`,
-dan output build shared package.
-
-Untuk demonstrasi lokal menggunakan PowerShell:
+Hentikan server development yang memakai port yang sama. Gunakan terminal PowerShell baru di root. Pastikan migrasi selesai sebelum memulai server.
 
 ```powershell
-$env:NODE_ENV="demo"
-$env:SERVE_CLIENT="true"
-$env:CLIENT_ORIGIN="http://localhost:3001"
-
+npm run build
+$env:NODE_ENV = "demo"
+$env:SERVE_CLIENT = "true"
+$env:HOST = "127.0.0.1"
+$env:PORT = "3001"
+$env:CLIENT_ORIGIN = "http://localhost:3001"
 npm start
 ```
 
-Aplikasi dapat diakses melalui:
+Buka [demo lokal](http://localhost:3001). Express melayani frontend, API, dan Socket.IO pada satu origin. Jalankan [smoke test](#production-smoke-testing) dari terminal kedua. Setelah selesai, hentikan proses dan tutup terminal demo agar pengaturan sementara tidak terbawa.
 
-http://localhost:3001
+### Deployment publik
 
-Express akan menyajikan hasil build React, REST API,
-dan koneksi Socket.IO melalui satu server.
-
-Mode demo digunakan untuk pengujian lokal melalui HTTP.
-
-Deployment publik memerlukan konfigurasi HTTPS,
-environment production, reverse proxy yang mendukung WebSocket,
-dan kredensial database yang aman.
+Gunakan `NODE_ENV=production`, `SERVE_CLIENT=true` untuk mode terintegrasi, dan `CLIENT_ORIGIN` berupa origin HTTPS publik yang tepat. Teruskan koneksi WebSocket pada `/socket.io/` melalui reverse proxy. Pastikan variabel frontend saat build tidak menunjuk server development. Cadangkan data sebelum menerapkan migrasi dan jangan muat data demo. Lihat [batasan server realtime](docs/commons.md).
 
 ## API
 
@@ -472,74 +481,40 @@ Socket.IO digunakan untuk sinkronisasi:
 - Midnight Square
 - Personal Room
 - Global connection status
+- Moonlit Commons (gerakan, chat, penampilan dan transaksi Luna)
 
 Realtime events melengkapi REST API agar perubahan data
 dapat diterima tanpa melakukan reload halaman secara manual.
 
 ### Production Smoke Testing
 
-Jalankan production build terlebih dahulu, kemudian:
+Biarkan [server demo](#production-build) berjalan. Dari terminal kedua di root, jalankan perintah berikut. Sesuaikan `SMOKE_BASE_URL` jika port berubah.
 
-```bash
+```powershell
+$env:SMOKE_BASE_URL = "http://localhost:3001"
 npm run test:smoke
 ```
 
-Pengujian ini mencakup production frontend, API health,
-authentication protection, security headers, asset loading,
-React Router fallback, dan Socket.IO handshake.
+Targetnya 10 pemeriksaan lulus, termasuk API, frontend, routing dan handshake Socket.IO. Tes ini tidak melakukan login ke Commons.
 
 ## Pengujian
 
-Static checking:
+| Kebutuhan | Perintah dari root |
+| --- | --- |
+| Type checking dan lint | `npm run check` |
+| Tes shared, API dan client | `npm run test` |
+| Build seluruh paket | `npm run build` |
+| Jalankan ketiganya secara berurutan | `npm run validate` |
 
-```bash
-npm run check
-```
-
-Automated tests:
-
-```bash
-npm test
-```
-
-Production build:
-
-```bash
-npm run build
-```
-
-Full project validation:
-
-```bash
-npm run validate
-```
-
-Integration testing menggunakan database terpisah:
-
-    afterhours_test
-
-Database testing harus memiliki schema, migration,
-dan seed yang lengkap.
-
-```powershell
-$env:DB_NAME="afterhours_test"
-$env:RUN_PHASE05_INTEGRATION="1"
-$env:RUN_PHASE06_INTEGRATION="1"
-$env:RUN_PHASE07_INTEGRATION="1"
-
-npm --prefix server run test:integration
-npm --prefix server run test:story-sessions
-npm --prefix server run test:midnight-square
-npm --prefix server run test:personal-room
-
-Remove-Item Env:DB_NAME
-Remove-Item Env:RUN_PHASE05_INTEGRATION
-Remove-Item Env:RUN_PHASE06_INTEGRATION
-Remove-Item Env:RUN_PHASE07_INTEGRATION
-```
+Tes integrasi MySQL memerlukan langkah terpisah. **Wrapper integrasi menghapus lalu membuat ulang `afterhours_test`.** Baca [panduan pengujian](docs/regression-testing.md) sebelum menjalankan suite. Ikuti [langkah khusus Commons](docs/regression-testing.md#commons) untuk migrasi 012 di database pengujian.
 
 ## Dokumentasi
 
+- [Indeks dokumentasi](docs/README.md)
+- [Pembaruan dan diagnosis database](docs/installation.md)
+- [Moonlit Commons](docs/commons.md)
+- [Client](client/README.md)
+- [Authentication API](docs/api/authentication.md)
 - [Landing Page dan Virtual World](docs/landing-world.md)
 - [Stories, Lanterns, dan Interactions](docs/core-features.md)
 - [Interactive Story](docs/interactive-story.md)
@@ -550,6 +525,8 @@ Remove-Item Env:RUN_PHASE07_INTEGRATION
 - [Regression Testing](docs/regression-testing.md)
 
 ## Privasi dan Batasan
+
+Di Moonlit Commons, nama pengguna terlihat bersama karakter dan pesan. Chat tidak disimpan di MySQL.
 
 AFTERHOURS dirancang untuk mendukung interaksi anonim
 dan penyampaian perasaan tanpa kompetisi popularitas.

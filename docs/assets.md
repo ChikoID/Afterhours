@@ -33,3 +33,7 @@
 - Midnight Square: 76%, 70%
 
 The map uses percentage-based interactive hotspots.
+
+## Moonlit Commons
+
+Peta dan sprite pemain digambar sebagai SVG di [CommonsMap.tsx](../client/src/features/commons/CommonsMap.tsx). Geometri petak dan pilihan warna berada di [shared](../shared/src/commons.ts). Tidak ada paket gambar tambahan yang perlu diunduh. Bangun ulang shared setelah mengubah definisi petak, kemudian ikuti [uji gerakan](commons.md#uji-dua-pemain).

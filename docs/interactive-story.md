@@ -115,17 +115,7 @@ Seed:
 
 ## Integration Testing
 
-Gunakan database afterhours_test yang sudah memiliki
-seluruh schema dan seed yang diperlukan.
-
-PowerShell:
-
-```powershell
-$env:DB_NAME = "afterhours_test"
-$env:RUN_PHASE05_INTEGRATION = "1"
-
-npm --prefix server run test:story-sessions
-```
+Jalankan [migrasi aplikasi](../README.md#database) agar tabel 006 dan 007 tersedia. Katalog contoh berasal dari seed 006. Untuk tes integrasi, pilih **Story sessions** dalam [panduan pengujian](regression-testing.md#3-database-integration-testing). Wrapper menghapus dan membuat ulang `afterhours_test` serta mengatur flag suite.
 
 Pengujian meliputi:
 

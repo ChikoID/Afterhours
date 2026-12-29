@@ -90,12 +90,12 @@ export function AuthForm({
     }
 
     if (
-      password.length < (isRegister ? 15 : 1) ||
+      password.length < (isRegister ? 8 : 1) ||
       password.length > 128
     ) {
       setError(
         isRegister
-          ? "Password must contain 15–128 characters."
+          ? "Password must contain 8–128 characters."
           : "Please enter a valid password.",
       );
 
@@ -281,7 +281,7 @@ export function AuthForm({
                   : "current-password"
               }
               placeholder={tr("Enter your password")}
-              minLength={isRegister ? 15 : 1}
+              minLength={isRegister ? 8 : 1}
               maxLength={128}
               required
               disabled={loading}
@@ -319,7 +319,7 @@ export function AuthForm({
 
           {isRegister && (
             <p className="text-xs text-slate-400">
-              {tr("Use at least 15 characters.")}
+              {tr("Use at least 8 characters.")}
             </p>
           )}
         </div>
@@ -354,7 +354,7 @@ export function AuthForm({
                 }
                 autoComplete="new-password"
                 placeholder={tr("Repeat your password")}
-                minLength={15}
+                minLength={8}
                 maxLength={128}
                 required
                 disabled={loading}

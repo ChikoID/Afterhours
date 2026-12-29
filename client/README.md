@@ -1,75 +1,32 @@
-# React + TypeScript + Vite
+# AFTERHOURS Client
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Frontend memakai React, TypeScript, Tailwind CSS, Vite dan Socket.IO. Jalankan perintah berikut dari **root repository**, satu tingkat di atas folder ini.
 
-Currently, two official plugins are available:
+## Pertama kali
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. Ikuti [instalasi root](../README.md#instalasi) untuk memasang empat paket npm dan membangun shared.
+2. Siapkan [kedua file environment](../README.md#konfigurasi-environment). Untuk backend contoh di port 3001, isi `client/.env` dengan `VITE_API_URL=http://localhost:3001`. `VITE_SOCKET_URL` opsional jika alamat sama. Simpan kredensial MySQL hanya di server.
+3. Jalankan [migrasi database](../README.md#database) sebelum menyalakan aplikasi. Untuk instalasi lama, gunakan [panduan pembaruan](../docs/installation.md#pembaruan-instalasi-lama).
+4. Jalankan `npm run dev` lalu buka [localhost:5173](http://localhost:5173). Akses halaman terproteksi membutuhkan backend dan sesi login.
 
-## React Compiler
+## Saat mengembangkan frontend
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Jika backend sudah berjalan di terminal terpisah, jalankan dua perintah berikut. Bangun ulang shared setelah mengubah modul di dalamnya.
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```powershell
+npm run build:shared
+npm run dev:client
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+| Tujuan | Perintah dari root |
+| --- | --- |
+| Lint | `npm --prefix client run lint` |
+| Tes komponen | `npm --prefix client run test` |
+| Build frontend | `npm --prefix client run build` |
+| Build semua paket | `npm run build` |
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Pemeriksaan di browser
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+- Pastikan pilihan ID/EN bertahan setelah reload. Lihat `src/i18n` untuk kamus, provider dan pengujian.
+- Buka [World](../docs/landing-world.md) setelah login, lalu coba [Moonlit Commons](../docs/commons.md) dengan dua akun.
+- Jika origin atau port berubah, mulai ulang Vite dan Express. Lihat [diagnosis](../docs/installation.md#diagnosis-aplikasi).
