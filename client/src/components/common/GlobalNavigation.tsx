@@ -28,12 +28,12 @@ function NavigationLink({ item, onClick, className }: NavigationLinkProps) {
       onClick={onClick}
       className={({ isActive }) =>
         cn(
-          "flex min-h-11 items-center gap-2 rounded-xl",
-          "border px-3 py-2 text-sm transition-colors",
-          "focus-visible:ring-2 focus-visible:ring-lavender",
+          "flex min-h-11 items-center gap-2",
+          "rounded-xl border px-3 py-2",
+          "text-sm transition-colors",
           isActive
-            ? "border-lavender/25 bg-lavender/10 text-warm-light"
-            : "border-transparent text-starlight/70 hover:bg-white/5 hover:text-starlight",
+            ? "border-lavender/30 bg-lavender/10 text-warm-light"
+            : "border-transparent text-muted hover:bg-white/5 hover:text-starlight",
           className,
         )
       }
@@ -116,7 +116,7 @@ export default function GlobalNavigation() {
         }
       }}
     >
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-12">
+      <div className="page-container relative">
         <div className="flex min-h-17 items-center justify-between gap-3">
           <Link
             to="/world"
@@ -167,10 +167,8 @@ export default function GlobalNavigation() {
               aria-controls="global-navigation-menu"
               onClick={() => setOpen((value) => !value)}
               className={cn(
-                "flex min-h-11 items-center gap-2",
-                "rounded-xl border border-white/10",
-                "bg-panel px-3 text-starlight",
-                "hover:border-lavender/40",
+                "ui-button ui-button-secondary",
+                "shrink-0 px-3",
               )}
             >
               {open ? <FiX size={18} /> : <FiMenu size={18} />}
@@ -192,8 +190,8 @@ export default function GlobalNavigation() {
               "absolute right-4 top-full",
               "w-[calc(100%-2rem)] max-w-sm",
               "max-h-[75dvh] overflow-y-auto",
-              "rounded-2xl border border-white/10",
-              "bg-[#191C30] p-3 shadow-2xl",
+              "ui-card p-3 shadow-2xl",
+              "bg-panel",
             )}
           >
             <div className="space-y-1 xl:hidden">

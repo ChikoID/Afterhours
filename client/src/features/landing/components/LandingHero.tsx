@@ -59,7 +59,7 @@ export default function LandingHero() {
         style={{
           y: reducedMotion ? 0 : contentY,
         }}
-        className="mx-auto w-full max-w-7xl px-4 pb-24 pt-32 sm:px-6 lg:px-12"
+        className="page-container pb-24 pt-32"
       >
         <motion.div
           initial={reducedMotion ? false : { opacity: 0, y: 24 }}

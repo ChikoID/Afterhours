@@ -152,7 +152,7 @@ function handleCardFocus(event: FocusEvent<HTMLAnchorElement>) {
             : "py-20",
         )}
       >
-        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-12">
+        <div className="page-container">
 
           <div className="mb-8 flex flex-wrap items-end justify-between gap-5">
             <div className="max-w-2xl">

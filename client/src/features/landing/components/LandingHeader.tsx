@@ -25,7 +25,7 @@ export default function LandingHeader() {
           : "py-6",
       )}
     >
-      <div className="flex w-full max-w-7xl mx-auto items-center justify-between gap-4 px-4 sm:px-6 lg:px-12">
+      <div className="page-container flex items-center justify-between gap-4">
         <BrandLogo />
 
         <nav

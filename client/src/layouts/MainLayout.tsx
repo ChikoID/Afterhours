@@ -54,8 +54,8 @@ export default function MainLayout() {
         id="main-content"
         tabIndex={-1}
         className={cn(
-          "mx-auto w-full min-w-0 max-w-7xl flex-1",
-          "px-4 py-7 sm:px-6 sm:py-10 lg:px-12",
+          "page-container flex-1",
+          "py-6 sm:py-10",
         )}
       >
         {import.meta.env.DEV && pathname === "/matrix-lab" && (
@@ -77,8 +77,8 @@ export default function MainLayout() {
       <footer className="border-t border-white/10 bg-midnight/70">
         <div
           className={cn(
-            "mx-auto flex max-w-7xl flex-wrap",
-            "items-center justify-between gap-4 px-4 py-6 sm:px-6",
+            "page-container flex flex-wrap",
+            "items-center justify-between gap-4 py-6",
           )}
         >
           <p className="text-xs text-starlight/50">

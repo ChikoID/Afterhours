@@ -31,13 +31,8 @@ interface AuthFormProps {
 }
 
 const inputClassName = cn(
-  "w-full rounded-xl border border-white/10",
-  "bg-[#111426] py-3 pl-11 pr-4",
-  "text-sm text-slate-100",
-  "placeholder:text-slate-500",
-  "outline-none transition-colors",
-  "focus:border-violet-400",
-  "disabled:opacity-50",
+  "ui-field",
+  "pl-11 pr-4",
 );
 
 export function AuthForm({
@@ -163,9 +158,8 @@ export function AuthForm({
       }}
       transition={{ duration: 0.4 }}
       className={cn(
-        "w-full max-w-md",
-        "rounded-3xl border border-violet-400/15",
-        "bg-[#1B1E32] p-6 shadow-2xl sm:p-8",
+        "ui-panel w-full max-w-md",
+        "rounded-3xl p-6 shadow-2xl sm:p-8",
         className,
       )}
     >
@@ -193,7 +187,7 @@ export function AuthForm({
           <FiMoon size={30} />
         </div>
 
-        <h1 className="text-2xl font-semibold tracking-tight text-violet-100">
+        <h1 className="font-pixel text-3xl text-warm-light sm:text-4xl">
           {isRegister
             ? "Find your place."
             : "Welcome back."}
@@ -209,12 +203,7 @@ export function AuthForm({
       {registered && (
         <div
           role="status"
-          className={cn(
-            "mb-5 flex items-start gap-2",
-            "rounded-xl border border-emerald-400/20",
-            "bg-emerald-400/10 p-3",
-            "text-sm text-emerald-300",
-          )}
+          className="ui-feedback ui-feedback-success mb-5"
         >
           <FiCheckCircle className="mt-0.5 shrink-0" />
 
@@ -376,11 +365,7 @@ export function AuthForm({
         {error && (
           <div
             role="alert"
-            className={cn(
-              "rounded-xl border border-rose-400/20",
-              "bg-rose-400/10 p-3",
-              "text-sm text-rose-300",
-            )}
+            className="ui-feedback ui-feedback-error"
           >
             {error}
           </div>
@@ -394,15 +379,7 @@ export function AuthForm({
               ? undefined
               : { scale: 0.98 }
           }
-          className={cn(
-            "flex w-full items-center",
-            "justify-center gap-2 rounded-xl",
-            "bg-violet-300 px-4 py-3",
-            "font-semibold text-slate-950",
-            "transition-colors hover:bg-violet-200",
-            "disabled:cursor-not-allowed",
-            "disabled:opacity-50",
-          )}
+          className="ui-button ui-button-primary w-full"
         >
           {loading ? (
             <FiLoader className="motion-safe:animate-spin" />

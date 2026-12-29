@@ -5,10 +5,10 @@ export default function LoginPage() {
   return (
     <main
       className={cn(
-        "relative flex min-h-screen",
+        "relative isolate flex min-h-dvh",
         "items-center justify-center",
-        "overflow-hidden bg-[#111426]",
-        "px-5 py-12",
+        "overflow-hidden bg-midnight",
+        "px-4 py-12 sm:px-6",
       )}
     >
       <div

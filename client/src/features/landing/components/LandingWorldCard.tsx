@@ -27,10 +27,11 @@ export default function LandingWorldCard({
       to={location.path}
       onFocus={onFocus}
       className={cn(
-        "group relative flex h-full flex-col overflow-hidden",
-        "rounded-3xl border border-white/10 bg-panel",
-        "transition-colors hover:border-lavender/60",
-        "focus-visible:-outline-offset-4",
+        "ui-interactive-card group",
+        "relative flex h-full flex-col",
+        "overflow-hidden rounded-3xl",
+        "bg-panel",
+        "focus-visible:outline-offset-[-4px]",
         className,
       )}
     >
