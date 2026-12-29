@@ -135,7 +135,7 @@ setTitle("");
       </header>
 
       <form onSubmit={handleSubmit} className="space-y-5">
-        {}
+
         <div className="space-y-2">
           <label
             htmlFor="square-post-topic"
@@ -170,7 +170,6 @@ setTitle("");
           )}
         </div>
 
-        {}
         <div className="space-y-2">
           <div className="flex items-center justify-between">
             <label
@@ -199,7 +198,6 @@ setTitle("");
           />
         </div>
 
-        {}
         <div className="space-y-2">
           <div className="flex items-center justify-between">
             <label
@@ -230,7 +228,6 @@ setTitle("");
           />
         </div>
 
-        {}
         <div className="space-y-4">
           <label
             className={cn(
@@ -273,7 +270,6 @@ setTitle("");
           )}
         </div>
 
-        {}
         <div
           className={cn(
             "flex items-start gap-3",

@@ -31,7 +31,7 @@ export default function WorldMap({
         className,
       )}
     >
-      {}
+
       <img
         src={WORLD_MAP_IMAGE}
         alt="Peta desa AFTERHOURS dengan kamar pribadi, danau lentera, kafe, dan alun-alun"
@@ -45,13 +45,11 @@ export default function WorldMap({
       <AmbientEffects variant="rain" />
       <AmbientEffects variant="fireflies" />
 
-      {}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-midnight/10"
       />
 
-      {}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 overflow-hidden"
@@ -61,7 +59,6 @@ export default function WorldMap({
         <div className="absolute left-[80%] top-[28%] h-24 w-24 -translate-x-1/2 -translate-y-1/2 rounded-full bg-warm-light/10 blur-2xl motion-safe:animate-pulse" />
       </div>
 
-      {}
       {locations.map((location) => (
         <WorldHotspot
           key={location.id}

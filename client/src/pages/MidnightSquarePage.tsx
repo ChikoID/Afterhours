@@ -93,7 +93,6 @@ function MidnightSquareContent() {
       }}
       className="min-w-0 space-y-8"
     >
-      {}
       <Link
         to="/world"
         className={cn(
@@ -106,7 +105,6 @@ function MidnightSquareContent() {
         Back to World
       </Link>
 
-      {}
       <header className="flex items-center gap-4">
         <div
           className={cn(
@@ -121,13 +119,11 @@ function MidnightSquareContent() {
 
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-          <h1 className="page-title">
-            Midnight Square
-          </h1>
+            <h1 className="page-title">Midnight Square</h1>
 
-          <p className="mt-1 text-sm text-slate-400">
-            Different thoughts, shared under the same sky.
-          </p>
+            <p className="mt-1 text-sm text-slate-400">
+              Different thoughts, shared under the same sky.
+            </p>
           </div>
 
           <div
@@ -154,14 +150,11 @@ function MidnightSquareContent() {
         </div>
       </header>
 
-      {}
       <MidnightSquareScene
         activeHotspot={activeHotspot}
         onHotspotSelect={handleHotspotSelect}
       />
 
-      {}
-      {}
       {selectedHotspot && selectedHotspot.id !== "discussion" && (
         <section
           ref={panelRef}
@@ -191,7 +184,6 @@ function MidnightSquareContent() {
         </section>
       )}
 
-      {}
       <section
         ref={topicsRef}
         tabIndex={-1}
@@ -217,7 +209,6 @@ function MidnightSquareContent() {
           </p>
         </div>
 
-        {}
         {loading && (
           <div
             role="status"
@@ -236,7 +227,6 @@ function MidnightSquareContent() {
           </div>
         )}
 
-        {}
         {!loading && error && (
           <div
             role="alert"
@@ -268,7 +258,6 @@ function MidnightSquareContent() {
           </div>
         )}
 
-        {}
         {!loading && !error && topics.length === 0 && (
           <p role="status" className="py-8 text-center text-sm text-slate-400">
             No discussion topics are available right now.
@@ -295,7 +284,6 @@ function MidnightSquareContent() {
           </button>
         )}
 
-        {}
         {!loading && !error && topics.length > 0 && (
           <div
             className={cn(
@@ -317,7 +305,6 @@ function MidnightSquareContent() {
         )}
       </section>
 
-      {}
       {publishNotice && (
         <p
           role="status"

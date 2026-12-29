@@ -78,7 +78,6 @@ export function SquareHotspot({
           className={cn("size-4 sm:size-5", hotspot.accent)}
         />
 
-        {}
         <span
           aria-hidden="true"
           className={cn(

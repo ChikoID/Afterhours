@@ -4,74 +4,221 @@
 }
 
 .floating-lantern-target {
-  width: clamp(44px, 10cqw, 96px);
-  height: clamp(44px, 10cqw, 96px);
+  --lake-color: #f4d5a0;
+  --lake-depth: 1;
+  --lake-phase: 0s;
+  --lake-duration: 5s;
+
+  width: clamp(44px, 8cqw, 80px);
+  height: clamp(44px, 8cqw, 80px);
+
+  transform: translate(-50%, -75%);
+
+  overflow: visible;
 }
 
-.lake-lantern-ripple {
+.lake-lantern-visual {
   position: absolute;
-  left: 50%;
-  top: 76%;
 
-  width: 46%;
-  height: 12%;
+  left: 50%;
+  bottom: 25%;
+
+  transform: translateX(-50%) scale(var(--lake-depth));
+
+  transform-origin: bottom center;
+
+  pointer-events: none;
+}
+
+.lake-lantern-shadow {
+  position: absolute;
+
+  top: 75%;
+  left: 50%;
+
+  width: 42%;
+  height: 8%;
 
   transform: translate(-50%, -50%);
 
-  border: 1px solid currentColor;
   border-radius: 50%;
 
-  animation: lake-ripple-expand 4s ease-out infinite;
+  background: #050815;
+  filter: blur(2px);
+  opacity: 0.55;
 
   pointer-events: none;
 }
 
 .lake-lantern-reflection {
   position: absolute;
-  left: 50%;
-  top: 81%;
 
-  width: 30%;
-  height: 18%;
+  top: 77%;
+  left: 50%;
+
+  width: calc(42% * var(--lake-depth));
+  height: 29%;
 
   transform: translateX(-50%);
-
-  filter: blur(3px);
-
-  animation: lake-reflection 3s ease-in-out infinite;
 
   pointer-events: none;
 }
 
-@keyframes lake-ripple-expand {
-  0% {
-    transform: translate(-50%, -50%) scale(0.7);
+.lake-lantern-reflection > span {
+  position: absolute;
 
-    opacity: 0.65;
+  height: clamp(1px, 0.2cqw, 2px);
+
+  background-color: var(--lake-color);
+
+  animation: lake-reflection-shimmer var(--lake-duration) ease-in-out infinite;
+
+  pointer-events: none;
+}
+
+.lake-lantern-reflection > span:nth-child(1) {
+  top: 0%;
+  left: 8%;
+  width: 84%;
+
+  --reflection-opacity: 0.42;
+
+  animation-delay: var(--lake-phase);
+}
+
+.lake-lantern-reflection > span:nth-child(2) {
+  top: 19%;
+  left: 23%;
+  width: 58%;
+
+  --reflection-opacity: 0.3;
+
+  animation-delay: calc(var(--lake-phase) - 0.3s);
+}
+
+.lake-lantern-reflection > span:nth-child(3) {
+  top: 38%;
+  left: 0%;
+  width: 72%;
+
+  --reflection-opacity: 0.23;
+
+  animation-delay: calc(var(--lake-phase) - 0.6s);
+}
+
+.lake-lantern-reflection > span:nth-child(4) {
+  top: 62%;
+  left: 34%;
+  width: 49%;
+
+  --reflection-opacity: 0.17;
+
+  animation-delay: calc(var(--lake-phase) - 0.9s);
+}
+
+.lake-lantern-reflection > span:nth-child(5) {
+  top: 85%;
+  left: 18%;
+  width: 36%;
+
+  --reflection-opacity: 0.09;
+
+  animation-delay: calc(var(--lake-phase) - 1.2s);
+}
+
+.lake-lantern-ripple {
+  position: absolute;
+
+  top: 75%;
+  left: 50%;
+
+  width: 72%;
+  height: 12%;
+
+  transform: translate(-50%, -50%);
+
+  color: var(--lake-color);
+
+  pointer-events: none;
+
+  animation: lake-ripple var(--lake-duration) ease-out infinite;
+
+  animation-delay: var(--lake-phase);
+}
+
+.lake-lantern-ripple::before,
+.lake-lantern-ripple::after {
+  content: "";
+
+  position: absolute;
+
+  width: 20%;
+  height: 1px;
+
+  background-color: currentColor;
+}
+
+.lake-lantern-ripple::before {
+  left: 0;
+  bottom: 30%;
+
+  box-shadow: 3px -2px 0 -0.2px;
+}
+
+.lake-lantern-ripple::after {
+  right: 0;
+  top: 30%;
+
+  box-shadow: -3px 2px 0 -0.2px;
+}
+
+@keyframes lake-reflection-shimmer {
+  0%,
+  100% {
+    transform: translateX(-1px) scaleX(0.95);
+
+    opacity: var(--reflection-opacity);
+  }
+
+  32% {
+    transform: translateX(2px) scaleX(1.08);
+
+    opacity: calc(var(--reflection-opacity) * 0.75);
+  }
+
+  65% {
+    transform: translateX(-2px) scaleX(0.85);
+
+    opacity: calc(var(--reflection-opacity) * 0.55);
+  }
+}
+
+@keyframes lake-ripple {
+  0% {
+    transform: translate(-50%, -50%) scaleX(0.75);
+
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 0.3;
   }
 
   100% {
-    transform: translate(-50%, -50%) scale(1.9);
+    transform: translate(-50%, -50%) scaleX(1.6);
 
     opacity: 0;
   }
 }
 
-@keyframes lake-reflection {
-  0%,
-  100% {
-    opacity: 0.12;
-  }
-
-  50% {
-    opacity: 0.35;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .lake-lantern-ripple,
-  .lake-lantern-reflection {
+  .lake-lantern-reflection > span {
     animation: none;
-    opacity: 0.2;
+    opacity: var(--reflection-opacity);
+  }
+
+  .lake-lantern-ripple {
+    animation: none;
+    opacity: 0.12;
   }
 }

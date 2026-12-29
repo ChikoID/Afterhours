@@ -6,10 +6,9 @@ import {
   FiChevronLeft,
   FiChevronRight,
   FiFeather,
-  FiBookOpen,
 } from "react-icons/fi";
 import { cn } from "@/utils/cn";
-import { calculateLantern, type EmotionVector } from "@afterhours/matrix";
+import type { EmotionVector } from "@afterhours/matrix";
 import EmptyState from "@/components/ui/EmptyState";
 import { useLanternLake } from "@/hooks/useLanternLake";
 import { LanternLakeScene } from "@/components/lantern-lake/LanternLakeScene";
@@ -17,6 +16,7 @@ import { LanternStoryDialog } from "@/components/lantern-lake/LanternStoryDialog
 import RealtimeStatus from "@/components/lantern-lake/RealtimeStatus";
 import MyReleasedLanterns from "@/components/lantern-lake/MyReleasedLanterns";
 import EmotionalDiscoveryPanel from "@/components/lantern-lake/EmotionalDiscoveryPanel";
+import { EmotionalLantern } from "@/components/lantern/EmotionalLantern";
 import type { LakeStory } from "@/types/lantern-lake";
 
 const paginationButtonClassName = cn(
@@ -79,9 +79,7 @@ export default function LanternLakePage() {
 
       <header className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h1 className="page-title">
-            Lantern Lake
-          </h1>
+          <h1 className="page-title">Lantern Lake</h1>
 
           <div className="flex flex-wrap items-center gap-3">
             <RealtimeStatus connected={lake.realtime} />
@@ -147,42 +145,53 @@ export default function LanternLakePage() {
         />
       )}
 
-      <section aria-label="Choose a lantern" className="space-y-3">
-        <h2 className="text-sm font-medium text-slate-400">Choose a lantern</h2>
+      {lake.visibleStories.length > 0 && (
+        <section aria-label="Choose a lantern" className="space-y-4">
+          <div>
+            <h2 className="font-pixel text-2xl text-warm-light">
+              Stories on the lake
+            </h2>
 
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
-          {lake.visibleStories.map((story, index) => {
-            const lantern = calculateLantern(story.emotions);
+            <p className="mt-1 text-sm text-starlight/50">
+              Every light holds a different story.
+            </p>
+          </div>
 
-            return (
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
+            {lake.visibleStories.map((story, index) => (
               <button
                 key={story.id}
                 type="button"
                 onClick={() => lake.openStory(story)}
                 className={cn(
-                  "flex items-center justify-center gap-2",
-                  "rounded-xl border border-white/10",
-                  "bg-[#1B1E32] px-3 py-3",
-                  "text-xs text-slate-300",
-                  "hover:border-violet-400/40",
+                  "group relative flex min-w-0 flex-col",
+                  "items-center justify-center gap-1",
+                  "rounded-2xl border border-white/10",
+                  "bg-panel/60 px-3 pb-4 pt-2",
+                  "transition-colors",
+                  "hover:border-warm-light/30",
+                  "hover:bg-panel",
                   "focus-visible:outline-2",
-                  "focus-visible:outline-violet-300",
+                  "focus-visible:outline-warm-light",
                 )}
               >
-                <span
-                  aria-hidden="true"
-                  className="size-3 rounded-sm"
-                  style={{
-                    backgroundColor: lantern.color.hex,
-                  }}
+                <EmotionalLantern
+                  emotions={story.emotions}
+                  size="sm"
+                  animated={false}
+                  className="transition-transform motion-safe:group-hover:-translate-y-1"
                 />
-                <FiBookOpen className="text-slate-500" />
-                Lantern {index + 1}
+
+                <span className="text-sm font-medium text-starlight/80">
+                  Lantern {index + 1}
+                </span>
+
+                <span className="text-xs text-starlight/40">Read story</span>
               </button>
-            );
-          })}
-        </div>
-      </section>
+            ))}
+          </div>
+        </section>
+      )}
 
       <div
         className={cn(

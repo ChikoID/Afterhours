@@ -124,7 +124,7 @@ export function SquareDiscussionBoard({
                 "bg-slate-950/30 p-5",
               )}
             >
-              {}
+
               <header className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
                   <div
@@ -193,7 +193,6 @@ export function SquareDiscussionBoard({
         </div>
       )}
 
-      {}
       <div className="flex flex-wrap justify-between gap-3">
         {!discussion.isLatestPage && (
           <button

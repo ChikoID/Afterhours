@@ -49,7 +49,7 @@ export function InteractiveStoryPlayer({
         className,
       )}
     >
-      {}
+
       <div className="relative h-44 overflow-hidden sm:h-64">
         <img
           src={cafeImage}
@@ -84,7 +84,7 @@ export function InteractiveStoryPlayer({
       </div>
 
       <div className="grid gap-5 p-4 sm:p-6 lg:grid-cols-[minmax(0,1fr)_280px]">
-        {}
+
         <motion.div
           key={sceneKey}
           initial={reduceMotion ? false : { opacity: 0, y: 8 }}
@@ -110,7 +110,6 @@ export function InteractiveStoryPlayer({
           )}
         </motion.div>
 
-        {}
         <aside
           className={cn(
             "h-fit space-y-5 rounded-xl border",

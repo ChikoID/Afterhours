@@ -125,7 +125,6 @@ export default function TransformationPreview({
         Transformation Laboratory
       </h2>
 
-      {}
       <div className="flex flex-wrap gap-2">
         {(["emotion", "manual"] as const).map((option) => (
           <button
@@ -146,7 +145,7 @@ export default function TransformationPreview({
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        {}
+
         <div className="space-y-4">
           {controls.map((control) => (
             <label
@@ -203,7 +202,6 @@ export default function TransformationPreview({
           </button>
         </div>
 
-        {}
         <ObjectVisualizer
           originalPoints={result.originalPoints}
           transformedPoints={result.transformedPoints}
@@ -211,7 +209,6 @@ export default function TransformationPreview({
         />
       </div>
 
-      {}
       <div className="grid gap-3 sm:grid-cols-3">
         <div className="rounded-xl bg-midnight p-4">
           <p className="text-sm text-starlight/60">Determinant</p>
@@ -236,7 +233,6 @@ export default function TransformationPreview({
         </div>
       </div>
 
-      {}
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <MatrixReadout title="Scaling (S)" matrix={result.matrices.scaling} />
         <MatrixReadout title="Shear (H)" matrix={result.matrices.shear} />
@@ -256,7 +252,6 @@ export default function TransformationPreview({
         />
       </div>
 
-      {}
       <button
         type="button"
         onClick={verifyBackend}

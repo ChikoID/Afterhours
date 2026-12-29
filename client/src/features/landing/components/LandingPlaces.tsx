@@ -153,7 +153,7 @@ function handleCardFocus(event: FocusEvent<HTMLAnchorElement>) {
         )}
       >
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-12">
-          {}
+
           <div className="mb-8 flex flex-wrap items-end justify-between gap-5">
             <div className="max-w-2xl">
               <h2
@@ -177,7 +177,6 @@ function handleCardFocus(event: FocusEvent<HTMLAnchorElement>) {
             )}
           </div>
 
-          {}
           <div
             ref={viewportRef}
             className={cn(pinned ? "overflow-clip" : "overflow-visible")}
@@ -215,7 +214,6 @@ function handleCardFocus(event: FocusEvent<HTMLAnchorElement>) {
             </motion.ul>
           </div>
 
-          {}
           {pinned && (
             <div
               aria-hidden="true"

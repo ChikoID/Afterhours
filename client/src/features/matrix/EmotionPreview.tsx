@@ -129,7 +129,6 @@ export default function EmotionPreview({
         </button>
       </div>
 
-      {}
       <div className="space-y-5">
         <div className="relative isolate flex h-64 items-center justify-center overflow-hidden rounded-2xl bg-midnight">
           <div className="night-stars absolute inset-0 -z-10 motion-reduce:animate-none" />
@@ -159,7 +158,6 @@ export default function EmotionPreview({
           </div>
         </div>
 
-        {}
         <div className="rounded-xl bg-midnight p-4">
           <h3 className="font-pixel text-xl text-warm-light">Matrix Output</h3>
 
@@ -193,7 +191,6 @@ export default function EmotionPreview({
           )}
         </div>
 
-        {}
         <button
           type="button"
           onClick={verifyBackend}

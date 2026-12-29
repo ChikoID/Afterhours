@@ -52,7 +52,7 @@ export function StoryEndingScreen({
         className,
       )}
     >
-      {}
+
       <header className="flex flex-col items-center gap-3 text-center">
         <div
           className={cn(
@@ -73,7 +73,6 @@ export function StoryEndingScreen({
         </p>
       </header>
 
-      {}
       <div className="grid grid-cols-2 gap-3">
         <div className="rounded-xl border border-white/10 bg-white/5 p-4">
           <p className="text-xs text-slate-400">Choices made</p>
@@ -92,7 +91,6 @@ export function StoryEndingScreen({
         </div>
       </div>
 
-      {}
       {summary ? (
         <div className="space-y-4">
           <h4 className="text-sm font-medium text-slate-200">
@@ -151,7 +149,6 @@ export function StoryEndingScreen({
         </p>
       )}
 
-      {}
       <div
         className={cn(
           "flex items-center justify-center gap-2",

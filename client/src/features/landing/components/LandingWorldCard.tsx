@@ -34,7 +34,7 @@ export default function LandingWorldCard({
         className,
       )}
     >
-      {}
+
       <div
         className={cn(
           "relative isolate overflow-hidden",
@@ -59,7 +59,6 @@ export default function LandingWorldCard({
         </div>
       </div>
 
-      {}
       <div className="flex flex-1 items-start justify-between gap-5 p-6 sm:p-7">
         <div>
           <h3

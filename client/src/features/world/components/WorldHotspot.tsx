@@ -45,7 +45,7 @@ export default function WorldHotspot({
         className,
       )}
     >
-      {}
+
       <span
         aria-hidden="true"
         className={cn(
@@ -60,7 +60,6 @@ export default function WorldHotspot({
         )}
       />
 
-      {}
       <span
         className={cn(
           "relative flex h-11 w-11 items-center",
@@ -83,7 +82,6 @@ export default function WorldHotspot({
         />
       </span>
 
-      {}
       <span
         aria-hidden="true"
         className={cn(

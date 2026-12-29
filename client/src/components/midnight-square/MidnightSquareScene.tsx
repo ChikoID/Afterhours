@@ -36,7 +36,7 @@ export function MidnightSquareScene({
       className={cn("space-y-4", className)}
       aria-label="Midnight Square environment"
     >
-      {}
+
       <div
         className={cn(
           "relative isolate overflow-hidden",
@@ -59,7 +59,6 @@ export function MidnightSquareScene({
 
         <AmbientEffects variant="fireflies" />
 
-        {}
         <div
           aria-hidden="true"
           className={cn(
@@ -69,7 +68,6 @@ export function MidnightSquareScene({
           )}
         />
 
-        {}
         {SQUARE_HOTSPOTS.map((hotspot) => (
           <SquareHotspot
             key={hotspot.id}
@@ -86,7 +84,6 @@ export function MidnightSquareScene({
         Explore the square by interacting with the glowing objects.
       </p>
 
-      {}
       <div
         className={cn(
           "grid grid-cols-1 gap-3",

@@ -131,7 +131,7 @@ export function PerspectiveFountain({
         className,
       )}
     >
-      {}
+
       <header className="flex items-start gap-4">
         <div
           className={cn(
@@ -163,7 +163,6 @@ export function PerspectiveFountain({
             disabled={searching}
           />
 
-          {}
           <label className="block space-y-2">
             <span className="text-sm text-slate-300">Discussion Topic</span>
 
@@ -196,7 +195,6 @@ export function PerspectiveFountain({
             </select>
           </label>
 
-          {}
           <button
             type="button"
             disabled={!valid || searching}
@@ -257,7 +255,6 @@ export function PerspectiveFountain({
 
       </div>
 
-      {}
       {result && (
         <section className="space-y-4">
           <div>

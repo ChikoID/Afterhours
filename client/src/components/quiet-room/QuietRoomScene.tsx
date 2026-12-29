@@ -41,7 +41,7 @@ export function QuietRoomScene({
       )}
       aria-label="The Quiet Room environment"
     >
-      {}
+
       <img
         src={quietRoomImage}
         alt="A cozy wooden bedroom at night with a bookshelf, rainy window, bed and writing desk."
@@ -56,7 +56,6 @@ export function QuietRoomScene({
 
       <AmbientEffects variant="dust" />
 
-      {}
       <motion.div
         aria-hidden="true"
         initial={false}
@@ -77,7 +76,6 @@ export function QuietRoomScene({
         )}
       />
 
-      {}
       {QUIET_ROOM_HOTSPOTS.map((hotspot) => (
         <RoomHotspot
           key={hotspot.id}
@@ -88,7 +86,6 @@ export function QuietRoomScene({
         />
       ))}
 
-      {}
       <div
         className={cn(
           "pointer-events-none absolute",

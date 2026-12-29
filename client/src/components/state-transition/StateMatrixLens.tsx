@@ -45,7 +45,7 @@ export function StateMatrixLens({ session, className }: StateMatrixLensProps) {
         className,
       )}
     >
-      {}
+
       <header className="flex items-center gap-3">
         <div className="rounded-xl bg-violet-400/15 p-3 text-violet-200">
           <FiGrid aria-hidden="true" className="size-5" />
@@ -60,7 +60,6 @@ export function StateMatrixLens({ session, className }: StateMatrixLensProps) {
         </div>
       </header>
 
-      {}
       <div className="grid grid-cols-2 gap-2">
         {(
           [
@@ -86,7 +85,6 @@ export function StateMatrixLens({ session, className }: StateMatrixLensProps) {
         ))}
       </div>
 
-      {}
       {activeTab === "step" && (
         <>
           {step && calculation ? (
@@ -132,7 +130,6 @@ export function StateMatrixLens({ session, className }: StateMatrixLensProps) {
                 </p>
               </div>
 
-              {}
               <div
                 className={cn(
                   "flex flex-wrap items-center justify-center",
@@ -160,7 +157,6 @@ export function StateMatrixLens({ session, className }: StateMatrixLensProps) {
                 />
               </div>
 
-              {}
               <div className="space-y-3">
                 <h4 className="text-sm text-slate-200">
                   Calculation Breakdown
@@ -207,7 +203,6 @@ export function StateMatrixLens({ session, className }: StateMatrixLensProps) {
         </>
       )}
 
-      {}
       {activeTab === "journey" && (
         <div className="space-y-5">
           <p className="text-sm leading-relaxed text-slate-400">
@@ -273,7 +268,6 @@ export function StateMatrixLens({ session, className }: StateMatrixLensProps) {
         </div>
       )}
 
-      {}
       <div
         role="status"
         className={cn(

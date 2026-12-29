@@ -1,157 +1,176 @@
+import type { CSSProperties } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import {
-  calculateLantern,
-  LANTERN_BODY_WIDTH,
-  LANTERN_BODY_HEIGHT,
-  type EmotionVector,
-} from "@afterhours/matrix";
+import { calculateLantern, type EmotionVector } from "@afterhours/matrix";
 import { cn } from "@/utils/cn";
+import "@/styles/emotional-lantern.css";
 
 interface EmotionalLanternProps {
   emotions: EmotionVector;
-
-  size?: "sm" | "md" | "lg";
-
+  size?: "xs" | "sm" | "md" | "lg" | "lake";
   animated?: boolean;
-
+  phase?: number;
   className?: string;
 }
 
 const sizeVariants = {
+  xs: "size-10",
   sm: "size-20",
   md: "size-40",
   lg: "size-56",
+  lake: "h-auto w-max",
 };
-const displayScale = {
-  sm: 0.6,
-  md: 1,
-  lg: 1.3,
+const spriteRows = [
+  "oooo",
+  "og..bo",
+  "ob..wo",
+  "oobbwboo",
+  "ooogbbbbwooo",
+  "oobgggbbbbwooo",
+  "obgggbbbbwwbbwoo",
+  "owssmmmmmmmsswwo",
+  "owsmmllmmlmmsswwo",
+  "osmmllllrllmmmsso",
+  "osmmllhlrllmmmssmo",
+  "osmlmhhhlrlmlmmssmo",
+  "osmlmhhhlrllmmmssmo",
+  "osmllhhllrllllmmssmo",
+  "osmmhhlllmlhllmmssmo",
+  "osmmllhhlmlhllmmssmo",
+  "osmmllhhlmllllmmssmo",
+  "osmmllhhlmllhlmmssmo",
+  "osmmllhhllhhlmmsssmo",
+  "osmmllhhhlhcllmsssmo",
+  "osmmllhhhlcchlmsssmo",
+  "osmmllhhhlhchlmsssmo",
+  "osmmllhhhhlhllmsssmo",
+  "osmmllhhlllllmmsssmo",
+  "osmmllllllrllmmsssmo",
+  "osmmlllllrlmmmssmo",
+  "osmmmlllrlmmmssmo",
+  "osmmmmrmmmmssmo",
+  "owssmmmmmmmmsswo",
+  "oowssmmmmmmsswoo",
+  "oobbbbbwwbbwoo",
+  "obgggbbbwwbwoo",
+  "ooobbbbbwooo",
+  "owbbbwwo",
+  "oooooo",
+];
+const palette = {
+  o: "#30263E",
+  w: "#59404A",
+  b: "#99705A",
+  g: "#D3A477",
+
+  s: "var(--lantern-shadow)",
+  m: "var(--lantern-color)",
+  l: "var(--lantern-light)",
+  h: "var(--lantern-highlight)",
+  r: "var(--lantern-rib)",
+  c: "#FFF0C7",
 };
+const SPRITE_WIDTH = 24;
+const pixelLayers = Object.entries(palette).map(([symbol, color]) => {
+  const shadows = spriteRows.flatMap((row, y) => {
+    const offset = Math.floor((SPRITE_WIDTH - row.length) / 2);
+
+    return Array.from(row).flatMap((pixel, x) =>
+      pixel === symbol ? [`${x + offset}em ${y}em 0 ${color}`] : [],
+    );
+  });
+
+  return {
+    symbol,
+    shadow: shadows.join(", "),
+  };
+});
 
 export function EmotionalLantern({
   emotions,
   size = "md",
   animated = true,
+  phase = 0,
   className,
 }: EmotionalLanternProps) {
   const reduceMotion = useReducedMotion();
   const lantern = calculateLantern(emotions);
   const [[a, b], [c, d]] = lantern.matrices.combined;
-  const { hex, rgb } = lantern.color;
-  const glow = `rgba(
-    ${rgb[0]},
-    ${rgb[1]},
-    ${rgb[2]},
-    ${lantern.glowOpacity}
-  )`;
+  const { hex } = lantern.color;
   const floating = animated && !reduceMotion;
+  const variation = Math.abs(phase) % 7;
 
   return (
     <div
       role="img"
       aria-label={`Emotional lantern with color ${hex}`}
+      style={
+        {
+          "--lantern-color": hex,
+          "--lantern-glow": lantern.glowOpacity,
+          "--lantern-phase": `${-variation * 0.6}s`,
+        } as CSSProperties
+      }
       className={cn(
-        "relative flex shrink-0",
+        "emotional-lantern relative flex shrink-0",
         "items-center justify-center",
+        `emotional-lantern--${size}`,
         sizeVariants[size],
+        floating && "emotional-lantern--animated",
         className,
       )}
     >
-      <div
-        style={{
-          transform: `scale(${displayScale[size]})`,
-        }}
+      <motion.div
+        aria-hidden="true"
+        initial={false}
+        animate={
+          floating
+            ? {
+                x: [0, 1, 0, -1, 0],
+                y: [0, -2, 0, 1, 0],
+                rotate: [0, 1, 0, -1, 0],
+              }
+            : {
+                x: 0,
+                y: 0,
+                rotate: 0,
+              }
+        }
+        transition={
+          floating
+            ? {
+                duration: 4.8 + variation * 0.35,
+                repeat: Infinity,
+                ease: "easeInOut",
+                delay: -variation * 0.4,
+              }
+            : {
+                duration: 0,
+              }
+        }
         className="relative"
       >
-        <motion.div
-          initial={false}
-          animate={floating ? { y: [0, -5, 0] } : { y: 0 }}
-          transition={
-            floating
-              ? {
-                  duration: 4,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }
-              : { duration: 0 }
-          }
+        <div
+          className="emotional-lantern-art"
+          style={{
+            transform: `matrix(${a}, ${c}, ${b}, ${d}, 0, 0)`,
+            transformOrigin: size === "lake" ? "center bottom" : "center",
+          }}
         >
-          <div
-            style={{
-              transform: `matrix(${a}, ${c}, ${b}, ${d}, 0, 0)`,
+          <div className="emotional-lantern-halo" />
 
-              transformOrigin: "center",
-            }}
-            className="relative"
-          >
-            <div
-              aria-hidden="true"
-              className={cn(
-                "pointer-events-none absolute",
-                "inset-0 rounded-full",
-                "blur-xl",
-              )}
-              style={{
-                backgroundColor: glow,
-              }}
-            />
-
-            <div
-              className={cn(
-                "absolute -top-5 left-1/2",
-                "h-5 w-5 -translate-x-1/2",
-                "border-[3px] border-[#A67D59]",
-                "border-b-0",
-              )}
-            />
-
-            <div
-              className={cn(
-                "absolute -top-2",
-                "-left-1 -right-1 h-3",
-                "bg-[#A67D59]",
-                "border-2 border-[#674B44]",
-              )}
-            />
-
-            <div
-              className={cn(
-                "relative overflow-hidden",
-                "border-[3px] border-[#674B44]",
-              )}
-              style={{
-                width: LANTERN_BODY_WIDTH,
-
-                height: LANTERN_BODY_HEIGHT,
-
-                backgroundColor: hex,
-
-                boxShadow: `0 0 25px ${glow}`,
-              }}
-            >
-              <div className="absolute inset-1 bg-white/20" />
-
-              <div className="absolute inset-y-0 left-1/2 w-1 -translate-x-1/2 bg-[#674B44]/60" />
-              <div className="absolute inset-y-0 left-1 w-px bg-white/30" />
-              <div className="absolute inset-y-0 right-1 w-px bg-white/30" />
-            </div>
-
-            <div
-              className={cn(
-                "absolute -bottom-1",
-                "-left-1 -right-1 h-2",
-                "bg-[#A67D59]",
-                "border-2 border-[#674B44]",
-              )}
-            />
-
-            <div className="absolute -bottom-5 left-1/2 flex -translate-x-1/2 flex-col items-center">
-              <div className="h-3 w-1 bg-[#BC956F]" />
-              <div className="h-1 w-3 bg-[#BC956F]" />
-            </div>
+          <div className="emotional-lantern-sprite">
+            {pixelLayers.map((layer) => (
+              <span
+                key={layer.symbol}
+                className="emotional-lantern-pixel-layer"
+                style={{
+                  boxShadow: layer.shadow,
+                }}
+              />
+            ))}
           </div>
-        </motion.div>
-      </div>
+        </div>
+      </motion.div>
     </div>
   );
 }

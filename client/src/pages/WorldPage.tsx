@@ -22,7 +22,6 @@ export default function WorldPage() {
 
   return (
     <section className="space-y-7">
-      {}
       <div>
         <h1 className="page-title">Explore the Night</h1>
 
@@ -31,7 +30,6 @@ export default function WorldPage() {
         </p>
       </div>
 
-      {}
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_260px]">
         <div className="space-y-4">
           <WorldMap
@@ -83,10 +81,7 @@ export default function WorldPage() {
             </p>
           </div>
 
-          <FiArrowRight
-            aria-hidden
-            className="shrink-0 text-warm-light"
-          />
+          <FiArrowRight aria-hidden className="shrink-0 text-warm-light" />
         </div>
       </Link>
     </section>

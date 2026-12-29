@@ -35,7 +35,7 @@ export default function ObjectVisualizer({
         aria-label="Visualisasi koordinat objek awal dan hasil transformasi"
         className="w-full"
       >
-        {}
+
         {Array.from({ length: 19 }, (_, index) => (
           <line
             key={`vertical-${index}`}
@@ -48,7 +48,6 @@ export default function ObjectVisualizer({
           />
         ))}
 
-        {}
         {Array.from({ length: 15 }, (_, index) => (
           <line
             key={`horizontal-${index}`}
@@ -61,7 +60,6 @@ export default function ObjectVisualizer({
           />
         ))}
 
-        {}
         <line
           x1={0}
           y1={CENTER_Y}
@@ -80,7 +78,6 @@ export default function ObjectVisualizer({
           strokeOpacity={0.5}
         />
 
-        {}
         <polygon
           points={toSvgPoints(transformedPoints)}
           fill={color}
@@ -89,7 +86,6 @@ export default function ObjectVisualizer({
           strokeWidth={2}
         />
 
-        {}
         <polygon
           points={toSvgPoints(originalPoints)}
           fill="none"
@@ -98,7 +94,6 @@ export default function ObjectVisualizer({
           strokeDasharray="5 4"
         />
 
-        {}
         {transformedPoints[0].map((x, index) => (
           <circle
             key={index}

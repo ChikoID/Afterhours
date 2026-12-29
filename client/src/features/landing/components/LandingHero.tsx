@@ -28,7 +28,7 @@ export default function LandingHero() {
       ref={heroRef}
       className="relative isolate flex min-h-svh items-center overflow-hidden"
     >
-      {}
+
       <div
         aria-hidden="true"
         className="absolute inset-0 -z-10 overflow-hidden bg-midnight"
@@ -50,13 +50,11 @@ export default function LandingHero() {
         <div className="absolute inset-x-0 bottom-0 h-56 bg-linear-to-t from-midnight to-transparent" />
       </div>
 
-      {}
       <div
         aria-hidden="true"
         className="night-stars pointer-events-none absolute inset-0 -z-10"
       />
 
-      {}
       <motion.div
         style={{
           y: reducedMotion ? 0 : contentY,
@@ -103,7 +101,6 @@ export default function LandingHero() {
         </motion.div>
       </motion.div>
 
-      {}
       <motion.a
         href="#places"
         aria-label="Jelajahi dunia Afterhours"

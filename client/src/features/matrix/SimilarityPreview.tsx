@@ -161,7 +161,7 @@ export default function SimilarityPreview({
       </h2>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        {}
+
         <div className="space-y-4">
           <div className="rounded-xl bg-midnight p-4">
             <h3 className="font-pixel text-xl text-lavender">
@@ -188,7 +188,6 @@ export default function SimilarityPreview({
           ))}
         </div>
 
-        {}
         <div className="space-y-4">
           <div className="rounded-xl bg-midnight p-5">
             <p className="text-sm text-starlight/60">Cosine Similarity</p>
@@ -315,7 +314,6 @@ export default function SimilarityPreview({
         </p>
       )}
 
-      {}
       {showDiscovery && discovery && (
         <div className="space-y-3">
           {!discoveryIsCurrent ? (

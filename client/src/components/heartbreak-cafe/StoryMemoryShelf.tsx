@@ -89,7 +89,7 @@ export function StoryMemoryShelf({
         className,
       )}
     >
-      {}
+
       <header className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <div
@@ -148,7 +148,6 @@ export function StoryMemoryShelf({
         </div>
       </header>
 
-      {}
       <div className="grid grid-cols-2 gap-2">
         {(
           [
@@ -177,7 +176,6 @@ export function StoryMemoryShelf({
         ))}
       </div>
 
-      {}
       {collection.loading && (
         <p role="status" className="py-5 text-center text-sm text-slate-400">
           Loading your journeys...
@@ -190,7 +188,6 @@ export function StoryMemoryShelf({
         </p>
       )}
 
-      {}
       {!collection.loading && !collection.error && activeTab === "active" && (
         <div className="grid gap-3 sm:grid-cols-2">
           {collection.activeJourneys.map((item) => (
@@ -236,7 +233,6 @@ export function StoryMemoryShelf({
         </div>
       )}
 
-      {}
       {!collection.loading &&
         !collection.error &&
         activeTab === "completed" && (
@@ -292,7 +288,6 @@ export function StoryMemoryShelf({
               </p>
             )}
 
-            {}
             <div className="flex flex-wrap gap-3">
               {!collection.isLatestPage && (
                 <button
@@ -328,7 +323,6 @@ export function StoryMemoryShelf({
           </div>
         )}
 
-      {}
       {selectedEnding !== null && activeTab === "completed" && (
         <div
           className={cn(
@@ -386,7 +380,6 @@ export function StoryMemoryShelf({
                 </h4>
               </div>
 
-              {}
               <div className="space-y-3">
                 <h5 className="text-sm text-slate-300">
                   Final Narrative State
@@ -427,7 +420,6 @@ export function StoryMemoryShelf({
                 })}
               </div>
 
-              {}
               <details className="rounded-xl border border-white/10 p-4">
                 <summary className="cursor-pointer text-sm text-slate-200">
                   Choice History
@@ -455,7 +447,6 @@ export function StoryMemoryShelf({
                 </ol>
               </details>
 
-              {}
               <details className="rounded-xl border border-white/10 p-4">
                 <summary className="cursor-pointer text-sm text-violet-200">
                   Journey Matrix
