@@ -24,7 +24,7 @@ export default function PersonalRoomPage() {
 
   return (
     <motion.section initial={reduceMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }}
-      transition={{ duration: 0.35 }} className="min-w-0 space-y-6">
+      transition={{ duration: 0.35 }} className="page-stack">
       <header>
         <div className="mb-3 flex items-center gap-2 text-xs text-warm-light"><FiHome /> AFTERHOURS</div>
         <h1 className="page-title">My Sanctuary</h1>

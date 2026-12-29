@@ -42,18 +42,17 @@ export function StoryJournal({
   return (
     <aside
       className={cn(
-        "rounded-3xl border border-white/10",
-        "bg-[#1B1E32] p-5",
+        "ui-panel",
         className,
       )}
     >
       <header className="mb-5">
-        <h2 className="flex items-center gap-2 font-semibold text-violet-100">
+        <h2 className="section-title flex items-center gap-2">
           <FiBook className="text-amber-200" />
           Personal journal
         </h2>
 
-        <p className="mt-2 text-sm text-slate-400">
+        <p className="section-description">
           Your saved private stories.
         </p>
       </header>

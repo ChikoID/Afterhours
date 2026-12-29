@@ -62,16 +62,11 @@ export default function LanternLakePage() {
       initial={reduceMotion ? false : { opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.4 }}
-      className="min-w-0 space-y-6"
+      className="page-stack"
     >
       <Link
         to="/world"
-        className={cn(
-          "inline-flex items-center gap-2",
-          "text-sm text-slate-400",
-          "hover:text-violet-300",
-          "transition-colors",
-        )}
+        className="page-back"
       >
         <FiArrowLeft />
         Back to the world
@@ -100,7 +95,7 @@ export default function LanternLakePage() {
           </div>
         </div>
 
-        <p className="max-w-xl leading-relaxed text-slate-400">
+        <p className="page-description mt-3">
           Every lantern carries a story. Choose one to discover a moment someone
           has shared.
         </p>
@@ -148,11 +143,11 @@ export default function LanternLakePage() {
       {lake.visibleStories.length > 0 && (
         <section aria-label="Choose a lantern" className="space-y-4">
           <div>
-            <h2 className="font-pixel text-2xl text-warm-light">
+            <h2 className="section-title">
               Stories on the lake
             </h2>
 
-            <p className="mt-1 text-sm text-starlight/50">
+            <p className="section-description">
               Every light holds a different story.
             </p>
           </div>

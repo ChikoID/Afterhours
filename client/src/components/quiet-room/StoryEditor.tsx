@@ -24,15 +24,7 @@ interface StoryEditorProps {
   className?: string;
 }
 
-const fieldClassName = cn(
-  "w-full rounded-xl border",
-  "border-white/10 bg-[#111426]",
-  "px-4 py-3 text-slate-100",
-  "placeholder:text-slate-500",
-  "outline-none transition-colors",
-  "focus:border-violet-400",
-  "disabled:opacity-50",
-);
+const fieldClassName = "ui-field";
 
 export function StoryEditor({
   value,
@@ -65,20 +57,19 @@ export function StoryEditor({
         y: 0,
       }}
       className={cn(
-        "rounded-3xl border border-white/10",
-        "bg-[#1B1E32] p-5 sm:p-7",
+        "ui-panel",
         className,
       )}
     >
       <header className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="flex items-center gap-2 text-xl font-semibold text-violet-100">
+          <h2 className="section-title flex items-center gap-2">
             <FiBookOpen className="text-amber-200" />
 
             {editing ? "Edit your story" : "Your journal"}
           </h2>
 
-          <p className="mt-2 text-sm text-slate-400">
+          <p className="section-description">
             Write whatever feels right for you.
           </p>
         </div>
@@ -240,12 +231,8 @@ export function StoryEditor({
             disabled={!canSave || disabled}
             whileTap={reduceMotion || !canSave ? undefined : { scale: 0.97 }}
             className={cn(
-              "inline-flex items-center justify-center",
-              "gap-2 rounded-xl px-5 py-3",
-              "font-medium transition-colors",
-              canSave && !disabled
-                ? "bg-violet-300 text-slate-950 hover:bg-violet-200"
-                : "cursor-not-allowed bg-white/5 text-slate-500",
+              "ui-button ui-button-primary",
+              (!canSave || disabled) && "cursor-not-allowed opacity-50",
             )}
           >
             {saving ? (

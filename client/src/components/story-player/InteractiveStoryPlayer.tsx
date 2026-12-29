@@ -44,8 +44,7 @@ export function InteractiveStoryPlayer({
     <section
       aria-label="Interactive story player"
       className={cn(
-        "overflow-hidden rounded-2xl border",
-        "border-white/10 bg-slate-950/60",
+        "ui-panel overflow-hidden",
         className,
       )}
     >
@@ -72,7 +71,7 @@ export function InteractiveStoryPlayer({
             Heartbreak Café
           </div>
 
-          <h2 className="mt-2 text-2xl font-semibold text-amber-100 sm:text-3xl">
+          <h2 className="section-title mt-2">
             {session.story.title}
           </h2>
 

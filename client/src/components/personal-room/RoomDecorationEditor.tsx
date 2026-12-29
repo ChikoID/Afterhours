@@ -32,12 +32,10 @@ const resources = [
   { name: "Moonlight", icon: FiMoon, color: "text-violet-300" },
   { name: "Warmth", icon: FiHeart, color: "text-dusty-rose" },
 ] as const;
-const panel = "rounded-2xl border border-white/10 bg-panel/65 p-4 sm:p-5";
-const button =
-  "inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50";
-const primary =
-  "border-warm-light/50 bg-warm-light text-midnight enabled:hover:bg-amber-100";
-const secondary = "border-white/10 text-slate-200 enabled:hover:bg-white/10";
+const panel = "ui-panel";
+const button = "ui-button";
+const primary = "ui-button-primary";
+const secondary = "ui-button-secondary";
 
 function ResourceValues({
   value,
@@ -225,7 +223,7 @@ export function RoomDecorationEditor({
           onToggleGrid={() => setShowGrid((value) => !value)}
         />
         <section className={panel} aria-label="Decoration editor">
-          <h2 className="font-pixel text-xl text-warm-light">Arrange decor</h2>
+          <h2 className="section-title">Arrange decor</h2>
           {selected ? (
             <>
               <div className="mt-4 flex items-center gap-3">
@@ -357,10 +355,10 @@ export function RoomDecorationEditor({
       <section className={panel} aria-label="Decoration collection">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="font-pixel text-2xl text-warm-light">
+            <h2 className="section-title">
               Decoration collection
             </h2>
-            <p className="mt-1 text-xs text-slate-400">
+            <p className="section-description">
               {room.placements.length} placed · {room.inventory.length} owned
             </p>
           </div>

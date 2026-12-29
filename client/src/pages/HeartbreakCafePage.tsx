@@ -119,15 +119,11 @@ function HeartbreakCafeContent() {
       initial={reduceMotion ? false : { opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: reduceMotion ? 0 : 0.4 }}
-      className="min-w-0 space-y-8"
+      className="page-stack"
     >
       <Link
         to="/world"
-        className={cn(
-          "inline-flex items-center gap-2",
-          "text-sm text-slate-400 transition-colors",
-          "hover:text-amber-200",
-        )}
+        className="page-back"
       >
         <FiArrowLeft aria-hidden="true" />
         Back to World
@@ -150,7 +146,7 @@ function HeartbreakCafeContent() {
             Heartbreak Café
           </h1>
 
-          <p className="mt-1 text-sm text-slate-400">
+          <p className="page-description mt-3">
             Some stories are better shared over a warm cup of coffee.
           </p>
         </div>

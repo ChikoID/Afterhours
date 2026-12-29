@@ -57,9 +57,7 @@ export default function StoryPreview({
     <section
       aria-labelledby="story-preview-title"
       className={cn(
-        "space-y-6 rounded-3xl p-6",
-        "border border-rose-300/15",
-        "bg-slate-900/70",
+        "ui-panel space-y-6",
         className,
       )}
     >
@@ -69,7 +67,7 @@ export default function StoryPreview({
 
           <h2
             id="story-preview-title"
-            className="text-2xl font-semibold text-rose-100"
+            className="section-title"
           >
             {story.title}
           </h2>

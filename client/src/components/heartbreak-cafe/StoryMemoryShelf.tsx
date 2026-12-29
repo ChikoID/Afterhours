@@ -84,8 +84,7 @@ export function StoryMemoryShelf({
   return (
     <section
       className={cn(
-        "space-y-6 rounded-3xl border p-5 sm:p-7",
-        "border-rose-300/15 bg-slate-900/70",
+        "ui-panel space-y-6",
         className,
       )}
     >
@@ -103,11 +102,11 @@ export function StoryMemoryShelf({
           </div>
 
           <div>
-            <h2 className="text-xl font-semibold text-rose-100">
+            <h2 className="section-title">
               Memory Shelf
             </h2>
 
-            <p className="mt-1 text-xs text-slate-400">
+            <p className="section-description">
               Revisit the journeys you have collected.
             </p>
           </div>

@@ -36,7 +36,7 @@ export function StoryChoiceList({
       <div className="flex items-center gap-2">
         <FiGitBranch aria-hidden="true" className="text-violet-300" />
 
-        <h4 className="text-sm font-medium text-slate-200">
+        <h4 className="section-title">
           What will you do?
         </h4>
       </div>
@@ -61,14 +61,9 @@ export function StoryChoiceList({
             whileHover={disabled || reduceMotion ? undefined : { x: 4 }}
             whileTap={disabled || reduceMotion ? undefined : { scale: 0.99 }}
             className={cn(
-              "group flex w-full items-center gap-3",
-              "rounded-xl border px-4 py-4 text-left",
-              "transition-colors duration-200",
-              "focus-visible:outline-none",
-              "focus-visible:ring-2 focus-visible:ring-violet-300",
-              disabled
-                ? "cursor-not-allowed border-white/5 bg-white/5 opacity-50"
-                : "border-violet-300/15 bg-violet-400/5 hover:border-violet-300/40 hover:bg-violet-400/10",
+              "ui-interactive-card w-full p-4",
+              "text-left text-sm leading-relaxed",
+              disabled && "cursor-not-allowed opacity-50",
             )}
           >
             <span

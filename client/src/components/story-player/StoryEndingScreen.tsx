@@ -46,9 +46,7 @@ export function StoryEndingScreen({
         duration: reduceMotion ? 0 : 0.5,
       }}
       className={cn(
-        "space-y-6 rounded-2xl border p-5 sm:p-7",
-        "border-amber-300/20",
-        "bg-linear-to-b from-amber-300/10 to-violet-400/5",
+        "ui-panel space-y-6",
         className,
       )}
     >
@@ -64,7 +62,7 @@ export function StoryEndingScreen({
           <FiSunrise aria-hidden="true" className="size-8" />
         </div>
 
-        <h3 className="text-xl font-semibold text-amber-100">
+        <h3 className="section-title">
           Journey Completed
         </h3>
 

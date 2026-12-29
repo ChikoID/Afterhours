@@ -55,15 +55,11 @@ export default function QuietRoomPage() {
       initial={reduceMotion ? false : { opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.4 }}
-      className="min-w-0 space-y-8"
+      className="page-stack"
     >
       <Link
         to="/world"
-        className={cn(
-          "inline-flex items-center gap-2",
-          "text-sm text-slate-400",
-          "transition-colors hover:text-violet-300",
-        )}
+        className="page-back"
       >
         <FiArrowLeft />
         Back to the world
@@ -169,9 +165,9 @@ export default function QuietRoomPage() {
             )}
           >
             <div>
-              <h3 className="font-medium text-amber-100">Ready to let go?</h3>
+              <h3 className="section-title">Ready to let go?</h3>
 
-              <p className="mt-1 text-sm text-slate-400">
+              <p className="section-description">
                 Release your saved story anonymously into Lantern Lake.
               </p>
             </div>

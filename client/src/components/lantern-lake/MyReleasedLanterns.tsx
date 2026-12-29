@@ -92,17 +92,16 @@ export default function MyReleasedLanterns({
   return (
     <section
       className={cn(
-        "space-y-4 rounded-2xl p-5",
-        "border border-white/10 bg-slate-900/50",
+        "ui-panel space-y-4",
         className,
       )}
     >
       <div>
-        <h2 className="text-lg font-medium text-amber-100">
+        <h2 className="section-title">
           My Released Lanterns
         </h2>
 
-        <p className="text-sm text-slate-400">
+        <p className="section-description">
           Manage the stories you have shared.
         </p>
       </div>

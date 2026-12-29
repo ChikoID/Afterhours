@@ -21,11 +21,11 @@ export default function WorldPage() {
   }
 
   return (
-    <section className="space-y-7">
+    <section className="page-stack">
       <div>
         <h1 className="page-title">Explore the Night</h1>
 
-        <p className="mt-3 text-sm text-starlight/60 sm:text-base">
+        <p className="page-description mt-3">
           Pilih sebuah tempat untuk memulai perjalananmu.
         </p>
       </div>

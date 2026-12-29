@@ -22,10 +22,7 @@ export function LanternLakeScene({
     <section
       aria-label="Lantern Lake environment"
       className={cn(
-        "lantern-lake-scene relative",
-        "overflow-hidden rounded-3xl",
-        "border border-violet-400/15",
-        "bg-[#111426]",
+        "lantern-lake-scene ui-environment",
         className,
       )}
     >

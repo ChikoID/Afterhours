@@ -23,12 +23,8 @@ export default function SimilarLanternCard({
       whileHover={{ y: -3 }}
       whileTap={{ scale: 0.98 }}
       className={cn(
-        "group w-full rounded-2xl p-4",
-        "border border-white/10 bg-slate-900/60",
-        "text-left transition-colors",
-        "hover:border-violet-300/30",
-        "focus-visible:outline-2",
-        "focus-visible:outline-violet-300",
+        "ui-interactive-card group w-full p-4",
+        "text-left",
         className,
       )}
     >

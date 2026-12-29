@@ -94,7 +94,7 @@ function SquareThreadPanel({ postId }: { postId: number }) {
       className={cn("space-y-5 border-t border-white/10", "pt-5")}
     >
       <header className="flex items-center justify-between">
-        <h4 className="text-sm font-medium text-violet-200">
+        <h4 className="section-title">
           Discussion Thread
         </h4>
 

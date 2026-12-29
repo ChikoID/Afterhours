@@ -22,9 +22,7 @@ export default function LocationPanel({
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.25 }}
       className={cn(
-        "flex flex-col gap-6",
-        "rounded-2xl border border-white/10",
-        "bg-panel/80 p-6",
+        "ui-panel flex flex-col gap-6",
         className,
       )}
     >

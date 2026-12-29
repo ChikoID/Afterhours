@@ -58,14 +58,7 @@ export function LanternStoryDialog({
         onClose();
       }}
       className={cn(
-        "fixed inset-0 m-auto",
-        "max-h-[85dvh] w-[calc(100%-2rem)]",
-        "max-w-lg overflow-y-auto",
-        "rounded-3xl border border-violet-400/20",
-        "bg-[#1B1E32] p-5 sm:p-8",
-        "text-slate-100 shadow-2xl",
-        "backdrop:bg-[#080B17]/80",
-        "backdrop:backdrop-blur-sm",
+        "ui-dialog",
         className,
       )}
     >
@@ -96,7 +89,7 @@ export function LanternStoryDialog({
       <article className="space-y-4">
         <h2
           id={headingId}
-          className="wrap-break-word text-2xl font-semibold text-violet-100"
+          className="section-title wrap-break-word"
         >
           {story.title}
         </h2>

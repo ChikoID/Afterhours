@@ -43,19 +43,17 @@ export function SquareDiscussionBoard({
       aria-label="Anonymous discussions"
       aria-busy={discussion.loading}
       className={cn(
-        "space-y-5 rounded-3xl",
-        "border border-violet-300/15",
-        "bg-slate-900/50 p-5 sm:p-7",
+        "ui-panel space-y-5",
         className,
       )}
     >
       <header className="flex items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl font-semibold text-violet-100">
+          <h2 className="section-title">
             Shared Perspectives
           </h2>
 
-          <p className="mt-1 text-xs text-slate-400">
+          <p className="section-description">
             Different voices, anonymous contributions.
           </p>
         </div>
@@ -118,11 +116,7 @@ export function SquareDiscussionBoard({
           {discussion.posts.map((post) => (
             <article
               key={post.id}
-              className={cn(
-                "space-y-4 rounded-2xl",
-                "border border-white/10",
-                "bg-slate-950/30 p-5",
-              )}
+              className="ui-card space-y-4 p-4 sm:p-5"
             >
 
               <header className="flex flex-wrap items-center justify-between gap-3">

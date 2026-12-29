@@ -20,16 +20,7 @@ interface SquareComposerProps {
   className?: string;
 }
 
-const fieldClass = cn(
-  "w-full rounded-xl border border-white/10",
-  "bg-slate-950/60 px-4 py-3",
-  "text-sm text-slate-100",
-  "placeholder:text-slate-500",
-  "focus:border-violet-300/40",
-  "focus:outline-none focus:ring-2",
-  "focus:ring-violet-300/15",
-  "disabled:opacity-50",
-);
+const fieldClass = "ui-field";
 
 export function SquareComposer({
   topics,
@@ -107,9 +98,7 @@ setTitle("");
   return (
     <section
       className={cn(
-        "space-y-6 rounded-3xl",
-        "border border-amber-300/15",
-        "bg-slate-900/60 p-5 sm:p-7",
+        "ui-panel space-y-6",
         className,
       )}
     >
@@ -126,9 +115,9 @@ setTitle("");
         </div>
 
         <div>
-          <h2 className="text-xl font-semibold text-amber-100">Open Mic</h2>
+          <h2 className="section-title">Open Mic</h2>
 
-          <p className="mt-1 text-sm text-slate-400">
+          <p className="section-description">
             Share a thought under the midnight sky.
           </p>
         </div>
@@ -304,15 +293,8 @@ setTitle("");
           type="submit"
           disabled={!canPublish}
           className={cn(
-            "flex w-full items-center justify-center",
-            "gap-2 rounded-xl px-5 py-3",
-            "text-sm font-medium transition-colors",
-            "focus-visible:outline-none focus-visible:ring-2",
-            "focus-visible:ring-amber-200",
-
-            canPublish
-              ? "bg-amber-200/15 text-amber-100 hover:bg-amber-200/25"
-              : "cursor-not-allowed bg-white/5 text-slate-500",
+            "ui-button ui-button-primary",
+            !canPublish && "cursor-not-allowed opacity-50",
           )}
         >
           {publishing ? (

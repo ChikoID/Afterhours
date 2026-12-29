@@ -27,9 +27,8 @@ export default function InteractiveStoryCard({
       whileHover={reduceMotion ? undefined : { y: -3 }}
       whileTap={reduceMotion ? undefined : { scale: 0.98 }}
       className={cn(
-        "group flex w-full flex-col gap-4",
-        "rounded-2xl border p-5 text-left",
-        "transition-colors",
+        "ui-interactive-card group flex w-full flex-col gap-4",
+        "p-5 text-left",
         selected
           ? "border-rose-300/30 bg-rose-300/10"
           : "border-white/10 bg-slate-900/60 hover:border-rose-300/20",

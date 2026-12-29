@@ -34,9 +34,7 @@ export default function EmotionalDiscoveryPanel({
     <section
       id="emotional-discovery"
       className={cn(
-        "scroll-mt-8 space-y-6 rounded-3xl",
-        "border border-violet-300/10",
-        "bg-slate-900/60 p-5 md:p-7",
+        "ui-panel scroll-mt-8 space-y-6",
         className,
       )}
     >
@@ -44,12 +42,12 @@ export default function EmotionalDiscoveryPanel({
         <div className="flex items-center gap-3">
           <FiSearch className="text-violet-300" aria-hidden="true" />
 
-          <h2 className="text-xl font-semibold text-violet-100">
+          <h2 className="section-title">
             Emotional Discovery
           </h2>
         </div>
 
-        <p className="mt-2 text-sm leading-relaxed text-slate-400">
+        <p className="section-description">
           Find anonymous stories with emotional patterns similar to yours.
         </p>
       </header>

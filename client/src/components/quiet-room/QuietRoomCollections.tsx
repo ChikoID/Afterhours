@@ -81,8 +81,7 @@ export default function QuietRoomCollections({
   }
 
   const panelClass = cn(
-    "min-w-0 space-y-4 rounded-2xl p-5",
-    "border border-white/10 bg-slate-900/60",
+    "ui-panel min-w-0 space-y-4",
   );
 
   return (
@@ -92,12 +91,12 @@ export default function QuietRoomCollections({
     >
       <div className={panelClass}>
         <header>
-          <h2 className="flex items-center gap-2 text-lg font-medium text-violet-100">
+          <h2 className="section-title flex items-center gap-2">
             <FiBookmark />
             Personal Memories
           </h2>
 
-          <p className="mt-1 text-xs text-slate-400">
+          <p className="section-description">
             A collection of lanterns you wanted to keep.
           </p>
         </header>
@@ -146,12 +145,12 @@ export default function QuietRoomCollections({
 
       <div className={panelClass}>
         <header>
-          <h2 className="flex items-center gap-2 text-lg font-medium text-amber-100">
+          <h2 className="section-title flex items-center gap-2">
             <FiHeart />
             Warmth Received
           </h2>
 
-          <p className="mt-1 text-xs text-slate-400">
+          <p className="section-description">
             Gentle messages from anonymous travelers.
           </p>
         </header>

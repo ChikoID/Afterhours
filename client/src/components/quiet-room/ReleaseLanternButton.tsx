@@ -25,12 +25,7 @@ export default function ReleaseLanternButton({
       disabled={isDisabled}
       onClick={onRelease}
       className={cn(
-        "inline-flex items-center justify-center gap-2",
-        "rounded-xl border border-amber-200/20",
-        "bg-amber-200 px-5 py-3",
-        "text-sm font-semibold text-slate-950",
-        "transition-colors hover:bg-amber-100",
-        "focus-visible:outline-2 focus-visible:outline-amber-200",
+        "ui-button ui-button-primary",
         "disabled:cursor-not-allowed disabled:opacity-40",
         className,
       )}

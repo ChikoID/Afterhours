@@ -20,14 +20,14 @@ export function StoryCatalog({
   className,
 }: StoryCatalogProps) {
   return (
-    <section className={cn("space-y-6", className)}>
+    <section className={cn("ui-panel space-y-6", className)}>
       <header>
-        <h2 className="flex items-center gap-3 text-xl font-semibold text-rose-100">
+        <h2 className="section-title flex items-center gap-3">
           <FiBookOpen aria-hidden="true" />
           Story Notebook
         </h2>
 
-        <p className="mt-2 text-sm text-slate-400">Find a story to explore.</p>
+        <p className="section-description">Find a story to explore.</p>
       </header>
 
       {catalog.loading && (

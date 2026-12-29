@@ -91,15 +91,11 @@ function MidnightSquareContent() {
       transition={{
         duration: reduceMotion ? 0 : 0.4,
       }}
-      className="min-w-0 space-y-8"
+      className="page-stack"
     >
       <Link
         to="/world"
-        className={cn(
-          "inline-flex items-center gap-2",
-          "text-sm text-slate-400",
-          "transition-colors hover:text-violet-200",
-        )}
+        className="page-back"
       >
         <FiArrowLeft aria-hidden="true" />
         Back to World
@@ -121,7 +117,7 @@ function MidnightSquareContent() {
           <div>
             <h1 className="page-title">Midnight Square</h1>
 
-            <p className="mt-1 text-sm text-slate-400">
+            <p className="page-description mt-3">
               Different thoughts, shared under the same sky.
             </p>
           </div>
@@ -199,12 +195,12 @@ function MidnightSquareContent() {
         <div>
           <h2
             id="square-topics-heading"
-            className="text-xl font-semibold text-violet-100"
+            className="section-title"
           >
             Discussion Board
           </h2>
 
-          <p className="mt-1 text-sm text-slate-400">
+          <p className="section-description">
             Explore different topics and perspectives.
           </p>
         </div>
