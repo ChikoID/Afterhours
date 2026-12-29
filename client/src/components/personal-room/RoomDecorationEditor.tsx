@@ -1,7 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router";
 import {
-  FiArrowLeft,
   FiCheck,
   FiLock,
   FiPackage,
