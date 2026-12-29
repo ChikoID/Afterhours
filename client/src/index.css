@@ -1,8 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-
---color-midnight: #15182c;
+  --color-midnight: #15182c;
   --color-panel: #20243b;
   --color-lavender: #9381bd;
   --color-dusty-rose: #d9a0b4;
@@ -10,11 +9,16 @@
   --color-sage: #8cb5ac;
   --color-starlight: #f8f5ff;
 
---font-sans: "DM Sans", sans-serif;
+  --color-surface: #111426;
+  --color-muted: #a9a5b8;
+  --color-lavender-soft: #d4c7f5;
+
+  --font-sans: "DM Sans", sans-serif;
   --font-pixel: "Pixelify Sans", monospace;
 }
 
 :root {
+  color-scheme: dark;
   font-family: var(--font-sans);
   color: var(--color-starlight);
   background-color: var(--color-midnight);
@@ -117,5 +121,191 @@ button:disabled {
     font-size: 0.9375rem;
     line-height: 1.75;
     color: color-mix(in srgb, var(--color-starlight) 70%, transparent);
+  }
+
+  /* ================================
+   AFTERHOURS DESIGN SYSTEM
+================================ */
+
+  /* Layout */
+
+  .page-container {
+    @apply mx-auto w-full min-w-0 max-w-7xl;
+    @apply px-4 sm:px-6 lg:px-12;
+  }
+
+  .page-stack {
+    @apply min-w-0 space-y-6 sm:space-y-8;
+  }
+
+  .page-header {
+    @apply flex min-w-0 flex-wrap;
+    @apply items-start justify-between gap-4;
+  }
+
+  .page-back {
+    @apply inline-flex min-h-11 items-center gap-2;
+    @apply rounded-lg text-sm text-muted;
+    @apply transition-colors hover:text-warm-light;
+  }
+
+  /* Typography */
+
+  .section-title {
+    @apply font-pixel text-2xl text-starlight;
+    @apply leading-tight sm:text-[1.75rem];
+  }
+
+  .section-description {
+    @apply mt-2 text-sm leading-relaxed text-muted;
+  }
+
+  .field-label {
+    @apply block text-sm font-medium text-starlight/85;
+  }
+
+  /* Surfaces */
+
+  .ui-card {
+    @apply min-w-0 rounded-2xl;
+    @apply border border-white/10 bg-panel/80;
+  }
+
+  .ui-panel {
+    @apply min-w-0 rounded-2xl;
+    @apply border border-white/10 bg-panel/80;
+    @apply p-4 sm:p-6;
+  }
+
+  .ui-interactive-card {
+    @apply min-w-0 rounded-2xl;
+    @apply border border-white/10 bg-panel/80;
+    @apply transition-colors;
+    @apply hover:border-lavender/50;
+  }
+
+  .ui-environment {
+    @apply relative rounded-3xl;
+    @apply overflow-hidden border border-white/10;
+    @apply bg-surface;
+  }
+
+  /* Buttons */
+
+  .ui-button {
+    @apply inline-flex min-h-11 min-w-0;
+    @apply items-center justify-center gap-2;
+    @apply rounded-xl px-5 py-2.5;
+    @apply text-center text-sm font-semibold;
+    @apply transition-colors;
+
+    @apply disabled:cursor-not-allowed;
+    @apply disabled:opacity-50;
+    @apply motion-reduce:transition-none;
+  }
+
+  .ui-button-primary {
+    @apply bg-warm-light text-midnight;
+    @apply enabled:hover:bg-dusty-rose;
+  }
+
+  a.ui-button-primary {
+    @apply hover:bg-dusty-rose;
+  }
+
+  .ui-button-secondary {
+    @apply border border-white/15;
+    @apply bg-white/5 text-starlight;
+    @apply hover:bg-white/10;
+  }
+
+  .ui-button-ghost {
+    @apply text-muted hover:bg-white/5;
+    @apply hover:text-starlight;
+  }
+
+  .ui-button-danger {
+    @apply border border-dusty-rose/25;
+    @apply bg-dusty-rose/10 text-dusty-rose;
+    @apply hover:bg-dusty-rose/20;
+  }
+
+  .ui-icon-button {
+    @apply inline-flex size-11 shrink-0;
+    @apply items-center justify-center rounded-xl;
+    @apply border border-white/10;
+    @apply bg-panel text-starlight;
+    @apply transition-colors hover:border-lavender/50;
+    @apply disabled:opacity-50;
+  }
+
+  /* Fields */
+
+  .ui-field {
+    @apply w-full min-w-0 rounded-xl;
+    @apply border border-white/15;
+    @apply bg-surface px-4 py-3;
+    @apply text-base text-starlight;
+    @apply placeholder:text-muted;
+    @apply transition-colors;
+    @apply focus:border-lavender;
+    @apply disabled:opacity-50;
+  }
+
+  .ui-field[aria-invalid="true"] {
+    @apply border-dusty-rose;
+  }
+
+  /* Feedback */
+
+  .ui-feedback {
+    @apply flex min-w-0 items-start gap-3;
+    @apply rounded-xl border p-4;
+    @apply text-sm leading-relaxed;
+  }
+
+  .ui-feedback-success {
+    @apply border-sage/25 bg-sage/10 text-sage;
+  }
+
+  .ui-feedback-warning {
+    @apply border-warm-light/25;
+    @apply bg-warm-light/10 text-warm-light;
+  }
+
+  .ui-feedback-error {
+    @apply border-dusty-rose/25;
+    @apply bg-dusty-rose/10 text-dusty-rose;
+  }
+
+  .ui-feedback-neutral {
+    @apply border-white/10 bg-panel text-muted;
+  }
+
+  /* Dialog */
+
+  .ui-dialog {
+    @apply fixed inset-0 m-auto;
+    @apply max-h-[85dvh] max-w-lg;
+    @apply overflow-y-auto rounded-3xl;
+    @apply border border-white/15 bg-panel;
+    @apply p-5 text-starlight shadow-2xl sm:p-8;
+
+    width: calc(100% - 2rem);
+  }
+
+  .ui-dialog::backdrop {
+    background-color: rgb(8 11 23 / 80%);
+    backdrop-filter: blur(4px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .page-back,
+    .ui-interactive-card,
+    .ui-button,
+    .ui-icon-button,
+    .ui-field {
+      transition: none;
+    }
   }
 }
