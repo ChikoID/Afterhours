@@ -1,13 +1,10 @@
 import { useId } from "react";
-
 import { FiCompass } from "react-icons/fi";
-
 import {
   PERSPECTIVE_DIMENSIONS,
   isPerspectiveVector,
   type PerspectiveVector,
 } from "@afterhours/matrix";
-
 import { cn } from "@/utils/cn";
 
 interface PerspectiveVectorEditorProps {
@@ -18,14 +15,12 @@ interface PerspectiveVectorEditorProps {
 }
 
 const indices = [0, 1, 2, 3] as const;
-
 const colors = [
   "text-rose-200 accent-rose-300",
   "text-sky-200 accent-sky-300",
   "text-violet-200 accent-violet-300",
   "text-emerald-200 accent-emerald-300",
 ] as const;
-
 const descriptions = [
   "Understanding how others feel",
   "Reasoning and examining different viewpoints",
@@ -40,7 +35,6 @@ export function PerspectiveVectorEditor({
   className,
 }: PerspectiveVectorEditorProps) {
   const editorId = useId();
-
   const valid = isPerspectiveVector(value);
 
   return (

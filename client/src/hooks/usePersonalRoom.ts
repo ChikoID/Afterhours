@@ -4,7 +4,6 @@ import {
   useRef,
   useState,
 } from "react";
-
 import { ApiRequestError } from "@/services/api";
 import { personalRoomService } from "@/services/personal-room.service";
 import { createPersonalRoomSocket } from "@/lib/personalRoomSocket";
@@ -30,16 +29,13 @@ export function usePersonalRoom() {
   const [notice, setNotice] = useState("");
   const [attempt, setAttempt] = useState(0);
   const inFlight = useRef(false);
-
   const { user } = useAuth();
   const userId = user?.id;
-
   const [connected, setConnected] = useState(false);
   const [syncTick, setSyncTick] = useState(0);
   const [remoteRevision, setRemoteRevision] = useState<number | null>(null);
   const draftDirty = useRef(false);
   const [isDraftDirty, setIsDraftDirty] = useState(false);
-
   const canSync = !!data && !loading && !busy && !blocked;
   const hasRemoteChange =
     remoteRevision !== null &&
@@ -137,7 +133,7 @@ export function usePersonalRoom() {
         );
       })
       .catch(() => {
-        // Synchronization retries on the next interval or event.
+
       });
 
     return () => {

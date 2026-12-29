@@ -1,5 +1,4 @@
 import { useState } from "react";
-
 import {
   calculateEmotionColor,
   emotionToTransformation,
@@ -7,7 +6,6 @@ import {
   type EmotionVector,
   type TransformationParams,
 } from "@afterhours/matrix";
-
 import { cn } from "@/utils/cn";
 import { matrixService } from "@/services/matrix.service";
 import ObjectVisualizer from "./ObjectVisualizer";
@@ -31,7 +29,6 @@ const DEFAULT_PARAMS: TransformationParams = {
   rotationDegrees: 0,
   shearX: 0,
 };
-
 const controls = [
   {
     key: "scaleX",
@@ -72,12 +69,10 @@ export default function TransformationPreview({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [verification, setVerification] = useState<Verification | null>(null);
-
   const params =
     mode === "emotion" ? emotionToTransformation(emotion) : manualParams;
   const result = calculateLanternTransformation(params);
   const color = calculateEmotionColor(emotion).hex;
-
   const verificationIsCurrent =
     verification !== null &&
     controls.every(({ key }) => verification.params[key] === params[key]);
@@ -93,16 +88,12 @@ export default function TransformationPreview({
     try {
       const response =
         await matrixService.calculateTransformation(submittedParams);
-
       const tolerance = 0.0000001;
-
       const determinantMatches =
         Math.abs(expected.determinant - response.determinant) < tolerance;
-
       const areaMatches =
         Math.abs(expected.transformedArea - response.transformedArea) <
         tolerance;
-
       const pointsMatch = expected.transformedPoints.every((row, i) =>
         row.every(
           (value, j) =>
@@ -134,7 +125,7 @@ export default function TransformationPreview({
         Transformation Laboratory
       </h2>
 
-      {/* Mode selector */}
+      {}
       <div className="flex flex-wrap gap-2">
         {(["emotion", "manual"] as const).map((option) => (
           <button
@@ -155,7 +146,7 @@ export default function TransformationPreview({
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        {/* Transformation controls */}
+        {}
         <div className="space-y-4">
           {controls.map((control) => (
             <label
@@ -212,7 +203,7 @@ export default function TransformationPreview({
           </button>
         </div>
 
-        {/* Object preview */}
+        {}
         <ObjectVisualizer
           originalPoints={result.originalPoints}
           transformedPoints={result.transformedPoints}
@@ -220,7 +211,7 @@ export default function TransformationPreview({
         />
       </div>
 
-      {/* Area information */}
+      {}
       <div className="grid gap-3 sm:grid-cols-3">
         <div className="rounded-xl bg-midnight p-4">
           <p className="text-sm text-starlight/60">Determinant</p>
@@ -245,7 +236,7 @@ export default function TransformationPreview({
         </div>
       </div>
 
-      {/* Real matrices */}
+      {}
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <MatrixReadout title="Scaling (S)" matrix={result.matrices.scaling} />
         <MatrixReadout title="Shear (H)" matrix={result.matrices.shear} />
@@ -265,7 +256,7 @@ export default function TransformationPreview({
         />
       </div>
 
-      {/* API verification */}
+      {}
       <button
         type="button"
         onClick={verifyBackend}

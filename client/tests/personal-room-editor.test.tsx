@@ -1,7 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { describe, expect, it, vi } from "vitest";
-
 import { RoomDecorationEditor } from "@/components/personal-room/RoomDecorationEditor";
 import { createPlacementDraft, ROOM_CELLS } from "@/components/personal-room/roomGrid";
 import type { PersonalRoom, RoomDecoration } from "@/types/personal-room";

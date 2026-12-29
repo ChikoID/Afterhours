@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import { FiFastForward } from "react-icons/fi";
-
 import { cn } from "@/utils/cn";
 
 interface TypewriterTextProps {
@@ -17,9 +16,7 @@ function TypewriterContent({
 }: TypewriterTextProps) {
   const reduceMotion = useReducedMotion();
   const [visibleCount, setVisibleCount] = useState(0);
-
   const characters = Array.from(text);
-
   const completed = Boolean(reduceMotion) || visibleCount >= characters.length;
 
   useEffect(() => {

@@ -1,14 +1,10 @@
 import { FiSearch, FiLoader, FiRotateCcw } from "react-icons/fi";
-
 import type { EmotionVector } from "@afterhours/matrix";
-
 import { cn } from "@/utils/cn";
 import { useEmotionalDiscovery } from "@/hooks/useEmotionalDiscovery";
-
 import { EmotionControls } from "@/components/quiet-room/EmotionControls";
 import SimilarLanternCard from "@/components/lantern-lake/SimilarLanternCard";
 import { LanternStoryDialog } from "@/components/lantern-lake/LanternStoryDialog";
-
 import type { LakeStory } from "@/types/lantern-lake";
 
 interface EmotionalDiscoveryPanelProps {

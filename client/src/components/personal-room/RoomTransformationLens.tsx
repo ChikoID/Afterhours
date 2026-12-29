@@ -1,9 +1,6 @@
 import { FiGrid } from "react-icons/fi";
-
 import { calculateRoomTransformation } from "@afterhours/matrix";
-
 import { cn } from "@/utils/cn";
-
 import MatrixDisplay from "@/components/matrix-lens/MatrixDisplay";
 
 interface RoomTransformationLensProps {

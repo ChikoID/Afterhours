@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-
 import {
   isEmotionVector,
   normalizeEmotion,
@@ -64,7 +63,6 @@ describe("Emotion Engine", () => {
 
   it("menghasilkan warna sama pada vektor proporsional", () => {
     const first = calculateEmotionColor([0.8, 0.6, 0.4, 0.2]);
-
     const second = calculateEmotionColor([0.4, 0.3, 0.2, 0.1]);
 
     expect(first.rgb).toEqual(second.rgb);

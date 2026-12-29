@@ -8,5 +8,4 @@ export const LANTERN_LAKE_SLOTS: LakeSlot[] = [
   { x: 48, y: 70 },
   { x: 71, y: 75 },
 ];
-
 export const LANTERNS_PER_PAGE = LANTERN_LAKE_SLOTS.length;

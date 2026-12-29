@@ -1,16 +1,13 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-
 import { randomBytes } from "node:crypto";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
-
 import request from "supertest";
 import type { Server } from "socket.io";
 import {
   io as createSocket,
   type Socket,
 } from "socket.io-client";
-
 import type { Pool, ResultSetHeader, RowDataPacket } from "mysql2/promise";
 
 interface TestUser {
@@ -41,9 +38,7 @@ describe.skipIf(!ENABLED)(
     async function createTestUser(): Promise<TestUser> {
       const { SESSION_COOKIE_NAME, hashSessionToken } =
         await import("../src/utils/session.js");
-
       const username = `story_session_${randomBytes(5).toString("hex")}`;
-
       const [result] = await pool!.execute<ResultSetHeader>(
         `
         INSERT INTO users (
@@ -54,7 +49,6 @@ describe.skipIf(!ENABLED)(
       `,
         [username, "test-only"],
       );
-
       const id = result.insertId;
       createdUserIds.push(id);
 
@@ -225,7 +219,7 @@ describe.skipIf(!ENABLED)(
       });
 
       const address = httpServer.address() as AddressInfo;
-      socketUrl = `http://127.0.0.1:${address.port}`;
+      socketUrl = `http:
 
       owner = await createTestUser();
       reader = await createTestUser();
@@ -271,7 +265,6 @@ describe.skipIf(!ENABLED)(
           slug: "the-last-cup",
         }).expect(200),
       ]);
-
       const session = first.body.data.session;
 
       expect(second.body.data.session.id).toBe(session.id);
@@ -304,7 +297,6 @@ describe.skipIf(!ENABLED)(
         "/api/story-sessions/by-story/the-last-cup",
         owner,
       ).expect(200);
-
       const resumed = response.body.data.session;
 
       expect(resumed.stepCount).toBe(1);
@@ -323,9 +315,7 @@ describe.skipIf(!ENABLED)(
       const response = await post("/api/story-sessions/start", reader, {
         slug: "the-last-cup",
       }).expect(200);
-
       const session = response.body.data.session;
-
       const firstChoice = await post(
         `/api/story-sessions/${session.id}/choose`,
         reader,
@@ -334,9 +324,7 @@ describe.skipIf(!ENABLED)(
           expectedRevision: session.revision,
         },
       ).expect(200);
-
       const next = firstChoice.body.data.session;
-
       const endingResponse = await post(
         `/api/story-sessions/${session.id}/choose`,
         reader,
@@ -345,7 +333,6 @@ describe.skipIf(!ENABLED)(
           expectedRevision: next.revision,
         },
       ).expect(200);
-
       const ending = endingResponse.body.data.session;
 
       expect(ending.status).toBe("completed");
@@ -360,7 +347,6 @@ describe.skipIf(!ENABLED)(
           expectedRevision: ending.revision,
         },
       ).expect(200);
-
       const restarted = restartResponse.body.data.session;
 
       expect(restarted.runNumber).toBe(2);
@@ -392,7 +378,6 @@ describe.skipIf(!ENABLED)(
       async () => {
         const player = await createTestUser();
         const outsider = await createTestUser();
-
         const [firstTab, secondTab, outsiderTab] = await Promise.all([
           connectStorySocket(player),
           connectStorySocket(player),
@@ -407,18 +392,15 @@ describe.skipIf(!ENABLED)(
         try {
           const firstEvent = waitForSocketEvent(firstTab, "story:changed");
           const secondEvent = waitForSocketEvent(secondTab, "story:changed");
-
           const startResponse = await post(
             "/api/story-sessions/start",
             player,
             { slug: "the-last-cup" },
           ).expect(200);
-
           const [firstArgs, secondArgs] = await Promise.all([
             firstEvent,
             secondEvent,
           ]);
-
           const session = startResponse.body.data.session;
 
           expect(firstArgs).toEqual([]);
@@ -442,7 +424,6 @@ describe.skipIf(!ENABLED)(
             "/api/story-sessions/by-story/the-last-cup",
             player,
           ).expect(200);
-
           const syncedSession = syncedResponse.body.data.session;
 
           expect(syncedSession.id).toBe(session.id);
@@ -468,7 +449,6 @@ describe.skipIf(!ENABLED)(
       "rejects unauthenticated sockets and untrusted origins",
       async () => {
         const player = await createTestUser();
-
         const anonymousSocket = makeStorySocket();
         const invalidOriginSocket = makeStorySocket(
           player,
@@ -514,18 +494,14 @@ describe.skipIf(!ENABLED)(
     it("preserves completed journeys, validates matrices and paginates collection", async () => {
       const player = await createTestUser();
       const outsider = await createTestUser();
-
       const collectionPath = "/api/story-sessions/collection";
-
-      // Collection harus kosong untuk pengguna baru.
       const initialCollection = await get(collectionPath, player).expect(200);
 
       expect(initialCollection.body.data.activeJourneys).toEqual([]);
       expect(initialCollection.body.data.completedJourneys).toEqual([]);
       expect(initialCollection.body.data.nextCursor).toBeNull();
 
-      // Memulai interactive story.
-      const started = await post("/api/story-sessions/start", player, {
+const started = await post("/api/story-sessions/start", player, {
         slug: "the-last-cup",
       }).expect(200);
 
@@ -541,9 +517,7 @@ describe.skipIf(!ENABLED)(
       const endingIds: number[] = [];
       const endingKeys = new Set<string>();
 
-      // Membuat 13 perjalanan untuk menguji pagination.
-      // Repository menggunakan page size sebanyak 12.
-      for (let runIndex = 0; runIndex < 13; runIndex++) {
+for (let runIndex = 0; runIndex < 13; runIndex++) {
         expect(session.status).toBe("in_progress");
         expect(session.runNumber).toBe(runIndex + 1);
 
@@ -586,7 +560,6 @@ describe.skipIf(!ENABLED)(
         const collectionResponse = await get(collectionPath, player).expect(
           200,
         );
-
         const collection = collectionResponse.body.data;
         const latestJourney = collection.completedJourneys[0];
 
@@ -598,12 +571,10 @@ describe.skipIf(!ENABLED)(
         endingIds.push(latestJourney.endingId);
         endingKeys.add(latestJourney.ending.nodeKey);
 
-        // Mengambil kembali snapshot perjalanan yang sudah selesai.
-        const detailResponse = await get(
+const detailResponse = await get(
           `${collectionPath}/${latestJourney.endingId}`,
           player,
         ).expect(200);
-
         const journey = detailResponse.body.data.journey;
 
         expect(journey.history).toHaveLength(2);
@@ -619,8 +590,7 @@ describe.skipIf(!ENABLED)(
 
         expect(totalState).toBeCloseTo(1, 5);
 
-        // Restart untuk menguji perjalanan berikutnya.
-        if (runIndex < 12) {
+if (runIndex < 12) {
           const restarted = await post(
             `/api/story-sessions/${session.id}/restart`,
             player,
@@ -637,26 +607,20 @@ describe.skipIf(!ENABLED)(
         }
       }
 
-      // Seed The Last Cup mempunyai tiga jenis ending.
-      expect(endingKeys.size).toBe(3);
+expect(endingKeys.size).toBe(3);
 
-      // Setiap perjalanan mempunyai identifier ending berbeda.
-      expect(new Set(endingIds).size).toBe(13);
+expect(new Set(endingIds).size).toBe(13);
 
-      // Halaman pertama berisi 12 perjalanan.
-      const firstPageResponse = await get(collectionPath, player).expect(200);
-
+const firstPageResponse = await get(collectionPath, player).expect(200);
       const firstPage = firstPageResponse.body.data;
 
       expect(firstPage.completedJourneys).toHaveLength(12);
       expect(firstPage.nextCursor).not.toBeNull();
 
-      // Halaman kedua menyimpan perjalanan paling lama.
-      const secondPageResponse = await get(
+const secondPageResponse = await get(
         `${collectionPath}?beforeId=${firstPage.nextCursor}`,
         player,
       ).expect(200);
-
       const secondPage = secondPageResponse.body.data;
 
       expect(secondPage.completedJourneys).toHaveLength(1);
@@ -664,20 +628,17 @@ describe.skipIf(!ENABLED)(
       expect(secondPage.completedJourneys[0].endingId).toBe(endingIds[0]);
       expect(secondPage.completedJourneys[0].runNumber).toBe(1);
 
-      // Riwayat perjalanan pertama tetap utuh setelah 12 restart.
-      const historicalJourneyResponse = await get(
+const historicalJourneyResponse = await get(
         `${collectionPath}/${endingIds[0]}`,
         player,
       ).expect(200);
-
       const historicalJourney = historicalJourneyResponse.body.data.journey;
 
       expect(historicalJourney.runNumber).toBe(1);
       expect(historicalJourney.history).toHaveLength(2);
       expect(historicalJourney.matrixSummary.consistent).toBe(true);
 
-      // Pengguna lain tidak boleh melihat koleksi milik player.
-      const outsiderCollection = await get(collectionPath, outsider).expect(
+const outsiderCollection = await get(collectionPath, outsider).expect(
         200,
       );
 
@@ -685,11 +646,9 @@ describe.skipIf(!ENABLED)(
 
       await get(`${collectionPath}/${endingIds[0]}`, outsider).expect(404);
 
-      // Pengguna tanpa autentikasi.
-      await get(collectionPath).expect(401);
+await get(collectionPath).expect(401);
 
-      // Cursor dan identifier tidak valid.
-      await get(`${collectionPath}?beforeId=invalid`, player).expect(400);
+await get(`${collectionPath}?beforeId=invalid`, player).expect(400);
 
       await get(`${collectionPath}/invalid`, player).expect(400);
     }, 30_000);

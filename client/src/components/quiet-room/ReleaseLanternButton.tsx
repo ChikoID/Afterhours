@@ -1,6 +1,5 @@
 import { motion } from "motion/react";
 import { FiLoader, FiSend } from "react-icons/fi";
-
 import { cn } from "@/utils/cn";
 
 interface ReleaseLanternButtonProps {

@@ -6,11 +6,8 @@ import {
   useState,
   type ReactNode,
 } from "react";
-
 import { StoryRealtimeContext } from "@/contexts/story-realtime-context";
-
 import { useAuth } from "@/hooks/useAuth";
-
 import { createStorySocket } from "@/lib/storySocket";
 
 interface StoryRealtimeProviderProps {
@@ -21,11 +18,8 @@ export function StoryRealtimeProvider({
   children,
 }: StoryRealtimeProviderProps) {
   const { user } = useAuth();
-
   const userId = user?.id;
-
   const [connected, setConnected] = useState(false);
-
   const listeners = useRef(new Set<() => void>());
 
   const subscribe = useCallback((listener: () => void) => {
@@ -54,9 +48,7 @@ export function StoryRealtimeProvider({
     function handleReady() {
       setConnected(true);
 
-      // Fetch latest data after joining
-      // the authenticated room.
-      notify();
+notify();
     }
 
     function handleDisconnect() {
@@ -70,9 +62,7 @@ export function StoryRealtimeProvider({
 
     socket.connect();
 
-    // Fallback synchronization in case
-    // a realtime notification is missed.
-    const interval = window.setInterval(notify, 20_000);
+const interval = window.setInterval(notify, 20_000);
 
     window.addEventListener("focus", notify);
 

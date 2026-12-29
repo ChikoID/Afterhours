@@ -7,19 +7,16 @@ export function useCollectionPage<T>(
 ) {
   const [history, setHistory] = useState<(number | null)[]>([null]);
   const cursor = history[history.length - 1];
-
   const [data, setData] = useState<CollectionPage<T>>({
     items: [],
     nextCursor: null,
   });
-
   const [loadResult, setLoadResult] = useState<{
     cursor: number | null;
     revision: number;
     fetchPage: typeof fetchPage;
     error: string | null;
   } | null>(null);
-
   const isCurrentLoad =
     loadResult?.cursor === cursor &&
     loadResult.revision === revision &&

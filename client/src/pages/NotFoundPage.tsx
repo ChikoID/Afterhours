@@ -1,7 +1,5 @@
 import { FiArrowLeft, FiMap, FiMoon } from "react-icons/fi";
-
 import { cn } from "@/utils/cn";
-
 import NightSky from "@/components/common/NightSky";
 import ButtonLink from "@/components/ui/ButtonLink";
 

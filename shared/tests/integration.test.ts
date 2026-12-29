@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-
 import {
   calculateEmotionColor,
   emotionToTransformation,
@@ -48,7 +47,6 @@ describe("Matrix Engine Integration", () => {
     const firstTransform = calculateLanternTransformation(
       emotionToTransformation(first),
     );
-
     const secondTransform = calculateLanternTransformation(
       emotionToTransformation(second),
     );
@@ -61,7 +59,6 @@ describe("Matrix Engine Integration", () => {
   it("menghasilkan nilai finite pada intensitas maksimum", () => {
     const emotion = [1, 1, 1, 1] as const;
     const color = calculateEmotionColor(emotion);
-
     const transformation = calculateLanternTransformation(
       emotionToTransformation(emotion),
     );
@@ -87,7 +84,6 @@ describe("Matrix Engine Integration", () => {
         emotion: [1, 0, 0, 0] as const,
       },
     ];
-
     const ranked = rankEmotionCandidates([1, 0, 0, 0], candidates);
     expect(ranked[0].story.id).toBe(2);
     expect(candidates.map((item) => item.id)).toEqual([1, 2]);

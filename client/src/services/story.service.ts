@@ -1,5 +1,4 @@
 import { apiGet, apiPost, apiPut, apiDelete } from "@/services/api";
-
 import type {
   StoryInput,
   StoryResponse,
@@ -7,7 +6,6 @@ import type {
 } from "@/types/story";
 
 const ENDPOINT = "/api/stories";
-
 export const storyService = {
   getAll(beforeId?: number) {
     const path =

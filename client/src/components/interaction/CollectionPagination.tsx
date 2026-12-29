@@ -1,5 +1,4 @@
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
-
 import { cn } from "@/utils/cn";
 
 interface CollectionPaginationProps {

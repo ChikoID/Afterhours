@@ -1,5 +1,4 @@
 import { useState } from "react";
-
 import type { EmotionVector } from "@afterhours/matrix";
 import EmotionPreview from "@/features/matrix/EmotionPreview";
 import TransformationPreview from "@/features/matrix/TransformationPreview";

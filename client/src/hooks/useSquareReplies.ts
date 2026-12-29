@@ -1,9 +1,6 @@
 import { useEffect, useState } from "react";
-
 import { squareService } from "@/services/square.service";
-
 import type { SquareRepliesResponse } from "@/types/square";
-
 import { useSquareRealtime } from "@/hooks/useSquareRealtime";
 
 interface ReplyResult {
@@ -17,11 +14,8 @@ interface ReplyResult {
 export function useSquareReplies(postId: number) {
   const { repliesRevision } = useSquareRealtime();
   const [beforeId, setBeforeId] = useState<number | null>(null);
-
   const [revision, setRevision] = useState(0);
-
   const [result, setResult] = useState<ReplyResult | null>(null);
-
   const queryKey = `${postId}:${beforeId ?? "latest"}`;
 
   useEffect(() => {
@@ -58,7 +52,6 @@ export function useSquareReplies(postId: number) {
   }, [postId, beforeId, queryKey, revision, repliesRevision]);
 
   const current = result?.queryKey === queryKey ? result : null;
-
   const data = current?.data ?? null;
 
   function reload() {

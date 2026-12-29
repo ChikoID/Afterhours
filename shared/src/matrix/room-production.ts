@@ -1,5 +1,4 @@
 import { multiplyMatrices, transposeMatrix } from "./operations.js";
-
 import type {
   RoomActiveValue,
   RoomResourceVector,
@@ -15,43 +14,25 @@ export const ROOM_RESOURCE_DIMENSIONS = [
   "Moonlight",
   "Warmth",
 ] as const;
-
 export const ROOM_GRID_WIDTH = 8;
-
 export const ROOM_GRID_HEIGHT = 6;
-
 export const ROOM_MAX_PLACEMENTS = ROOM_GRID_WIDTH * ROOM_GRID_HEIGHT;
-
 export const ROOM_MAX_IDLE_MINUTES = 480;
-
 export const ROOM_MAX_RESOURCE_BALANCE = 1_000_000;
-
 export const ROOM_MAX_DECORATION_PRODUCTION = 100;
-
 export const ROOM_MAX_PRODUCTION_PER_MINUTE =
   ROOM_MAX_PLACEMENTS * ROOM_MAX_DECORATION_PRODUCTION;
-
 const MAX_UNSIGNED_INT = 4_294_967_295;
-
 const MINUTE_MS = 60_000;
 
-/**
- * Validates a single non-negative integer.
- */
 function isNonNegativeInteger(value: unknown): value is number {
   return typeof value === "number" && Number.isSafeInteger(value) && value >= 0;
 }
 
-/**
- * Validates a MySQL unsigned integer identifier.
- */
 export function isRoomDecorationId(value: unknown): value is number {
   return isNonNegativeInteger(value) && value > 0 && value <= MAX_UNSIGNED_INT;
 }
 
-/**
- * Validates a resource vector with three integer components.
- */
 export function isRoomResourceVector(
   value: unknown,
   maximum = ROOM_MAX_RESOURCE_BALANCE,
@@ -67,11 +48,6 @@ export function isRoomResourceVector(
   );
 }
 
-/**
- * Validates a list of active decoration IDs.
- *
- * Every decoration can be placed at most once.
- */
 export function isRoomActiveDecorationIds(value: unknown): value is number[] {
   if (!Array.isArray(value) || value.length > ROOM_MAX_PLACEMENTS) {
     return false;
@@ -90,9 +66,6 @@ export function isRoomActiveDecorationIds(value: unknown): value is number[] {
   return true;
 }
 
-/**
- * Validates the catalog before constructing its matrix.
- */
 function validateProductionDecorations(
   decorations: readonly RoomProductionDecoration[],
 ): void {
@@ -122,11 +95,6 @@ function validateProductionDecorations(
   }
 }
 
-/**
- * Constructs a 3 × n production matrix.
- *
- * Each decoration forms one matrix column.
- */
 export function createRoomProductionMatrix(
   decorations: readonly RoomProductionDecoration[],
 ): number[][] {
@@ -141,12 +109,6 @@ export function createRoomProductionMatrix(
   );
 }
 
-/**
- * Constructs a binary activation vector.
- *
- * 1 = installed
- * 0 = not installed
- */
 export function createRoomActiveVector(
   decorations: readonly RoomProductionDecoration[],
   activeDecorationIds: readonly number[],
@@ -158,7 +120,6 @@ export function createRoomActiveVector(
   }
 
   const catalogIds = new Set(decorations.map((decoration) => decoration.id));
-
   const activeIds = new Set(activeDecorationIds);
 
   for (const id of activeIds) {
@@ -172,28 +133,17 @@ export function createRoomActiveVector(
   });
 }
 
-/**
- * Calculates resource production:
- *
- * A = production matrix (3 × n)
- * x = active decoration vector (n × 1)
- * r = A × x                 (3 × 1)
- */
 export function calculateRoomProduction(
   decorations: readonly RoomProductionDecoration[],
   activeDecorationIds: readonly number[],
 ): RoomProductionResult {
   const productionMatrix = createRoomProductionMatrix(decorations);
-
   const activeVector = createRoomActiveVector(decorations, activeDecorationIds);
-
   const activeMatrix = activeVector.map((value) => [value]);
 
   let productionPerMinute: RoomResourceVector = [0, 0, 0];
 
-  // Existing matrix helpers require non-empty matrices.
-  // An empty catalog therefore uses the zero result.
-  if (decorations.length > 0) {
+if (decorations.length > 0) {
     const result = multiplyMatrices(productionMatrix, activeMatrix);
 
     productionPerMinute = [result[0][0], result[1][0], result[2][0]];
@@ -212,11 +162,6 @@ export function calculateRoomProduction(
   };
 }
 
-/**
- * Calculates production accumulated over whole minutes.
- *
- * R = t × r
- */
 export function calculateRoomIdleProduction(
   productionPerMinute: RoomResourceVector,
   elapsedMinutes: number,
@@ -232,9 +177,7 @@ export function calculateRoomIdleProduction(
   }
 
   const effectiveMinutes = Math.min(elapsedMinutes, ROOM_MAX_IDLE_MINUTES);
-
   const result = multiplyMatrices([[effectiveMinutes]], [productionPerMinute]);
-
   const produced: RoomResourceVector = [
     result[0][0],
     result[0][1],
@@ -252,12 +195,6 @@ export function calculateRoomIdleProduction(
   };
 }
 
-/**
- * Calculates the next balance without modifying the input.
- *
- * This is a pure mathematical function.
- * Persistence and transactions are handled by the server.
- */
 export function settleRoomProduction(
   input: RoomSettlementInput,
 ): RoomSettlementResult {
@@ -276,17 +213,11 @@ export function settleRoomProduction(
   }
 
   const elapsedMs = nowMs - lastSettledAtMs;
-
   const elapsedMinutes = Math.floor(elapsedMs / MINUTE_MS);
-
   const idle = calculateRoomIdleProduction(productionPerMinute, elapsedMinutes);
-
   const credited: RoomResourceVector = [0, 0, 0];
-
   const overflow: RoomResourceVector = [0, 0, 0];
-
   const nextBalance: RoomResourceVector = [0, 0, 0];
-
   const indices = [0, 1, 2] as const;
 
   for (const index of indices) {
@@ -299,8 +230,7 @@ export function settleRoomProduction(
     nextBalance[index] = balance[index] + credited[index];
   }
 
-  // Preserve unfinished minutes unless the idle cap is reached.
-  const nextSettledAtMs =
+const nextSettledAtMs =
     elapsedMs >= ROOM_MAX_IDLE_MINUTES * MINUTE_MS
       ? nowMs
       : lastSettledAtMs + elapsedMinutes * MINUTE_MS;

@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-
 import BrandLogo from "@/components/common/BrandLogo";
 import { NavbarAuth } from "@/components/layout/NavbarAuth";
 import { cn } from "@/utils/cn";

@@ -1,5 +1,4 @@
 import type { EmotionVector } from "@afterhours/matrix";
-
 import { cn } from "@/utils/cn";
 import MatrixDisplay from "@/components/matrix-lens/MatrixDisplay";
 
@@ -15,14 +14,10 @@ export default function SimilarityBreakdown({
   className,
 }: SimilarityBreakdownProps) {
   const products = reference.map((value, index) => value * target[index]);
-
   const dotProduct = products.reduce((sum, value) => sum + value, 0);
-
   const normA = Math.hypot(...reference);
   const normB = Math.hypot(...target);
-
   const denominator = normA * normB;
-
   const similarity =
     denominator === 0
       ? null

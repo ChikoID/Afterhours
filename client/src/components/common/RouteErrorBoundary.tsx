@@ -1,7 +1,6 @@
 import { Component, type ReactNode } from "react";
 import { Link } from "react-router";
 import { FiAlertCircle, FiRefreshCw, FiArrowLeft } from "react-icons/fi";
-
 import { cn } from "@/utils/cn";
 
 interface Props {

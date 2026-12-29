@@ -1,7 +1,5 @@
 import { io, type Socket } from "socket.io-client";
-
 import { env } from "@/config/env";
-
 import type { SquareChangeScope } from "@/types/square";
 
 interface SquareServerEvents {

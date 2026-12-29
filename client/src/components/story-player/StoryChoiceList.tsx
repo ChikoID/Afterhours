@@ -1,6 +1,5 @@
 import { motion, useReducedMotion } from "motion/react";
 import { FiChevronRight, FiGitBranch } from "react-icons/fi";
-
 import { cn } from "@/utils/cn";
 import type { StorySession } from "@/types/story-session";
 

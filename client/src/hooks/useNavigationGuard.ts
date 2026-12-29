@@ -28,7 +28,6 @@ export function useNavigationGuard({
       (currentLocation.pathname !== nextLocation.pathname ||
         currentLocation.search !== nextLocation.search),
   );
-
   const confirmLeave = useCallback(() => {
     if (busy) {
       window.alert("Please wait until the current operation is complete.");

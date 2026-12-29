@@ -1,9 +1,6 @@
 import { motion, useReducedMotion } from "motion/react";
-
 import type { IconType } from "react-icons";
-
 import { cn } from "@/utils/cn";
-
 import type { RoomHotspotConfig } from "@/config/quietRoomHotspots";
 
 interface RoomHotspotProps {
@@ -59,7 +56,6 @@ export function RoomHotspot({
   className,
 }: RoomHotspotProps) {
   const reduceMotion = useReducedMotion();
-
   const variant = variants[hotspot.variant];
 
   return (

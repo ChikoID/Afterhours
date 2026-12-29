@@ -1,10 +1,8 @@
 import { describe, expect, it } from "vitest";
-
 import type {
   PerspectiveCandidate,
   PerspectiveVector,
 } from "@afterhours/matrix";
-
 import {
   parsePerspectiveDiscoveryInput,
   discoverPerspectives,
@@ -92,7 +90,6 @@ describe("Perspective discovery results", () => {
         perspective: [0.6, 0.8, 0, 0],
       },
     ];
-
     const result = discoverPerspectives(reference, candidates);
 
     expect(result.candidateCount).toBe(2);
@@ -113,7 +110,6 @@ describe("Perspective discovery results", () => {
         perspective: [1, 0, 0, 0],
       }),
     );
-
     const result = discoverPerspectives(reference, candidates);
 
     expect(result.candidateCount).toBe(10);

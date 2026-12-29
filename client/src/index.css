@@ -1,9 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  /* AFTERHOURS Color Palette */
 
-  --color-midnight: #15182c;
+--color-midnight: #15182c;
   --color-panel: #20243b;
   --color-lavender: #9381bd;
   --color-dusty-rose: #d9a0b4;
@@ -11,9 +10,7 @@
   --color-sage: #8cb5ac;
   --color-starlight: #f8f5ff;
 
-  /* Typography */
-
-  --font-sans: "DM Sans", sans-serif;
+--font-sans: "DM Sans", sans-serif;
   --font-pixel: "Pixelify Sans", monospace;
 }
 
@@ -40,6 +37,7 @@ body::-webkit-scrollbar {
 }
 
 html {
+  scroll-behavior: smooth;
   scroll-padding-top: 8rem;
   scrollbar-width: none;
 }
@@ -69,8 +67,6 @@ button {
 button:disabled {
   cursor: not-allowed;
 }
-
-/* Atmospheric Night Sky */
 
 .night-stars {
   background-image:
@@ -120,10 +116,6 @@ button:disabled {
     max-width: 42rem;
     font-size: 0.9375rem;
     line-height: 1.75;
-    color: color-mix(
-      in srgb,
-      var(--color-starlight) 70%,
-      transparent
-    );
+    color: color-mix(in srgb, var(--color-starlight) 70%, transparent);
   }
 }

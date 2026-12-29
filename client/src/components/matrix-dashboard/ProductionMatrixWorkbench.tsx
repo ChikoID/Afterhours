@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { FiCheck, FiMoon, FiStar, FiSun, FiRefreshCw } from "react-icons/fi";
-
 import {
   calculateRoomProduction,
   calculateRoomIdleProduction,
@@ -8,24 +7,19 @@ import {
   ROOM_MAX_IDLE_MINUTES,
   ROOM_MAX_PLACEMENTS,
 } from "@afterhours/matrix";
-
 import { cn } from "@/utils/cn";
 import { personalRoomService } from "@/services/personal-room.service";
-
 import type { RoomDecoration } from "@/types/personal-room";
-
 import MatrixReadout from "@/components/ui/MatrixReadout";
 import MatrixVerification from "@/components/matrix-dashboard/MatrixVerification";
 
 const RESOURCE_ICONS = [FiStar, FiMoon, FiSun];
-
 const RESOURCE_COLORS = ["text-lavender", "text-sky-300", "text-warm-light"];
 
 export default function ProductionMatrixWorkbench() {
   const [catalog, setCatalog] = useState<RoomDecoration[]>([]);
   const [activeIds, setActiveIds] = useState<number[]>([]);
   const [minutes, setMinutes] = useState(60);
-
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [attempt, setAttempt] = useState(0);
@@ -116,7 +110,6 @@ export default function ProductionMatrixWorkbench() {
   }
 
   const production = calculateRoomProduction(catalog, activeIds);
-
   const idle = calculateRoomIdleProduction(
     production.productionPerMinute,
     minutes,

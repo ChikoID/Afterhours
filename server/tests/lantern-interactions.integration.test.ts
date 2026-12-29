@@ -1,14 +1,10 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
-
 import { randomBytes } from "node:crypto";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
-
 import request from "supertest";
 import { Server } from "socket.io";
-
 import { io as createSocket, type Socket } from "socket.io-client";
-
 import type { Pool, ResultSetHeader, RowDataPacket } from "mysql2/promise";
 
 interface TestUser {
@@ -40,9 +36,7 @@ describe("Lantern and social interactions — Integration Testing", () => {
   async function createTestUser(): Promise<TestUser> {
     const { SESSION_COOKIE_NAME, hashSessionToken } =
       await import("../src/utils/session.js");
-
     const username = `integration_${randomBytes(5).toString("hex")}`;
-
     const [result] = await pool!.execute<ResultSetHeader>(
       `
             INSERT INTO users (
@@ -53,13 +47,11 @@ describe("Lantern and social interactions — Integration Testing", () => {
           `,
       [username, "test-only"],
     );
-
     const id = result.insertId;
 
     createdUserIds.push(id);
 
     const token = randomBytes(32).toString("hex");
-
     const tokenHash = hashSessionToken(token);
 
     await pool!.execute(
@@ -108,7 +100,6 @@ describe("Lantern and social interactions — Integration Testing", () => {
       content: "Synthetic story for testing.",
       emotions: TEST_EMOTIONS,
     }).expect(201);
-
     const id = response.body.data.story.id;
 
     expect(Number.isInteger(id)).toBe(true);
@@ -163,7 +154,6 @@ describe("Lantern and social interactions — Integration Testing", () => {
 
   async function connectSocket(user: TestUser) {
     const socket = buildSocket(user);
-
     const connected = waitForEvent(socket, "connect");
 
     socket.connect();
@@ -174,9 +164,8 @@ describe("Lantern and social interactions — Integration Testing", () => {
   }
 
   beforeAll(async () => {
-    // Stop before loading the application
-    // if the explicit test DB is not selected.
-    if (process.env.DB_NAME !== TEST_DATABASE) {
+
+if (process.env.DB_NAME !== TEST_DATABASE) {
       throw new Error("Integration testing requires afterhours_test.");
     }
 
@@ -196,7 +185,6 @@ describe("Lantern and social interactions — Integration Testing", () => {
 
     const app = (await import("../src/app.js")).default;
     const { env } = await import("../src/config/env.js");
-
     const { setupLanternSocket } =
       await import("../src/sockets/lantern.socket.js");
 
@@ -226,7 +214,7 @@ describe("Lantern and social interactions — Integration Testing", () => {
 
     const address = httpServer.address() as AddressInfo;
 
-    socketUrl = `http://127.0.0.1:${address.port}`;
+    socketUrl = `http:
 
     owner = await createTestUser();
     reader = await createTestUser();
@@ -269,7 +257,6 @@ describe("Lantern and social interactions — Integration Testing", () => {
 
   it("protects private stories and ownership", async () => {
     const id = await createPrivateStory();
-
     const response = await get("/api/lanterns", reader).expect(200);
 
     expect(
@@ -287,9 +274,7 @@ describe("Lantern and social interactions — Integration Testing", () => {
 
   it("publishes a story without exposing its owner", async () => {
     const id = await createPublicStory();
-
     const response = await get("/api/lanterns", reader).expect(200);
-
     const story = response.body.data.stories.find(
       (item: { id: number }) => item.id === id,
     );
@@ -305,11 +290,9 @@ describe("Lantern and social interactions — Integration Testing", () => {
 
   it("finds similar public stories", async () => {
     const id = await createPublicStory();
-
     const response = await post("/api/lanterns/discover", reader, {
       emotions: [0.6, 0.8, 0, 0],
     }).expect(200);
-
     const match = response.body.data.matches.find(
       (item: { id: number }) => item.id === id,
     );
@@ -337,7 +320,6 @@ describe("Lantern and social interactions — Integration Testing", () => {
 
   it("saves a memory without duplicates", async () => {
     const id = await createPublicStory();
-
     const path = `/api/interactions/stories/${id}/memory`;
 
     await post(path, reader).expect(200);
@@ -346,7 +328,6 @@ describe("Lantern and social interactions — Integration Testing", () => {
     const response = await get("/api/interactions/memories", reader).expect(
       200,
     );
-
     const memories = response.body.data.items.filter(
       (item: { storyId: number }) => item.storyId === id,
     );
@@ -375,7 +356,6 @@ describe("Lantern and social interactions — Integration Testing", () => {
 
   it("validates support and prevents duplicates", async () => {
     const id = await createPublicStory();
-
     const path = `/api/interactions/stories/${id}/support`;
 
     await post(path, reader, {
@@ -386,8 +366,7 @@ describe("Lantern and social interactions — Integration Testing", () => {
       kind: "warmth",
     }).expect(404);
 
-    // Simulate two simultaneous requests.
-    const results = await Promise.all([
+const results = await Promise.all([
       post(path, reader, {
         kind: "warmth",
       }).expect(200),
@@ -400,7 +379,6 @@ describe("Lantern and social interactions — Integration Testing", () => {
     expect(results[0].body.data.supportKind).toBe("warmth");
 
     const response = await get("/api/interactions/received", owner).expect(200);
-
     const messages = response.body.data.items.filter(
       (item: { storyId: number }) => item.storyId === id,
     );
@@ -434,7 +412,6 @@ describe("Lantern and social interactions — Integration Testing", () => {
     const response = await get("/api/interactions/memories", reader).expect(
       200,
     );
-
     const memory = response.body.data.items.find(
       (item: { storyId: number }) => item.storyId === id,
     );
@@ -476,7 +453,6 @@ describe("Lantern and social interactions — Integration Testing", () => {
     const response = await get("/api/interactions/memories", reader).expect(
       200,
     );
-
     const memory = response.body.data.items.find(
       (item: { storyId: number }) => item.storyId === id,
     );
@@ -503,7 +479,6 @@ describe("Lantern and social interactions — Integration Testing", () => {
 
   it("rejects unauthenticated sockets", async () => {
     const socket = buildSocket();
-
     const rejected = waitForEvent(socket, "connect_error");
 
     socket.connect();
@@ -515,28 +490,22 @@ describe("Lantern and social interactions — Integration Testing", () => {
 
   it("broadcasts lantern publication in realtime", async () => {
     const socket = await connectSocket(reader);
-
     const id = await createPrivateStory();
-
     const [args] = await Promise.all([
       waitForEvent(socket, "lantern:released"),
 
       post(`/api/lanterns/${id}/release`, owner).expect(200),
     ]);
 
-    // No private story payload.
-    expect(args).toHaveLength(0);
+expect(args).toHaveLength(0);
 
     socket.disconnect();
   }, 15000);
 
   it("delivers support only to the story owner", async () => {
     const ownerSocket = await connectSocket(owner);
-
     const readerSocket = await connectSocket(reader);
-
     const observerSocket = await connectSocket(observer);
-
     const readerSpy = vi.fn();
     const observerSpy = vi.fn();
 
@@ -545,7 +514,6 @@ describe("Lantern and social interactions — Integration Testing", () => {
     observerSocket.on("support:received", observerSpy);
 
     const id = await createPublicStory();
-
     const [args] = await Promise.all([
       waitForEvent(ownerSocket, "support:received"),
 
@@ -556,8 +524,7 @@ describe("Lantern and social interactions — Integration Testing", () => {
 
     expect(args).toHaveLength(0);
 
-    // Observe a short window for unintended delivery.
-    await new Promise((resolve) => setTimeout(resolve, 250));
+await new Promise((resolve) => setTimeout(resolve, 250));
 
     expect(readerSpy).not.toHaveBeenCalled();
     expect(observerSpy).not.toHaveBeenCalled();

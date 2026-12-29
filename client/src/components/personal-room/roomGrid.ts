@@ -1,5 +1,4 @@
 import { ROOM_GRID_HEIGHT, ROOM_GRID_WIDTH } from "@afterhours/matrix";
-
 import type { RoomPlacement } from "@/types/personal-room";
 
 export const ROOM_CELLS = Array.from(
@@ -22,7 +21,7 @@ export function createPlacementDraft(
 ): RoomPlacement | null {
   const current = placements.find((item) => item.decorationId === decorationId);
   if (current) return { ...current };
-  // Prefer the front of the room, with more visible floor space.
+
   const cell = [...ROOM_CELLS].reverse().find(
     ({ gridX, gridY }) => !findOccupant(placements, gridX, gridY),
   );

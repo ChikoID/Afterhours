@@ -1,7 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-
 import { cn } from "@/utils/cn";
-
 import "@/styles/ambient-effects.css";
 
 type AmbientVariant = "rain" | "fireflies" | "dust" | "water";

@@ -9,7 +9,6 @@ const required = (name: string): string => {
   if (!value) throw new Error(`${name} belum dikonfigurasi`);
   return value;
 };
-
 const seedFiles = [
   "001_users_sessions.sql",
   "002_stories.sql",
@@ -23,10 +22,8 @@ const seedFiles = [
   "010_square_threads.sql",
   "011_room_decorations.sql",
 ];
-
 const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));
 const seedsDirectory = path.resolve(scriptDirectory, "../../../database/seeds");
-
 const connection = await mysql.createConnection({
   host: process.env.DB_HOST ?? "127.0.0.1",
   port: Number(process.env.DB_PORT ?? "3306"),

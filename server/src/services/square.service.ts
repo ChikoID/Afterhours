@@ -88,7 +88,6 @@ export function parseSquarePostFilters(
 ): SquarePostFilters | null {
   const topicId =
     query.topicId === undefined ? null : parseQueryId(query.topicId);
-
   const beforeId =
     query.beforeId === undefined ? null : parseQueryId(query.beforeId);
 
@@ -126,16 +125,10 @@ export interface CreateSquareReportInput {
   reason: SquareReportReason;
 }
 
-/**
- * Memvalidasi ID yang berasal dari route parameter.
- */
 export function parseSquareResourceId(value: unknown): number | null {
   return parseQueryId(value);
 }
 
-/**
- * Memvalidasi anonymous reply.
- */
 export function parseSquareReplyInput(
   input: unknown,
 ): CreateSquareReplyInput | null {
@@ -160,9 +153,6 @@ export function parseSquareReplyInput(
   };
 }
 
-/**
- * Memvalidasi cursor pagination.
- */
 export function parseSquareReplyFilters(
   query: Record<string, unknown>,
 ): SquareReplyFilters | null {
@@ -178,9 +168,6 @@ export function parseSquareReplyFilters(
   };
 }
 
-/**
- * Memvalidasi alasan pelaporan.
- */
 export function parseSquareReportInput(
   input: unknown,
 ): CreateSquareReportInput | null {
@@ -189,7 +176,6 @@ export function parseSquareReportInput(
   }
 
   const body = input as Record<string, unknown>;
-
   const reason = SQUARE_REPORT_REASONS.find((item) => item === body.reason);
 
   if (!reason) {
@@ -226,7 +212,6 @@ export function parseSquareContributionFilters(
     query.kind === undefined
       ? "posts"
       : parseSquareContributionKind(query.kind);
-
   const beforeId =
     query.beforeId === undefined ? null : parseQueryId(query.beforeId);
 

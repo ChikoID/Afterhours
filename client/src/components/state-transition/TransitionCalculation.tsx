@@ -1,11 +1,7 @@
 import { FiX, FiArrowRight } from "react-icons/fi";
-
 import { NARRATIVE_STATE_LABELS } from "@afterhours/matrix";
-
 import { cn } from "@/utils/cn";
-
 import MatrixDisplay from "@/components/matrix-lens/MatrixDisplay";
-
 import type { StateLabResult } from "@/types/state-transition";
 
 interface TransitionCalculationProps {

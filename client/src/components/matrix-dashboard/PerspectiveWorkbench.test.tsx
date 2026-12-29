@@ -1,6 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
-
 import PerspectiveWorkbench from "@/components/matrix-dashboard/PerspectiveWorkbench";
 
 vi.mock("@/services/matrix.service", () => ({

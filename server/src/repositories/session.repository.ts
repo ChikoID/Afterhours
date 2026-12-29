@@ -1,7 +1,5 @@
 import type { RowDataPacket } from "mysql2";
-
 import { pool } from "../config/database.js";
-
 import type { PublicUser } from "../types/auth.js";
 
 interface SessionUserRow extends RowDataPacket {
@@ -52,7 +50,6 @@ export async function findSessionUser(
       `,
     [tokenHash],
   );
-
   const user = rows[0];
 
   if (!user) {

@@ -1,5 +1,4 @@
 import { multiplyMatrices } from "./operations.js";
-
 import {
   applyStateTransition,
   isStateTransitionMatrix,
@@ -74,15 +73,11 @@ export function summarizeStateJourney(
   history: readonly StateJourneyStep[],
 ): StateJourneySummary {
   const initialState = history[0]?.stateBefore ?? finalState;
-
   const composedMatrix = composeStateTransitions(
     history.map((step) => step.matrix),
   );
-
   const calculation = applyStateTransition(initialState, composedMatrix);
-
   const calculatedFinalState = calculation.nextState;
-
   const maxDifference = getStateDifference(calculatedFinalState, finalState);
 
   let historyMatches = history.length === expectedStepCount;
@@ -91,12 +86,9 @@ export function summarizeStateJourney(
 
   history.forEach((step, index) => {
     const transition = applyStateTransition(step.stateBefore, step.matrix);
-
     const correctStepNumber = step.stepNumber === index + 1;
-
     const previousStateMatches =
       getStateDifference(previousState, step.stateBefore) <= EPSILON;
-
     const calculatedStateMatches =
       getStateDifference(transition.nextState, step.stateAfter) <= EPSILON;
 

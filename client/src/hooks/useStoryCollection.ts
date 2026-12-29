@@ -1,9 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
-
 import { storySessionService } from "@/services/story-session.service";
-
 import { useStoryRealtime } from "@/contexts/story-realtime-context";
-
 import type { StoryCollectionResponse } from "@/types/story-collection";
 
 interface CollectionResult {
@@ -15,13 +12,9 @@ interface CollectionResult {
 
 export function useStoryCollection() {
   const { subscribe, connected } = useStoryRealtime();
-
   const [beforeId, setBeforeId] = useState<number | null>(null);
-
   const [revision, setRevision] = useState(0);
-
   const [result, setResult] = useState<CollectionResult | null>(null);
-
   const refresh = useCallback(() => {
     setRevision((previous) => previous + 1);
   }, []);
@@ -66,11 +59,8 @@ export function useStoryCollection() {
   }, [beforeId, revision]);
 
   const current = result?.beforeId === beforeId ? result : null;
-
   const data = current?.data ?? null;
-
   const loading = current === null;
-
   const refreshing = Boolean(current) && current?.revision !== revision;
 
   function loadOlder() {

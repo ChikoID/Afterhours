@@ -1,11 +1,8 @@
 import type { FormEvent } from "react";
-
 import { motion, useReducedMotion } from "motion/react";
 import { FiBookOpen, FiLoader, FiLock, FiPlus, FiSave } from "react-icons/fi";
-
 import { cn } from "@/utils/cn";
 import type { StoryInput } from "@/types/story";
-
 import { EmotionControls } from "@/components/quiet-room/EmotionControls";
 import { LanternPreview } from "@/components/lantern/LanternPreview";
 

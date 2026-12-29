@@ -1,6 +1,5 @@
 import { memo } from "react";
 import { FiPackage } from "react-icons/fi";
-
 import { cn } from "@/utils/cn";
 import { DECORATION_ATLAS, getDecorationPosition } from "@/config/personalRoomAssets";
 

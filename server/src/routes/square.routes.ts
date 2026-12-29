@@ -1,11 +1,7 @@
 import { Router, type Request, type Response } from "express";
-
 import { rateLimit } from "express-rate-limit";
-
 import { requireAuth } from "../middlewares/auth.middleware.js";
-
 import { requireTrustedOrigin } from "../middlewares/origin.middleware.js";
-
 import {
   findSquareTopics,
   findSquarePosts,
@@ -14,7 +10,6 @@ import {
   findSquareContributions,
   withdrawSquareContribution,
 } from "../repositories/square.repository.js";
-
 import {
   findSquareReplies,
   createSquareReply,
@@ -22,7 +17,6 @@ import {
   reportSquareReply,
   type SquareReportResult,
 } from "../repositories/square-thread.repository.js";
-
 import {
   parseSquareResourceId,
   parseSquareReplyInput,
@@ -33,23 +27,18 @@ import {
   parseSquareContributionKind,
   parseSquareContributionFilters,
 } from "../services/square.service.js";
-
 import { sendSuccess, sendError } from "../utils/response.js";
-
 import {
   parsePerspectiveDiscoveryInput,
   discoverPerspectives,
 } from "../services/perspective-discovery.service.js";
-
 import {
   notifySquareChange,
   type SquareChangeScope,
 } from "../sockets/midnight-square.socket.js";
-
 import type { Server } from "socket.io";
 
 const router = Router();
-
 const publishLimiter = rateLimit({
   windowMs: 60_000,
 
@@ -71,7 +60,6 @@ const publishLimiter = rateLimit({
     );
   },
 });
-
 const threadLimiter = rateLimit({
   windowMs: 60_000,
 
@@ -93,7 +81,6 @@ const threadLimiter = rateLimit({
     );
   },
 });
-
 const reportLimiter = rateLimit({
   windowMs: 60_000,
 
@@ -115,7 +102,6 @@ const reportLimiter = rateLimit({
     );
   },
 });
-
 const perspectiveDiscoveryLimiter = rateLimit({
   windowMs: 60_000,
 
@@ -137,7 +123,6 @@ const perspectiveDiscoveryLimiter = rateLimit({
     );
   },
 });
-
 const contributionLimiter = rateLimit({
   windowMs: 60_000,
 
@@ -210,7 +195,6 @@ router.use((_req, res, next) => {
 router.use(requireTrustedOrigin);
 router.use(requireAuth);
 
-// Get active discussion topics
 router.get("/topics", async (_req, res, next) => {
   try {
     const topics = await findSquareTopics();
@@ -225,7 +209,6 @@ router.get("/topics", async (_req, res, next) => {
   }
 });
 
-// Get anonymous discussion posts
 router.get("/posts", async (req, res, next) => {
   try {
     const filters = parseSquarePostFilters(req.query);
@@ -247,7 +230,6 @@ router.get("/posts", async (req, res, next) => {
   }
 });
 
-// Publish an anonymous discussion
 router.post("/posts", publishLimiter, async (req, res, next) => {
   try {
     const input = parseSquarePostInput(req.body);
@@ -262,7 +244,6 @@ router.post("/posts", publishLimiter, async (req, res, next) => {
     }
 
     const userId = req.authUser!.id;
-
     const postId = await createSquarePost(userId, input);
 
     if (postId === null) {
@@ -289,11 +270,9 @@ router.post("/posts", publishLimiter, async (req, res, next) => {
   }
 });
 
-// Get anonymous discussion replies
 router.get("/posts/:postId/replies", async (req, res, next) => {
   try {
     const postId = parseSquareResourceId(req.params.postId);
-
     const filters = parseSquareReplyFilters(req.query);
 
     if (postId === null || !filters) {
@@ -326,11 +305,9 @@ router.get("/posts/:postId/replies", async (req, res, next) => {
   }
 });
 
-// Publish an anonymous reply
 router.post("/posts/:postId/replies", threadLimiter, async (req, res, next) => {
   try {
     const postId = parseSquareResourceId(req.params.postId);
-
     const input = parseSquareReplyInput(req.body);
 
     if (postId === null || !input) {
@@ -353,8 +330,7 @@ router.post("/posts/:postId/replies", threadLimiter, async (req, res, next) => {
       );
     }
 
-    // Notify clients after the reply has been saved.
-    publishSquareChange(req, "replies");
+publishSquareChange(req, "replies");
 
     return sendSuccess(
       res,
@@ -369,11 +345,9 @@ router.post("/posts/:postId/replies", threadLimiter, async (req, res, next) => {
   }
 });
 
-// Report an anonymous post
 router.post("/posts/:postId/report", reportLimiter, async (req, res, next) => {
   try {
     const postId = parseSquareResourceId(req.params.postId);
-
     const input = parseSquareReportInput(req.body);
 
     if (postId === null || !input) {
@@ -397,16 +371,13 @@ router.post("/posts/:postId/report", reportLimiter, async (req, res, next) => {
   }
 });
 
-// Report an anonymous reply
 router.post(
   "/posts/:postId/replies/:replyId/report",
   reportLimiter,
   async (req, res, next) => {
     try {
       const postId = parseSquareResourceId(req.params.postId);
-
       const replyId = parseSquareResourceId(req.params.replyId);
-
       const input = parseSquareReportInput(req.body);
 
       if (postId === null || replyId === null || !input) {
@@ -452,7 +423,6 @@ router.post(
         req.authUser!.id,
         input.topicId,
       );
-
       const result = discoverPerspectives(input.perspective, candidates);
 
       return sendSuccess(
@@ -493,7 +463,6 @@ router.delete(
   async (req, res, next) => {
     try {
       const kind = parseSquareContributionKind(req.params.kind);
-
       const id = parseSquareResourceId(req.params.id);
 
       if (kind === null || id === null) {

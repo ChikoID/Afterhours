@@ -7,7 +7,6 @@ import { StoryScene } from "@/components/story-player/StoryScene";
 import { StoryChoiceList } from "@/components/story-player/StoryChoiceList";
 import { StoryEndingScreen } from "@/components/story-player/StoryEndingScreen";
 import StateVectorBars from "@/components/state-transition/StateVectorBars";
-
 import { cn } from "@/utils/cn";
 import type { StorySession } from "@/types/story-session";
 
@@ -27,17 +26,13 @@ export function InteractiveStoryPlayer({
   className,
 }: InteractiveStoryPlayerProps) {
   const reduceMotion = useReducedMotion();
-
   const isCompleted = session.status === "completed";
-
   const latestStep = session.history[session.history.length - 1];
-
   const previousState =
     latestStep?.stepNumber === session.stepCount &&
     latestStep.toNodeKey === session.currentNode.nodeKey
       ? latestStep.stateBefore
       : undefined;
-
   const sceneKey = [
     session.id,
     session.runNumber,
@@ -54,7 +49,7 @@ export function InteractiveStoryPlayer({
         className,
       )}
     >
-      {/* Story environment */}
+      {}
       <div className="relative h-44 overflow-hidden sm:h-64">
         <img
           src={cafeImage}
@@ -89,7 +84,7 @@ export function InteractiveStoryPlayer({
       </div>
 
       <div className="grid gap-5 p-4 sm:p-6 lg:grid-cols-[minmax(0,1fr)_280px]">
-        {/* Main story */}
+        {}
         <motion.div
           key={sceneKey}
           initial={reduceMotion ? false : { opacity: 0, y: 8 }}
@@ -115,7 +110,7 @@ export function InteractiveStoryPlayer({
           )}
         </motion.div>
 
-        {/* Narrative state sidebar */}
+        {}
         <aside
           className={cn(
             "h-fit space-y-5 rounded-xl border",

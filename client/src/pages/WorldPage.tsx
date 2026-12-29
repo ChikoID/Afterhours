@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router";
 import { FiHome, FiArrowRight } from "react-icons/fi";
-
 import { worldHotspots } from "@/features/world/world-map.config";
 import WorldMap from "@/features/world/components/WorldMap";
 import LocationPanel from "@/features/world/components/LocationPanel";
@@ -13,7 +12,6 @@ export default function WorldPage() {
   const [selectedId, setSelectedId] = useState<string>(
     worldHotspots[0]?.id ?? "",
   );
-
   const selectedLocation =
     worldHotspots.find((location) => location.id === selectedId) ??
     worldHotspots[0];
@@ -24,7 +22,7 @@ export default function WorldPage() {
 
   return (
     <section className="space-y-7">
-      {/* Page heading */}
+      {}
       <div>
         <h1 className="page-title">Explore the Night</h1>
 
@@ -33,7 +31,7 @@ export default function WorldPage() {
         </p>
       </div>
 
-      {/* Virtual world */}
+      {}
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_260px]">
         <div className="space-y-4">
           <WorldMap

@@ -1,5 +1,4 @@
 import { useState } from "react";
-
 import {
   calculateVectorSimilarity,
   type DiscoveryResult,
@@ -49,7 +48,6 @@ const controls = [
     variant: "calmness",
   },
 ] as const;
-
 const DEFAULT_CANDIDATE: EmotionVector = [0.4, 0.3, 0.2, 0.1];
 
 export default function SimilarityPreview({
@@ -62,19 +60,15 @@ export default function SimilarityPreview({
   const [error, setError] = useState<string | null>(null);
   const [discovery, setDiscovery] = useState<DiscoverySnapshot | null>(null);
   const result = calculateVectorSimilarity(emotion, candidate);
-
   const [verifying, setVerifying] = useState(false);
   const [verification, setVerification] =
     useState<SimilarityVerification | null>(null);
   const [verifyError, setVerifyError] = useState<string | null>(null);
-
   const similarityPercent =
     result.similarity === null ? null : result.similarity * 100;
-
   const discoveryIsCurrent =
     discovery?.emotion.every((value, index) => value === emotion[index]) ??
     false;
-
   const verificationIsCurrent =
     verification !== null &&
     verification.reference.every((value, index) => value === emotion[index]) &&
@@ -118,7 +112,6 @@ export default function SimilarityPreview({
 
     const referenceSnapshot = emotion;
     const candidateSnapshot = candidate;
-
     const expected = calculateVectorSimilarity(
       referenceSnapshot,
       candidateSnapshot,
@@ -129,18 +122,14 @@ export default function SimilarityPreview({
         referenceSnapshot,
         candidateSnapshot,
       );
-
       const tolerance = 0.0000001;
-
       const similarityMatches =
         expected.similarity === null
           ? response.similarity === null
           : response.similarity !== null &&
             Math.abs(expected.similarity - response.similarity) < tolerance;
-
       const dotMatches =
         Math.abs(expected.dotProduct - response.dotProduct) < tolerance;
-
       const magnitudeMatches =
         Math.abs(expected.magnitudeA - response.magnitudeA) < tolerance &&
         Math.abs(expected.magnitudeB - response.magnitudeB) < tolerance;
@@ -172,7 +161,7 @@ export default function SimilarityPreview({
       </h2>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        {/* Candidate vector */}
+        {}
         <div className="space-y-4">
           <div className="rounded-xl bg-midnight p-4">
             <h3 className="font-pixel text-xl text-lavender">
@@ -199,7 +188,7 @@ export default function SimilarityPreview({
           ))}
         </div>
 
-        {/* Similarity output */}
+        {}
         <div className="space-y-4">
           <div className="rounded-xl bg-midnight p-5">
             <p className="text-sm text-starlight/60">Cosine Similarity</p>
@@ -326,7 +315,7 @@ export default function SimilarityPreview({
         </p>
       )}
 
-      {/* Discovery API results */}
+      {}
       {showDiscovery && discovery && (
         <div className="space-y-3">
           {!discoveryIsCurrent ? (

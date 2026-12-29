@@ -2,19 +2,13 @@ import { useRef, useState } from "react";
 import { Link } from "react-router";
 import { motion, useReducedMotion } from "motion/react";
 import { FiArrowLeft, FiCoffee } from "react-icons/fi";
-
 import { cn } from "@/utils/cn";
-
 import { StoryCatalog } from "@/components/heartbreak-cafe/StoryCatalog";
 import { HeartbreakCafeScene } from "@/components/heartbreak-cafe/HeartbreakCafeScene";
 import { useInteractiveStories } from "@/hooks/useInteractiveStories";
-
 import { StoryRealtimeProvider } from "@/contexts/StoryRealtimeProvider";
-
 import { StoryMemoryShelf } from "@/components/heartbreak-cafe/StoryMemoryShelf";
-
 import { useAuth } from "@/hooks/useAuth";
-
 import type { CafeFocusRequest, CafeHotspotId } from "@/types/cafe-hotspot";
 
 const DEFAULT_STORY_SLUG = "the-last-cup";
@@ -35,7 +29,6 @@ function HeartbreakCafeContent() {
   const reduceMotion = useReducedMotion();
   const catalogRef = useRef<HTMLElement>(null);
   const requestId = useRef(0);
-
   const [activeHotspot, setActiveHotspot] = useState<CafeHotspotId | null>(
     null,
   );

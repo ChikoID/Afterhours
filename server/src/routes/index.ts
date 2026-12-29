@@ -1,5 +1,4 @@
 import { Router } from "express";
-
 import authRoutes from "./auth.routes.js";
 import profileRoutes from "./profile.routes.js";
 import healthRoutes from "./health.routes.js";

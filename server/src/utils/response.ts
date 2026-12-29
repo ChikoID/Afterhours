@@ -1,5 +1,4 @@
 import type { Response } from "express";
-
 import type { ApiSuccess, ApiError } from "../types/api.js";
 
 export function sendSuccess<T>(

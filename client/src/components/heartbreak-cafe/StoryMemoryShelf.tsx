@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-
 import {
   FiArchive,
   FiBookOpen,
@@ -7,13 +6,9 @@ import {
   FiRefreshCw,
   FiX,
 } from "react-icons/fi";
-
 import { cn } from "@/utils/cn";
-
 import { useStoryCollection } from "@/hooks/useStoryCollection";
-
 import { storySessionService } from "@/services/story-session.service";
-
 import type { CompletedJourneyDetail } from "@/types/story-collection";
 
 interface StoryMemoryShelfProps {
@@ -34,15 +29,11 @@ export function StoryMemoryShelf({
   className,
 }: StoryMemoryShelfProps) {
   const collection = useStoryCollection();
-
   const [activeTab, setActiveTab] = useState<"active" | "completed">(
     "completed",
   );
-
   const [selectedEnding, setSelectedEnding] = useState<number | null>(null);
-
   const [detailResult, setDetailResult] = useState<DetailResult | null>(null);
-
   const [detailRevision, setDetailRevision] = useState(0);
 
   useEffect(() => {
@@ -84,7 +75,6 @@ export function StoryMemoryShelf({
     selectedEnding !== null && detailResult?.endingId === selectedEnding
       ? detailResult
       : null;
-
   const journey = currentDetail?.journey ?? null;
 
   function closeDetail() {
@@ -99,7 +89,7 @@ export function StoryMemoryShelf({
         className,
       )}
     >
-      {/* Header */}
+      {}
       <header className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <div
@@ -158,7 +148,7 @@ export function StoryMemoryShelf({
         </div>
       </header>
 
-      {/* Tabs */}
+      {}
       <div className="grid grid-cols-2 gap-2">
         {(
           [
@@ -187,7 +177,7 @@ export function StoryMemoryShelf({
         ))}
       </div>
 
-      {/* Loading and error states */}
+      {}
       {collection.loading && (
         <p role="status" className="py-5 text-center text-sm text-slate-400">
           Loading your journeys...
@@ -200,7 +190,7 @@ export function StoryMemoryShelf({
         </p>
       )}
 
-      {/* Current journeys */}
+      {}
       {!collection.loading && !collection.error && activeTab === "active" && (
         <div className="grid gap-3 sm:grid-cols-2">
           {collection.activeJourneys.map((item) => (
@@ -246,7 +236,7 @@ export function StoryMemoryShelf({
         </div>
       )}
 
-      {/* Completed journeys */}
+      {}
       {!collection.loading &&
         !collection.error &&
         activeTab === "completed" && (
@@ -302,7 +292,7 @@ export function StoryMemoryShelf({
               </p>
             )}
 
-            {/* Cursor pagination */}
+            {}
             <div className="flex flex-wrap gap-3">
               {!collection.isLatestPage && (
                 <button
@@ -338,7 +328,7 @@ export function StoryMemoryShelf({
           </div>
         )}
 
-      {/* Completed journey detail */}
+      {}
       {selectedEnding !== null && activeTab === "completed" && (
         <div
           className={cn(
@@ -396,7 +386,7 @@ export function StoryMemoryShelf({
                 </h4>
               </div>
 
-              {/* Final narrative state */}
+              {}
               <div className="space-y-3">
                 <h5 className="text-sm text-slate-300">
                   Final Narrative State
@@ -437,7 +427,7 @@ export function StoryMemoryShelf({
                 })}
               </div>
 
-              {/* Historical choices */}
+              {}
               <details className="rounded-xl border border-white/10 p-4">
                 <summary className="cursor-pointer text-sm text-slate-200">
                   Choice History
@@ -465,7 +455,7 @@ export function StoryMemoryShelf({
                 </ol>
               </details>
 
-              {/* Historical matrix */}
+              {}
               <details className="rounded-xl border border-white/10 p-4">
                 <summary className="cursor-pointer text-sm text-violet-200">
                   Journey Matrix

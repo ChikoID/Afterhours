@@ -5,7 +5,6 @@ import { getAuthRedirect } from "@/utils/authRedirect";
 
 export function GuestRoute() {
   const { status } = useAuth();
-
   const location = useLocation();
 
   if (status === "checking" || status === "unavailable") {

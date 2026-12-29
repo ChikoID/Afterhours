@@ -1,12 +1,10 @@
 import { motion, useReducedMotion } from "motion/react";
-
 import {
   calculateLantern,
   LANTERN_BODY_WIDTH,
   LANTERN_BODY_HEIGHT,
   type EmotionVector,
 } from "@afterhours/matrix";
-
 import { cn } from "@/utils/cn";
 
 interface EmotionalLanternProps {
@@ -24,7 +22,6 @@ const sizeVariants = {
   md: "size-40",
   lg: "size-56",
 };
-
 const displayScale = {
   sm: 0.6,
   md: 1,
@@ -38,20 +35,15 @@ export function EmotionalLantern({
   className,
 }: EmotionalLanternProps) {
   const reduceMotion = useReducedMotion();
-
   const lantern = calculateLantern(emotions);
-
   const [[a, b], [c, d]] = lantern.matrices.combined;
-
   const { hex, rgb } = lantern.color;
-
   const glow = `rgba(
     ${rgb[0]},
     ${rgb[1]},
     ${rgb[2]},
     ${lantern.glowOpacity}
   )`;
-
   const floating = animated && !reduceMotion;
 
   return (

@@ -1,11 +1,9 @@
 import { describe, expect, it } from "vitest";
-
 import {
   determinant2x2,
   calculateAreaScale,
   calculateTransformedArea,
 } from "../src/matrix/determinant.js";
-
 import { composeTransformation } from "../src/matrix/transformation.js";
 
 describe("Determinant Engine", () => {

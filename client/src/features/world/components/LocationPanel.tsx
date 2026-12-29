@@ -2,7 +2,6 @@ import { motion } from "motion/react";
 import { FaArrowRight } from "react-icons/fa6";
 import { cn } from "@/utils/cn";
 import ButtonLink from "@/components/ui/ButtonLink";
-
 import type { WorldHotspotLocation } from "@/features/world/world-map.config";
 
 type LocationPanelProps = {

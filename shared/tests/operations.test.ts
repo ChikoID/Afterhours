@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-
 import {
   getMatrixShape,
   addMatrices,
@@ -25,7 +24,6 @@ describe("Matrix Operations", () => {
       [1, 2],
       [3, 4],
     ];
-
     const b = [
       [5, 6],
       [7, 8],
@@ -42,7 +40,6 @@ describe("Matrix Operations", () => {
       [2, 3],
       [1, 4],
     ];
-
     const b = [[5], [6]];
 
     expect(multiplyMatrices(a, b)).toEqual([[28], [29]]);

@@ -1,5 +1,4 @@
 import { FiBookOpen, FiCoffee, FiMail, FiArchive } from "react-icons/fi";
-
 import type { CafeHotspotData } from "@/types/cafe-hotspot";
 
 export const CAFE_HOTSPOTS: CafeHotspotData[] = [

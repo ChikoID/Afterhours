@@ -1,7 +1,5 @@
 import { motion, useReducedMotion } from "motion/react";
-
 import { cn } from "@/utils/cn";
-
 import type { SquareHotspotData } from "@/types/square-hotspot";
 
 interface SquareHotspotProps {
@@ -18,7 +16,6 @@ export function SquareHotspot({
   className,
 }: SquareHotspotProps) {
   const Icon = hotspot.icon;
-
   const reduceMotion = useReducedMotion();
 
   return (
@@ -81,7 +78,7 @@ export function SquareHotspot({
           className={cn("size-4 sm:size-5", hotspot.accent)}
         />
 
-        {/* Hover tooltip */}
+        {}
         <span
           aria-hidden="true"
           className={cn(

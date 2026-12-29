@@ -1,13 +1,9 @@
 import { useCallback, useEffect, useState } from "react";
-
 import { FiBookmark, FiHeart } from "react-icons/fi";
-
 import { cn } from "@/utils/cn";
 import { createLanternSocket } from "@/lib/lanternSocket";
-
 import { useCollectionPage } from "@/hooks/useCollectionPage";
 import { interactionService } from "@/services/interaction.service";
-
 import MemoryCard from "@/components/interaction/MemoryCard";
 import SupportMessageCard from "@/components/interaction/SupportMessageCard";
 import CollectionPagination from "@/components/interaction/CollectionPagination";
@@ -21,21 +17,14 @@ export default function QuietRoomCollections({
   className,
 }: QuietRoomCollectionsProps) {
   const [revision, setRevision] = useState(0);
-
   const [selectedId, setSelectedId] = useState<number | null>(null);
-
   const [removing, setRemoving] = useState<number | null>(null);
-
   const [error, setError] = useState("");
-
   const refresh = useCallback(() => {
     setRevision((previous) => previous + 1);
   }, []);
-
   const memories = useCollectionPage(interactionService.getMemories, revision);
-
   const inbox = useCollectionPage(interactionService.getReceived, revision);
-
   const selectedStory =
     memories.items.find((memory) => memory.storyId === selectedId)?.story ??
     null;

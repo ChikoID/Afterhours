@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-
 import {
   createRoomProductionMatrix,
   createRoomActiveVector,
@@ -12,7 +11,6 @@ import {
   ROOM_MAX_IDLE_MINUTES,
   ROOM_MAX_PLACEMENTS,
 } from "../src/index.js";
-
 import type { RoomProductionDecoration } from "../src/index.js";
 
 const decorations: RoomProductionDecoration[] = [
@@ -251,7 +249,6 @@ describe("Room Resource Settlement", () => {
 
   it("discards elapsed time beyond the idle cap", () => {
     const nowMs = 1440 * 60_000;
-
     const result = settleRoomProduction({
       balance: [0, 0, 0],
 

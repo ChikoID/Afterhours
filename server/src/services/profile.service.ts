@@ -2,7 +2,6 @@ import {
   findUserById,
   updateUserProfile,
 } from "../repositories/user.repository.js";
-
 import type { PublicUser } from "../types/auth.js";
 import type { UpdateProfileInput } from "../types/profile.js";
 

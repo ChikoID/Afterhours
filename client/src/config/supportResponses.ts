@@ -5,7 +5,6 @@ import {
   FiMoon,
   FiMessageCircle,
 } from "react-icons/fi";
-
 import type { IconType } from "react-icons";
 import type { SupportKind } from "@/types/interaction";
 

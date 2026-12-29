@@ -1,6 +1,5 @@
 import { isEmotionVector } from "@afterhours/matrix";
 import type { StoryInput } from "../types/story.js";
-
 import {
   createStory,
   findPrivateStories,
@@ -19,7 +18,6 @@ export function parseStoryInput(body: unknown): StoryInput | null {
   }
 
   const input = body as Record<string, unknown>;
-
   const allowedFields = ["title", "content", "emotions"];
 
   if (Object.keys(input).some((key) => !allowedFields.includes(key))) {

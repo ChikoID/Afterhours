@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-
 import { storyService } from "@/services/story.service";
 import { ApiRequestError } from "@/services/api";
 import type { Story, StoryInput } from "@/types/story";
@@ -46,18 +45,14 @@ export function useQuietRoom() {
   const [journalError, setJournalError] = useState("");
   const [success, setSuccess] = useState("");
   const [publishing, setPublishing] = useState(false);
-
   const isDirty = JSON.stringify(draft) !== JSON.stringify(savedDraft);
-
   const isValid =
     draft.title.trim().length >= 1 &&
     draft.title.trim().length <= 120 &&
     draft.content.trim().length >= 1 &&
     draft.content.trim().length <= 5000;
-
   const isBusy = loading || loadingMore || saving || deleting || publishing;
   const canRelease = draft.id !== null && !isDirty && !isBusy;
-
   const canSave = isValid && isDirty && !isBusy;
 
   useEffect(() => {
@@ -172,12 +167,10 @@ export function useQuietRoom() {
 
         emotions: draft.emotions,
       };
-
       const result =
         draft.id === null
           ? await storyService.create(input)
           : await storyService.update(draft.id, input);
-
       const nextDraft = createDraft(result.story);
 
       setDraft(nextDraft);
@@ -198,7 +191,6 @@ export function useQuietRoom() {
     if (isBusy) return;
 
     const isCurrentStory = draft.id === storyId;
-
     const message =
       isCurrentStory && isDirty
         ? "Delete this story and discard your unsaved changes?"

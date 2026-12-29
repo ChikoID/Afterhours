@@ -1,11 +1,7 @@
 import type { ReactNode } from "react";
-
 import { afterEach, describe, expect, it, vi } from "vitest";
-
 import { act, renderHook } from "@testing-library/react";
-
 import { SquareRealtimeProvider } from "@/contexts/SquareRealtimeProvider";
-
 import { useSquareRealtime } from "@/hooks/useSquareRealtime";
 
 const mocked = vi.hoisted(() => {
@@ -127,7 +123,6 @@ describe("SquareRealtimeProvider", () => {
     expect(result.current.connected).toBe(false);
 
     const postsBefore = result.current.postsRevision;
-
     const repliesBefore = result.current.repliesRevision;
 
     act(() => {

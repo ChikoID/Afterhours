@@ -1,7 +1,5 @@
 import type { RowDataPacket, ResultSetHeader } from "mysql2";
-
 import { pool } from "../config/database.js";
-
 import type {
   CreateSquareReplyInput,
   SquareReplyFilters,
@@ -31,12 +29,6 @@ function isDuplicateEntry(error: unknown): boolean {
   );
 }
 
-/**
- * Membaca balasan anonim dengan cursor pagination.
- *
- * LEFT JOIN memungkinkan thread kosong dibedakan
- * dari posting yang sudah tidak tersedia.
- */
 export async function findSquareReplies(
   postId: number,
   filters: SquareReplyFilters,
@@ -93,9 +85,7 @@ export async function findSquareReplies(
       },
     ];
   });
-
   const hasMore = availableReplies.length > REPLY_PAGE_SIZE;
-
   const replies = availableReplies.slice(0, REPLY_PAGE_SIZE);
 
   return {
@@ -107,9 +97,6 @@ export async function findSquareReplies(
   };
 }
 
-/**
- * Mengirim balasan anonim hanya pada posting aktif.
- */
 export async function createSquareReply(
   userId: number,
   postId: number,
@@ -141,9 +128,6 @@ export async function createSquareReply(
   return result.affectedRows === 1 ? result.insertId : null;
 }
 
-/**
- * Melaporkan posting anonim.
- */
 export async function reportSquarePost(
   reporterId: number,
   postId: number,
@@ -184,9 +168,6 @@ export async function reportSquarePost(
   }
 }
 
-/**
- * Melaporkan sebuah balasan dalam thread.
- */
 export async function reportSquareReply(
   reporterId: number,
   postId: number,

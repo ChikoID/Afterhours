@@ -1,15 +1,19 @@
 import LandingHeader from "@/features/landing/components/LandingHeader";
 import LandingHero from "@/features/landing/components/LandingHero";
 import LandingPlaces from "@/features/landing/components/LandingPlaces";
+import LandingCTA from "@/features/landing/components/LandingCTA";
 
 export default function LandingPage() {
   return (
     <div className="relative min-h-screen bg-midnight">
       <LandingHeader />
 
-      <main className="mx-auto">
+      <main>
         <LandingHero />
+
         <LandingPlaces />
+
+        <LandingCTA />
       </main>
 
       <footer className="border-t border-white/10">

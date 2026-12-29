@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-
 import {
   createScalingMatrix,
   createRotationMatrix,
@@ -50,7 +49,6 @@ describe("Transformation Engine", () => {
 
   it("mengubah koordinat objek", () => {
     const matrix = createScalingMatrix(2, 3);
-
     const points = [
       [1, 2],
       [3, 4],
@@ -69,7 +67,6 @@ describe("Transformation Engine", () => {
       rotationDegrees: 0,
       shearX: 0,
     });
-
     const points = [
       [-1, 1, 1, -1],
       [-1, -1, 1, 1],

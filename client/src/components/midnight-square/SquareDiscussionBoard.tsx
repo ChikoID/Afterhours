@@ -5,15 +5,10 @@ import {
   FiChevronLeft,
   FiUser,
 } from "react-icons/fi";
-
 import { cn } from "@/utils/cn";
-
 import { useSquarePosts } from "@/hooks/useSquarePosts";
-
 import { PerspectiveSummary } from "@/components/midnight-square/PerspectiveSummary";
-
 import { SquareThread } from "@/components/midnight-square/SquareThread";
-
 import { SquareReportForm } from "@/components/midnight-square/SquareReportForm";
 
 interface SquareDiscussionBoardProps {
@@ -129,7 +124,7 @@ export function SquareDiscussionBoard({
                 "bg-slate-950/30 p-5",
               )}
             >
-              {/* Anonymous author */}
+              {}
               <header className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
                   <div
@@ -198,7 +193,7 @@ export function SquareDiscussionBoard({
         </div>
       )}
 
-      {/* Cursor pagination */}
+      {}
       <div className="flex flex-wrap justify-between gap-3">
         {!discussion.isLatestPage && (
           <button

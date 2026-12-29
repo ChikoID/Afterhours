@@ -4,7 +4,6 @@ import { AuthStatus } from "@/components/auth/AuthStatus";
 
 export function ProtectedRoute() {
   const { status } = useAuth();
-
   const location = useLocation();
 
   if (status === "checking" || status === "unavailable") {

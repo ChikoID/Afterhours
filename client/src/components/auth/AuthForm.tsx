@@ -1,16 +1,13 @@
 import { useState, type FormEvent } from "react";
-
 import {
   Link,
   useLocation,
   useNavigate,
 } from "react-router";
-
 import {
   motion,
   useReducedMotion,
 } from "motion/react";
-
 import {
   FiArrowLeft,
   FiArrowRight,
@@ -22,11 +19,8 @@ import {
   FiMoon,
   FiUser,
 } from "react-icons/fi";
-
 import { cn } from "@/utils/cn";
-
 import { useAuth } from "@/hooks/useAuth";
-
 import {
   getAuthRedirect,
 } from "@/utils/authRedirect";
@@ -51,33 +45,23 @@ export function AuthForm({
   className,
 }: AuthFormProps) {
   const { login, register } = useAuth();
-
   const navigate = useNavigate();
   const location = useLocation();
-
   const reduceMotion = useReducedMotion();
-
   const isRegister = mode === "register";
-
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
-
   const [
     confirmPassword,
     setConfirmPassword,
   ] = useState("");
-
   const [showPassword, setShowPassword] =
     useState(false);
-
   const [loading, setLoading] = useState(false);
-
   const [error, setError] = useState("");
-
   const registered =
     !isRegister &&
     location.state?.registered === true;
-
   const redirectTo = getAuthRedirect(
     location.state,
   );
@@ -152,9 +136,7 @@ export function AuthForm({
 
       await login(credentials);
 
-      // GuestRoute akan mengalihkan pengguna
-      // ketika status berubah menjadi authenticated.
-    } catch (error) {
+} catch (error) {
       setError(
         error instanceof Error
           ? error.message

@@ -1,5 +1,4 @@
 import { cn } from "@/utils/cn";
-
 import type { WorldHotspotLocation } from "@/features/world/world-map.config";
 
 type WorldHotspotProps = {
@@ -46,7 +45,7 @@ export default function WorldHotspot({
         className,
       )}
     >
-      {/* Highlight ring */}
+      {}
       <span
         aria-hidden="true"
         className={cn(
@@ -61,7 +60,7 @@ export default function WorldHotspot({
         )}
       />
 
-      {/* Main marker */}
+      {}
       <span
         className={cn(
           "relative flex h-11 w-11 items-center",
@@ -84,7 +83,7 @@ export default function WorldHotspot({
         />
       </span>
 
-      {/* Location label */}
+      {}
       <span
         aria-hidden="true"
         className={cn(

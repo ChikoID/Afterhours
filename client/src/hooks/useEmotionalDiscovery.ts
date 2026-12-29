@@ -1,9 +1,6 @@
 import { useEffect, useState } from "react";
-
 import type { EmotionVector } from "@afterhours/matrix";
-
 import { lanternService } from "@/services/lantern.service";
-
 import type {
   DiscoveryMatch,
   EmotionalDiscoveryInput,
@@ -24,7 +21,6 @@ export function useEmotionalDiscovery(
   } | null>(null);
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [resultRevision, setResultRevision] = useState<number | null>(null);
-
   const isCurrentLoad =
     query !== null &&
     loadResult?.query === query &&
@@ -99,9 +95,7 @@ export function useEmotionalDiscovery(
     setEmotions([0, 0, 0, 0]);
   }
 
-  // Invalidate results after a realtime refresh.
-  const currentMatches = resultRevision === refreshKey ? matches : [];
-
+const currentMatches = resultRevision === refreshKey ? matches : [];
   const selectedStory =
     matches.find((story) => story.id === selectedId) ?? null;
 

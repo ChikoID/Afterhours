@@ -27,7 +27,6 @@ export async function discoverStories(
   }
 
   const ranked = rankEmotionCandidates(reference, candidates);
-
   const items = ranked.slice(0, 10).map(({ story, similarity }) => ({
     id: story.id,
     title: story.title,

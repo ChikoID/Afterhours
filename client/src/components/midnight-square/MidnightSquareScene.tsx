@@ -1,14 +1,9 @@
 import { motion, useReducedMotion } from "motion/react";
-
 import { FiArrowUpRight } from "react-icons/fi";
-
 import { cn } from "@/utils/cn";
-
 import { SQUARE_HOTSPOTS } from "@/constants/square-hotspots";
-
 import { SquareHotspot } from "@/components/midnight-square/SquareHotspot";
 import AmbientEffects from "@/components/common/AmbientEffects";
-
 import type { SquareHotspotId } from "@/types/square-hotspot";
 
 const squareImage = `${import.meta.env.BASE_URL}assets/world/midnight-square.png`;
@@ -41,7 +36,7 @@ export function MidnightSquareScene({
       className={cn("space-y-4", className)}
       aria-label="Midnight Square environment"
     >
-      {/* Virtual environment */}
+      {}
       <div
         className={cn(
           "relative isolate overflow-hidden",
@@ -64,7 +59,7 @@ export function MidnightSquareScene({
 
         <AmbientEffects variant="fireflies" />
 
-        {/* Lighting overlay */}
+        {}
         <div
           aria-hidden="true"
           className={cn(
@@ -74,7 +69,7 @@ export function MidnightSquareScene({
           )}
         />
 
-        {/* Interactive objects */}
+        {}
         {SQUARE_HOTSPOTS.map((hotspot) => (
           <SquareHotspot
             key={hotspot.id}
@@ -91,7 +86,7 @@ export function MidnightSquareScene({
         Explore the square by interacting with the glowing objects.
       </p>
 
-      {/* Accessible hotspot navigation */}
+      {}
       <div
         className={cn(
           "grid grid-cols-1 gap-3",
@@ -100,7 +95,6 @@ export function MidnightSquareScene({
       >
         {SQUARE_HOTSPOTS.map((hotspot) => {
           const Icon = hotspot.icon;
-
           const active = activeHotspot === hotspot.id;
 
           return (

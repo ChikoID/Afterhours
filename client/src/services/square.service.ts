@@ -1,5 +1,4 @@
 import { apiGet, apiPost, apiDelete } from "@/services/api";
-
 import type {
   SquareTopic,
   SquarePostResponse,
@@ -19,7 +18,6 @@ import type {
 } from "@/types/square";
 
 const BASE_URL = "/api/midnight-square";
-
 export const squareService = {
   getTopics() {
     return apiGet<SquareTopic[]>(`${BASE_URL}/topics`);

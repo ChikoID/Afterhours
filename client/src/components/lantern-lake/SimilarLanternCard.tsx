@@ -1,11 +1,8 @@
 import { motion } from "motion/react";
 import { FiArrowUpRight } from "react-icons/fi";
-
 import { cn } from "@/utils/cn";
-
 import { EmotionalLantern } from "@/components/lantern/EmotionalLantern";
 import SimilarityBadge from "@/components/lantern-lake/SimilarityBadge";
-
 import type { DiscoveryMatch } from "@/types/lantern-lake";
 
 interface SimilarLanternCardProps {

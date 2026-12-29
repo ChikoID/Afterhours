@@ -11,7 +11,6 @@ import {
   FiMoon,
   FiHeart,
 } from "react-icons/fi";
-
 import { cn } from "@/utils/cn";
 import { RoomIdleCollection } from "@/components/personal-room/RoomIdleCollection";
 import { DecorationSprite } from "@/components/personal-room/DecorationSprite";
@@ -33,7 +32,6 @@ const resources = [
   { name: "Moonlight", icon: FiMoon, color: "text-violet-300" },
   { name: "Warmth", icon: FiHeart, color: "text-dusty-rose" },
 ] as const;
-
 const panel = "rounded-2xl border border-white/10 bg-panel/65 p-4 sm:p-5";
 const button =
   "inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50";

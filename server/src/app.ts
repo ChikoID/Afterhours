@@ -1,18 +1,13 @@
 import { existsSync } from "node:fs";
 import { extname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-
 import express from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
-
 import { env } from "./config/env.js";
-
 import routes from "./routes/index.js";
-
 import { notFound } from "./middlewares/notFound.js";
 import { errorHandler } from "./middlewares/errorHandler.js";
-
 import { sendSuccess } from "./utils/response.js";
 
 const app = express();
@@ -60,13 +55,10 @@ if (!env.SERVE_CLIENT) {
   });
 }
 
-// Central API Router
 app.use("/api", routes);
 
-// Unknown API endpoints
 app.use("/api", notFound);
 
-// Serve production frontend
 if (env.SERVE_CLIENT) {
   const indexFile = join(clientDist, "index.html");
 
@@ -81,10 +73,8 @@ if (env.SERVE_CLIENT) {
     }),
   );
 
-  // React Router fallback
-  app.use((req, res, next) => {
+app.use((req, res, next) => {
     const isNavigation = req.method === "GET" || req.method === "HEAD";
-
     const isReservedPath = /^\/(?:assets|socket\.io)(?:\/|$)/i.test(req.path);
 
     if (

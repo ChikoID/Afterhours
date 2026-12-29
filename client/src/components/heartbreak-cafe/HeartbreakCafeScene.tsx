@@ -1,11 +1,9 @@
 import { motion, useReducedMotion } from "motion/react";
 import { FiArrowUpRight } from "react-icons/fi";
-
 import { CAFE_HOTSPOTS } from "@/constants/cafe-hotspots";
 import { CafeHotspot } from "@/components/heartbreak-cafe/CafeHotspot";
 import AmbientEffects from "@/components/common/AmbientEffects";
 import { cn } from "@/utils/cn";
-
 import type { CafeHotspotId } from "@/types/cafe-hotspot";
 
 const cafeImage = `${import.meta.env.BASE_URL}assets/world/heartbreak-cafe.png`;

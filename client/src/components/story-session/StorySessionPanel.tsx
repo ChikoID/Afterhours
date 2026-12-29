@@ -1,13 +1,8 @@
 import { useState } from "react";
-
 import { FiPlay, FiRotateCcw, FiBookOpen } from "react-icons/fi";
-
 import { cn } from "@/utils/cn";
-
 import { useStorySession } from "@/hooks/useStorySession";
-
 import StoryProgressBadge from "@/components/story-session/StoryProgressBadge";
-
 import { InteractiveStoryPlayer } from "@/components/story-player/InteractiveStoryPlayer";
 
 interface StorySessionPanelProps {
@@ -17,9 +12,7 @@ interface StorySessionPanelProps {
 
 export function StorySessionPanel({ slug, className }: StorySessionPanelProps) {
   const progress = useStorySession(slug);
-
   const [expanded, setExpanded] = useState(false);
-
   const session = progress.session;
 
   async function startStory() {

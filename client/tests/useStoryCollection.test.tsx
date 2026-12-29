@@ -1,15 +1,9 @@
 import type { ReactNode } from "react";
-
 import { act, cleanup, renderHook, waitFor } from "@testing-library/react";
-
 import { afterEach, describe, expect, it, vi } from "vitest";
-
 import { useStoryCollection } from "@/hooks/useStoryCollection";
-
 import { StoryRealtimeContext } from "@/contexts/story-realtime-context";
-
 import { storySessionService } from "@/services/story-session.service";
-
 import type { StoryCollectionResponse } from "@/types/story-collection";
 
 function makeCollection(
@@ -96,12 +90,10 @@ afterEach(() => {
 describe("useStoryCollection", () => {
   it("loads and refreshes collection after a realtime notification", async () => {
     const realtime = createRealtimeWrapper();
-
     const getCollection = vi
       .spyOn(storySessionService, "getCollection")
       .mockResolvedValueOnce(makeCollection(0))
       .mockResolvedValueOnce(makeCollection(1));
-
     const { result, unmount } = renderHook(() => useStoryCollection(), {
       wrapper: realtime.Wrapper,
     });
@@ -130,13 +122,11 @@ describe("useStoryCollection", () => {
 
   it("loads older journeys with the correct cursor", async () => {
     const realtime = createRealtimeWrapper();
-
     const getCollection = vi
       .spyOn(storySessionService, "getCollection")
       .mockResolvedValueOnce(makeCollection(0, 100))
       .mockResolvedValueOnce(makeCollection(0))
       .mockResolvedValueOnce(makeCollection(0, 100));
-
     const { result } = renderHook(() => useStoryCollection(), {
       wrapper: realtime.Wrapper,
     });
@@ -174,15 +164,12 @@ describe("useStoryCollection", () => {
 
   it("ignores an outdated response after realtime refresh", async () => {
     const realtime = createRealtimeWrapper();
-
     const oldRequest = deferred<StoryCollectionResponse>();
     const newRequest = deferred<StoryCollectionResponse>();
-
     const getCollection = vi
       .spyOn(storySessionService, "getCollection")
       .mockReturnValueOnce(oldRequest.promise)
       .mockReturnValueOnce(newRequest.promise);
-
     const { result } = renderHook(() => useStoryCollection(), {
       wrapper: realtime.Wrapper,
     });
@@ -205,12 +192,10 @@ describe("useStoryCollection", () => {
 
     expect(result.current.activeJourneys[0].stepCount).toBe(2);
 
-    // Respons lama baru selesai setelah respons terbaru.
-    await act(async () => {
+await act(async () => {
       oldRequest.resolve(makeCollection(0));
     });
 
-    // Progres terbaru tidak boleh tertimpa respons lama.
-    expect(result.current.activeJourneys[0].stepCount).toBe(2);
+expect(result.current.activeJourneys[0].stepCount).toBe(2);
   });
 });

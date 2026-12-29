@@ -1,21 +1,17 @@
 import { useState } from "react";
 import { FiRotateCcw, FiArrowRight } from "react-icons/fi";
-
 import {
   applyStateTransition,
   NARRATIVE_STATE_LABELS,
   type NarrativeState,
   type StateTransitionMatrix,
 } from "@afterhours/matrix";
-
 import { cn } from "@/utils/cn";
 import { matrixService } from "@/services/matrix.service";
-
 import MatrixReadout from "@/components/ui/MatrixReadout";
 import MatrixVerification from "@/components/matrix-dashboard/MatrixVerification";
 
 const INITIAL_STATE: NarrativeState = [0.6, 0.3, 0.1];
-
 const CHOICES: {
   label: string;
   matrix: StateTransitionMatrix;
@@ -45,7 +41,6 @@ const CHOICES: {
     ],
   },
 ];
-
 const COLORS = ["bg-lavender", "bg-dusty-rose", "bg-sage"];
 
 function StateBars({ title, state }: { title: string; state: NarrativeState }) {
@@ -79,7 +74,6 @@ function StateBars({ title, state }: { title: string; state: NarrativeState }) {
 export default function StateTransitionWorkbench() {
   const [state, setState] = useState<NarrativeState>(INITIAL_STATE);
   const [selected, setSelected] = useState(0);
-
   const matrix = CHOICES[selected].matrix;
   const result = applyStateTransition(state, matrix);
 

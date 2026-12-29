@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Link } from "react-router";
 import { motion, useReducedMotion } from "motion/react";
 import { FiAlertCircle, FiArrowLeft, FiCheckCircle, FiHome, FiRefreshCw, FiWifi, FiWifiOff } from "react-icons/fi";
-
 import { cn } from "@/utils/cn";
 import { usePersonalRoom } from "@/hooks/usePersonalRoom";
 import { useNavigationGuard } from "@/hooks/useNavigationGuard";

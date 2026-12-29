@@ -1,15 +1,10 @@
 import { useMemo, useState } from "react";
 import { motion } from "motion/react";
-
 import { FiGrid, FiSliders, FiRotateCcw } from "react-icons/fi";
-
 import { calculateLantern, type EmotionVector } from "@afterhours/matrix";
-
 import { cn } from "@/utils/cn";
-
 import { EmotionControls } from "@/components/quiet-room/EmotionControls";
 import { EmotionalLantern } from "@/components/lantern/EmotionalLantern";
-
 import ColorMatrixPanel from "@/components/matrix-lens/ColorMatrixPanel";
 import TransformationMatrixPanel from "@/components/matrix-lens/TransformationMatrixPanel";
 import SimilarityBreakdown from "@/components/matrix-lens/SimilarityBreakdown";
@@ -26,13 +21,9 @@ export default function MatrixLens({
   className,
 }: MatrixLensProps) {
   const [expanded, setExpanded] = useState(false);
-
   const [experiment, setExperiment] = useState<EmotionVector | null>(null);
-
   const isExperiment = experiment !== null;
-
   const activeEmotions = experiment ?? emotions;
-
   const result = useMemo(
     () => calculateLantern(activeEmotions),
     [activeEmotions],

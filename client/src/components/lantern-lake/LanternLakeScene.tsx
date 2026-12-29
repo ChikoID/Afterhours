@@ -1,5 +1,4 @@
 import { cn } from "@/utils/cn";
-
 import { LANTERN_LAKE_SLOTS } from "@/config/lanternLakeSlots";
 import { FloatingLantern } from "@/components/lantern-lake/FloatingLantern";
 import type { LakeStory } from "@/types/lantern-lake";

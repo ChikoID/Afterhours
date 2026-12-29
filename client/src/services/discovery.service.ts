@@ -1,5 +1,4 @@
 import { apiPost } from "@/services/api";
-
 import type { EmotionVector, DiscoveryResult } from "@afterhours/matrix";
 
 export const discoveryService = {

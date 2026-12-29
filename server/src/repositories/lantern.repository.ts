@@ -1,5 +1,4 @@
 import type { ResultSetHeader, RowDataPacket } from "mysql2";
-
 import type { EmotionVector } from "@afterhours/matrix";
 import { pool } from "../config/database.js";
 
@@ -40,15 +39,12 @@ function mapLantern(row: LanternRow) {
 
 export async function findLanterns(requestedPage = 1, ownerId?: number) {
   const isOwner = ownerId !== undefined;
-
   const where = `
     s.visibility = 'public'
     AND s.published_at IS NOT NULL
     ${isOwner ? "AND s.user_id = ?" : "AND s.moderation_status = 'visible'"}
   `;
-
   const params = isOwner ? [ownerId] : [];
-
   const [counts] = await pool.execute<CountRow[]>(
     `
       SELECT COUNT(*) AS total
@@ -59,15 +55,10 @@ export async function findLanterns(requestedPage = 1, ownerId?: number) {
     `,
     params,
   );
-
   const total = Number(counts[0]?.total ?? 0);
-
   const pageCount = Math.max(1, Math.ceil(total / PAGE_SIZE));
-
   const page = Math.min(Math.max(requestedPage, 1), pageCount);
-
   const offset = (page - 1) * PAGE_SIZE;
-
   const [rows] = await pool.execute<LanternRow[]>(
     `
       SELECT

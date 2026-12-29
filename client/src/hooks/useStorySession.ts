@@ -1,11 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-
 import { useStoryRealtime } from "@/contexts/story-realtime-context";
-
 import { ApiRequestError } from "@/services/api";
-
 import { storySessionService } from "@/services/story-session.service";
-
 import type {
   StorySession,
   UpdatedStorySessionResponse,
@@ -33,9 +29,7 @@ function getErrorMessage(error: unknown, fallback: string) {
 
 export function useStorySession(slug: string) {
   const { subscribe } = useStoryRealtime();
-
   const [view, setView] = useState<SessionView | null>(null);
-
   const controller = useRef<SessionController | null>(null);
 
   useEffect(() => {
@@ -141,9 +135,7 @@ export function useStorySession(slug: string) {
 
         const message = getErrorMessage(error, "Unable to update story.");
 
-        // Confirm the current server state,
-        // even if the mutation response failed.
-        try {
+try {
           const latest = await storySessionService.getByStory(slug);
 
           publish(latest.session, message);
@@ -172,9 +164,7 @@ export function useStorySession(slug: string) {
       void refresh();
     });
 
-    // Initial load without resetting
-    // an existing view synchronously.
-    queueMicrotask(() => {
+queueMicrotask(() => {
       if (!disposed) {
         void refresh();
       }
@@ -191,7 +181,6 @@ export function useStorySession(slug: string) {
   }, [slug, subscribe]);
 
   const current = view?.slug === slug ? view : null;
-
   const session = current?.session ?? null;
   const loading = current === null;
   const busy = current?.busy ?? false;

@@ -1,11 +1,9 @@
 import type { Request, Response, RequestHandler } from "express";
-
 import {
   parseStoryId,
   parseStoryInput,
   storyService,
 } from "../services/story.service.js";
-
 import { sendSuccess, sendError } from "../utils/response.js";
 
 type AuthenticatedHandler = (
@@ -61,7 +59,6 @@ export const create = storyHandler(async (req, res, userId) => {
 
   sendSuccess(res, { story }, "Story saved successfully.", 201);
 });
-
 export const getAll = storyHandler(async (req, res, userId) => {
   const beforeId =
     req.query.before === undefined ? null : parseStoryId(req.query.before);
@@ -75,7 +72,6 @@ export const getAll = storyHandler(async (req, res, userId) => {
 
   sendSuccess(res, result, "Stories retrieved successfully.");
 });
-
 export const getById = storyHandler(async (req, res, userId) => {
   const storyId = parseStoryId(req.params.id);
 
@@ -93,7 +89,6 @@ export const getById = storyHandler(async (req, res, userId) => {
 
   sendSuccess(res, { story }, "Story retrieved successfully.");
 });
-
 export const update = storyHandler(async (req, res, userId) => {
   const storyId = parseStoryId(req.params.id);
 
@@ -118,7 +113,6 @@ export const update = storyHandler(async (req, res, userId) => {
 
   sendSuccess(res, { story }, "Story updated successfully.");
 });
-
 export const remove = storyHandler(async (req, res, userId) => {
   const storyId = parseStoryId(req.params.id);
 

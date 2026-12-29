@@ -1,5 +1,4 @@
 import { motion, useReducedMotion } from "motion/react";
-
 import { cn } from "@/utils/cn";
 import type { CafeHotspotData } from "@/types/cafe-hotspot";
 

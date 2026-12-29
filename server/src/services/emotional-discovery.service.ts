@@ -3,7 +3,6 @@ import {
   isEmotionVector,
   type EmotionVector,
 } from "@afterhours/matrix";
-
 import type { DiscoveryCandidate } from "../repositories/lantern.repository.js";
 
 const DISCOVERY_RESULT_LIMIT = 6;
@@ -60,9 +59,7 @@ export function getSimilarityScore(
 ): number {
   const result: unknown = cosineSimilarity(reference, target);
 
-  // Supports the existing Matrix Engine
-  // whether it returns a number or a result object.
-  let score: unknown = result;
+let score: unknown = result;
 
   if (typeof result === "object" && result !== null) {
     if ("similarity" in result) {

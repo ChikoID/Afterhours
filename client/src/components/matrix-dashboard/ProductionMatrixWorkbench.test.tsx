@@ -1,10 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { render, screen, fireEvent, within } from "@testing-library/react";
-
 import ProductionMatrixWorkbench from "@/components/matrix-dashboard/ProductionMatrixWorkbench";
-
 import { personalRoomService } from "@/services/personal-room.service";
-
 import type { RoomDecoration } from "@/types/personal-room";
 
 vi.mock("@/services/personal-room.service", () => ({
@@ -50,7 +47,6 @@ describe("ProductionMatrixWorkbench", () => {
     const region = await screen.findByRole("region", {
       name: "Production per Minute values",
     });
-
     const values = within(region)
       .getAllByRole("cell")
       .map((cell) => cell.textContent);
@@ -74,7 +70,6 @@ describe("ProductionMatrixWorkbench", () => {
     const region = screen.getByRole("region", {
       name: "Accumulated Resources values",
     });
-
     const values = within(region)
       .getAllByRole("cell")
       .map((cell) => cell.textContent);
@@ -94,7 +89,6 @@ describe("ProductionMatrixWorkbench", () => {
     const region = screen.getByRole("region", {
       name: "Production per Minute values",
     });
-
     const values = within(region)
       .getAllByRole("cell")
       .map((cell) => cell.textContent);

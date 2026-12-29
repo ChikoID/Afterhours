@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Link } from "react-router";
-
 import {
   FiArrowLeft,
   FiHeart,
@@ -11,23 +10,17 @@ import {
   FiMessageCircle,
   FiBox,
 } from "react-icons/fi";
-
 import type { IconType } from "react-icons";
 import type { EmotionVector } from "@afterhours/matrix";
-
 import { cn } from "@/utils/cn";
-
 import { DEFAULT_EMOTION } from "@/features/matrix/defaults";
-
 import EmotionPreview from "@/features/matrix/EmotionPreview";
 import TransformationPreview from "@/features/matrix/TransformationPreview";
 import SimilarityPreview from "@/features/matrix/SimilarityPreview";
-
 import EmotionMatrixReadout from "@/components/matrix-dashboard/EmotionMatrixReadout";
 import StateTransitionWorkbench from "@/components/matrix-dashboard/StateTransitionWorkbench";
 import PerspectiveWorkbench from "@/components/matrix-dashboard/PerspectiveWorkbench";
 import ProductionMatrixWorkbench from "@/components/matrix-dashboard/ProductionMatrixWorkbench";
-
 import type { CoreMatrixModuleId } from "@/types/matrix-dashboard";
 
 const workbenchModules: {
@@ -82,7 +75,6 @@ export default function MatrixDashboardWorkbench({
   activeModule,
 }: MatrixDashboardWorkbenchProps) {
   const [emotion, setEmotion] = useState<EmotionVector>(DEFAULT_EMOTION);
-
   const active = workbenchModules.find((module) => module.id === activeModule)!;
 
   return (
@@ -128,7 +120,6 @@ export default function MatrixDashboardWorkbench({
       >
         {workbenchModules.map((module) => {
           const Icon = module.icon;
-
           const selected = activeModule === module.id;
 
           return (

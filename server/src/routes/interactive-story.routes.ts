@@ -1,21 +1,14 @@
 import { Router } from "express";
-
 import { requireAuth } from "../middlewares/auth.middleware.js";
-
 import { requireTrustedOrigin } from "../middlewares/origin.middleware.js";
-
 import { sendSuccess, sendError } from "../utils/response.js";
-
 import {
   findInteractiveStories,
   findInteractiveStoryPreview,
   findStoryStateLab,
 } from "../repositories/interactive-story.repository.js";
-
 import { parseStorySlug } from "../services/interactive-story.service.js";
-
 import { applyStateTransition } from "@afterhours/matrix";
-
 import {
   prepareStateLab,
   parseStateLabInput,
@@ -100,7 +93,6 @@ router.get("/:slug/state-lab", async (req, res, next) => {
 router.post("/:slug/state-lab", async (req, res, next) => {
   try {
     const slug = parseStorySlug(req.params.slug);
-
     const input = parseStateLabInput(req.body);
 
     if (slug === null || input === null) {
@@ -124,7 +116,6 @@ router.post("/:slug/state-lab", async (req, res, next) => {
     }
 
     const lab = prepareStateLab(data);
-
     const choice = lab.choices.find((item) => item.id === input.choiceId);
 
     if (!choice) {

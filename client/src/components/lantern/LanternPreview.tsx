@@ -1,7 +1,5 @@
 import { FiFeather } from "react-icons/fi";
-
 import type { EmotionVector } from "@afterhours/matrix";
-
 import { cn } from "@/utils/cn";
 import { EmotionalLantern } from "@/components/lantern/EmotionalLantern";
 

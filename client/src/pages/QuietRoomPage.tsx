@@ -1,5 +1,4 @@
 import { useRef } from "react";
-
 import { Link } from "react-router";
 import { motion, useReducedMotion } from "motion/react";
 import {
@@ -9,7 +8,6 @@ import {
   FiHome,
   FiMoon,
 } from "react-icons/fi";
-
 import { cn } from "@/utils/cn";
 import { useQuietRoom } from "@/hooks/useQuietRoom";
 import { useNavigationGuard } from "@/hooks/useNavigationGuard";

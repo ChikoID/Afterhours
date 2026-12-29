@@ -1,8 +1,6 @@
 import { Server } from "socket.io";
 import type { Server as HTTPServer } from "node:http";
-
 import { env } from "../config/env.js";
-
 import type {
   ClientToServerEvents,
   ServerToClientEvents,
@@ -19,7 +17,6 @@ export function initializeSocket(httpServer: HTTPServer) {
       },
       allowRequest: (req, callback) => {
         const origin = req.headers.origin;
-
         const allowed =
           origin === undefined ||
           origin === env.CLIENT_ORIGIN ||

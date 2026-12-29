@@ -1,19 +1,16 @@
 import type { RequestHandler } from "express";
 import type { Credentials } from "../types/auth.js";
-
 import {
   authenticate,
   registerAccount,
   issueSession,
   revokeSession,
 } from "../services/auth.service.js";
-
 import {
   readSessionToken,
   setSessionCookie,
   clearSessionCookie,
 } from "../utils/session.js";
-
 import { sendSuccess, sendError } from "../utils/response.js";
 
 function parseCredentials(
@@ -81,7 +78,6 @@ export const register: RequestHandler = async (req, res, next) => {
     next(error);
   }
 };
-
 export const login: RequestHandler = async (req, res, next) => {
   try {
     const credentials = parseCredentials(req.body, false);
@@ -114,11 +110,9 @@ export const login: RequestHandler = async (req, res, next) => {
     next(error);
   }
 };
-
 export const me: RequestHandler = (req, res) => {
   sendSuccess(res, { user: req.authUser }, "Session retrieved successfully.");
 };
-
 export const logout: RequestHandler = async (req, res, next) => {
   try {
     const token = readSessionToken(req);

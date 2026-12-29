@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-
 import {
   rankPerspectiveCandidates,
   createPerspectiveMatrixLens,
@@ -9,7 +8,6 @@ import {
 
 describe("Perspective Discovery Engine", () => {
   const reference: PerspectiveVector = [0.6, 0.8, 0, 0];
-
   const candidates: PerspectiveCandidate[] = [
     {
       id: 1,
@@ -109,16 +107,13 @@ describe("Perspective Matrix Lens", () => {
 
   it("produces the same score as discovery ranking", () => {
     const reference: PerspectiveVector = [0.8, 0.5, 0.4, 0.2];
-
     const candidate: PerspectiveVector = [0.7, 0.6, 0.3, 0.2];
-
     const ranked = rankPerspectiveCandidates(reference, [
       {
         id: 1,
         perspective: candidate,
       },
     ]);
-
     const lens = createPerspectiveMatrixLens(reference, candidate);
 
     expect(lens.similarity).toBeCloseTo(ranked[0].similarity);

@@ -1,7 +1,5 @@
 import type { RowDataPacket } from "mysql2";
-
 import { pool } from "../config/database.js";
-
 import type {
   RoomDecoration,
   RoomDecorationCategory,
@@ -57,9 +55,6 @@ export function mapRoomDecoration(row: RoomDecorationRow): RoomDecoration {
   };
 }
 
-/**
- * Retrieve the active decoration catalog.
- */
 export async function findRoomDecorations(): Promise<RoomDecoration[]> {
   const [rows] = await pool.execute<RoomDecorationRow[]>(
     `

@@ -1,8 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
-
 import { lanternService } from "@/services/lantern.service";
 import { createLanternSocket } from "@/lib/lanternSocket";
-
 import type { LakeStory, LanternPage } from "@/types/lantern-lake";
 
 const EMPTY_PAGE: LanternPage = {
@@ -14,25 +12,20 @@ const EMPTY_PAGE: LanternPage = {
 
 export function useLanternLake() {
   const [data, setData] = useState<LanternPage>(EMPTY_PAGE);
-
   const [page, setPage] = useState(1);
   const [revision, setRevision] = useState(0);
-
   const [loadResult, setLoadResult] = useState<{
     page: number;
     revision: number;
     error: string | null;
   } | null>(null);
   const [realtime, setRealtime] = useState(false);
-
   const [selectedId, setSelectedId] = useState<number | null>(null);
-
   const isCurrentLoad =
     loadResult?.page === page && loadResult.revision === revision;
   const loading = !isCurrentLoad;
   const error =
     isCurrentLoad && loadResult.error !== null ? loadResult.error : "";
-
   const refresh = useCallback(() => {
     setRevision((previous) => previous + 1);
   }, []);

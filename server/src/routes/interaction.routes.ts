@@ -1,10 +1,8 @@
 import { Router } from "express";
 import type { Server } from "socket.io";
-
 import { requireAuth } from "../middlewares/auth.middleware.js";
 import { requireTrustedOrigin } from "../middlewares/origin.middleware.js";
 import { sendSuccess, sendError } from "../utils/response.js";
-
 import {
   findInteractionStatus,
   saveMemory,
@@ -13,7 +11,6 @@ import {
   findMemories,
   findReceivedSupports,
 } from "../repositories/interaction.repository.js";
-
 import { parseLanternId } from "../services/lantern.service.js";
 import { parseSupportKind } from "../services/interaction.service.js";
 import { notifySupportOwner } from "../sockets/lantern.socket.js";

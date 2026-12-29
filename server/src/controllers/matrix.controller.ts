@@ -1,21 +1,17 @@
 import type { Request, Response } from "express";
-
 import {
   isEmotionVector,
   isLanternTransformationParams,
 } from "@afterhours/matrix";
-
 import {
   calculateEmotion,
   calculateTransformation,
   compareEmotions,
 } from "../services/matrix.service.js";
-
 import { sendSuccess, sendError } from "../utils/response.js";
 
 export function postEmotion(req: Request, res: Response): void {
   const body: unknown = req.body;
-
   const emotion =
     body && typeof body === "object" && "emotion" in body
       ? body.emotion
@@ -38,7 +34,6 @@ export function postEmotion(req: Request, res: Response): void {
 
 export function postTransformation(req: Request, res: Response): void {
   const body: unknown = req.body;
-
   const params =
     body && typeof body === "object" && "params" in body
       ? body.params

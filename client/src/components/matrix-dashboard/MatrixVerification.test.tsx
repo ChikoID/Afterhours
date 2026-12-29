@@ -1,6 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
-
 import MatrixVerification from "@/components/matrix-dashboard/MatrixVerification";
 
 describe("MatrixVerification", () => {
@@ -62,7 +61,6 @@ describe("MatrixVerification", () => {
 
   it("hides old verification when input changes", async () => {
     const verify = vi.fn().mockResolvedValue(true);
-
     const { rerender } = render(
       <MatrixVerification inputKey="first" verify={verify} />,
     );

@@ -1,5 +1,4 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-
 import {
   cleanup,
   fireEvent,
@@ -7,9 +6,7 @@ import {
   screen,
   waitFor,
 } from "@testing-library/react";
-
 import LanternInteractions from "@/components/interaction/LanternInteractions";
-
 import { interactionService } from "@/services/interaction.service";
 
 vi.mock("@/services/interaction.service", () => ({

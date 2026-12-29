@@ -1,7 +1,5 @@
 import { FiHeart, FiUsers, FiMoon, FiCompass } from "react-icons/fi";
-
 import type { IconType } from "react-icons";
-
 import type { StoryTheme } from "@/types/interactive-story";
 
 interface StoryThemeConfig {

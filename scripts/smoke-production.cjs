@@ -1,5 +1,4 @@
 const assert = require("node:assert/strict");
-
 const BASE_URL = (
   process.env.SMOKE_BASE_URL ||
   "http://localhost:3001"
@@ -66,7 +65,6 @@ async function run() {
   await test("Production JavaScript asset", async () => {
     const response = await request("/");
     const html = await response.text();
-
     const script = html.match(/<script\b[^>]*\bsrc=["']([^"']+)["']/i);
 
     assert.ok(script, "JavaScript asset not found");

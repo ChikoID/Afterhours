@@ -3,9 +3,7 @@ import {
   calculateEmotionColor,
   type EmotionVector,
 } from "@afterhours/matrix";
-
 import { cn } from "@/utils/cn";
-
 import MatrixReadout from "@/components/ui/MatrixReadout";
 
 interface EmotionMatrixReadoutProps {
@@ -72,7 +70,6 @@ export default function EmotionMatrixReadout({
       <div className="grid gap-3 sm:grid-cols-3">
         {["Red", "Green", "Blue"].map((label, index) => {
           const value = result.rgb[index];
-
           const color = ["text-rose-300", "text-emerald-300", "text-sky-300"][
             index
           ];

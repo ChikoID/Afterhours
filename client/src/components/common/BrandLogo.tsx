@@ -1,6 +1,5 @@
 import { Link } from "react-router";
 import { FaMoon } from "react-icons/fa6";
-
 import { cn } from "@/utils/cn";
 
 type BrandLogoProps = {

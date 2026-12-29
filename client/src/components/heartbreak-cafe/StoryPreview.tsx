@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import { FiX, FiCoffee } from "react-icons/fi";
 import { cn } from "@/utils/cn";
-
 import StoryThemeBadge from "@/components/heartbreak-cafe/StoryThemeBadge";
 import type { InteractiveStoryPreview } from "@/types/interactive-story";
 import StateTransitionLab from "@/components/state-transition/StateTransitionLab";
@@ -37,7 +36,6 @@ export default function StoryPreview({
       session: sessionRef.current,
       "state-lab": stateLabRef.current,
     };
-
     const target = targets[focusRequest.target];
 
     target?.focus({ preventScroll: true });

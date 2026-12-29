@@ -1,5 +1,4 @@
 import { apiGet, apiPost, apiPut, apiDelete } from "@/services/api";
-
 import type {
   RoomDecoration,
   PersonalRoom,
@@ -12,7 +11,6 @@ import type {
 } from "@/types/personal-room";
 
 const BASE_URL = "/api/personal-room";
-
 export const personalRoomService = {
   getCatalog() {
     return apiGet<RoomDecoration[]>(BASE_URL + "/catalog");

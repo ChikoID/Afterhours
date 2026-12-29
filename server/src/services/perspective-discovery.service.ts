@@ -6,9 +6,7 @@ import {
 } from "@afterhours/matrix";
 
 const MAX_UNSIGNED_INT = 4_294_967_295;
-
 export const PERSPECTIVE_RESULT_LIMIT = 6;
-
 export const MIN_PERSPECTIVE_SIMILARITY = 0.7;
 
 export interface PerspectiveDiscoveryInput {
@@ -17,9 +15,6 @@ export interface PerspectiveDiscoveryInput {
   topicId: number | null;
 }
 
-/**
- * Memvalidasi request Perspective Discovery.
- */
 export function parsePerspectiveDiscoveryInput(
   input: unknown,
 ): PerspectiveDiscoveryInput | null {
@@ -54,15 +49,11 @@ export function parsePerspectiveDiscoveryInput(
   };
 }
 
-/**
- * Menghasilkan daftar posting dengan perspektif serupa.
- */
 export function discoverPerspectives<T extends PerspectiveCandidate>(
   reference: PerspectiveVector,
   candidates: readonly T[],
 ) {
   const ranked = rankPerspectiveCandidates(reference, candidates);
-
   const matches = ranked.filter(
     (item) => item.similarity >= MIN_PERSPECTIVE_SIMILARITY,
   );

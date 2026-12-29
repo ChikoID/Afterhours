@@ -1,5 +1,4 @@
 import type { Matrix } from "@afterhours/matrix";
-
 import { cn } from "@/utils/cn";
 
 type ObjectVisualizerProps = {
@@ -36,7 +35,7 @@ export default function ObjectVisualizer({
         aria-label="Visualisasi koordinat objek awal dan hasil transformasi"
         className="w-full"
       >
-        {/* Grid vertikal */}
+        {}
         {Array.from({ length: 19 }, (_, index) => (
           <line
             key={`vertical-${index}`}
@@ -49,7 +48,7 @@ export default function ObjectVisualizer({
           />
         ))}
 
-        {/* Grid horizontal */}
+        {}
         {Array.from({ length: 15 }, (_, index) => (
           <line
             key={`horizontal-${index}`}
@@ -62,7 +61,7 @@ export default function ObjectVisualizer({
           />
         ))}
 
-        {/* Sumbu koordinat */}
+        {}
         <line
           x1={0}
           y1={CENTER_Y}
@@ -81,7 +80,7 @@ export default function ObjectVisualizer({
           strokeOpacity={0.5}
         />
 
-        {/* Objek hasil transformasi */}
+        {}
         <polygon
           points={toSvgPoints(transformedPoints)}
           fill={color}
@@ -90,7 +89,7 @@ export default function ObjectVisualizer({
           strokeWidth={2}
         />
 
-        {/* Objek sebelum transformasi */}
+        {}
         <polygon
           points={toSvgPoints(originalPoints)}
           fill="none"
@@ -99,7 +98,7 @@ export default function ObjectVisualizer({
           strokeDasharray="5 4"
         />
 
-        {/* Vertex hasil transformasi */}
+        {}
         {transformedPoints[0].map((x, index) => (
           <circle
             key={index}

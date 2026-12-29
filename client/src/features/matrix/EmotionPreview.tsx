@@ -5,7 +5,6 @@ import {
 } from "@afterhours/matrix";
 import { cn } from "@/utils/cn";
 import { DEFAULT_EMOTION } from "./defaults";
-
 import EmotionSlider from "@/components/ui/EmotionSlider";
 import { matrixService } from "@/services/matrix.service";
 
@@ -52,9 +51,7 @@ export default function EmotionPreview({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [verification, setVerification] = useState<Verification | null>(null);
-
   const result = calculateEmotionColor(emotion);
-
   const verificationIsCurrent =
     verification?.emotion.every((value, index) => value === emotion[index]) ??
     false;
@@ -75,7 +72,6 @@ export default function EmotionPreview({
 
     try {
       const response = await matrixService.calculateEmotion(submittedEmotion);
-
       const matches =
         response.hex === expected.hex &&
         response.rgb.every((value, index) => value === expected.rgb[index]);
@@ -133,7 +129,7 @@ export default function EmotionPreview({
         </button>
       </div>
 
-      {/* Lantern Preview */}
+      {}
       <div className="space-y-5">
         <div className="relative isolate flex h-64 items-center justify-center overflow-hidden rounded-2xl bg-midnight">
           <div className="night-stars absolute inset-0 -z-10 motion-reduce:animate-none" />
@@ -163,7 +159,7 @@ export default function EmotionPreview({
           </div>
         </div>
 
-        {/* Matrix Output */}
+        {}
         <div className="rounded-xl bg-midnight p-4">
           <h3 className="font-pixel text-xl text-warm-light">Matrix Output</h3>
 
@@ -197,7 +193,7 @@ export default function EmotionPreview({
           )}
         </div>
 
-        {/* Backend Verification */}
+        {}
         <button
           type="button"
           onClick={verifyBackend}

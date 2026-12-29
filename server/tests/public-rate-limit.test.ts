@@ -1,8 +1,6 @@
 import express from "express";
 import request from "supertest";
-
 import { describe, expect, it } from "vitest";
-
 import { discoveryRateLimiter } from "../src/middlewares/public-rate-limit.middleware.js";
 
 describe("Public API Rate Limiter", () => {

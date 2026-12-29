@@ -1,11 +1,7 @@
 import { motion, useReducedMotion } from "motion/react";
-
 import { FiCheck, FiRotateCcw } from "react-icons/fi";
-
 import { cn } from "@/utils/cn";
-
 import { AVATARS, type AvatarId } from "@/constants/avatars";
-
 import { PixelAvatar } from "@/components/profile/PixelAvatar";
 
 interface AvatarSelectorProps {

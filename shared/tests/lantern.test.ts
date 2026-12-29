@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-
 import { calculateLantern, LANTERN_BASE_AREA } from "../src/matrix/lantern.js";
 
 describe("Matrix-Driven Lantern Generator", () => {
@@ -56,7 +55,6 @@ describe("Matrix-Driven Lantern Generator", () => {
 
   it("menghasilkan karakteristik lentera yang konsisten", () => {
     const first = calculateLantern([0.5, 0.3, 0.7, 0.2]);
-
     const second = calculateLantern([0.5, 0.3, 0.7, 0.2]);
 
     expect(first).toEqual(second);

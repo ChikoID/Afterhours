@@ -1,15 +1,9 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-
 import { fireEvent, render, screen, within } from "@testing-library/react";
-
 import { PerspectiveVectorEditor } from "@/components/midnight-square/PerspectiveVectorEditor";
-
 import { PerspectiveMatrixLens } from "@/components/midnight-square/PerspectiveMatrixLens";
-
 import { SquareThread } from "@/components/midnight-square/SquareThread";
-
 import { SquareRealtimeContext } from "@/contexts/square-realtime-context";
-
 import { squareService } from "@/services/square.service";
 
 afterEach(() => {
@@ -94,7 +88,6 @@ describe("Perspective Matrix Lens", () => {
     const gram = screen.getByRole("table", {
       name: "Gram Matrix G",
     });
-
     const values = within(gram)
       .getAllByRole("cell")
       .map((cell) => cell.textContent);

@@ -80,7 +80,6 @@ export default function SocketProvider({ children }: SocketProviderProps) {
 
     return socket.timeout(5000).emitWithAck("demo:ping");
   }, []);
-
   const value = useMemo(
     () => ({
       status,

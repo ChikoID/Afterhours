@@ -1,7 +1,5 @@
 import { useEffect, useState } from "react";
-
 import { squareService } from "@/services/square.service";
-
 import type { SquareTopic } from "@/types/square";
 
 interface TopicResult {
@@ -12,7 +10,6 @@ interface TopicResult {
 
 export function useSquareTopics() {
   const [revision, setRevision] = useState(0);
-
   const [result, setResult] = useState<TopicResult | null>(null);
 
   useEffect(() => {

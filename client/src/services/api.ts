@@ -1,5 +1,4 @@
 import { env } from "@/config/env";
-
 import type { ApiResponse } from "@/types/api";
 
 export class ApiRequestError extends Error {
@@ -17,7 +16,6 @@ export class ApiRequestError extends Error {
 
 async function apiRequest<T>(path: string, options: RequestInit): Promise<T> {
   const baseURL = env.API_URL.replace(/\/+$/, "");
-
   const headers = new Headers(options.headers);
 
   headers.set("Accept", "application/json");

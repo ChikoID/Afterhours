@@ -1,17 +1,14 @@
 import { apiGet, apiPost } from "@/services/api";
-
 import type {
   StorySessionResponse,
   UpdatedStorySessionResponse,
 } from "@/types/story-session";
-
 import type {
   StoryCollectionResponse,
   CompletedJourneyResponse,
 } from "@/types/story-collection";
 
 const BASE_URL = "/api/story-sessions";
-
 export const storySessionService = {
   getByStory(slug: string) {
     return apiGet<StorySessionResponse>(

@@ -6,7 +6,6 @@ const SCRYPT_OPTIONS = {
   p: 3,
   maxmem: 64 * 1024 * 1024,
 };
-
 const KEY_LENGTH = 64;
 
 function deriveKey(password: string, salt: Buffer): Promise<Buffer> {

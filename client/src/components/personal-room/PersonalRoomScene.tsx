@@ -4,7 +4,6 @@ import {
   calculateRoomTransformation,
 } from "@afterhours/matrix";
 import { FiGrid } from "react-icons/fi";
-
 import { cn } from "@/utils/cn";
 import {
   PERSONAL_ROOM_IMAGE,

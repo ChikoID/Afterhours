@@ -70,7 +70,6 @@ async function withPublicStory<T>(
         `,
       [storyId],
     );
-
     const ownerId = rows[0]?.user_id;
 
     if (ownerId === undefined || ownerId === userId) {
@@ -112,7 +111,6 @@ export async function findInteractionStatus(userId: number, storyId: number) {
       `,
     [userId, userId, storyId],
   );
-
   const row = rows[0];
 
   if (!row) return null;
@@ -228,7 +226,6 @@ export async function findMemories(
       `,
     [userId, beforeId, beforeId],
   );
-
   const page = rows.slice(0, PAGE_SIZE);
 
   return {
@@ -285,7 +282,6 @@ export async function findReceivedSupports(
       `,
     [userId, beforeId, beforeId],
   );
-
   const page = rows.slice(0, PAGE_SIZE);
 
   return {

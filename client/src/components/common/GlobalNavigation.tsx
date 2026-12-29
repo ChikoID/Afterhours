@@ -1,19 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router";
-
 import { FaMoon } from "react-icons/fa6";
 import { FiMenu, FiX, FiLogOut, FiUser } from "react-icons/fi";
-
 import { cn } from "@/utils/cn";
 import { useAuth } from "@/hooks/useAuth";
 import { canRequestSignOut } from "@/hooks/useNavigationGuard";
-
 import {
   navigationItems,
   matrixNavigation,
   type NavigationItem,
 } from "@/config/navigation";
-
 import { PixelAvatar } from "@/components/profile/PixelAvatar";
 
 interface NavigationLinkProps {
@@ -52,15 +48,12 @@ function NavigationLink({ item, onClick, className }: NavigationLinkProps) {
 export default function GlobalNavigation() {
   const { user, logout } = useAuth();
   const { pathname } = useLocation();
-
   const [open, setOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
   const [error, setError] = useState("");
-
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const headerRef = useRef<HTMLElement>(null);
   const logoutPending = useRef(false);
-
   const currentLocation =
     [...navigationItems, matrixNavigation].find(
       (item) => item.path === pathname,

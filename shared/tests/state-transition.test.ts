@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-
 import {
   isNarrativeState,
   isStateTransitionMatrix,
@@ -11,19 +10,16 @@ import {
 } from "../src/index.js";
 
 const initialState: NarrativeState = [0.5, 0.3, 0.2];
-
 const reflection: StateTransitionMatrix = [
   [0.8, 0.3, 0.3],
   [0.1, 0.6, 0.1],
   [0.1, 0.1, 0.6],
 ];
-
 const connection: StateTransitionMatrix = [
   [0.6, 0.1, 0.2],
   [0.3, 0.8, 0.3],
   [0.1, 0.1, 0.5],
 ];
-
 const identity: StateTransitionMatrix = [
   [1, 0, 0],
   [0, 1, 0],
@@ -141,7 +137,6 @@ describe("State Transition Matrix Engine", () => {
     const matrices = Array.from({ length: 100 }, (_, index) =>
       index % 2 === 0 ? reflection : connection,
     );
-
     const result = applyStateTransitions(initialState, matrices);
 
     expect(isNarrativeState(result.finalState)).toBe(true);
@@ -153,7 +148,6 @@ describe("State Transition Matrix Engine", () => {
 
   it("does not mutate the original inputs", () => {
     const beforeState = JSON.stringify(initialState);
-
     const beforeMatrix = JSON.stringify(reflection);
 
     applyStateTransition(initialState, reflection);

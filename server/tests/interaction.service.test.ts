@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-
 import { parseSupportKind } from "../src/services/interaction.service.js";
 
 describe("Supportive Response Validation", () => {

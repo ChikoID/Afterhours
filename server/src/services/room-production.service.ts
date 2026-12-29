@@ -7,9 +7,6 @@ import {
   type RoomProductionPreviewResult,
 } from "@afterhours/matrix";
 
-/**
- * Parses a production simulation request.
- */
 export function parseRoomProductionPreview(
   input: unknown,
 ): RoomProductionPreviewInput | null {
@@ -40,17 +37,12 @@ export function parseRoomProductionPreview(
   };
 }
 
-/**
- * Creates a production preview from trusted
- * server-side decoration catalog data.
- */
 export function prepareRoomProductionPreview(
   input: RoomProductionPreviewInput,
 
   decorations: readonly RoomProductionDecoration[],
 ): RoomProductionPreviewResult | null {
   const catalogIds = new Set(decorations.map((decoration) => decoration.id));
-
   const hasUnknownDecoration = input.decorationIds.some(
     (id) => !catalogIds.has(id),
   );
@@ -60,7 +52,6 @@ export function prepareRoomProductionPreview(
   }
 
   const production = calculateRoomProduction(decorations, input.decorationIds);
-
   const idle = calculateRoomIdleProduction(
     production.productionPerMinute,
     input.elapsedMinutes,

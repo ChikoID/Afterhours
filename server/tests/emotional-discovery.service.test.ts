@@ -1,7 +1,5 @@
 import { describe, expect, it } from "vitest";
-
 import type { EmotionVector } from "@afterhours/matrix";
-
 import {
   parseDiscoveryInput,
   getSimilarityScore,
@@ -56,7 +54,6 @@ describe("Emotional Discovery", () => {
 
   it("ranks similar stories and excludes zero vectors", () => {
     const reference: EmotionVector = [1, 0, 0, 0];
-
     const result = rankDiscoveryCandidates(reference, [
       {
         id: 1,

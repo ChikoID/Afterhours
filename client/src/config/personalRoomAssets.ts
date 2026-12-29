@@ -1,8 +1,6 @@
 const base = import.meta.env.BASE_URL;
-
 export const PERSONAL_ROOM_IMAGE = base + "assets/world/personal-room.png";
 export const DECORATION_ATLAS = base + "assets/personal-room/decorations.png";
-
 const positions: Record<string, string> = {
   "moon-lamp": "0% 0%",
   "sage-plant": "50% 0%",
@@ -16,7 +14,6 @@ export function getDecorationPosition(slug: string): string | undefined {
   return positions[slug];
 }
 
-// Measured relative baselines within the generated 512 × 512 cells.
 const baselines: Record<string, number> = {
   "moon-lamp": 93,
   "sage-plant": 93,

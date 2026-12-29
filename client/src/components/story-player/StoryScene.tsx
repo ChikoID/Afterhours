@@ -1,9 +1,7 @@
 import { useEffect, useRef } from "react";
 import { FiBookOpen, FiSunrise } from "react-icons/fi";
-
 import { TypewriterText } from "@/components/story-player/TypewriterText";
 import { cn } from "@/utils/cn";
-
 import type { StorySession } from "@/types/story-session";
 
 interface StorySceneProps {

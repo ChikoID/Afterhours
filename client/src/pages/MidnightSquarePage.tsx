@@ -1,7 +1,5 @@
 import { Link } from "react-router";
-
 import { motion, useReducedMotion } from "motion/react";
-
 import {
   FiArrowLeft,
   FiMessageSquare,
@@ -9,40 +7,24 @@ import {
   FiRefreshCw,
   FiAlertCircle,
 } from "react-icons/fi";
-
 import { cn } from "@/utils/cn";
-
 import { useSquareTopics } from "@/hooks/useSquareTopics";
-
 import { SquareTopicCard } from "@/components/midnight-square/SquareTopicCard";
-
 import { useEffect, useRef, useState } from "react";
-
 import { MidnightSquareScene } from "@/components/midnight-square/MidnightSquareScene";
-
 import { SquareHotspotPanel } from "@/components/midnight-square/SquareHotspotPanel";
-
 import { SQUARE_HOTSPOTS } from "@/constants/square-hotspots";
-
 import type { SquareHotspotId } from "@/types/square-hotspot";
-
 import { SquareComposer } from "@/components/midnight-square/SquareComposer";
-
 import { SquareDiscussionBoard } from "@/components/midnight-square/SquareDiscussionBoard";
-
 import { PerspectiveFountain } from "@/components/midnight-square/PerspectiveFountain";
-
 import { ReflectionJournal } from "@/components/midnight-square/ReflectionJournal";
-
 import { SquareRealtimeProvider } from "@/contexts/SquareRealtimeProvider";
-
 import { useSquareRealtime } from "@/hooks/useSquareRealtime";
-
 import { useAuth } from "@/hooks/useAuth";
 
 export default function MidnightSquarePage() {
   const { user } = useAuth();
-
   const userId = user?.id;
 
   return (
@@ -56,15 +38,11 @@ function MidnightSquareContent() {
   const { connected } = useSquareRealtime();
   const reduceMotion = useReducedMotion();
   const topicsRef = useRef<HTMLElement>(null);
-
   const panelRef = useRef<HTMLElement>(null);
-
   const [selection, setSelection] = useState<{
     id: SquareHotspotId;
   } | null>(null);
-
   const activeHotspot = selection?.id ?? null;
-
   const selectedHotspot = SQUARE_HOTSPOTS.find(
     (hotspot) => hotspot.id === activeHotspot,
   );
@@ -93,9 +71,7 @@ function MidnightSquareContent() {
 
   const { topics, loading, error, reload } = useSquareTopics();
   const [selectedTopicId, setSelectedTopicId] = useState<number | null>(null);
-
   const [postRevision, setPostRevision] = useState(0);
-
   const [publishNotice, setPublishNotice] = useState<string | null>(null);
 
   function handlePublished(topicId: number) {
@@ -117,7 +93,7 @@ function MidnightSquareContent() {
       }}
       className="min-w-0 space-y-8"
     >
-      {/* Navigation */}
+      {}
       <Link
         to="/world"
         className={cn(
@@ -130,7 +106,7 @@ function MidnightSquareContent() {
         Back to World
       </Link>
 
-      {/* Page header */}
+      {}
       <header className="flex items-center gap-4">
         <div
           className={cn(
@@ -178,14 +154,14 @@ function MidnightSquareContent() {
         </div>
       </header>
 
-      {/* Midnight Square Environment */}
+      {}
       <MidnightSquareScene
         activeHotspot={activeHotspot}
         onHotspotSelect={handleHotspotSelect}
       />
 
-      {/* Interactive Hotspot Panel */}
-      {/* Active hotspot panel */}
+      {}
+      {}
       {selectedHotspot && selectedHotspot.id !== "discussion" && (
         <section
           ref={panelRef}
@@ -215,7 +191,7 @@ function MidnightSquareContent() {
         </section>
       )}
 
-      {/* Discussion topics */}
+      {}
       <section
         ref={topicsRef}
         tabIndex={-1}
@@ -241,7 +217,7 @@ function MidnightSquareContent() {
           </p>
         </div>
 
-        {/* Loading state */}
+        {}
         {loading && (
           <div
             role="status"
@@ -260,7 +236,7 @@ function MidnightSquareContent() {
           </div>
         )}
 
-        {/* Error state */}
+        {}
         {!loading && error && (
           <div
             role="alert"
@@ -292,7 +268,7 @@ function MidnightSquareContent() {
           </div>
         )}
 
-        {/* Empty state */}
+        {}
         {!loading && !error && topics.length === 0 && (
           <p role="status" className="py-8 text-center text-sm text-slate-400">
             No discussion topics are available right now.
@@ -319,7 +295,7 @@ function MidnightSquareContent() {
           </button>
         )}
 
-        {/* Topic cards */}
+        {}
         {!loading && !error && topics.length > 0 && (
           <div
             className={cn(
@@ -341,7 +317,7 @@ function MidnightSquareContent() {
         )}
       </section>
 
-      {/* Successful publication */}
+      {}
       {publishNotice && (
         <p
           role="status"

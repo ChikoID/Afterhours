@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { FiCheckCircle, FiRefreshCw, FiAlertCircle } from "react-icons/fi";
-
 import { cn } from "@/utils/cn";
 
 interface MatrixVerificationProps {
@@ -13,13 +12,11 @@ export default function MatrixVerification({
   verify,
 }: MatrixVerificationProps) {
   const [loading, setLoading] = useState(false);
-
   const [result, setResult] = useState<{
     key: string;
     success: boolean;
     message: string;
   } | null>(null);
-
   const current = result?.key === inputKey ? result : null;
 
   async function handleVerify() {

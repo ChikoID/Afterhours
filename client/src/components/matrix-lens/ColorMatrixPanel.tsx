@@ -1,7 +1,5 @@
 import { EMOTION_COLOR_MATRIX, calculateLantern } from "@afterhours/matrix";
-
 import { FiX, FiArrowRight } from "react-icons/fi";
-
 import { cn } from "@/utils/cn";
 import MatrixDisplay from "@/components/matrix-lens/MatrixDisplay";
 

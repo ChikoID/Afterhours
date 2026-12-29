@@ -1,5 +1,4 @@
 import { useEffect, useState, type FormEvent } from "react";
-
 import { motion, useReducedMotion } from "motion/react";
 import { FiArrowLeft, FiCheck, FiLoader, FiSave } from "react-icons/fi";
 import { Link } from "react-router";
@@ -9,7 +8,6 @@ import { AVATAR_IDS, getAvatar, type AvatarId } from "@/constants/avatars";
 import { profileService } from "@/services/profile.service";
 import { PixelAvatar } from "@/components/profile/PixelAvatar";
 import { AvatarSelector } from "@/components/profile/AvatarSelector";
-
 import { useAuth } from "@/hooks/useAuth";
 import { useNavigationGuard } from "@/hooks/useNavigationGuard";
 import { ApiRequestError } from "@/services/api";
@@ -73,13 +71,10 @@ export default function ProfilePage() {
   }, [loadVersion, refreshSession]);
 
   const normalizedUsername = username.trim().toLowerCase();
-
   const isValidUsername = /^[a-z0-9_]{3,40}$/.test(normalizedUsername);
-
   const hasChanges =
     user !== null &&
     (normalizedUsername !== user.username || avatar !== user.avatar);
-
   const canSave = isValidUsername && hasChanges && !saving;
 
   useNavigationGuard({
@@ -167,7 +162,7 @@ export default function ProfilePage() {
       initial={reduceMotion ? false : { opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35 }}
-      className="mx-auto min-w-0 max-w-3xl space-y-6"
+      className="mx-auto min-w-0 max-w-full space-y-6"
     >
       <Link
         to="/world"
@@ -182,9 +177,7 @@ export default function ProfilePage() {
       </Link>
 
       <header className="mb-8">
-        <h1 className="page-title">
-          Your little corner
-        </h1>
+        <h1 className="page-title">Your little corner</h1>
 
         <p className="mt-2 text-sm text-slate-400 sm:text-base">
           Make this identity your own.

@@ -1,14 +1,11 @@
 import type { RowDataPacket, ResultSetHeader } from "mysql2";
-
 import { pool } from "../config/database.js";
-
 import type {
   CreateSquarePostInput,
   SquareContributionFilters,
   SquareContributionKind,
   SquarePostFilters,
 } from "../services/square.service.js";
-
 import {
   isPerspectiveVector,
   type PerspectiveVector,
@@ -139,9 +136,7 @@ export async function findSquarePosts(filters: SquarePostFilters) {
     `,
     [filters.topicId, filters.topicId, filters.beforeId, filters.beforeId],
   );
-
   const hasMore = rows.length > SQUARE_PAGE_SIZE;
-
   const page = rows.slice(0, SQUARE_PAGE_SIZE);
 
   return {
@@ -157,7 +152,6 @@ export async function createSquarePost(
 ): Promise<number | null> {
   const perspective =
     input.perspective === null ? null : JSON.stringify(input.perspective);
-
   const [result] = await pool.execute<ResultSetHeader>(
     `
       INSERT INTO square_posts (
@@ -195,15 +189,6 @@ type SquarePerspectiveCandidate = ReturnType<typeof mapSquarePost> & {
   perspective: PerspectiveVector;
 };
 
-/**
- * Mendapatkan kandidat perspective discovery.
- *
- * Hanya mengambil posting:
- * - Berstatus visible
- * - Berasal dari topik aktif
- * - Memiliki perspective vector
- * - Milik pengguna lain
- */
 export async function findSquarePerspectiveCandidates(
   userId: number,
   topicId: number | null = null,
@@ -277,10 +262,6 @@ interface SquareContributionRow extends RowDataPacket {
   created_at: Date;
 }
 
-/**
- * Membaca kontribusi pribadi berdasarkan user ID
- * yang diperoleh dari autentikasi session.
- */
 export async function findSquareContributions(
   userId: number,
   filters: SquareContributionFilters,
@@ -356,15 +337,12 @@ export async function findSquareContributions(
 
         LIMIT ${CONTRIBUTION_PAGE_SIZE + 1}
       `;
-
   const [rows] = await pool.execute<SquareContributionRow[]>(query, [
     userId,
     filters.beforeId,
     filters.beforeId,
   ]);
-
   const hasMore = rows.length > CONTRIBUTION_PAGE_SIZE;
-
   const page = rows.slice(0, CONTRIBUTION_PAGE_SIZE);
 
   return {
@@ -392,9 +370,6 @@ export async function findSquareContributions(
   };
 }
 
-/**
- * Menarik kontribusi sendiri menggunakan soft delete.
- */
 export async function withdrawSquareContribution(
   userId: number,
   kind: SquareContributionKind,
@@ -416,7 +391,6 @@ export async function withdrawSquareContribution(
           AND user_id = ?
           AND moderation_status <> 'deleted'
       `;
-
   const [result] = await pool.execute<ResultSetHeader>(query, [id, userId]);
 
   return result.affectedRows === 1;

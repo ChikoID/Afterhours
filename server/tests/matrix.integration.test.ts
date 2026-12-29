@@ -4,14 +4,12 @@ const { queryMock } = vi.hoisted(() => ({
   queryMock: vi.fn(),
 }));
 
-// Database mock.
 vi.mock("../src/config/database.js", () => ({
   pool: {
     query: queryMock,
   },
 }));
 
-// Environment khusus testing.
 vi.mock("../src/config/env.js", () => ({
   env: {
     NODE_ENV: "test",
@@ -201,7 +199,6 @@ describe("Discovery API", () => {
         emotion: [1, 0, 0, 0],
       })
       .expect(200);
-
     const items = response.body.data.items;
 
     expect(items.map((item: { id: number }) => item.id)).toEqual([2, 1]);
@@ -336,11 +333,8 @@ describe("Matrix Dashboard API", () => {
         emotion: [0.8, 0.6, 0.4, 0.2],
       })
       .expect(200);
-
     const data = response.body.data;
-
     const expectedNormalized = [0.4, 0.3, 0.2, 0.1];
-
     const expectedRawRgb = [145.1, 126.1, 191.9];
 
     expectedNormalized.forEach((value, index) => {
@@ -385,7 +379,6 @@ describe("Matrix Dashboard API", () => {
         },
       })
       .expect(200);
-
     const data = response.body.data;
 
     expect(data.determinant).toBeCloseTo(1);
@@ -429,7 +422,6 @@ describe("State Transition Dashboard API", () => {
         matrix,
       })
       .expect(200);
-
     const data = response.body.data;
 
     expect(response.body.success).toBe(true);

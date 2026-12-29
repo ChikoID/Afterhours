@@ -1,6 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-
 import { TypewriterText } from "@/components/story-player/TypewriterText";
 import { StoryChoiceList } from "@/components/story-player/StoryChoiceList";
 

@@ -1,8 +1,6 @@
 import { motion } from "motion/react";
-
 import { cn } from "@/utils/cn";
 import { getSupportResponse } from "@/config/supportResponses";
-
 import type { ReceivedSupport } from "@/types/interaction";
 
 interface SupportMessageCardProps {
@@ -15,7 +13,6 @@ export default function SupportMessageCard({
   className,
 }: SupportMessageCardProps) {
   const response = getSupportResponse(support.kind);
-
   const Icon = response.icon;
 
   return (

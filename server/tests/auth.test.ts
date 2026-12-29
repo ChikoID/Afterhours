@@ -1,7 +1,5 @@
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
-
 import request from "supertest";
-
 import type { RequestHandler } from "express";
 
 vi.mock("../src/config/env.js", () => ({
@@ -33,7 +31,6 @@ vi.mock("../src/repositories/session.repository.js", async () => {
   return sessionRepository;
 });
 
-// Rate limiter diuji secara terpisah.
 vi.mock("../src/middlewares/rate-limit.middleware.js", () => {
   const authRateLimiter: RequestHandler = (_req, _res, next) => next();
 
@@ -41,19 +38,13 @@ vi.mock("../src/middlewares/rate-limit.middleware.js", () => {
 });
 
 import app from "../src/app.js";
-
 import { authStore } from "./helpers/auth-store.js";
-
 import { hashPassword, verifyPassword } from "../src/utils/password.js";
-
 import { hashSessionToken } from "../src/utils/session.js";
 
 const ORIGIN = "http://localhost:5173";
-
 const PASSWORD = "testing-only-password";
-
 const TOKEN = "a".repeat(64);
-
 const COOKIE = `afterhours.sid=${TOKEN}`;
 
 let password: string;
@@ -234,7 +225,6 @@ describe("Authentication API", () => {
     expect(response.status).toBe(200);
 
     const cookie = String(response.headers["set-cookie"]);
-
     const newToken = cookie.match(/afterhours\.sid=([a-f0-9]{64})/)?.[1];
 
     expect(newToken).toBeDefined();

@@ -1,5 +1,4 @@
 import { apiGet, apiPost } from "@/services/api";
-
 import type {
   LanternPage,
   OwnedLantern,
@@ -9,7 +8,6 @@ import type {
 } from "@/types/lantern-lake";
 
 const BASE_URL = "/api/lanterns";
-
 export const lanternService = {
   getAll(page = 1) {
     return apiGet<LanternPage>(`${BASE_URL}?page=${page}`);

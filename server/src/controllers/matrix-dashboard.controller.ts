@@ -1,5 +1,4 @@
 import type { Request, Response } from "express";
-
 import {
   applyStateTransition,
   isNarrativeState,
@@ -7,7 +6,6 @@ import {
   isPerspectiveVector,
   createPerspectiveMatrixLens,
 } from "@afterhours/matrix";
-
 import { sendSuccess, sendError } from "../utils/response.js";
 
 export function postStateTransition(req: Request, res: Response) {

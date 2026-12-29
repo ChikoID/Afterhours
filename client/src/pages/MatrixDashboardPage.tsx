@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { motion, useReducedMotion } from "motion/react";
-
 import {
   FiArrowLeft,
   FiArrowUpRight,
@@ -13,13 +12,10 @@ import {
   FiBox,
   FiRefreshCw,
 } from "react-icons/fi";
-
 import type { IconType } from "react-icons";
-
 import { cn } from "@/utils/cn";
 import { matrixService } from "@/services/matrix.service";
 import MatrixDashboardWorkbench from "@/components/matrix-dashboard/MatrixDashboardWorkbench";
-
 import type {
   CoreMatrixModuleId,
   MatrixModule,
@@ -144,7 +140,6 @@ export default function MatrixDashboardPage() {
   const reduceMotion = useReducedMotion();
   const [searchParams] = useSearchParams();
   const activeModule = searchParams.get("module");
-
   const [modules, setModules] = useState<MatrixModule[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");

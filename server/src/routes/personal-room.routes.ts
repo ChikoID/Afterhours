@@ -1,16 +1,10 @@
 import { Router, type ErrorRequestHandler, type Request } from "express";
-
 import { rateLimit } from "express-rate-limit";
 import type { Server } from "socket.io";
-
 import { notifyRoomOwner } from "../sockets/personal-room.socket.js";
-
 import { requireAuth } from "../middlewares/auth.middleware.js";
-
 import { requireTrustedOrigin } from "../middlewares/origin.middleware.js";
-
 import { findRoomDecorations } from "../repositories/personal-room.repository.js";
-
 import {
   initializePersonalRoom,
   getPersonalRoom,
@@ -20,12 +14,10 @@ import {
   getRoomIdleStatus,
   collectRoomResources,
 } from "../repositories/room-inventory.repository.js";
-
 import {
   parseRoomProductionPreview,
   prepareRoomProductionPreview,
 } from "../services/room-production.service.js";
-
 import {
   PersonalRoomError,
   parseRoomDecorationId,
@@ -34,11 +26,9 @@ import {
   parseUpsertRoomPlacementInput,
   parseRoomCollectionInput,
 } from "../services/personal-room.service.js";
-
 import { sendSuccess, sendError } from "../utils/response.js";
 
 const router = Router();
-
 const productionPreviewLimiter = rateLimit({
   windowMs: 60_000,
   limit: 30,
@@ -56,7 +46,6 @@ const productionPreviewLimiter = rateLimit({
     );
   },
 });
-
 const roomMutationLimiter = rateLimit({
   windowMs: 60_000,
   limit: 60,
@@ -85,9 +74,6 @@ router.use(requireTrustedOrigin);
 
 router.use(requireAuth);
 
-/**
- * GET /api/personal-room/catalog
- */
 router.get("/catalog", async (_req, res, next) => {
   try {
     const decorations = await findRoomDecorations();
@@ -102,9 +88,6 @@ router.get("/catalog", async (_req, res, next) => {
   }
 });
 
-/**
- * POST /api/personal-room/production/preview
- */
 router.post(
   "/production/preview",
   productionPreviewLimiter,
@@ -122,7 +105,6 @@ router.post(
       }
 
       const decorations = await findRoomDecorations();
-
       const result = prepareRoomProductionPreview(input, decorations);
 
       if (!result) {
@@ -145,9 +127,6 @@ router.post(
   },
 );
 
-/**
- * POST /api/personal-room/initialize
- */
 router.post("/initialize", roomMutationLimiter, async (req, res, next) => {
   try {
     const room = await initializePersonalRoom(req.authUser!.id);
@@ -158,9 +137,6 @@ router.post("/initialize", roomMutationLimiter, async (req, res, next) => {
   }
 });
 
-/**
- * GET /api/personal-room/me
- */
 router.get("/me", async (req, res, next) => {
   try {
     const room = await getPersonalRoom(req.authUser!.id);
@@ -171,9 +147,6 @@ router.get("/me", async (req, res, next) => {
   }
 });
 
-/**
- * POST /api/personal-room/decorations/unlock
- */
 router.post(
   "/decorations/unlock",
   roomMutationLimiter,
@@ -203,16 +176,12 @@ router.post(
   },
 );
 
-/**
- * PUT /api/personal-room/placements/:decorationId
- */
 router.put(
   "/placements/:decorationId",
   roomMutationLimiter,
   async (req, res, next) => {
     try {
       const decorationId = parseRoomDecorationId(req.params.decorationId);
-
       const input = parseUpsertRoomPlacementInput(req.body);
 
       if (decorationId === null || !input) {
@@ -241,16 +210,12 @@ router.put(
   },
 );
 
-/**
- * DELETE /api/personal-room/placements/:decorationId
- */
 router.delete(
   "/placements/:decorationId",
   roomMutationLimiter,
   async (req, res, next) => {
     try {
       const decorationId = parseRoomDecorationId(req.params.decorationId);
-
       const expectedRevision = parseRoomRevisionQuery(
         req.query.expectedRevision,
       );
@@ -281,9 +246,6 @@ router.delete(
   },
 );
 
-/**
- * GET /api/personal-room/production/pending
- */
 router.get(
   "/production/pending",
   productionPreviewLimiter,
@@ -304,9 +266,6 @@ router.get(
   },
 );
 
-/**
- * POST /api/personal-room/production/collect
- */
 router.post(
   "/production/collect",
   roomMutationLimiter,
@@ -359,10 +318,6 @@ function publishRoomChange(
   });
 }
 
-/**
- * Converts known room errors into API responses.
- * Unknown errors continue to the global error handler.
- */
 const handlePersonalRoomError: ErrorRequestHandler = (
   error,
   _req,

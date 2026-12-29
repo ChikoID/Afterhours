@@ -1,10 +1,7 @@
 import { useEffect, useState } from "react";
-
 import { FiArrowLeft, FiArrowRight, FiLock } from "react-icons/fi";
-
 import { cn } from "@/utils/cn";
 import { lanternService } from "@/services/lantern.service";
-
 import type { LanternPage, OwnedLantern } from "@/types/lantern-lake";
 
 interface MyReleasedLanternsProps {
@@ -19,23 +16,19 @@ export default function MyReleasedLanterns({
   className,
 }: MyReleasedLanternsProps) {
   const [page, setPage] = useState(1);
-
   const [data, setData] = useState<LanternPage<OwnedLantern>>({
     stories: [],
     page: 1,
     pageCount: 1,
     total: 0,
   });
-
   const [withdrawing, setWithdrawing] = useState<number | null>(null);
-
   const [loadResult, setLoadResult] = useState<{
     page: number;
     refreshKey: number;
     error: string | null;
   } | null>(null);
   const [actionError, setActionError] = useState("");
-
   const isCurrentLoad =
     loadResult?.page === page && loadResult.refreshKey === refreshKey;
   const loading = !isCurrentLoad;

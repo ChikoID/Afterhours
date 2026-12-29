@@ -4,7 +4,6 @@ import {
   ROOM_GRID_HEIGHT,
   type RoomResourceVector,
 } from "@afterhours/matrix";
-
 import type {
   RoomRevisionInput,
   UnlockRoomDecorationInput,

@@ -6,11 +6,8 @@ import {
   FiCoffee,
   FiMessageSquare,
 } from "react-icons/fi";
-
 import type { IconType } from "react-icons";
-
 import { cn } from "@/utils/cn";
-
 import type { SquareTopic } from "@/types/square";
 
 interface TopicAppearance {
@@ -44,7 +41,6 @@ const TOPIC_APPEARANCE: Record<string, TopicAppearance> = {
     color: "border-sky-300/20 bg-sky-300/10 text-sky-200",
   },
 };
-
 const DEFAULT_APPEARANCE: TopicAppearance = {
   icon: FiMessageSquare,
 
@@ -70,7 +66,6 @@ export function SquareTopicCard({
   const appearance = Object.hasOwn(TOPIC_APPEARANCE, topic.slug)
     ? TOPIC_APPEARANCE[topic.slug]
     : DEFAULT_APPEARANCE;
-
   const Icon = appearance.icon;
 
   return (

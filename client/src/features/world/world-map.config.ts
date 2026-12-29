@@ -10,7 +10,6 @@ export type WorldHotspotLocation = WorldLocation & {
 };
 
 export const WORLD_MAP_IMAGE = `${import.meta.env.BASE_URL}assets/world/midnight-world.png`;
-
 const hotspotPositions: Record<string, HotspotPosition> = {
   "quiet-room": {
     x: 22,
@@ -32,7 +31,6 @@ const hotspotPositions: Record<string, HotspotPosition> = {
     y: 70,
   },
 };
-
 export const worldHotspots: WorldHotspotLocation[] = locations.flatMap(
   (location) => {
     const position = hotspotPositions[location.id];

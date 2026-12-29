@@ -2,7 +2,6 @@ import {
   PERSPECTIVE_DIMENSIONS,
   type PerspectiveVector,
 } from "@afterhours/matrix";
-
 import { cn } from "@/utils/cn";
 
 interface PerspectiveSummaryProps {
@@ -16,7 +15,6 @@ const colors = [
   "bg-violet-300/70",
   "bg-emerald-300/70",
 ] as const;
-
 const indices = [0, 1, 2, 3] as const;
 
 export function PerspectiveSummary({

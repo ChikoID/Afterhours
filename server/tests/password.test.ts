@@ -7,7 +7,6 @@ vi.mock("../src/config/env.js", () => ({
 }));
 
 import { hashPassword, verifyPassword } from "../src/utils/password.js";
-
 import { createSessionToken, hashSessionToken } from "../src/utils/session.js";
 
 describe("Password Utility", () => {
@@ -22,7 +21,6 @@ describe("Password Utility", () => {
 
   it("menghasilkan hash berbeda karena random salt", async () => {
     const firstHash = await hashPassword(password);
-
     const secondHash = await hashPassword(password);
 
     expect(firstHash).not.toBe(secondHash);
@@ -30,7 +28,6 @@ describe("Password Utility", () => {
 
   it("memverifikasi password yang benar", async () => {
     const hash = await hashPassword(password);
-
     const valid = await verifyPassword(password, hash);
 
     expect(valid).toBe(true);
@@ -38,7 +35,6 @@ describe("Password Utility", () => {
 
   it("menolak password yang salah", async () => {
     const hash = await hashPassword(password);
-
     const valid = await verifyPassword("incorrect-password", hash);
 
     expect(valid).toBe(false);
@@ -70,7 +66,6 @@ describe("Session Utility", () => {
 
   it("tidak menyimpan token dalam bentuk asli", () => {
     const token = createSessionToken();
-
     const hash = hashSessionToken(token);
 
     expect(hash).toMatch(/^[a-f0-9]{64}$/);

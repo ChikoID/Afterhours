@@ -85,21 +85,18 @@ VALUES
 )
 ON DUPLICATE KEY UPDATE id = id;
 
--- Reflection transition matrix
 SET @reflection = JSON_ARRAY(
     JSON_ARRAY(0.8, 0.3, 0.3),
     JSON_ARRAY(0.1, 0.6, 0.1),
     JSON_ARRAY(0.1, 0.1, 0.6)
 );
 
--- Connection transition matrix
 SET @connection = JSON_ARRAY(
     JSON_ARRAY(0.6, 0.1, 0.2),
     JSON_ARRAY(0.3, 0.8, 0.3),
     JSON_ARRAY(0.1, 0.1, 0.5)
 );
 
--- Rest transition matrix
 SET @rest = JSON_ARRAY(
     JSON_ARRAY(0.6, 0.15, 0.1),
     JSON_ARRAY(0.1, 0.65, 0.1),

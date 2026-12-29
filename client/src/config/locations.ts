@@ -1,5 +1,4 @@
 import { FaHouse, FaWater, FaMugHot, FaComments } from "react-icons/fa6";
-
 import type { IconType } from "react-icons";
 
 export type WorldLocation = {

@@ -1,6 +1,5 @@
 import type { IconType } from "react-icons";
 import { FiMoon } from "react-icons/fi";
-
 import { cn } from "@/utils/cn";
 
 interface EmptyStateProps {

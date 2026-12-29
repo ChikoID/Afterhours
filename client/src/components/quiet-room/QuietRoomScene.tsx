@@ -1,10 +1,7 @@
 import { motion, useReducedMotion } from "motion/react";
-
 import { FiBookOpen, FiEdit3, FiLock } from "react-icons/fi";
-
 import { cn } from "@/utils/cn";
 import { QUIET_ROOM_HOTSPOTS } from "@/config/quietRoomHotspots";
-
 import { RoomHotspot } from "@/components/quiet-room/RoomHotspot";
 import AmbientEffects from "@/components/common/AmbientEffects";
 const quietRoomImage = `${import.meta.env.BASE_URL}assets/world/quiet-room.png`;
@@ -29,7 +26,6 @@ export function QuietRoomScene({
   className,
 }: QuietRoomSceneProps) {
   const reduceMotion = useReducedMotion();
-
   const actions = {
     journal: onOpenJournal,
     desk: onWrite,
@@ -45,7 +41,7 @@ export function QuietRoomScene({
       )}
       aria-label="The Quiet Room environment"
     >
-      {/* Main room background */}
+      {}
       <img
         src={quietRoomImage}
         alt="A cozy wooden bedroom at night with a bookshelf, rainy window, bed and writing desk."
@@ -60,7 +56,7 @@ export function QuietRoomScene({
 
       <AmbientEffects variant="dust" />
 
-      {/* Warm desk lamp glow */}
+      {}
       <motion.div
         aria-hidden="true"
         initial={false}
@@ -81,7 +77,7 @@ export function QuietRoomScene({
         )}
       />
 
-      {/* Interactive objects */}
+      {}
       {QUIET_ROOM_HOTSPOTS.map((hotspot) => (
         <RoomHotspot
           key={hotspot.id}
@@ -92,7 +88,7 @@ export function QuietRoomScene({
         />
       ))}
 
-      {/* Personal space indicator */}
+      {}
       <div
         className={cn(
           "pointer-events-none absolute",

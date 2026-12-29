@@ -1,5 +1,4 @@
 import { FiMessageSquare, FiMic, FiCompass, FiBookOpen } from "react-icons/fi";
-
 import type { SquareHotspotData } from "@/types/square-hotspot";
 
 export const SQUARE_HOTSPOTS: SquareHotspotData[] = [

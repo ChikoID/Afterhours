@@ -1,7 +1,5 @@
 import { cn } from "@/utils/cn";
-
 import { STORY_THEMES } from "@/config/storyThemes";
-
 import type { StoryTheme } from "@/types/interactive-story";
 
 interface StoryThemeBadgeProps {

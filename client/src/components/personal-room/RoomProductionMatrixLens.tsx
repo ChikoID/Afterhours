@@ -1,11 +1,7 @@
 import { FiGrid } from "react-icons/fi";
-
 import { ROOM_RESOURCE_DIMENSIONS } from "@afterhours/matrix";
-
 import { cn } from "@/utils/cn";
-
 import MatrixDisplay from "@/components/matrix-lens/MatrixDisplay";
-
 import type { RoomIdleStatus, RoomInventoryItem } from "@/types/personal-room";
 
 interface RoomProductionMatrixLensProps {
@@ -20,7 +16,6 @@ export function RoomProductionMatrixLens({
   className,
 }: RoomProductionMatrixLensProps) {
   const { production, settlement } = status;
-
   const hasDecorations = production.decorationIds.length > 0;
 
   return (
@@ -54,7 +49,6 @@ export function RoomProductionMatrixLens({
                 const item = inventory.find(
                   (entry) => entry.decoration.id === id,
                 );
-
                 const active = production.activeVector[index] === 1;
 
                 return (

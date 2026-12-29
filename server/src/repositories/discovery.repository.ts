@@ -1,6 +1,5 @@
 import type { RowDataPacket } from "mysql2";
 import type { EmotionVector } from "@afterhours/matrix";
-
 import { pool } from "../config/database.js";
 
 export interface PublicStoryCandidate {

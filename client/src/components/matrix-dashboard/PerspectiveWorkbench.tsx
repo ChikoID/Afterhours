@@ -1,15 +1,12 @@
 import { useState } from "react";
-
 import {
   PERSPECTIVE_DIMENSIONS,
   createPerspectiveMatrixLens,
   isPerspectiveVector,
   type PerspectiveVector,
 } from "@afterhours/matrix";
-
 import { cn } from "@/utils/cn";
 import { matrixService } from "@/services/matrix.service";
-
 import MatrixReadout from "@/components/ui/MatrixReadout";
 import MatrixVerification from "@/components/matrix-dashboard/MatrixVerification";
 
@@ -58,11 +55,9 @@ export default function PerspectiveWorkbench() {
   const [reference, setReference] = useState<PerspectiveVector>([
     0.8, 0.4, 0.7, 0.3,
   ]);
-
   const [candidate, setCandidate] = useState<PerspectiveVector>([
     0.6, 0.7, 0.5, 0.4,
   ]);
-
   const result =
     isPerspectiveVector(reference) && isPerspectiveVector(candidate)
       ? createPerspectiveMatrixLens(reference, candidate)

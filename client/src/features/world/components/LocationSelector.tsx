@@ -1,5 +1,4 @@
 import { cn } from "@/utils/cn";
-
 import type { WorldHotspotLocation } from "@/features/world/world-map.config";
 
 type LocationSelectorProps = {
@@ -26,7 +25,6 @@ export default function LocationSelector({
     >
       {locations.map((location) => {
         const Icon = location.icon;
-
         const selected = selectedId === location.id;
 
         return (

@@ -1,5 +1,4 @@
 import { Router } from "express";
-
 import {
   create,
   getAll,
@@ -7,7 +6,6 @@ import {
   update,
   remove,
 } from "../controllers/story.controller.js";
-
 import { requireAuth } from "../middlewares/auth.middleware.js";
 import { requireTrustedOrigin } from "../middlewares/origin.middleware.js";
 

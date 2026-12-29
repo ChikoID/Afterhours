@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-
 import { parseStorySlug } from "../src/services/interactive-story.service.js";
 
 describe("Interactive Story Service", () => {

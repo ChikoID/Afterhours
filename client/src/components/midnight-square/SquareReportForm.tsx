@@ -1,13 +1,8 @@
 import { useRef, useState } from "react";
-
 import { FiFlag, FiCheck } from "react-icons/fi";
-
 import { cn } from "@/utils/cn";
-
 import { ApiRequestError } from "@/services/api";
-
 import { squareService } from "@/services/square.service";
-
 import type { SquareReportReason } from "@/types/square";
 
 interface SquareReportFormProps {
@@ -46,15 +41,10 @@ export function SquareReportForm({
   className,
 }: SquareReportFormProps) {
   const [expanded, setExpanded] = useState(false);
-
   const [reason, setReason] = useState<SquareReportReason | "">("");
-
   const [submitting, setSubmitting] = useState(false);
-
   const [reported, setReported] = useState(false);
-
   const [error, setError] = useState("");
-
   const submittingRef = useRef(false);
 
   async function handleReport() {

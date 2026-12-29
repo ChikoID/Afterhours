@@ -1,10 +1,8 @@
 import { describe, expect, it } from "vitest";
-
 import {
   parseRoomProductionPreview,
   prepareRoomProductionPreview,
 } from "../src/services/room-production.service.js";
-
 import type { RoomProductionDecoration } from "@afterhours/matrix";
 
 const decorations: RoomProductionDecoration[] = [

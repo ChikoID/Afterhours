@@ -9,8 +9,6 @@
   pointer-events: none;
 }
 
-/* Rain */
-
 .ambient-effects--rain .ambient-particle {
   width: 1px;
   height: 24px;
@@ -35,8 +33,6 @@
     opacity: 0;
   }
 }
-
-/* Fireflies */
 
 .ambient-effects--fireflies .ambient-particle {
   width: 3px;
@@ -63,8 +59,6 @@
   }
 }
 
-/* Indoor dust */
-
 .ambient-effects--dust .ambient-particle {
   width: 2px;
   height: 2px;
@@ -87,8 +81,6 @@
     opacity: 0.5;
   }
 }
-
-/* Water shimmer */
 
 .ambient-effects--water .ambient-particle {
   width: 4%;

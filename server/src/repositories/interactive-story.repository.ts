@@ -1,5 +1,4 @@
 import type { RowDataPacket } from "mysql2";
-
 import { pool } from "../config/database.js";
 
 export type StoryTheme =
@@ -83,7 +82,6 @@ export async function findInteractiveStoryPreview(slug: string) {
       `,
     [slug],
   );
-
   const row = rows[0];
 
   if (!row) return null;
@@ -158,7 +156,6 @@ export async function findStoryStateLab(
       `,
     [slug],
   );
-
   const first = rows[0];
 
   if (!first) return null;

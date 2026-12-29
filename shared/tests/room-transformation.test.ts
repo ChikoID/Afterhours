@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-
 import { calculateRoomTransformation } from "../src/matrix/room-transformation.js";
 
 describe("Room Transformation Engine", () => {

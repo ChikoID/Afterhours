@@ -7,18 +7,14 @@ import {
 import { requireAuth } from "../middlewares/auth.middleware.js";
 import { requireTrustedOrigin } from "../middlewares/origin.middleware.js";
 import { sendSuccess, sendError } from "../utils/response.js";
-
 import type { Server } from "socket.io";
-
 import { notifyStoryOwner } from "../sockets/story-session.socket.js";
-
 import {
   getStorySession,
   startStorySession,
   applyStoryChoice,
   restartStorySession,
 } from "../repositories/story-session.repository.js";
-
 import {
   StorySessionError,
   parseSessionId,
@@ -26,7 +22,6 @@ import {
   parseSessionChoice,
   parseSessionRestart,
 } from "../services/story-session.service.js";
-
 import { parseStorySlug } from "../services/interactive-story.service.js";
 import { withStoryMatrixSummary } from "../services/story-matrix.service.js";
 import {
@@ -97,7 +92,6 @@ router.post("/start", async (req, res, next) => {
 router.post("/:id/choose", async (req, res, next) => {
   try {
     const id = parseSessionId(req.params.id);
-
     const input = parseSessionChoice(req.body);
 
     if (id === null || input === null) {
@@ -126,7 +120,6 @@ router.post("/:id/choose", async (req, res, next) => {
 router.post("/:id/restart", async (req, res, next) => {
   try {
     const id = parseSessionId(req.params.id);
-
     const input = parseSessionRestart(req.body);
 
     if (id === null || input === null) {
@@ -154,7 +147,6 @@ router.post("/:id/restart", async (req, res, next) => {
 router.get("/collection", async (req, res, next) => {
   try {
     const rawCursor = req.query.beforeId;
-
     const cursor = rawCursor === undefined ? null : parseSessionId(rawCursor);
 
     if (rawCursor !== undefined && cursor === null) {
@@ -201,7 +193,6 @@ router.get("/collection/:endingId", async (req, res, next) => {
 
 function publishStoryChange(req: Request) {
   const io = req.app.get("io") as Server | undefined;
-
   const userId = req.authUser?.id;
 
   if (!io || userId === undefined) {

@@ -1,9 +1,6 @@
 import type { Server } from "socket.io";
-
 import { env } from "../config/env.js";
-
 import { SESSION_COOKIE_NAME, hashSessionToken } from "../utils/session.js";
-
 import { findSessionUser } from "../repositories/session.repository.js";
 
 const NAMESPACE = "/personal-room";
@@ -22,14 +19,12 @@ export function setupPersonalRoomSocket(io: Server) {
       }
 
       const cookies = socket.handshake.headers.cookie ?? "";
-
       const sessionCookie = cookies
         .split(";")
         .map((cookie) => cookie.trim())
         .find((cookie) =>
           cookie.startsWith(`${SESSION_COOKIE_NAME}=`)
         );
-
       const token = sessionCookie?.slice(
         SESSION_COOKIE_NAME.length + 1
       );

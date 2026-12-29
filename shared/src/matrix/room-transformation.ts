@@ -22,20 +22,15 @@ export function calculateRoomTransformation(
   }
 
   const scale = scalePercent / 100;
-
   const { scaling, rotation, combined } = composeTransformation({
     scaleX: scale,
     scaleY: scale,
     rotationDegrees,
     shearX: 0,
   });
-
   const determinant = determinant2x2(combined);
-
   const areaScale = Math.abs(determinant);
-
   const [[a, c], [b, d]] = combined;
-
   const cssValues = [a, b, c, d, 0, 0].map((value) =>
     Number(value.toFixed(12)),
   );

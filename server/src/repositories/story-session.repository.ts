@@ -3,16 +3,12 @@ import type {
   ResultSetHeader,
   RowDataPacket,
 } from "mysql2/promise";
-
 import { applyStateTransition } from "@afterhours/matrix";
-
 import { pool } from "../config/database.js";
-
 import {
   parseStoredNarrativeState,
   parseStoredTransitionMatrix,
 } from "../services/state-transition.service.js";
-
 import {
   StorySessionError,
   assertSessionRevision,
@@ -104,7 +100,6 @@ async function getPublishedStory(
   lock = false,
 ): Promise<StoryRow> {
   const field = typeof identifier === "number" ? "s.id" : "s.slug";
-
   const [rows] = await connection.execute<StoryRow[]>(
     `
         SELECT
@@ -201,7 +196,6 @@ async function buildSessionSnapshot(
       `,
     [session.story_id, session.current_node_key],
   );
-
   const node = nodes[0];
 
   if (!node) {
@@ -308,7 +302,6 @@ async function buildSessionSnapshot(
 export function getStorySession(userId: number, slug: string) {
   return withTransaction(async (connection) => {
     const story = await getPublishedStory(connection, slug);
-
     const session = await findSessionByStory(connection, userId, story.id);
 
     if (!session) return null;
@@ -319,10 +312,8 @@ export function getStorySession(userId: number, slug: string) {
 
 export function startStorySession(userId: number, slug: string) {
   return withTransaction(async (connection) => {
-    // Serialize concurrent starts for
-    // the same curated story.
-    const story = await getPublishedStory(connection, slug, true);
 
+const story = await getPublishedStory(connection, slug, true);
     const existing = await findSessionByStory(
       connection,
       userId,
@@ -335,7 +326,6 @@ export function startStorySession(userId: number, slug: string) {
     }
 
     const initialState = parseStoredNarrativeState(story.initial_state);
-
     const [result] = await connection.execute<ResultSetHeader>(
       `
             INSERT INTO interactive_story_sessions (
@@ -349,7 +339,6 @@ export function startStorySession(userId: number, slug: string) {
           `,
       [userId, story.id, story.start_node_key, JSON.stringify(initialState)],
     );
-
     const session = await getOwnedSession(connection, userId, result.insertId);
 
     return buildSessionSnapshot(connection, session, story);
@@ -384,7 +373,6 @@ export function applyStoryChoice(
     }
 
     const story = await getPublishedStory(connection, session.story_id);
-
     const [rows] = await connection.execute<TransitionChoiceRow[]>(
       `
             SELECT
@@ -404,7 +392,6 @@ export function applyStoryChoice(
           `,
       [choiceId, session.story_id, session.current_node_key],
     );
-
     const choice = rows[0];
 
     if (!choice) {
@@ -415,18 +402,11 @@ export function applyStoryChoice(
       );
     }
 
-    // Read authoritative state and matrix
-    // from the database.
-    const previousState = parseStoredNarrativeState(session.narrative_state);
-
+const previousState = parseStoredNarrativeState(session.narrative_state);
     const matrix = parseStoredTransitionMatrix(choice.transition_matrix);
-
     const result = applyStateTransition(previousState, matrix);
-
     const isEnding = Boolean(choice.is_ending);
-
     const nextStatus: SessionStatus = isEnding ? "completed" : "in_progress";
-
     const nextStep = session.step_count + 1;
 
     await connection.execute(
@@ -508,7 +488,6 @@ export function restartStorySession(
     assertSessionRevision(session.revision, expectedRevision);
 
     const story = await getPublishedStory(connection, session.story_id);
-
     const initialState = parseStoredNarrativeState(story.initial_state);
 
     await connection.execute(

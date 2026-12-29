@@ -1,9 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
-
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-
 import type { EmotionVector } from "@afterhours/matrix";
-
 import MatrixLens from "@/components/matrix-lens/MatrixLens";
 
 const emotions: EmotionVector = [0.8, 0.6, 0.3, 0.2];

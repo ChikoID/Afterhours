@@ -1,7 +1,5 @@
 import { useEffect, useState } from "react";
-
 import { interactiveStoryService } from "@/services/interactive-story.service";
-
 import type {
   InteractiveStory,
   InteractiveStoryPreview,
@@ -9,31 +7,23 @@ import type {
 
 export function useInteractiveStories() {
   const [stories, setStories] = useState<InteractiveStory[]>([]);
-
   const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
-
   const [preview, setPreview] = useState<InteractiveStoryPreview | null>(null);
-
   const [revision, setRevision] = useState(0);
-
   const [previewRevision, setPreviewRevision] = useState(0);
-
   const [loadResult, setLoadResult] = useState<{
     revision: number;
     error: string | null;
   } | null>(null);
-
   const [previewLoadResult, setPreviewLoadResult] = useState<{
     slug: string;
     revision: number;
     error: string | null;
   } | null>(null);
-
   const isCurrentLoad =
     loadResult?.revision === revision;
   const loading = !isCurrentLoad;
   const error = isCurrentLoad ? (loadResult.error ?? "") : "";
-
   const isCurrentPreviewLoad =
     selectedSlug !== null &&
     previewLoadResult?.slug === selectedSlug &&

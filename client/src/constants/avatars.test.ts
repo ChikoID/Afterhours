@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-
 import { AVATARS, AVATAR_IDS, getAvatar } from "@/constants/avatars";
 
 describe("Pixel avatar catalog", () => {

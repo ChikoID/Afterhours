@@ -1,9 +1,6 @@
 import { motion, useReducedMotion } from "motion/react";
-
 import { FiArrowDown } from "react-icons/fi";
-
 import { cn } from "@/utils/cn";
-
 import type { SquareHotspotData } from "@/types/square-hotspot";
 
 interface SquareHotspotPanelProps {
@@ -20,7 +17,6 @@ export function SquareHotspotPanel({
   className,
 }: SquareHotspotPanelProps) {
   const Icon = hotspot.icon;
-
   const reduceMotion = useReducedMotion();
 
   return (

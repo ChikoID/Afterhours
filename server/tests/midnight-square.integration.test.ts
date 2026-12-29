@@ -1,14 +1,10 @@
 import { beforeAll, afterAll, describe, expect, it } from "vitest";
-
 import { randomBytes } from "node:crypto";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
-
 import request from "supertest";
-
 import type { Server } from "socket.io";
 import { io as createSocket, type Socket } from "socket.io-client";
-
 import type { Pool, ResultSetHeader, RowDataPacket } from "mysql2/promise";
 
 interface TestUser {
@@ -20,9 +16,7 @@ interface TestUser {
 type TestVector = [number, number, number, number];
 
 const ENABLED = process.env.RUN_PHASE06_INTEGRATION === "1";
-
 const TEST_DATABASE = "afterhours_test";
-
 const API = "/api/midnight-square";
 
 describe.skipIf(!ENABLED)("Midnight Square — Integration Testing", () => {
@@ -42,9 +36,7 @@ describe.skipIf(!ENABLED)("Midnight Square — Integration Testing", () => {
   async function createTestUser(): Promise<TestUser> {
     const { SESSION_COOKIE_NAME, hashSessionToken } =
       await import("../src/utils/session.js");
-
     const username = `square_test_${randomBytes(8).toString("hex")}`;
-
     const [created] = await pool!.execute<ResultSetHeader>(
       `
           INSERT INTO users (username, password)
@@ -52,7 +44,6 @@ describe.skipIf(!ENABLED)("Midnight Square — Integration Testing", () => {
         `,
       [username, "test-only"],
     );
-
     const id = created.insertId;
 
     createdUserIds.push(id);
@@ -85,7 +76,6 @@ describe.skipIf(!ENABLED)("Midnight Square — Integration Testing", () => {
 
   async function createTopic(active = true) {
     const slug = `square-test-${randomBytes(8).toString("hex")}`;
-
     const [created] = await pool!.execute<ResultSetHeader>(
       `
           INSERT INTO square_topics (
@@ -210,7 +200,6 @@ describe.skipIf(!ENABLED)("Midnight Square — Integration Testing", () => {
 
   async function connectSquareSocket(user: TestUser) {
     const socket = makeSocket(user);
-
     const ready = waitForEvent(socket, "square:ready");
 
     socket.connect();
@@ -221,7 +210,7 @@ describe.skipIf(!ENABLED)("Midnight Square — Integration Testing", () => {
   }
 
   beforeAll(async () => {
-    // Guard: prevent tests from using the main database.
+
     if (process.env.DB_NAME !== TEST_DATABASE) {
       throw new Error("Integration testing requires afterhours_test.");
     }
@@ -254,7 +243,6 @@ describe.skipIf(!ENABLED)("Midnight Square — Integration Testing", () => {
             )
         `,
     );
-
     const [columns] = await pool.query<RowDataPacket[]>(
       `
           SELECT COUNT(*) AS total
@@ -270,11 +258,8 @@ describe.skipIf(!ENABLED)("Midnight Square — Integration Testing", () => {
     }
 
     const app = (await import("../src/app.js")).default;
-
     const { env } = await import("../src/config/env.js");
-
     const { initializeSocket } = await import("../src/sockets/index.js");
-
     const { setupMidnightSquareSocket } =
       await import("../src/sockets/midnight-square.socket.js");
 
@@ -299,7 +284,7 @@ describe.skipIf(!ENABLED)("Midnight Square — Integration Testing", () => {
 
     const address = httpServer.address() as AddressInfo;
 
-    baseUrl = `http://127.0.0.1:${address.port}`;
+    baseUrl = `http:
   }, 15_000);
 
   afterAll(async () => {
@@ -320,13 +305,12 @@ describe.skipIf(!ENABLED)("Midnight Square — Integration Testing", () => {
     } finally {
       try {
         if (pool && databaseVerified) {
-          // Delete only fixtures created by this test suite.
+
           for (const id of createdUserIds) {
             await pool.execute("DELETE FROM users WHERE id = ?", [id]);
           }
 
-          // Posts are removed through user foreign keys.
-          for (const id of createdTopicIds) {
+for (const id of createdTopicIds) {
             await pool.execute("DELETE FROM square_topics WHERE id = ?", [id]);
           }
         }
@@ -380,35 +364,26 @@ describe.skipIf(!ENABLED)("Midnight Square — Integration Testing", () => {
   it("publishes anonymous discussions, ranks perspectives and handles reports", async () => {
     const writer = await createTestUser();
     const reader = await createTestUser();
-
     const topicId = await createTopic();
-
     const created = await api(
       "post",
       "/posts",
       writer,
       postInput(topicId, [0.8, 0.6, 0, 0]),
     ).expect(201);
-
     const postId = created.body.data.id as number;
-
     const ownPostId = await seedPost(reader, topicId, [0.6, 0.8, 0, 0]);
-
     const orthogonalId = await seedPost(writer, topicId, [0, 0, 1, 0]);
-
     const hiddenId = await seedPost(
       writer,
       topicId,
       [0.6, 0.8, 0, 0],
       "hidden",
     );
-
     const noVectorId = await seedPost(writer, topicId, null);
-
     const board = await api("get", `/posts?topicId=${topicId}`, reader).expect(
       200,
     );
-
     const publicPost = board.body.data.posts.find(
       (item: { id: number }) => item.id === postId,
     );
@@ -437,7 +412,6 @@ describe.skipIf(!ENABLED)("Midnight Square — Integration Testing", () => {
       topicId,
       perspective: [0.6, 0.8, 0, 0],
     }).expect(200);
-
     const data = discovery.body.data;
 
     expect(data.candidateCount).toBe(2);
@@ -466,23 +440,19 @@ describe.skipIf(!ENABLED)("Midnight Square — Integration Testing", () => {
       perspective: [0, 0, 0, 0],
     }).expect(400);
 
-    // Reporting another user's contribution.
-    await api("post", `/posts/${postId}/report`, reader, {
+await api("post", `/posts/${postId}/report`, reader, {
       reason: "privacy",
     }).expect(201);
 
-    // Duplicate report.
-    await api("post", `/posts/${postId}/report`, reader, {
+await api("post", `/posts/${postId}/report`, reader, {
       reason: "privacy",
     }).expect(409);
 
-    // A user cannot report their own post.
-    await api("post", `/posts/${postId}/report`, writer, {
+await api("post", `/posts/${postId}/report`, writer, {
       reason: "privacy",
     }).expect(404);
 
-    // Reporting does not hide a post automatically.
-    const reportedThread = await api(
+const reportedThread = await api(
       "get",
       `/posts/${postId}/replies`,
       reader,
@@ -490,16 +460,13 @@ describe.skipIf(!ENABLED)("Midnight Square — Integration Testing", () => {
 
     expect(reportedThread.body.data.replies).toEqual([]);
 
-    // Hidden posts do not expose their threads.
-    await api("get", `/posts/${hiddenId}/replies`, reader).expect(404);
+await api("get", `/posts/${hiddenId}/replies`, reader).expect(404);
   });
 
   it("paginates threads and protects personal contributions", async () => {
     const owner = await createTestUser();
     const reader = await createTestUser();
-
     const topicId = await createTopic();
-
     const postIds: number[] = [];
 
     for (let index = 0; index < 13; index++) {
@@ -507,8 +474,6 @@ describe.skipIf(!ENABLED)("Midnight Square — Integration Testing", () => {
     }
 
     const postId = postIds[12];
-
-    // Public post pagination: 12 + 1.
     const firstBoard = await api(
       "get",
       `/posts?topicId=${topicId}`,
@@ -531,8 +496,7 @@ describe.skipIf(!ENABLED)("Midnight Square — Integration Testing", () => {
 
     expect(secondBoard.body.data.nextCursor).toBeNull();
 
-    // Personal journal pagination.
-    const firstJournal = await api(
+const firstJournal = await api(
       "get",
       "/contributions?kind=posts",
       owner,
@@ -558,9 +522,7 @@ describe.skipIf(!ENABLED)("Midnight Square — Integration Testing", () => {
 
     expect(otherJournal.body.data.items).toEqual([]);
 
-    // Seed 21 replies without bypassing API rate limits
-    // in production code.
-    const replyIds: number[] = [];
+const replyIds: number[] = [];
 
     for (let index = 0; index < 21; index++) {
       const [created] = await pool!.execute<ResultSetHeader>(
@@ -579,7 +541,6 @@ describe.skipIf(!ENABLED)("Midnight Square — Integration Testing", () => {
     }
 
     const latestReplyId = replyIds[20];
-
     const thread = await api("get", `/posts/${postId}/replies`, owner).expect(
       200,
     );
@@ -604,8 +565,7 @@ describe.skipIf(!ENABLED)("Midnight Square — Integration Testing", () => {
 
     expect(olderThread.body.data.nextCursor).toBeNull();
 
-    // Report belongs to its actual discussion.
-    await api(
+await api(
       "post",
       `/posts/${postIds[0]}/replies/${latestReplyId}/report`,
       owner,
@@ -626,8 +586,7 @@ describe.skipIf(!ENABLED)("Midnight Square — Integration Testing", () => {
       { reason: "other" },
     ).expect(409);
 
-    // Ownership is validated server-side.
-    await api(
+await api(
       "delete",
       `/contributions/replies/${latestReplyId}`,
       owner,
@@ -635,8 +594,7 @@ describe.skipIf(!ENABLED)("Midnight Square — Integration Testing", () => {
 
     await api("delete", `/contributions/posts/${postId}`, reader).expect(404);
 
-    // Owners can withdraw their own contributions.
-    await api(
+await api(
       "delete",
       `/contributions/replies/${latestReplyId}`,
       reader,
@@ -663,8 +621,7 @@ describe.skipIf(!ENABLED)("Midnight Square — Integration Testing", () => {
       expect.arrayContaining([expect.objectContaining({ id: latestReplyId })]),
     );
 
-    // Simulate manual moderation using test fixtures only.
-    await pool!.execute(
+await pool!.execute(
       `
           UPDATE square_posts
           SET moderation_status = 'hidden'
@@ -722,9 +679,7 @@ describe.skipIf(!ENABLED)("Midnight Square — Integration Testing", () => {
   it("synchronizes posts, replies and withdrawals without exposing private data", async () => {
     const owner = await createTestUser();
     const reader = await createTestUser();
-
     const topicId = await createTopic();
-
     const [ownerTab, readerTab] = await Promise.all([
       connectSquareSocket(owner),
       connectSquareSocket(reader),
@@ -744,7 +699,6 @@ describe.skipIf(!ENABLED)("Midnight Square — Integration Testing", () => {
       expect(readerPostEvent).toEqual(["posts"]);
 
       const postId = published.body.data.id as number;
-
       const [ownerReplyEvent, readerReplyEvent, reply] = await Promise.all([
         waitForEvent(ownerTab, "square:changed"),
 
@@ -760,7 +714,6 @@ describe.skipIf(!ENABLED)("Midnight Square — Integration Testing", () => {
       expect(readerReplyEvent).toEqual(["replies"]);
 
       const replyId = reply.body.data.id as number;
-
       const [withdraw1, withdraw2] = await Promise.all([
         waitForEvent(ownerTab, "square:changed"),
 
@@ -773,8 +726,7 @@ describe.skipIf(!ENABLED)("Midnight Square — Integration Testing", () => {
 
       expect(withdraw2).toEqual(["replies"]);
 
-      // Revoke reader's session in the test database.
-      await pool!.execute("DELETE FROM sessions WHERE token_hash = ?", [
+await pool!.execute("DELETE FROM sessions WHERE token_hash = ?", [
         reader.tokenHash,
       ]);
 
@@ -807,14 +759,11 @@ describe.skipIf(!ENABLED)("Midnight Square — Integration Testing", () => {
 
   it("rejects sockets without sessions or trusted origins", async () => {
     const user = await createTestUser();
-
     const guest = makeSocket();
-
     const untrusted = makeSocket(user, "https://untrusted.example");
 
     try {
       const guestError = waitForEvent(guest, "connect_error");
-
       const originError = waitForEvent(untrusted, "connect_error");
 
       guest.connect();

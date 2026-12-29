@@ -1,15 +1,12 @@
 import type { Credentials, PublicUser } from "../types/auth.js";
-
 import {
   createUser,
   findUserByUsername,
 } from "../repositories/user.repository.js";
-
 import {
   createSession,
   deleteSession,
 } from "../repositories/session.repository.js";
-
 import { hashPassword, verifyPassword } from "../utils/password.js";
 import { createSessionToken, hashSessionToken } from "../utils/session.js";
 const DUMMY_PASSWORD = `scrypt-v1$${"00".repeat(16)}$${"00".repeat(64)}`;
@@ -25,7 +22,6 @@ export async function authenticate(
   credentials: Credentials,
 ): Promise<PublicUser | null> {
   const user = await findUserByUsername(credentials.username);
-
   const validPassword = await verifyPassword(
     credentials.password,
     user?.password ?? DUMMY_PASSWORD,

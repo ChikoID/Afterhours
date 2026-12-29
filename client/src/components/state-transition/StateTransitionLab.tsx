@@ -1,13 +1,8 @@
 import { FiGrid, FiRotateCcw, FiArrowRight } from "react-icons/fi";
-
 import { cn } from "@/utils/cn";
-
 import { useStateTransition } from "@/hooks/useStateTransition";
-
 import StateVectorBars from "@/components/state-transition/StateVectorBars";
-
 import TransitionCalculation from "@/components/state-transition/TransitionCalculation";
-
 import MatrixDisplay from "@/components/matrix-lens/MatrixDisplay";
 
 interface StateTransitionLabProps {

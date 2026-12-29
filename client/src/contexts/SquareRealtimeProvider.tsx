@@ -1,9 +1,6 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-
 import { SquareRealtimeContext } from "@/contexts/square-realtime-context";
-
 import { createSquareSocket } from "@/lib/squareSocket";
-
 import type { SquareChangeScope } from "@/types/square";
 
 interface SquareRealtimeProviderProps {
@@ -17,9 +14,7 @@ export function SquareRealtimeProvider({
   userId,
 }: SquareRealtimeProviderProps) {
   const [connected, setConnected] = useState(false);
-
   const [postsRevision, setPostsRevision] = useState(0);
-
   const [repliesRevision, setRepliesRevision] = useState(0);
 
   useEffect(() => {
@@ -47,7 +42,7 @@ export function SquareRealtimeProvider({
 
     function handleChange(scope: SquareChangeScope) {
       if (scope === "posts") {
-        // Post removal also affects its replies.
+
         synchronizeAll();
       } else if (scope === "replies") {
         setRepliesRevision((previous) => previous + 1);
@@ -72,9 +67,7 @@ export function SquareRealtimeProvider({
 
     socket.connect();
 
-    // Fallback when a notification is missed
-    // or moderation is performed outside the API.
-    const interval = window.setInterval(synchronizeAll, 20_000);
+const interval = window.setInterval(synchronizeAll, 20_000);
 
     window.addEventListener("focus", handleFocus);
 

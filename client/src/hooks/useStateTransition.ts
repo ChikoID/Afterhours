@@ -1,20 +1,14 @@
 import { useEffect, useRef, useState } from "react";
-
 import type { NarrativeState } from "@afterhours/matrix";
-
 import { stateTransitionService } from "@/services/state-transition.service";
-
 import type { StoryStateLab, StateLabResult } from "@/types/state-transition";
 
 const MAX_TRANSITIONS = 50;
 
 export function useStateTransition(slug: string) {
   const [lab, setLab] = useState<StoryStateLab | null>(null);
-
   const [state, setState] = useState<NarrativeState | null>(null);
-
   const [history, setHistory] = useState<StateLabResult[]>([]);
-
   const [calculating, setCalculating] = useState(false);
   const [calculatingKey, setCalculatingKey] = useState("");
   const [actionError, setActionError] = useState<{
@@ -22,17 +16,14 @@ export function useStateTransition(slug: string) {
     revision: number;
     message: string;
   } | null>(null);
-
   const [revision, setRevision] = useState(0);
   const [loadResult, setLoadResult] = useState<{
     slug: string;
     revision: number;
     error: string | null;
   } | null>(null);
-
   const pending = useRef(false);
   const generation = useRef(0);
-
   const isCurrentLoad =
     loadResult?.slug === slug && loadResult.revision === revision;
   const loading = !isCurrentLoad;

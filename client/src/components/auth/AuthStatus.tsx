@@ -4,7 +4,6 @@ import { useAuth } from "@/hooks/useAuth";
 
 export function AuthStatus() {
   const { status, refreshSession } = useAuth();
-
   const unavailable = status === "unavailable";
 
   return (

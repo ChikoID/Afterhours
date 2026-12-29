@@ -1,5 +1,4 @@
 import { useId, useRef, useState, type FormEvent } from "react";
-
 import {
   FiMessageCircle,
   FiSend,
@@ -7,15 +6,10 @@ import {
   FiRefreshCw,
   FiLoader,
 } from "react-icons/fi";
-
 import { cn } from "@/utils/cn";
-
 import { ApiRequestError } from "@/services/api";
-
 import { squareService } from "@/services/square.service";
-
 import { useSquareReplies } from "@/hooks/useSquareReplies";
-
 import { SquareReportForm } from "@/components/midnight-square/SquareReportForm";
 
 interface SquareThreadProps {
@@ -46,7 +40,6 @@ function SquareThreadPanel({ postId }: { postId: number }) {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const submittingRef = useRef(false);
-
   const canReply =
     content.trim().length >= 3 &&
     content.trim().length <= 1000 &&

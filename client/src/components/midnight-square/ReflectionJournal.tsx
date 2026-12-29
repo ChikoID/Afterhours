@@ -1,5 +1,4 @@
 import { useRef, useState } from "react";
-
 import {
   FiBookOpen,
   FiMessageSquare,
@@ -7,17 +6,11 @@ import {
   FiArchive,
   FiRefreshCw,
 } from "react-icons/fi";
-
 import { cn } from "@/utils/cn";
-
 import { squareService } from "@/services/square.service";
-
 import { useSquareContributions } from "@/hooks/useSquareContributions";
-
 import { PerspectiveSummary } from "@/components/midnight-square/PerspectiveSummary";
-
 import { SquareThread } from "@/components/midnight-square/SquareThread";
-
 import type {
   SquareContributionKind,
   SquareContribution,
@@ -37,15 +30,10 @@ const actionClass = cn(
 
 function ContributionPanel({ kind }: { kind: SquareContributionKind }) {
   const journal = useSquareContributions(kind);
-
   const [confirmId, setConfirmId] = useState<number | null>(null);
-
   const [withdrawing, setWithdrawing] = useState(false);
-
   const [notice, setNotice] = useState("");
-
   const [error, setError] = useState("");
-
   const withdrawingRef = useRef(false);
 
   async function handleWithdraw(item: SquareContribution) {

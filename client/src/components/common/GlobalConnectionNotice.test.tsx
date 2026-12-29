@@ -1,8 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
-
 import { useNetworkStatus } from "@/hooks/useNetworkStatus";
-
 import GlobalConnectionNotice from "@/components/common/GlobalConnectionNotice";
 
 vi.mock("@/hooks/useNetworkStatus", () => ({

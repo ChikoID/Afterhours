@@ -1,7 +1,6 @@
 import { Link } from "react-router";
 import { motion, useReducedMotion } from "motion/react";
 import { useState } from "react";
-
 import {
   FiArrowLeft,
   FiChevronLeft,
@@ -9,15 +8,12 @@ import {
   FiFeather,
   FiBookOpen,
 } from "react-icons/fi";
-
 import { cn } from "@/utils/cn";
-
 import { calculateLantern, type EmotionVector } from "@afterhours/matrix";
 import EmptyState from "@/components/ui/EmptyState";
 import { useLanternLake } from "@/hooks/useLanternLake";
 import { LanternLakeScene } from "@/components/lantern-lake/LanternLakeScene";
 import { LanternStoryDialog } from "@/components/lantern-lake/LanternStoryDialog";
-
 import RealtimeStatus from "@/components/lantern-lake/RealtimeStatus";
 import MyReleasedLanterns from "@/components/lantern-lake/MyReleasedLanterns";
 import EmotionalDiscoveryPanel from "@/components/lantern-lake/EmotionalDiscoveryPanel";
@@ -44,7 +40,6 @@ export default function LanternLakePage() {
     emotions: undefined,
     excludeId: null,
   });
-
   const reduceMotion = useReducedMotion();
 
   function discoverSimilar(story: LakeStory) {

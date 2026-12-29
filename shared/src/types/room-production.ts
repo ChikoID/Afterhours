@@ -1,7 +1,4 @@
-/**
- * Fixed resource order:
- * [Stardust, Moonlight, Warmth]
- */
+
 export type RoomResourceVector = [
   stardust: number,
   moonlight: number,

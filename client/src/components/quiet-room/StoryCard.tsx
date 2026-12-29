@@ -1,7 +1,6 @@
 import { motion, useReducedMotion } from "motion/react";
 import { FiEdit3, FiLock, FiTrash2 } from "react-icons/fi";
 import { cn } from "@/utils/cn";
-
 import type { Story } from "@/types/story";
 import { EmotionalLantern } from "@/components/lantern/EmotionalLantern";
 

@@ -1,9 +1,7 @@
 import { useState } from "react";
-
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-
 import { AVATARS, getAvatar, type AvatarId } from "@/constants/avatars";
 import { PixelAvatar } from "@/components/profile/PixelAvatar";
 import { AvatarSelector } from "@/components/profile/AvatarSelector";

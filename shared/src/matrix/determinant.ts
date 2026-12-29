@@ -1,10 +1,6 @@
 import type { Matrix } from "../types/matrix.js";
-
 import { getMatrixShape } from "./operations.js";
 
-/**
- * Menghitung determinan matriks 2x2.
- */
 export function determinant2x2(matrix: Matrix): number {
   const { rows, cols } = getMatrixShape(matrix);
 
@@ -20,16 +16,10 @@ export function determinant2x2(matrix: Matrix): number {
   return a * d - b * c;
 }
 
-/**
- * Faktor perubahan luas objek.
- */
 export function calculateAreaScale(matrix: Matrix): number {
   return Math.abs(determinant2x2(matrix));
 }
 
-/**
- * Menghitung luas setelah transformasi.
- */
 export function calculateTransformedArea(
   matrix: Matrix,
   originalArea: number,

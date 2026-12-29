@@ -1,10 +1,8 @@
 import { Router } from "express";
 import type { Server } from "socket.io";
-
 import { requireAuth } from "../middlewares/auth.middleware.js";
 import { requireTrustedOrigin } from "../middlewares/origin.middleware.js";
 import { sendSuccess, sendError } from "../utils/response.js";
-
 import {
   findLanterns,
   releaseLantern,
@@ -12,13 +10,11 @@ import {
   reportLantern,
   findDiscoveryCandidates,
 } from "../repositories/lantern.repository.js";
-
 import {
   parseLanternId,
   parseLanternPage,
   parseReportReason,
 } from "../services/lantern.service.js";
-
 import {
   parseDiscoveryInput,
   isZeroVector,
@@ -61,7 +57,6 @@ router.post("/discover", async (req, res, next) => {
       req.authUser!.id,
       input.excludeId,
     );
-
     const matches = rankDiscoveryCandidates(input.emotions, candidates);
 
     return sendSuccess(
@@ -147,7 +142,6 @@ router.post("/:id/release", async (req, res, next) => {
   }
 });
 
-// Withdraw published story
 router.post("/:id/withdraw", async (req, res, next) => {
   try {
     const id = parseLanternId(req.params.id);
@@ -180,7 +174,6 @@ router.post("/:id/withdraw", async (req, res, next) => {
 router.post("/:id/report", async (req, res, next) => {
   try {
     const id = parseLanternId(req.params.id);
-
     const reason = parseReportReason(req.body?.reason);
 
     if (id === null || reason === null) {

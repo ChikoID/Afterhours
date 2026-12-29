@@ -1,5 +1,4 @@
 import type { NarrativeState, StateJourneySummary } from "@afterhours/matrix";
-
 import type { StoryStep } from "@/types/story-session";
 
 interface CollectionStory {

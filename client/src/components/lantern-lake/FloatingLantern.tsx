@@ -19,7 +19,6 @@ export function FloatingLantern({
   className,
 }: FloatingLanternProps) {
   const lantern = calculateLantern(story.emotions);
-
   const color = lantern.color.hex;
 
   return (

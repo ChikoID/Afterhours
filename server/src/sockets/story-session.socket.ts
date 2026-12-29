@@ -1,9 +1,6 @@
 import type { Server } from "socket.io";
-
 import { env } from "../config/env.js";
-
 import { SESSION_COOKIE_NAME, hashSessionToken } from "../utils/session.js";
-
 import { findSessionUser } from "../repositories/session.repository.js";
 
 const NAMESPACE = "/story-sessions";
@@ -22,12 +19,10 @@ export function setupStorySessionSocket(io: Server) {
       }
 
       const cookies = socket.handshake.headers.cookie ?? "";
-
       const sessionCookie = cookies
         .split(";")
         .map((cookie) => cookie.trim())
         .find((cookie) => cookie.startsWith(`${SESSION_COOKIE_NAME}=`));
-
       const token = sessionCookie?.slice(SESSION_COOKIE_NAME.length + 1);
 
       if (!token || !/^[a-f0-9]{64}$/.test(token)) {
@@ -35,7 +30,6 @@ export function setupStorySessionSocket(io: Server) {
       }
 
       const sessionHash = hashSessionToken(token);
-
       const user = await findSessionUser(sessionHash);
 
       if (!user) {
@@ -64,7 +58,6 @@ export function setupStorySessionSocket(io: Server) {
 
 export async function notifyStoryOwner(io: Server, userId: number) {
   const namespace = io.of(NAMESPACE);
-
   const sockets = await namespace.in(getUserRoom(userId)).fetchSockets();
 
   for (const socket of sockets) {

@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-
 import {
   EMOTION_COLOR_MATRIX,
   calculateLantern,
@@ -17,7 +16,6 @@ describe("Matrix-Driven Lantern Integration", () => {
 
   it("normalizes non-zero emotion vectors", () => {
     const result = calculateLantern(emotions);
-
     const sum = result.color.normalized.reduce(
       (total, value) => total + value,
       0,
@@ -28,13 +26,10 @@ describe("Matrix-Driven Lantern Integration", () => {
 
   it("produces RGB through matrix multiplication", () => {
     const result = calculateLantern(emotions);
-
     const normalized = result.color.normalized;
-
     const expectedRgb = EMOTION_COLOR_MATRIX.map((row) =>
       row.reduce((sum, value, index) => sum + value * normalized[index], 0),
     );
-
     const rawRgb = result.color.rawRgb;
     if (rawRgb === null) {
       throw new Error("Expected raw RGB values to be available");
@@ -61,9 +56,7 @@ describe("Matrix-Driven Lantern Integration", () => {
 
   it("calculates determinant consistently", () => {
     const result = calculateLantern(emotions);
-
     const [[a, b], [c, d]] = result.matrices.combined;
-
     const expected = a * d - b * c;
 
     expect(result.determinant).toBeCloseTo(expected, 8);

@@ -4,7 +4,6 @@ import {
   type NarrativeState,
   type StateTransitionMatrix,
 } from "@afterhours/matrix";
-
 import type { RawStoryStateLab } from "../repositories/interactive-story.repository.js";
 
 export interface StateLabChoice {

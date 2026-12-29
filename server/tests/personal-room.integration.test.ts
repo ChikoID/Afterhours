@@ -6,30 +6,23 @@ import {
   it,
   vi,
 } from "vitest";
-
 import { randomBytes } from "node:crypto";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
-
 import type { Express } from "express";
-
 import request from "supertest";
 import {
   io as createSocket,
   type Socket,
 } from "socket.io-client";
-
 import type { Pool, ResultSetHeader, RowDataPacket } from "mysql2/promise";
-
 import type {
   PersonalRoom,
   RoomDecoration,
 } from "../src/types/personal-room.js";
 
 const ENABLED = process.env.RUN_PHASE07_INTEGRATION === "1";
-
 const TEST_DATABASE = "afterhours_test";
-
 const API = "/api/personal-room";
 
 interface TestUser {
@@ -49,9 +42,7 @@ describe.skipIf(!ENABLED)("Personal Room — Integration Testing", () => {
   async function createUser(): Promise<TestUser> {
     const { SESSION_COOKIE_NAME, hashSessionToken } =
       await import("../src/utils/session.js");
-
     const username = "room_test_" + randomBytes(8).toString("hex");
-
     const [result] = await pool!.execute<ResultSetHeader>(
       `
             INSERT INTO users (
@@ -62,7 +53,6 @@ describe.skipIf(!ENABLED)("Personal Room — Integration Testing", () => {
           `,
       [username, "test-only"],
     );
-
     const id = result.insertId;
 
     createdUserIds.push(id);
@@ -152,7 +142,6 @@ describe.skipIf(!ENABLED)("Personal Room — Integration Testing", () => {
 
   it("initializes rooms, validates ownership and prevents concurrent spending", async () => {
     const owner = await createUser();
-
     const outsider = await createUser();
 
     await request(app)
@@ -161,8 +150,7 @@ describe.skipIf(!ENABLED)("Personal Room — Integration Testing", () => {
 
     await api("get", "/me", owner).expect(404);
 
-    // Two concurrent initialization requests.
-    const [initial1, initial2] = await Promise.all([
+const [initial1, initial2] = await Promise.all([
       api("post", "/initialize", owner, {}).expect(200),
 
       api("post", "/initialize", owner, {}).expect(200),
@@ -181,26 +169,20 @@ describe.skipIf(!ENABLED)("Personal Room — Integration Testing", () => {
     expect(room.productionPerMinute).toEqual([3, 1, 2]);
 
     const catalog = await api("get", "/catalog", owner).expect(200);
-
     const decorations = catalog.body.data as RoomDecoration[];
-
     const lamp = decorations.find((item) => item.slug === "moon-lamp")!;
-
     const plant = decorations.find((item) => item.slug === "sage-plant")!;
-
     const bookshelf = decorations.find((item) => item.slug === "bookshelf")!;
 
     expect(lamp).toBeDefined();
     expect(plant).toBeDefined();
     expect(bookshelf).toBeDefined();
 
-    // Another user has a separate room.
-    await api("post", "/initialize", outsider, {}).expect(200);
+await api("post", "/initialize", outsider, {}).expect(200);
 
     const placementPath = "/placements/" + lamp.id;
 
-    // Cannot install an unowned decoration.
-    await api("put", "/placements/" + bookshelf.id, outsider, {
+await api("put", "/placements/" + bookshelf.id, outsider, {
       gridX: 3,
       gridY: 3,
       rotationDegrees: 0,
@@ -208,8 +190,7 @@ describe.skipIf(!ENABLED)("Personal Room — Integration Testing", () => {
       expectedRevision: 0,
     }).expect(404);
 
-    // Invalid grid coordinate.
-    await api("put", placementPath, owner, {
+await api("put", placementPath, owner, {
       gridX: 8,
       gridY: 0,
       rotationDegrees: 0,
@@ -224,7 +205,6 @@ describe.skipIf(!ENABLED)("Personal Room — Integration Testing", () => {
       scalePercent: 120,
       expectedRevision: room.revision,
     };
-
     const moved = await api("put", placementPath, owner, moveInput).expect(200);
 
     room = moved.body.data as PersonalRoom;
@@ -242,24 +222,20 @@ describe.skipIf(!ENABLED)("Personal Room — Integration Testing", () => {
 
     expect(room.productionPerMinute).toEqual([3, 1, 2]);
 
-    // Stale revision.
-    await api("put", placementPath, owner, moveInput).expect(409);
+await api("put", placementPath, owner, moveInput).expect(409);
 
     const plantPlacement = room.placements.find(
       (item) => item.decorationId === plant.id,
     )!;
 
-    // Occupied grid position.
-    await api("put", placementPath, owner, {
+await api("put", placementPath, owner, {
       ...moveInput,
       gridX: plantPlacement.gridX,
       gridY: plantPlacement.gridY,
       expectedRevision: room.revision,
     }).expect(409);
 
-    // Prepare two minutes of elapsed time.
-    // This update affects only the test user.
-    await pool!.execute(
+await pool!.execute(
       `
             UPDATE personal_rooms
 
@@ -286,8 +262,7 @@ describe.skipIf(!ENABLED)("Personal Room — Integration Testing", () => {
 
     expect(room.placements).toHaveLength(1);
 
-    // Old production is credited before removal.
-    expect(room.balance).toEqual([56, 22, 14]);
+expect(room.balance).toEqual([56, 22, 14]);
 
     expect(room.productionPerMinute).toEqual([1, 0, 2]);
 
@@ -296,8 +271,7 @@ describe.skipIf(!ENABLED)("Personal Room — Integration Testing", () => {
       expectedRevision: room.revision,
     }).expect(409);
 
-    // Grant test resources only to the test fixture.
-    await pool!.execute(
+await pool!.execute(
       `
             UPDATE personal_rooms
 
@@ -316,7 +290,6 @@ describe.skipIf(!ENABLED)("Personal Room — Integration Testing", () => {
       decorationId: bookshelf.id,
       expectedRevision: room.revision,
     };
-
     const results = await Promise.all([
       api("post", "/decorations/unlock", owner, unlockInput),
 
@@ -339,8 +312,7 @@ describe.skipIf(!ENABLED)("Personal Room — Integration Testing", () => {
       1000 - bookshelf.price[2],
     ]);
 
-    // The new item is owned but not producing yet.
-    expect(room.productionPerMinute).toEqual([1, 0, 2]);
+expect(room.productionPerMinute).toEqual([1, 0, 2]);
 
     const installed = await api("put", "/placements/" + bookshelf.id, owner, {
       gridX: 4,
@@ -365,18 +337,15 @@ describe.skipIf(!ENABLED)("Personal Room — Integration Testing", () => {
 
   it("collects idle resources without double collection", async () => {
     const owner = await createUser();
-
     const initialized = await api(
       "post",
       "/initialize",
       owner,
       {},
     ).expect(200);
-
     const room = initialized.body.data as PersonalRoom;
 
-    // Simulate two minutes of production for the test user.
-    await pool!.execute(
+await pool!.execute(
       `
         UPDATE personal_rooms
         SET last_settled_at = DATE_SUB(
@@ -414,8 +383,7 @@ describe.skipIf(!ENABLED)("Personal Room — Integration Testing", () => {
       6, 2, 4,
     ]);
 
-    // Preview must not modify the stored balance.
-    const beforeCollection = await api(
+const beforeCollection = await api(
       "get",
       "/me",
       owner,
@@ -428,8 +396,6 @@ describe.skipIf(!ENABLED)("Personal Room — Integration Testing", () => {
     const input = {
       expectedRevision: room.revision,
     };
-
-    // Concurrent requests cannot collect the same production twice.
     const results = await Promise.all([
       api("post", "/production/collect", owner, input),
       api("post", "/production/collect", owner, input),
@@ -462,28 +428,22 @@ describe.skipIf(!ENABLED)("Personal Room — Integration Testing", () => {
 
   it("previews production without modifying personal room", async () => {
     const owner = await createUser();
-
     const initialized = await api(
       "post",
       "/initialize",
       owner,
       {},
     ).expect(200);
-
     const before = initialized.body.data as PersonalRoom;
-
     const catalog = await api(
       "get",
       "/catalog",
       owner,
     ).expect(200);
-
     const decorations = catalog.body.data as RoomDecoration[];
-
     const activeIds = decorations
       .filter((item) => item.isStarter)
       .map((item) => item.id);
-
     const preview = await api(
       "post",
       "/production/preview",
@@ -509,7 +469,6 @@ describe.skipIf(!ENABLED)("Personal Room — Integration Testing", () => {
       "/me",
       owner,
     ).expect(200);
-
     const after = refreshed.body.data as PersonalRoom;
 
     expect(after.balance).toEqual(before.balance);
@@ -532,14 +491,12 @@ describe.skipIf(!ENABLED)("Personal Room — Integration Testing", () => {
   it("synchronizes room changes only to the authenticated owner", async () => {
     const owner = await createUser();
     const outsider = await createUser();
-
     const initialized = await api(
       "post",
       "/initialize",
       owner,
       {},
     ).expect(200);
-
     const room = initialized.body.data as PersonalRoom;
 
     await api(
@@ -551,13 +508,10 @@ describe.skipIf(!ENABLED)("Personal Room — Integration Testing", () => {
 
     const { initializeSocket } =
       await import("../src/sockets/index.js");
-
     const { setupPersonalRoomSocket } =
       await import("../src/sockets/personal-room.socket.js");
-
     const httpServer = createServer(app);
     const io = initializeSocket(httpServer);
-
     const sockets: Socket[] = [];
 
     app.set("io", io);
@@ -605,7 +559,6 @@ describe.skipIf(!ENABLED)("Personal Room — Integration Testing", () => {
         owner,
         "https://untrusted.example",
       );
-
       const firstReady = vi.fn();
       const secondReady = vi.fn();
       const outsiderReady = vi.fn();
@@ -643,14 +596,12 @@ describe.skipIf(!ENABLED)("Personal Room — Integration Testing", () => {
         expectedRevision: room.revision,
       };
       const path = "/placements/" + placement.decorationId;
-
       const updated = await api(
         "put",
         path,
         owner,
         input,
       ).expect(200);
-
       const nextRoom = updated.body.data as PersonalRoom;
       expect(nextRoom.revision).toBe(room.revision + 1);
 

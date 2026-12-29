@@ -1,5 +1,4 @@
 import { calculateLantern } from "@afterhours/matrix";
-
 import { cn } from "@/utils/cn";
 import MatrixDisplay from "@/components/matrix-lens/MatrixDisplay";
 
@@ -22,7 +21,6 @@ export default function TransformationMatrixPanel({
     baseArea,
     transformedArea,
   } = result;
-
   const parameters = [
     {
       label: "Scale X",
@@ -41,7 +39,6 @@ export default function TransformationMatrixPanel({
       value: params.shearX.toFixed(3),
     },
   ];
-
   const [[a, b], [c, d]] = matrices.combined;
 
   return (

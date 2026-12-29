@@ -1,9 +1,7 @@
 import { useState } from "react";
 import { FaWifi, FaBolt } from "react-icons/fa6";
-
 import { useSocket } from "@/hooks/useSocket";
 import { cn } from "@/utils/cn";
-
 import type { PingResponse, SocketStatus } from "@/types/socket";
 import ConnectionStatus from "@/components/ui/ConnectionStatus";
 

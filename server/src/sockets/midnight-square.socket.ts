@@ -1,9 +1,6 @@
 import type { Server } from "socket.io";
-
 import { env } from "../config/env.js";
-
 import { SESSION_COOKIE_NAME, hashSessionToken } from "../utils/session.js";
-
 import { findSessionUser } from "../repositories/session.repository.js";
 
 const NAMESPACE = "/midnight-square";
@@ -22,12 +19,10 @@ export function setupMidnightSquareSocket(io: Server) {
       }
 
       const cookies = socket.handshake.headers.cookie ?? "";
-
       const sessionCookie = cookies
         .split(";")
         .map((cookie) => cookie.trim())
         .find((cookie) => cookie.startsWith(`${SESSION_COOKIE_NAME}=`));
-
       const token = sessionCookie?.slice(SESSION_COOKIE_NAME.length + 1);
 
       if (!token || !/^[a-f0-9]{64}$/.test(token)) {
@@ -35,7 +30,6 @@ export function setupMidnightSquareSocket(io: Server) {
       }
 
       const sessionHash = hashSessionToken(token);
-
       const user = await findSessionUser(sessionHash);
 
       if (!user) {
@@ -57,22 +51,13 @@ export function setupMidnightSquareSocket(io: Server) {
   });
 }
 
-/**
- * Mengirim invalidation event kepada client
- * dengan session yang masih valid.
- *
- * Tidak mengirim user ID, posting, reply,
- * maupun data journal.
- */
 export async function notifySquareChange(io: Server, scope: SquareChangeScope) {
   const namespace = io.of(NAMESPACE);
-
   const sockets = await namespace.fetchSockets();
 
   await Promise.allSettled(
     sockets.map(async (socket) => {
       const hash = socket.data.sessionHash;
-
       const userId = socket.data.userId;
 
       if (typeof hash !== "string" || typeof userId !== "number") {

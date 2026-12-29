@@ -1,9 +1,6 @@
 import type { PoolConnection, RowDataPacket } from "mysql2/promise";
-
 import { summarizeStateJourney } from "@afterhours/matrix";
-
 import { pool } from "../config/database.js";
-
 import {
   parseStoredNarrativeState,
   parseStoredTransitionMatrix,
@@ -118,7 +115,6 @@ export function getStoryCollection(userId: number, beforeId: number | null) {
         `,
       [userId],
     );
-
     const [completedRows] = await connection.execute<CompletedJourneyRow[]>(
       `
           SELECT
@@ -145,7 +141,6 @@ export function getStoryCollection(userId: number, beforeId: number | null) {
         `,
       [userId, beforeId, beforeId],
     );
-
     const hasMore = completedRows.length > PAGE_SIZE;
     const page = completedRows.slice(0, PAGE_SIZE);
 
@@ -224,7 +219,6 @@ export async function getCompletedJourney(userId: number, endingId: number) {
   }
 
   const journey = mapCompletedJourney(rows[0]);
-
   const history = rows.map((row) => ({
     stepNumber: row.history_step_number,
     choiceId: row.choice_id,

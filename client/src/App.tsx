@@ -5,17 +5,12 @@ import {
   createRoutesFromElements,
 } from "react-router";
 import { lazy } from "react";
-
 import MainLayout from "@/layouts/MainLayout";
-
 import LandingPage from "@/pages/LandingPage";
 import NotFoundPage from "@/pages/NotFoundPage";
-
 import { locations } from "@/config/locations";
-
 import LoginPage from "@/pages/LoginPage";
 import RegisterPage from "@/pages/RegisterPage";
-
 import { ProtectedRoute } from "@/components/auth/ProtectedRoute";
 import { GuestRoute } from "@/components/auth/GuestRoute";
 
@@ -29,7 +24,6 @@ const MidnightSquarePage = lazy(() => import("@/pages/MidnightSquarePage"));
 const PersonalRoomPage = lazy(() => import("@/pages/PersonalRoomPage"));
 const MatrixDashboardPage = lazy(() => import("@/pages/MatrixDashboardPage"));
 const MatrixLabPage = lazy(() => import("@/pages/MatrixLabPage"));
-
 const router = createBrowserRouter(
   createRoutesFromElements(
     <>

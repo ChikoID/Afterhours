@@ -1,5 +1,4 @@
 import { apiGet, apiPost, apiDelete } from "@/services/api";
-
 import type {
   CollectionPage,
   InteractionStatus,

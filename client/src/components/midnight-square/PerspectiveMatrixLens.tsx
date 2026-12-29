@@ -1,11 +1,9 @@
 import { FiGrid } from "react-icons/fi";
-
 import {
   PERSPECTIVE_DIMENSIONS,
   createPerspectiveMatrixLens,
   type PerspectiveVector,
 } from "@afterhours/matrix";
-
 import { cn } from "@/utils/cn";
 
 interface PerspectiveMatrixLensProps {
@@ -117,7 +115,6 @@ export function PerspectiveMatrixLens({
   className,
 }: PerspectiveMatrixLensProps) {
   const lens = createPerspectiveMatrixLens(reference, candidate);
-
   const percentage = lens.similarity * 100;
 
   return (
@@ -146,7 +143,7 @@ export function PerspectiveMatrixLens({
         </div>
       </header>
 
-      {/* Raw perspective matrix */}
+      {}
       <MatrixTable
         title="Input Matrix P"
         matrix={lens.inputMatrix}
@@ -154,7 +151,7 @@ export function PerspectiveMatrixLens({
         columnLabels={VECTOR_LABELS}
       />
 
-      {/* Magnitudes */}
+      {}
       <div className="grid grid-cols-2 gap-3">
         <div
           className={cn("rounded-xl border border-white/10", "bg-white/5 p-3")}
@@ -177,7 +174,7 @@ export function PerspectiveMatrixLens({
         </div>
       </div>
 
-      {/* Normalization */}
+      {}
       <div>
         <p className="mb-2 text-xs text-slate-400">
           Normalize each column: u = p / ||p||
@@ -191,7 +188,7 @@ export function PerspectiveMatrixLens({
         />
       </div>
 
-      {/* Transpose */}
+      {}
       <MatrixTable
         title="Transposed Matrix Uᵀ"
         matrix={lens.transposedMatrix}
@@ -199,7 +196,7 @@ export function PerspectiveMatrixLens({
         columnLabels={PERSPECTIVE_DIMENSIONS}
       />
 
-      {/* Matrix multiplication */}
+      {}
       <div className="space-y-3">
         <div className="text-center">
           <p className="font-mono text-sm text-violet-200">G = Uᵀ × U</p>
@@ -218,7 +215,7 @@ export function PerspectiveMatrixLens({
         />
       </div>
 
-      {/* Similarity result */}
+      {}
       <div
         className={cn(
           "space-y-3 rounded-xl",

@@ -1,12 +1,8 @@
 import { useEffect, useState } from "react";
-
 import { FiClock, FiDownload, FiHeart, FiMoon, FiStar } from "react-icons/fi";
-
 import { ROOM_MAX_IDLE_MINUTES } from "@afterhours/matrix";
-
 import { cn } from "@/utils/cn";
 import { personalRoomService } from "@/services/personal-room.service";
-
 import type {
   RoomIdleStatus,
 } from "@/types/personal-room";
@@ -43,7 +39,6 @@ export function RoomIdleCollection({
   onCollect,
 }: RoomIdleCollectionProps) {
   const [status, setStatus] = useState<RoomIdleStatus | null>(null);
-
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -85,15 +80,11 @@ export function RoomIdleCollection({
 
   const settlement =
     !error && status?.revision === revision ? status.settlement : null;
-
   const stale = !error && status !== null && status.revision !== revision;
-
   const progress = settlement
     ? Math.min(100, (settlement.effectiveMinutes / ROOM_MAX_IDLE_MINUTES) * 100)
     : 0;
-
   const hasOverflow = settlement?.overflow.some((value) => value > 0) ?? false;
-
   const canCollect =
     !disabled && (settlement === null || settlement.elapsedMinutes > 0);
 

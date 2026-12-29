@@ -1,9 +1,6 @@
 import type { Pool, PoolConnection } from "mysql2/promise";
-
 import type { ResultSetHeader, RowDataPacket } from "mysql2";
-
 import { pool } from "../config/database.js";
-
 import type {
   Story,
   StoryInput,
@@ -29,7 +26,6 @@ interface StoryRow extends RowDataPacket {
 type DatabaseExecutor = Pick<Pool, "execute">;
 
 const PAGE_SIZE = 20;
-
 const STORY_SELECT = `
   SELECT
     s.id,
@@ -113,7 +109,6 @@ export async function findPrivateStory(
       `,
     [storyId, userId],
   );
-
   const story = rows[0];
 
   return story ? mapStory(story) : null;
@@ -137,9 +132,7 @@ export async function findPrivateStories(
       `,
     [userId, beforeId, beforeId],
   );
-
   const hasMore = rows.length > PAGE_SIZE;
-
   const stories = rows.slice(0, PAGE_SIZE).map(mapStory);
 
   return {
@@ -166,7 +159,6 @@ export async function createStory(
           `,
       [userId, input.title, input.content],
     );
-
     const storyId = result.insertId;
 
     await connection.execute(

@@ -1,12 +1,8 @@
 import { useEffect, useId, useRef } from "react";
-
 import { FiFeather, FiX, FiSearch } from "react-icons/fi";
-
 import { cn } from "@/utils/cn";
-
 import { EmotionalLantern } from "@/components/lantern/EmotionalLantern";
 import ReportLanternForm from "@/components/lantern-lake/ReportLanternForm";
-
 import type { LakeStory } from "@/types/lantern-lake";
 import LanternInteractions from "@/components/interaction/LanternInteractions";
 
@@ -31,12 +27,10 @@ export function LanternStoryDialog({
   onInteractionChanged,
 }: LanternStoryDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
-
   const headingId = useId();
 
   useEffect(() => {
     const dialog = dialogRef.current;
-
     const previousFocus = document.activeElement;
 
     if (dialog && !dialog.open) {

@@ -1,7 +1,5 @@
 import { FiBookOpen, FiCheckCircle, FiClock } from "react-icons/fi";
-
 import { cn } from "@/utils/cn";
-
 import type { StorySessionStatus } from "@/types/story-session";
 
 interface StoryProgressBadgeProps {

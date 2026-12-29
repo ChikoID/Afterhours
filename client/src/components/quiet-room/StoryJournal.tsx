@@ -1,5 +1,4 @@
 import { FiBook, FiLoader, FiPlus, FiRefreshCw } from "react-icons/fi";
-
 import { cn } from "@/utils/cn";
 import { StoryCard } from "@/components/quiet-room/StoryCard";
 import type { Story } from "@/types/story";

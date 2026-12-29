@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { FaServer, FaArrowsRotate } from "react-icons/fa6";
-
 import { cn } from "@/utils/cn";
 import { healthService } from "@/services/health.service";
 import type { HealthStatus } from "@/types/api";
@@ -16,7 +15,6 @@ const statusVariants: Record<TestStatus, string> = {
   success: "border-sage/30",
   error: "border-dusty-rose/30",
 };
-
 const statusLabels: Record<TestStatus, string> = {
   idle: "Not Tested",
   loading: "Checking",

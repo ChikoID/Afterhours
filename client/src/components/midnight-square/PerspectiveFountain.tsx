@@ -1,22 +1,14 @@
 import { useState, useEffect } from "react";
-
 import { FiCompass, FiSearch, FiLoader, FiRefreshCw } from "react-icons/fi";
-
 import {
   isPerspectiveVector,
   type PerspectiveVector,
 } from "@afterhours/matrix";
-
 import { cn } from "@/utils/cn";
-
 import { squareService } from "@/services/square.service";
-
 import { PerspectiveVectorEditor } from "@/components/midnight-square/PerspectiveVectorEditor";
-
 import { PerspectiveDiscoveryCard } from "@/components/midnight-square/PerspectiveDiscoveryCard";
-
 import { useSquareRealtime } from "@/hooks/useSquareRealtime";
-
 import type {
   PerspectiveDiscoveryInput,
   PerspectiveDiscoveryResponse,
@@ -44,28 +36,19 @@ export function PerspectiveFountain({
   className,
 }: PerspectiveFountainProps) {
   const { postsRevision } = useSquareRealtime();
-
   const [perspective, setPerspective] = useState<PerspectiveVector>([
     0.8, 0.6, 0.3, 0.4,
   ]);
-
   const [topicId, setTopicId] = useState<number | null>(null);
-
   const [request, setRequest] = useState<PerspectiveDiscoveryInput | null>(
     null,
   );
-
   const [discovery, setDiscovery] = useState<DiscoveryState | null>(null);
-
   const valid = isPerspectiveVector(perspective);
-
   const current =
     request !== null && discovery?.request === request ? discovery : null;
-
   const result = current?.data ?? null;
-
   const error = current?.error ?? null;
-
   const searching = request !== null && current === null;
 
   useEffect(() => {
@@ -148,7 +131,7 @@ export function PerspectiveFountain({
         className,
       )}
     >
-      {/* Header */}
+      {}
       <header className="flex items-start gap-4">
         <div
           className={cn(
@@ -180,7 +163,7 @@ export function PerspectiveFountain({
             disabled={searching}
           />
 
-          {/* Topic filter */}
+          {}
           <label className="block space-y-2">
             <span className="text-sm text-slate-300">Discussion Topic</span>
 
@@ -213,7 +196,7 @@ export function PerspectiveFountain({
             </select>
           </label>
 
-          {/* Discover button */}
+          {}
           <button
             type="button"
             disabled={!valid || searching}
@@ -274,7 +257,7 @@ export function PerspectiveFountain({
 
       </div>
 
-      {/* Discovery results */}
+      {}
       {result && (
         <section className="space-y-4">
           <div>

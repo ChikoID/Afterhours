@@ -1,11 +1,7 @@
 import { motion, useReducedMotion } from "motion/react";
-
 import { FiBookOpen, FiArrowUpRight } from "react-icons/fi";
-
 import { cn } from "@/utils/cn";
-
 import StoryThemeBadge from "@/components/heartbreak-cafe/StoryThemeBadge";
-
 import type { InteractiveStory } from "@/types/interactive-story";
 
 interface InteractiveStoryCardProps {

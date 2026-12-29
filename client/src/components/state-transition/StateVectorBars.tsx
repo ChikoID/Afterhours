@@ -1,14 +1,11 @@
 import { motion, useReducedMotion } from "motion/react";
-
 import {
   NARRATIVE_STATE_LABELS,
   type NarrativeState,
 } from "@afterhours/matrix";
-
 import { cn } from "@/utils/cn";
 
 const STATE_COLORS = ["bg-violet-300", "bg-rose-300", "bg-emerald-300"];
-
 const STATE_TEXT_COLORS = [
   "text-violet-200",
   "text-rose-200",
@@ -39,7 +36,6 @@ export default function StateVectorBars({
     >
       {NARRATIVE_STATE_LABELS.map((label, index) => {
         const percentage = state[index] * 100;
-
         const difference = previousState
           ? (state[index] - previousState[index]) * 100
           : null;

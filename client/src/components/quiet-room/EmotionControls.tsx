@@ -1,5 +1,4 @@
 import { useId } from "react";
-
 import {
   FiCloudRain,
   FiMoon,
@@ -7,9 +6,7 @@ import {
   FiWind,
   FiRotateCcw,
 } from "react-icons/fi";
-
 import { cn } from "@/utils/cn";
-
 import type { EmotionVector } from "@afterhours/matrix";
 
 interface EmotionControlsProps {
@@ -101,11 +98,8 @@ export function EmotionControls({
 
       {emotions.map((emotion) => {
         const Icon = emotion.icon;
-
         const inputId = `${id}-${emotion.index}`;
-
         const intensity = value[emotion.index];
-
         const percentage = Math.round(intensity * 1000) / 10;
 
         return (

@@ -1,5 +1,4 @@
 import { Router } from "express";
-
 import { getProfile, editProfile } from "../controllers/profile.controller.js";
 import { requireAuth } from "../middlewares/auth.middleware.js";
 import { requireTrustedOrigin } from "../middlewares/origin.middleware.js";

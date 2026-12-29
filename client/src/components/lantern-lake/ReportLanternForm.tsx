@@ -1,9 +1,7 @@
 import { useState } from "react";
 import { FiFlag } from "react-icons/fi";
-
 import { cn } from "@/utils/cn";
 import { lanternService } from "@/services/lantern.service";
-
 import type { ReportReason } from "@/types/lantern-lake";
 
 interface ReportLanternFormProps {

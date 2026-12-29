@@ -1,8 +1,6 @@
 import { FiBookmark, FiTrash2, FiBookOpen } from "react-icons/fi";
-
 import { cn } from "@/utils/cn";
 import { EmotionalLantern } from "@/components/lantern/EmotionalLantern";
-
 import type { PersonalMemory } from "@/types/interaction";
 import type { LakeStory } from "@/types/lantern-lake";
 

@@ -1,5 +1,4 @@
 import { apiGet, apiPost } from "@/services/api";
-
 import type {
   StoryStateLab,
   StateLabInput,
@@ -7,7 +6,6 @@ import type {
 } from "@/types/state-transition";
 
 const BASE_URL = "/api/interactive-stories";
-
 export const stateTransitionService = {
   getLab(slug: string) {
     return apiGet<StoryStateLab>(

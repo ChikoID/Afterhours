@@ -36,7 +36,6 @@ export interface StateTransitionSequenceResult {
 }
 
 const EPSILON = 1e-9;
-
 const INDICES = [0, 1, 2] as const;
 
 function isUnitInterval(value: unknown): value is number {
@@ -107,29 +106,21 @@ export function applyStateTransition(
   }
 
   const stateColumn = state.map((value) => [value]);
-
   const output = multiplyMatrices(matrix, stateColumn);
-
   const rawNextState: NarrativeState = [
     output[0][0],
     output[1][0],
     output[2][0],
   ];
-
   const rawSum = sum(rawNextState);
-
-  // Correct numerical drift caused by
-  // floating-point arithmetic.
   const nextState: NarrativeState = [
     rawNextState[0] / rawSum,
     rawNextState[1] / rawSum,
     rawNextState[2] / rawSum,
   ];
-
   const contributions = matrix.map((row) =>
     row.map((coefficient, index) => coefficient * state[index]),
   ) as StateTransitionMatrix;
-
   const matrixCopy = matrix.map((row) => [...row]) as StateTransitionMatrix;
 
   return {

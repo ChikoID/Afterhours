@@ -1,5 +1,4 @@
 import type { PublicUser, UserWithPassword } from "../../src/types/auth.js";
-
 import type { UpdateProfileInput } from "../../src/types/profile.js";
 
 interface TestSession {
@@ -43,7 +42,6 @@ export const userRepository = {
     }
 
     const id = Math.max(0, ...authStore.users.keys()) + 1;
-
     const user: UserWithPassword = {
       id,
       username,
@@ -99,7 +97,6 @@ export const userRepository = {
     return toPublicUser(updated);
   },
 };
-
 export const sessionRepository = {
   async createSession(userId: number, tokenHash: string): Promise<void> {
     authStore.sessions.set(tokenHash, {

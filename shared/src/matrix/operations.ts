@@ -1,9 +1,5 @@
 import type { Matrix, MatrixShape } from "../types/matrix.js";
 
-/**
- * Mendapatkan ukuran matriks sekaligus
- * memvalidasi seluruh elemen matriks.
- */
 export function getMatrixShape(matrix: Matrix): MatrixShape {
   if (matrix.length === 0) {
     throw new Error("Matriks tidak boleh kosong");
@@ -34,9 +30,6 @@ export function getMatrixShape(matrix: Matrix): MatrixShape {
   };
 }
 
-/**
- * Penjumlahan dua matriks.
- */
 export function addMatrices(a: Matrix, b: Matrix): number[][] {
   const shapeA = getMatrixShape(a);
   const shapeB = getMatrixShape(b);
@@ -48,9 +41,6 @@ export function addMatrices(a: Matrix, b: Matrix): number[][] {
   return a.map((row, i) => row.map((value, j) => value + b[i][j]));
 }
 
-/**
- * Perkalian dua matriks.
- */
 export function multiplyMatrices(a: Matrix, b: Matrix): number[][] {
   const shapeA = getMatrixShape(a);
   const shapeB = getMatrixShape(b);
@@ -74,10 +64,6 @@ export function multiplyMatrices(a: Matrix, b: Matrix): number[][] {
   return result;
 }
 
-/**
- * Mengubah baris menjadi kolom,
- * dan kolom menjadi baris.
- */
 export function transposeMatrix(matrix: Matrix): number[][] {
   const { rows, cols } = getMatrixShape(matrix);
 

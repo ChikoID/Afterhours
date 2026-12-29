@@ -1,5 +1,4 @@
 import { FiMoon } from "react-icons/fi";
-
 import { cn } from "@/utils/cn";
 
 interface PageLoadingProps {

@@ -1,17 +1,12 @@
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
-
 import { FiBookmark, FiCheck, FiSend, FiLoader } from "react-icons/fi";
-
 import { cn } from "@/utils/cn";
-
 import {
   SUPPORT_RESPONSES,
   getSupportResponse,
 } from "@/config/supportResponses";
-
 import { interactionService } from "@/services/interaction.service";
-
 import type { InteractionStatus, SupportKind } from "@/types/interaction";
 
 interface LanternInteractionsProps {
@@ -34,13 +29,11 @@ export default function LanternInteractions({
     storyId: number;
     kind: SupportKind;
   } | null>(null);
-
   const [busy, setBusy] = useState(false);
   const [actionError, setActionError] = useState<{
     storyId: number;
     message: string;
   } | null>(null);
-
   const isCurrentStatus = statusResult?.storyId === storyId;
   const status = isCurrentStatus ? statusResult.status : null;
   const loadError = isCurrentStatus ? statusResult.error : "";

@@ -1,24 +1,19 @@
 import type { PoolConnection, RowDataPacket } from "mysql2/promise";
-
 import {
   calculateRoomProduction,
   settleRoomProduction,
   type RoomProductionResult,
   type RoomResourceVector,
 } from "@afterhours/matrix";
-
 import { pool } from "../config/database.js";
-
 import {
   mapRoomDecoration,
   type RoomDecorationRow,
 } from "./personal-room.repository.js";
-
 import {
   PersonalRoomError,
   subtractRoomDecorationPrice,
 } from "../services/personal-room.service.js";
-
 import type {
   PersonalRoom,
   RoomIdleStatus,
@@ -53,9 +48,6 @@ interface ClockRow extends RowDataPacket {
   now_ms: number | string;
 }
 
-/**
- * Executes an operation within one database transaction.
- */
 async function withRoomTransaction<T>(
   operation: (connection: PoolConnection) => Promise<T>,
 ): Promise<T> {
@@ -78,10 +70,6 @@ async function withRoomTransaction<T>(
   }
 }
 
-/**
- * Locks the room row so concurrent requests cannot
- * update the same balance or revision simultaneously.
- */
 async function findLockedRoom(
   connection: PoolConnection,
   userId: number,
@@ -154,7 +142,6 @@ async function getServerTimeMs(connection: PoolConnection): Promise<number> {
       ) DIV 1000 AS now_ms
     `,
   );
-
   const value = Number(rows[0]?.now_ms);
 
   if (!Number.isSafeInteger(value) || value < 0) {
@@ -230,11 +217,6 @@ async function findRoomPlacements(
   }));
 }
 
-/**
- * Calculates rates from owned and installed decorations.
- *
- * Inactive catalog items remain owned but do not produce.
- */
 function getRoomProduction(
   inventory: RoomInventoryItem[],
   placements: RoomPlacement[],
@@ -242,11 +224,9 @@ function getRoomProduction(
   const availableDecorations = inventory
     .filter((item) => item.isActive)
     .map((item) => item.decoration);
-
   const availableIds = new Set(
     availableDecorations.map((decoration) => decoration.id),
   );
-
   const activeDecorationIds = placements
     .map((placement) => placement.decorationId)
     .filter((id) => availableIds.has(id));
@@ -262,9 +242,7 @@ async function readRoomSnapshot(
   userId: number,
 ): Promise<PersonalRoom> {
   const room = await requireLockedRoom(connection, userId);
-
   const inventory = await findRoomInventory(connection, userId);
-
   const placements = await findRoomPlacements(connection, userId);
 
   return {
@@ -283,26 +261,16 @@ async function readRoomSnapshot(
   };
 }
 
-/**
- * Settles production using the configuration
- * that existed before the mutation.
- */
 async function prepareRoomSettlement(
   connection: PoolConnection,
   room: RoomRow,
 ) {
   const inventory = await findRoomInventory(connection, room.user_id);
-
   const placements = await findRoomPlacements(connection, room.user_id);
-
   const production = getRoomProduction(inventory, placements);
-
   const lastSettledAtMs = Number(room.last_settled_ms);
-
   const databaseNowMs = await getServerTimeMs(connection);
-
   const nowMs = Math.max(databaseNowMs, lastSettledAtMs);
-
   const settlement = settleRoomProduction({
     balance: getRoomBalance(room),
     productionPerMinute: production.productionPerMinute,
@@ -317,9 +285,6 @@ async function prepareRoomSettlement(
   };
 }
 
-/**
- * Persists balance, clock and revision atomically.
- */
 async function saveRoomState(
   connection: PoolConnection,
   userId: number,
@@ -343,17 +308,11 @@ async function saveRoomState(
   );
 }
 
-/**
- * Creates one room per user.
- *
- * Repeated requests return the existing room
- * without resetting its balance or layout.
- */
 export async function initializePersonalRoom(
   userId: number,
 ): Promise<PersonalRoom> {
   return withRoomTransaction(async (connection) => {
-    // Lock the parent user while initializing a room.
+
     const [users] = await connection.execute<RowDataPacket[]>(
       `
           SELECT id
@@ -389,8 +348,7 @@ export async function initializePersonalRoom(
       [userId],
     );
 
-    // Grant all active starter decorations.
-    await connection.execute(
+await connection.execute(
       `
         INSERT INTO room_inventory (
           user_id,
@@ -409,8 +367,7 @@ export async function initializePersonalRoom(
       [userId],
     );
 
-    // Install the two original starter decorations.
-    await connection.execute(
+await connection.execute(
       `
         INSERT INTO room_placements (
           user_id,
@@ -449,18 +406,12 @@ export async function initializePersonalRoom(
   });
 }
 
-/**
- * Reads the current room without changing the balance.
- */
 export async function getPersonalRoom(userId: number): Promise<PersonalRoom> {
   return withRoomTransaction((connection) =>
     readRoomSnapshot(connection, userId),
   );
 }
 
-/**
- * Unlocks a decoration using trusted catalog prices.
- */
 export async function unlockRoomDecoration(
   userId: number,
   input: UnlockRoomDecorationInput,
@@ -501,7 +452,6 @@ export async function unlockRoomDecoration(
         `,
       [input.decorationId],
     );
-
     const row = decorationRows[0];
 
     if (!row) {
@@ -513,10 +463,7 @@ export async function unlockRoomDecoration(
     }
 
     const decoration = mapRoomDecoration(row);
-
     const { settlement } = await prepareRoomSettlement(connection, room);
-
-    // Throws and rolls back when resources are insufficient.
     const nextBalance = subtractRoomDecorationPrice(
       settlement.nextBalance,
       decoration.price,
@@ -544,9 +491,6 @@ export async function unlockRoomDecoration(
   });
 }
 
-/**
- * Installs or moves one owned decoration.
- */
 export async function upsertRoomPlacement(
   userId: number,
   decorationId: number,
@@ -558,7 +502,6 @@ export async function upsertRoomPlacement(
     assertRoomRevision(room, input.expectedRevision);
 
     const inventory = await findRoomInventory(connection, userId);
-
     const owned = inventory.find((item) => item.decoration.id === decorationId);
 
     if (!owned || !owned.isActive) {
@@ -570,11 +513,9 @@ export async function upsertRoomPlacement(
     }
 
     const placements = await findRoomPlacements(connection, userId);
-
     const currentPlacement = placements.find(
       (item) => item.decorationId === decorationId,
     );
-
     const occupied = placements.some(
       (item) =>
         item.decorationId !== decorationId &&
@@ -605,8 +546,7 @@ export async function upsertRoomPlacement(
 
     let settledAtMs = Number(room.last_settled_ms);
 
-    // Adding a decoration changes the active production vector.
-    if (!currentPlacement) {
+if (!currentPlacement) {
       const { settlement, nowMs } = await prepareRoomSettlement(
         connection,
         room,
@@ -614,13 +554,10 @@ export async function upsertRoomPlacement(
 
       nextBalance = settlement.nextBalance;
 
-      // Start the new production configuration now.
-      settledAtMs = nowMs;
+settledAtMs = nowMs;
     }
 
-    // Use separate UPDATE and INSERT statements.
-    // A second unique key exists on the grid position.
-    if (currentPlacement) {
+if (currentPlacement) {
       await connection.execute(
         `
           UPDATE room_placements
@@ -673,9 +610,6 @@ export async function upsertRoomPlacement(
   });
 }
 
-/**
- * Returns an installed decoration to the inventory.
- */
 export async function removeRoomPlacement(
   userId: number,
   decorationId: number,
@@ -687,7 +621,6 @@ export async function removeRoomPlacement(
     assertRoomRevision(room, expectedRevision);
 
     const placements = await findRoomPlacements(connection, userId);
-
     const currentPlacement = placements.find(
       (item) => item.decorationId === decorationId,
     );
@@ -718,15 +651,11 @@ export async function removeRoomPlacement(
   });
 }
 
-/**
- * Returns accumulated production without modifying the room.
- */
 export async function getRoomIdleStatus(
   userId: number,
 ): Promise<RoomIdleStatus> {
   return withRoomTransaction(async (connection) => {
     const room = await requireLockedRoom(connection, userId);
-
     const { production, settlement } =
       await prepareRoomSettlement(connection, room);
 
@@ -738,9 +667,6 @@ export async function getRoomIdleStatus(
   });
 }
 
-/**
- * Collects accumulated resources atomically.
- */
 export async function collectRoomResources(
   userId: number,
   expectedRevision: number,
@@ -754,11 +680,9 @@ export async function collectRoomResources(
       connection,
       room,
     );
-
     const lastSettledAtMs = Number(room.last_settled_ms);
 
-    // No completed production interval to settle.
-    if (settlement.nextSettledAtMs === lastSettledAtMs) {
+if (settlement.nextSettledAtMs === lastSettledAtMs) {
       return readRoomSnapshot(connection, userId);
     }
 

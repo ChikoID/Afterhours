@@ -16,7 +16,6 @@ async function prepareTestDatabase() {
   const mysql = require(
     path.join(serverDirectory, "node_modules", "mysql2", "promise"),
   );
-
   const host = process.env.DB_HOST || "127.0.0.1";
   const port = Number(process.env.DB_PORT || "3306");
   const user = process.env.DB_USER;
@@ -48,7 +47,6 @@ async function prepareTestDatabase() {
     database: "afterhours_test",
     multipleStatements: true,
   });
-
   const databaseDirectory = path.join(root, "database");
   let schema = fs.readFileSync(
     path.join(databaseDirectory, "schema.sql"),
@@ -122,7 +120,6 @@ const suites = {
     env: "RUN_PHASE07_INTEGRATION",
   },
 };
-
 const suiteName = process.argv[2];
 const suite = suites[suiteName];
 
@@ -144,7 +141,6 @@ prepareTestDatabase()
       "vitest",
       "vitest.mjs",
     );
-
     const environment = {
       ...process.env,
       DB_NAME: "afterhours_test",

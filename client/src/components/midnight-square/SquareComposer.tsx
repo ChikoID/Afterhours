@@ -1,20 +1,13 @@
 import { useRef, useState, type FormEvent } from "react";
-
 import { FiMic, FiSend, FiShield, FiLoader } from "react-icons/fi";
-
 import { cn } from "@/utils/cn";
-
 import { ApiRequestError } from "@/services/api";
-
 import { squareService } from "@/services/square.service";
-
 import type { SquareTopic } from "@/types/square";
-
 import {
   isPerspectiveVector,
   type PerspectiveVector,
 } from "@afterhours/matrix";
-
 import { PerspectiveVectorEditor } from "@/components/midnight-square/PerspectiveVectorEditor";
 
 interface SquareComposerProps {
@@ -47,22 +40,15 @@ export function SquareComposer({
   const [topicId, setTopicId] = useState(
     defaultTopicId ? String(defaultTopicId) : "",
   );
-
   const [title, setTitle] = useState("");
-
   const [content, setContent] = useState("");
   const [perspective, setPerspective] = useState<PerspectiveVector | null>(
     null,
   );
-
   const [publishing, setPublishing] = useState(false);
-
   const [error, setError] = useState<string | null>(null);
-
   const submitting = useRef(false);
-
   const validTopic = topics.some((topic) => topic.id === Number(topicId));
-
   const canPublish =
     validTopic &&
     title.trim().length >= 3 &&
@@ -93,8 +79,7 @@ export function SquareComposer({
         perspective,
       });
 
-      // Reset hanya setelah API berhasil.
-      setTitle("");
+setTitle("");
       setContent("");
       setPerspective(null);
 
@@ -150,7 +135,7 @@ export function SquareComposer({
       </header>
 
       <form onSubmit={handleSubmit} className="space-y-5">
-        {/* Topic selection */}
+        {}
         <div className="space-y-2">
           <label
             htmlFor="square-post-topic"
@@ -185,7 +170,7 @@ export function SquareComposer({
           )}
         </div>
 
-        {/* Title */}
+        {}
         <div className="space-y-2">
           <div className="flex items-center justify-between">
             <label
@@ -214,7 +199,7 @@ export function SquareComposer({
           />
         </div>
 
-        {/* Content */}
+        {}
         <div className="space-y-2">
           <div className="flex items-center justify-between">
             <label
@@ -245,7 +230,7 @@ export function SquareComposer({
           />
         </div>
 
-        {/* Optional perspective vector */}
+        {}
         <div className="space-y-4">
           <label
             className={cn(
@@ -288,7 +273,7 @@ export function SquareComposer({
           )}
         </div>
 
-        {/* Anonymous notice */}
+        {}
         <div
           className={cn(
             "flex items-start gap-3",

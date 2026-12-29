@@ -41,7 +41,6 @@ export async function findUserByUsername(
     `,
     [username],
   );
-
   const user = rows[0];
 
   if (!user) {
@@ -66,7 +65,6 @@ export async function findUserById(userId: number): Promise<PublicUser | null> {
     `,
     [userId],
   );
-
   const user = rows[0];
 
   if (!user) {

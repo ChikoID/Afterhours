@@ -1,12 +1,8 @@
 import { useState } from "react";
 import { FiCheckCircle, FiAlertCircle, FiGrid } from "react-icons/fi";
-
 import { applyStateTransition } from "@afterhours/matrix";
-
 import { cn } from "@/utils/cn";
-
 import { MatrixValueGrid } from "@/components/state-transition/MatrixValueGrid";
-
 import type { StorySession } from "@/types/story-session";
 
 interface StateMatrixLensProps {
@@ -22,19 +18,13 @@ function toColumnVector(state: readonly number[]): number[][] {
 
 export function StateMatrixLens({ session, className }: StateMatrixLensProps) {
   const [selectedStep, setSelectedStep] = useState<number | null>(null);
-
   const [activeTab, setActiveTab] = useState<"step" | "journey">("step");
-
   const latestStep = session.history[session.history.length - 1];
-
   const selectedHistoryStep = session.history.find(
     (step) => step.stepNumber === selectedStep,
   );
-
   const step = selectedHistoryStep ?? latestStep;
-
   const summary = session.matrixSummary;
-
   const calculation = step
     ? applyStateTransition(step.stateBefore, step.matrix)
     : null;
@@ -55,7 +45,7 @@ export function StateMatrixLens({ session, className }: StateMatrixLensProps) {
         className,
       )}
     >
-      {/* Header */}
+      {}
       <header className="flex items-center gap-3">
         <div className="rounded-xl bg-violet-400/15 p-3 text-violet-200">
           <FiGrid aria-hidden="true" className="size-5" />
@@ -70,7 +60,7 @@ export function StateMatrixLens({ session, className }: StateMatrixLensProps) {
         </div>
       </header>
 
-      {/* View selector */}
+      {}
       <div className="grid grid-cols-2 gap-2">
         {(
           [
@@ -96,7 +86,7 @@ export function StateMatrixLens({ session, className }: StateMatrixLensProps) {
         ))}
       </div>
 
-      {/* Individual transition */}
+      {}
       {activeTab === "step" && (
         <>
           {step && calculation ? (
@@ -142,7 +132,7 @@ export function StateMatrixLens({ session, className }: StateMatrixLensProps) {
                 </p>
               </div>
 
-              {/* Matrix equation */}
+              {}
               <div
                 className={cn(
                   "flex flex-wrap items-center justify-center",
@@ -170,7 +160,7 @@ export function StateMatrixLens({ session, className }: StateMatrixLensProps) {
                 />
               </div>
 
-              {/* Row calculation */}
+              {}
               <div className="space-y-3">
                 <h4 className="text-sm text-slate-200">
                   Calculation Breakdown
@@ -178,9 +168,7 @@ export function StateMatrixLens({ session, className }: StateMatrixLensProps) {
 
                 {step.matrix.map((row, index) => {
                   const [a, b, c] = row;
-
                   const [x, y, z] = step.stateBefore;
-
                   const result = a * x + b * y + c * z;
 
                   return (
@@ -219,7 +207,7 @@ export function StateMatrixLens({ session, className }: StateMatrixLensProps) {
         </>
       )}
 
-      {/* Composite journey matrix */}
+      {}
       {activeTab === "journey" && (
         <div className="space-y-5">
           <p className="text-sm leading-relaxed text-slate-400">
@@ -285,7 +273,7 @@ export function StateMatrixLens({ session, className }: StateMatrixLensProps) {
         </div>
       )}
 
-      {/* Verification status */}
+      {}
       <div
         role="status"
         className={cn(

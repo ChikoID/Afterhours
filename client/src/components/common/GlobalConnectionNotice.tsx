@@ -1,9 +1,7 @@
 import { FiWifiOff, FiRefreshCw } from "react-icons/fi";
-
 import { cn } from "@/utils/cn";
 import { useNetworkStatus } from "@/hooks/useNetworkStatus";
 import { socket } from "@/services/socket";
-
 import type { SocketStatus } from "@/types/socket";
 
 interface GlobalConnectionNoticeProps {

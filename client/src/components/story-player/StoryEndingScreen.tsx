@@ -1,8 +1,6 @@
 import { motion, useReducedMotion } from "motion/react";
 import { FiSunrise, FiCheckCircle } from "react-icons/fi";
-
 import { cn } from "@/utils/cn";
-
 import type { StorySession } from "@/types/story-session";
 
 interface StoryEndingScreenProps {
@@ -54,7 +52,7 @@ export function StoryEndingScreen({
         className,
       )}
     >
-      {/* Completion header */}
+      {}
       <header className="flex flex-col items-center gap-3 text-center">
         <div
           className={cn(
@@ -75,7 +73,7 @@ export function StoryEndingScreen({
         </p>
       </header>
 
-      {/* Journey statistics */}
+      {}
       <div className="grid grid-cols-2 gap-3">
         <div className="rounded-xl border border-white/10 bg-white/5 p-4">
           <p className="text-xs text-slate-400">Choices made</p>
@@ -94,7 +92,7 @@ export function StoryEndingScreen({
         </div>
       </div>
 
-      {/* Initial and final state comparison */}
+      {}
       {summary ? (
         <div className="space-y-4">
           <h4 className="text-sm font-medium text-slate-200">
@@ -103,9 +101,7 @@ export function StoryEndingScreen({
 
           {STATE_CONFIG.map((item) => {
             const initial = summary.initialState[item.index] * 100;
-
             const final = summary.finalState[item.index] * 100;
-
             const difference = final - initial;
 
             return (
@@ -155,7 +151,7 @@ export function StoryEndingScreen({
         </p>
       )}
 
-      {/* Save status */}
+      {}
       <div
         className={cn(
           "flex items-center justify-center gap-2",

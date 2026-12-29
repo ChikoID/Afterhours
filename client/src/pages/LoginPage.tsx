@@ -1,5 +1,4 @@
 import { AuthForm } from "@/components/auth/AuthForm";
-
 import { cn } from "@/utils/cn";
 
 export default function LoginPage() {

@@ -1,5 +1,4 @@
 import type { RequestHandler } from "express";
-
 import { getUserProfile, updateProfile } from "../services/profile.service.js";
 import { isAvatarId } from "../constants/avatars.js";
 import { sendSuccess, sendError } from "../utils/response.js";
@@ -11,8 +10,6 @@ function parseProfileInput(body: unknown): UpdateProfileInput | null {
   }
 
   const input = body as Record<string, unknown>;
-
-  // Tolak field selain username dan avatar.
   const allowedFields = ["username", "avatar"];
 
   if (Object.keys(input).some((key) => !allowedFields.includes(key))) {
@@ -62,7 +59,6 @@ export const getProfile: RequestHandler = async (req, res, next) => {
     next(error);
   }
 };
-
 export const editProfile: RequestHandler = async (req, res, next) => {
   try {
     const userId = req.authUser?.id;

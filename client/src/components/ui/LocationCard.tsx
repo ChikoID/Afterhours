@@ -1,6 +1,5 @@
 import { Link } from "react-router";
 import { FaArrowRight } from "react-icons/fa6";
-
 import type { WorldLocation } from "@/config/locations";
 
 type LocationCardProps = {

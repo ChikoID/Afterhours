@@ -6,15 +6,12 @@ import {
   useState,
   type ReactNode,
 } from "react";
-
 import {
   AuthContext,
   type AuthContextValue,
   type AuthState,
 } from "@/contexts/AuthContext";
-
 import type { AuthCredentials, AuthUser } from "@/types/auth";
-
 import { ApiRequestError } from "@/services/api";
 import { authService } from "@/services/auth.service";
 
@@ -27,9 +24,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
     status: "checking",
     user: null,
   });
-
   const requestVersion = useRef(0);
-
   const checkSession = useCallback(async (): Promise<AuthState> => {
     try {
       const result = await authService.getCurrentUser();
@@ -52,7 +47,6 @@ export function AuthProvider({ children }: AuthProviderProps) {
       };
     }
   }, []);
-
   const refreshSession = useCallback(async () => {
     const version = ++requestVersion.current;
 
@@ -92,11 +86,9 @@ export function AuthProvider({ children }: AuthProviderProps) {
       user: result.user,
     });
   }, []);
-
   const register = useCallback(async (credentials: AuthCredentials) => {
     await authService.register(credentials);
   }, []);
-
   const logout = useCallback(async () => {
     await authService.logout();
 
@@ -107,7 +99,6 @@ export function AuthProvider({ children }: AuthProviderProps) {
       user: null,
     });
   }, []);
-
   const updateUser = useCallback((user: AuthUser) => {
     setState((current) => {
       if (current.status !== "authenticated" || current.user.id !== user.id) {
@@ -120,7 +111,6 @@ export function AuthProvider({ children }: AuthProviderProps) {
       };
     });
   }, []);
-
   const value = useMemo<AuthContextValue>(
     () => ({
       ...state,

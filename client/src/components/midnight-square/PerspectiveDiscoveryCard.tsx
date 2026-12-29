@@ -1,13 +1,8 @@
 import { FiUser } from "react-icons/fi";
-
 import { cn } from "@/utils/cn";
-
 import { PerspectiveSummary } from "@/components/midnight-square/PerspectiveSummary";
-
 import { SquareThread } from "@/components/midnight-square/SquareThread";
-
 import { SquareReportForm } from "@/components/midnight-square/SquareReportForm";
-
 import type { PerspectiveDiscoveryItem } from "@/types/square";
 
 interface PerspectiveDiscoveryCardProps {
@@ -21,7 +16,6 @@ export function PerspectiveDiscoveryCard({
   className,
 }: PerspectiveDiscoveryCardProps) {
   const { post, similarity } = item;
-
   const percentage = similarity * 100;
 
   return (

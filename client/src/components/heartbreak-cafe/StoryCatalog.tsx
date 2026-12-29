@@ -1,13 +1,9 @@
 import { FiBookOpen, FiRefreshCw } from "react-icons/fi";
-
 import { cn } from "@/utils/cn";
-
 import { useInteractiveStories } from "@/hooks/useInteractiveStories";
-
 import InteractiveStoryCard from "@/components/heartbreak-cafe/InteractiveStoryCard";
 import StoryPreview from "@/components/heartbreak-cafe/StoryPreview";
 import EmptyState from "@/components/ui/EmptyState";
-
 import type { CafeFocusRequest } from "@/types/cafe-hotspot";
 
 interface StoryCatalogProps {

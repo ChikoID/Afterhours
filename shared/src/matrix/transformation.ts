@@ -4,7 +4,6 @@ import type {
   TransformationParams,
   TransformationMatrices,
 } from "../types/matrix.js";
-
 import { getMatrixShape, multiplyMatrices } from "./operations.js";
 
 function isWithinRange(
@@ -39,18 +38,12 @@ export function isLanternTransformationParams(
   );
 }
 
-/**
- * Validasi parameter transformasi.
- */
 function validateNumber(value: number, name: string): void {
   if (!Number.isFinite(value)) {
     throw new Error(`${name} harus berupa angka finite`);
   }
 }
 
-/**
- * Mengubah matriks umum menjadi matriks 2x2.
- */
 function toMatrix2x2(matrix: Matrix): Matrix2x2 {
   const { rows, cols } = getMatrixShape(matrix);
 
@@ -64,9 +57,6 @@ function toMatrix2x2(matrix: Matrix): Matrix2x2 {
   ];
 }
 
-/**
- * Matriks scaling.
- */
 export function createScalingMatrix(scaleX: number, scaleY: number): Matrix2x2 {
   validateNumber(scaleX, "scaleX");
   validateNumber(scaleY, "scaleY");
@@ -77,14 +67,10 @@ export function createScalingMatrix(scaleX: number, scaleY: number): Matrix2x2 {
   ];
 }
 
-/**
- * Matriks rotasi.
- */
 export function createRotationMatrix(degrees: number): Matrix2x2 {
   validateNumber(degrees, "rotationDegrees");
 
   const radians = degrees * (Math.PI / 180);
-
   const cos = Math.cos(radians);
   const sin = Math.sin(radians);
 
@@ -94,9 +80,6 @@ export function createRotationMatrix(degrees: number): Matrix2x2 {
   ];
 }
 
-/**
- * Matriks shear horizontal.
- */
 export function createShearMatrix(shearX: number): Matrix2x2 {
   validateNumber(shearX, "shearX");
 
@@ -106,20 +89,12 @@ export function createShearMatrix(shearX: number): Matrix2x2 {
   ];
 }
 
-/**
- * Menggabungkan transformasi:
- *
- * T = R x H x S
- */
 export function composeTransformation(
   params: TransformationParams,
 ): TransformationMatrices {
   const scaling = createScalingMatrix(params.scaleX, params.scaleY);
-
   const rotation = createRotationMatrix(params.rotationDegrees);
-
   const shear = createShearMatrix(params.shearX);
-
   const combined = toMatrix2x2(
     multiplyMatrices(rotation, multiplyMatrices(shear, scaling)),
   );
@@ -132,18 +107,11 @@ export function composeTransformation(
   };
 }
 
-/**
- * Menerapkan matriks transformasi
- * pada koordinat objek 2D.
- *
- * P baru = T x P awal
- */
 export function applyTransformation(
   transformation: Matrix,
   points: Matrix,
 ): number[][] {
   const transformShape = getMatrixShape(transformation);
-
   const pointShape = getMatrixShape(points);
 
   if (transformShape.rows !== 2 || transformShape.cols !== 2) {

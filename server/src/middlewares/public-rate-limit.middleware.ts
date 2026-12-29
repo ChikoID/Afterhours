@@ -1,5 +1,4 @@
 import { rateLimit } from "express-rate-limit";
-
 import { sendError } from "../utils/response.js";
 
 export const matrixRateLimiter = rateLimit({
@@ -17,7 +16,6 @@ export const matrixRateLimiter = rateLimit({
     );
   },
 });
-
 export const discoveryRateLimiter = rateLimit({
   windowMs: 60_000,
   limit: 30,

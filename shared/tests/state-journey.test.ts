@@ -1,11 +1,9 @@
 import { describe, expect, it } from "vitest";
-
 import {
   composeStateTransitions,
   createIdentityStateMatrix,
   summarizeStateJourney,
 } from "../src/matrix/state-journey.js";
-
 import {
   applyStateTransition,
   type NarrativeState,
@@ -13,26 +11,21 @@ import {
 } from "../src/matrix/state-transition.js";
 
 const INITIAL_STATE: NarrativeState = [0.5, 0.3, 0.2];
-
 const REFLECTION_MATRIX: StateTransitionMatrix = [
   [0.8, 0.3, 0.3],
   [0.1, 0.6, 0.1],
   [0.1, 0.1, 0.6],
 ];
-
 const CONNECTION_MATRIX: StateTransitionMatrix = [
   [0.6, 0.1, 0.2],
   [0.3, 0.8, 0.3],
   [0.1, 0.1, 0.5],
 ];
-
 const stateOne = applyStateTransition(
   INITIAL_STATE,
   REFLECTION_MATRIX,
 ).nextState;
-
 const stateTwo = applyStateTransition(stateOne, CONNECTION_MATRIX).nextState;
-
 const history = [
   {
     stepNumber: 1,
@@ -68,7 +61,6 @@ describe("State Journey Engine", () => {
       REFLECTION_MATRIX,
       CONNECTION_MATRIX,
     ]);
-
     const expected = [
       [0.51, 0.26, 0.31],
       [0.35, 0.6, 0.35],
